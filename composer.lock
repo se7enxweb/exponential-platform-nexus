@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b153f96dc8e44302d51b65f4e2ea6e38",
+    "content-hash": "7fc917e59d6d42fab8322aea38536793",
     "packages": [
         {
             "name": "api-platform/core",
@@ -19093,23 +19093,22 @@
         },
         {
             "name": "se7enxweb/sevenx_exponential_platform_v5_database_translator",
-            "version": "dev-main",
+            "version": "dev-pg-serial-and-md5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator.git",
-                "reference": "2fb59a9ff3e95bd1063462730524ace6b9766736"
+                "reference": "75d2843e81283a07ae13812f4e47a043442eb30e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/sevenx_exponential_platform_v5_database_translator/zipball/2fb59a9ff3e95bd1063462730524ace6b9766736",
-                "reference": "2fb59a9ff3e95bd1063462730524ace6b9766736",
+                "url": "https://api.github.com/repos/se7enxweb/sevenx_exponential_platform_v5_database_translator/zipball/75d2843e81283a07ae13812f4e47a043442eb30e",
+                "reference": "75d2843e81283a07ae13812f4e47a043442eb30e",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.0.0",
                 "se7enxweb/exponential-legacy-installer": "^2.2.6"
             },
-            "default-branch": true,
             "type": "exponential-extension",
             "extra": {
                 "exponential": {
@@ -19118,38 +19117,37 @@
                 "exponential-extension-name": "sevenx_exponential_platform_v5_database_translator",
                 "ezpublish-legacy-extension-name": "sevenx_exponential_platform_v5_database_translator"
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "GPL-2.0-or-later"
             ],
             "authors": [
                 {
                     "name": "7x",
-                    "email": "info@se7enx.com",
                     "homepage": "https://se7enx.com",
+                    "email": "info@se7enx.com",
                     "role": "Creator"
                 }
             ],
             "description": "7x Exponential Platform v5 Database Translator is an Exponenital Platform Legacy Extension which provides for dynamic sql query drivers which translate all queries and results ensuring compatiblity is retained between the two cms/dxp software stacks. Required to use Exponential 6.x (Legacy) within Exponential Platform v5 due to DXP Internal API Changes. This provides for pain free use of all of legacy within a symfony platform v5 database. Supports MySQL, SQLite, PostgreSQL. Great for all developers! Officially Supported for Exponential 6.",
             "homepage": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator",
             "keywords": [
+                "Database",
+                "Exponential",
                 "Exponential Platform",
-                "database",
+                "Query",
+                "Results",
+                "Translation",
+                "Translator",
+                "eZ Publish",
                 "eZ Publish Legacy",
                 "eZ Publish Platform",
-                "exponential",
-                "ez publish",
-                "query",
-                "results",
-                "translation",
-                "translator",
                 "v5"
             ],
             "support": {
-                "issues": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/issues",
-                "source": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/tree/main"
+                "source": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/tree/pg-serial-and-md5",
+                "issues": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/issues"
             },
-            "time": "2026-12-18T06:34:02+00:00"
+            "time": "2026-12-18T09:29:46+00:00"
         },
         {
             "name": "se7enxweb/sevenx_smarty",
@@ -31206,6 +31204,12 @@
             "version": "dev-php86-session-handler",
             "alias": "5.0.15",
             "alias_normalized": "5.0.15.0"
+        },
+        {
+            "package": "se7enxweb/sevenx_exponential_platform_v5_database_translator",
+            "version": "dev-pg-serial-and-md5",
+            "alias": "dev-main",
+            "alias_normalized": "dev-main"
         }
     ],
     "minimum-stability": "dev",
@@ -31214,6 +31218,7 @@
         "se7enxweb/exponential-platform-dxp": 20,
         "se7enxweb/exponential-platform-dxp-core": 20,
         "se7enxweb/legacy-bridge": 20,
+        "se7enxweb/sevenx_exponential_platform_v5_database_translator": 20,
         "se7enxweb/site-bundle": 20
     },
     "prefer-stable": true,
