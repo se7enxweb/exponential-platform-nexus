@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1abf16f82cf0286edcd40ab5e781d196",
+    "content-hash": "b153f96dc8e44302d51b65f4e2ea6e38",
     "packages": [
         {
             "name": "api-platform/core",
@@ -8703,33 +8703,33 @@
         },
         {
             "name": "nette/schema",
-            "version": "v1.3.5",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/schema.git",
-                "reference": "f0ab1a3cda782dbc5da270d28545236aa80c4002"
+                "reference": "af9fa8a86bfca9b02b10346220db26e62ef942ec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/schema/zipball/f0ab1a3cda782dbc5da270d28545236aa80c4002",
-                "reference": "f0ab1a3cda782dbc5da270d28545236aa80c4002",
+                "url": "https://api.github.com/repos/nette/schema/zipball/af9fa8a86bfca9b02b10346220db26e62ef942ec",
+                "reference": "af9fa8a86bfca9b02b10346220db26e62ef942ec",
                 "shasum": ""
             },
             "require": {
                 "nette/utils": "^4.0",
-                "php": "8.1 - 8.5"
+                "php": "8.1 - 8.6"
             },
             "require-dev": {
-                "nette/phpstan-rules": "^1.0",
+                "nette/phpstan-rules": "^1.0.7",
                 "nette/tester": "^2.6",
                 "phpstan/extension-installer": "^1.4@stable",
-                "phpstan/phpstan": "^2.1.39@stable",
+                "phpstan/phpstan": "^2.3@stable",
                 "tracy/tracy": "^2.8"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.3-dev"
+                    "dev-master": "1.4-dev"
                 }
             },
             "autoload": {
@@ -8750,40 +8750,40 @@
                 {
                     "name": "David Grudl",
                     "homepage": "https://davidgrudl.com"
-                },
-                {
-                    "name": "Nette Community",
-                    "homepage": "https://nette.org/contributors"
                 }
             ],
-            "description": "📐 Nette Schema: validating data structures against a given Schema.",
-            "homepage": "https://nette.org",
+            "description": "📐 Nette Schema: validates and normalizes data such as configuration or API input against a schema described in a few readable lines of PHP, with precise error messages.",
+            "homepage": "https://doc.nette.org/schema",
             "keywords": [
-                "config",
-                "nette"
+                "configuration",
+                "data validation",
+                "nette",
+                "normalization",
+                "schema",
+                "validation"
             ],
             "support": {
                 "issues": "https://github.com/nette/schema/issues",
-                "source": "https://github.com/nette/schema/tree/v1.3.5"
+                "source": "https://github.com/nette/schema/tree/v1.4.0"
             },
-            "time": "2026-02-23T03:47:12+00:00"
+            "time": "2026-10-22T02:12:50+00:00"
         },
         {
             "name": "nette/utils",
-            "version": "v4.1.3",
+            "version": "v4.1.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/utils.git",
-                "reference": "bb3ea637e3d131d72acc033cfc2746ee893349fe"
+                "reference": "6bf24518accf32cf845bca305e0b92078700fd01"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/utils/zipball/bb3ea637e3d131d72acc033cfc2746ee893349fe",
-                "reference": "bb3ea637e3d131d72acc033cfc2746ee893349fe",
+                "url": "https://api.github.com/repos/nette/utils/zipball/6bf24518accf32cf845bca305e0b92078700fd01",
+                "reference": "6bf24518accf32cf845bca305e0b92078700fd01",
                 "shasum": ""
             },
             "require": {
-                "php": "8.2 - 8.5"
+                "php": "8.2 - 8.6"
             },
             "conflict": {
                 "nette/finder": "<3",
@@ -8799,7 +8799,7 @@
             },
             "suggest": {
                 "ext-gd": "to use Image",
-                "ext-iconv": "to use Strings::webalize(), toAscii(), chr() and reverse()",
+                "ext-iconv": "to use Strings::chr(), ord() and reverse()",
                 "ext-intl": "to use Strings::webalize(), toAscii(), normalize() and compare()",
                 "ext-json": "to use Nette\\Utils\\Json",
                 "ext-mbstring": "to use Strings::lower() etc...",
@@ -8855,9 +8855,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/utils/issues",
-                "source": "https://github.com/nette/utils/tree/v4.1.3"
+                "source": "https://github.com/nette/utils/tree/v4.1.6"
             },
-            "time": "2026-02-13T03:05:33+00:00"
+            "time": "2026-10-20T17:07:56+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -15468,16 +15468,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v5.1.0",
+            "version": "dev-pg-legacy-index-names",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "bfbe9310be3b88e88ec53bc666b2bfb69be44219"
+                "reference": "363f5ed3a0abf7ce58b80c836bef8ec10b2c203b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/bfbe9310be3b88e88ec53bc666b2bfb69be44219",
-                "reference": "bfbe9310be3b88e88ec53bc666b2bfb69be44219",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/363f5ed3a0abf7ce58b80c836bef8ec10b2c203b",
+                "reference": "363f5ed3a0abf7ce58b80c836bef8ec10b2c203b",
                 "shasum": ""
             },
             "require": {
@@ -15577,55 +15577,94 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Ibexa\\Core\\": "src/lib",
-                    "Ibexa\\Bundle\\IO\\": "src/bundle/IO",
-                    "Ibexa\\Tests\\Core\\": "tests/lib",
                     "Ibexa\\Bundle\\Core\\": "src/bundle/Core",
                     "Ibexa\\Bundle\\Debug\\": "src/bundle/Debug",
-                    "Ibexa\\Contracts\\Core\\": "src/contracts",
-                    "Ibexa\\Tests\\Bundle\\Core\\": "tests/bundle/Core",
-                    "Ibexa\\Tests\\Integration\\Core\\": "tests/integration/Core",
-                    "Ibexa\\Tests\\Integration\\Stub\\": "tests/integration/Stub",
+                    "Ibexa\\Bundle\\IO\\": "src/bundle/IO",
+                    "Ibexa\\Bundle\\RepositoryInstaller\\": "src/bundle/RepositoryInstaller",
                     "Ibexa\\Bundle\\LegacySearchEngine\\": "src/bundle/LegacySearchEngine",
-                    "Ibexa\\Bundle\\RepositoryInstaller\\": "src/bundle/RepositoryInstaller"
+                    "Ibexa\\Contracts\\Core\\": "src/contracts",
+                    "Ibexa\\Core\\": "src/lib",
+                    "Ibexa\\Tests\\Core\\": "tests/lib",
+                    "Ibexa\\Tests\\Integration\\Core\\": "tests/integration/Core",
+                    "Ibexa\\Tests\\Bundle\\Core\\": "tests/bundle/Core",
+                    "Ibexa\\Tests\\Integration\\Stub\\": "tests/integration/Stub"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Ibexa\\Tests\\Bundle\\Core\\": "tests/bundle/Core",
+                    "Ibexa\\Tests\\Bundle\\Debug\\": "tests/bundle/Debug",
+                    "Ibexa\\Tests\\Bundle\\IO\\": "tests/bundle/IO",
+                    "Ibexa\\Tests\\Bundle\\RepositoryInstaller\\": "tests/bundle/RepositoryInstaller",
+                    "Ibexa\\Tests\\Bundle\\LegacySearchEngine\\": "tests/bundle/LegacySearchEngine",
+                    "Ibexa\\Tests\\Integration\\Core\\": "tests/integration/Core",
+                    "Ibexa\\Tests\\Integration\\Debug\\": "tests/integration/Debug",
+                    "Ibexa\\Tests\\Integration\\IO\\": "tests/integration/IO",
+                    "Ibexa\\Tests\\Integration\\RepositoryInstaller\\": "tests/integration/RepositoryInstaller",
+                    "Ibexa\\Tests\\Integration\\LegacySearchEngine\\": "tests/integration/LegacySearchEngine",
+                    "Ibexa\\Tests\\Core\\": "tests/lib"
+                }
+            },
+            "scripts": {
+                "check-cs": [
+                    "@fix-cs --dry-run"
+                ],
+                "fix-cs": [
+                    "php-cs-fixer fix --config=.php-cs-fixer.php -v --show-progress=dots"
+                ],
+                "unit": [
+                    "phpunit -c phpunit.xml"
+                ],
+                "phpstan": [
+                    "phpstan analyse"
+                ],
+                "integration": [
+                    "Composer\\Config::disableProcessTimeout",
+                    "phpunit -c phpunit-integration-legacy.xml"
+                ],
+                "test-integration-solr": [
+                    "phpunit -c phpunit-integration-legacy-solr.xml"
+                ],
+                "test": [
+                    "@unit",
+                    "@integration"
+                ]
+            },
             "license": [
                 "(GPL-2.0-or-later or proprietary)"
             ],
             "description": "7x Exponential Platform DXP (Stable; Open Source) core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://se7enx.com",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v5.1.0"
+                "source": "https://github.com/se7enxweb/core/tree/pg-legacy-index-names"
             },
             "funding": [
                 {
-                    "url": "https://account.venmo.com/u/se7enxweb",
-                    "type": "custom"
+                    "type": "github",
+                    "url": "https://github.com/se7enxweb"
                 },
                 {
-                    "url": "https://cash.app/$7xweb",
-                    "type": "custom"
+                    "type": "patreon",
+                    "url": "https://www.patreon.com/7xweb"
                 },
                 {
-                    "url": "https://se7enx.com",
-                    "type": "custom"
+                    "type": "custom",
+                    "url": "https://www.paypal.me/7xweb"
                 },
                 {
-                    "url": "https://www.paypal.me/7xweb",
-                    "type": "custom"
+                    "type": "custom",
+                    "url": "https://account.venmo.com/u/se7enxweb"
                 },
                 {
-                    "url": "https://github.com/se7enxweb",
-                    "type": "github"
+                    "type": "custom",
+                    "url": "https://cash.app/$7xweb"
                 },
                 {
-                    "url": "https://www.patreon.com/7xweb",
-                    "type": "patreon"
+                    "type": "custom",
+                    "url": "https://se7enx.com"
                 }
             ],
-            "time": "2026-10-23T16:24:25+00:00"
+            "time": "2026-12-18T08:09:37+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
@@ -18225,12 +18264,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/LegacyBridge.git",
-                "reference": "07c8c4ce0180ea83769f2c1b967078dc50bca2dc"
+                "reference": "41b760095388ad346fbec65fd5caeb5dd5d6750b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/07c8c4ce0180ea83769f2c1b967078dc50bca2dc",
-                "reference": "07c8c4ce0180ea83769f2c1b967078dc50bca2dc",
+                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/41b760095388ad346fbec65fd5caeb5dd5d6750b",
+                "reference": "41b760095388ad346fbec65fd5caeb5dd5d6750b",
                 "shasum": ""
             },
             "require": {
@@ -18314,7 +18353,7 @@
                     "url": "https://se7enx.com"
                 }
             ],
-            "time": "2026-12-18T07:58:46+00:00"
+            "time": "2026-12-18T08:06:18+00:00"
         },
         {
             "name": "se7enxweb/ngclasslist",
@@ -30859,25 +30898,27 @@
         },
         {
             "name": "symfony/dom-crawler",
-            "version": "v8.2.2",
+            "version": "v7.4.27",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/dom-crawler.git",
-                "reference": "e4fab5f834ac14322d5eb16ddbd010101a61cf9d"
+                "reference": "e5c8865f1f88dac3708e16584d685333d3f6d58a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/dom-crawler/zipball/e4fab5f834ac14322d5eb16ddbd010101a61cf9d",
-                "reference": "e4fab5f834ac14322d5eb16ddbd010101a61cf9d",
+                "url": "https://api.github.com/repos/symfony/dom-crawler/zipball/e5c8865f1f88dac3708e16584d685333d3f6d58a",
+                "reference": "e5c8865f1f88dac3708e16584d685333d3f6d58a",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.4.1",
-                "symfony/polyfill-ctype": "^1.8",
-                "symfony/polyfill-mbstring": "^1.0"
+                "masterminds/html5": "^2.6",
+                "php": ">=8.2",
+                "symfony/deprecation-contracts": "^2.5|^3",
+                "symfony/polyfill-ctype": "~1.8",
+                "symfony/polyfill-mbstring": "~1.0"
             },
             "require-dev": {
-                "symfony/css-selector": "^7.4|^8.0"
+                "symfony/css-selector": "^6.4|^7.0|^8.0"
             },
             "type": "library",
             "autoload": {
@@ -30905,7 +30946,7 @@
             "description": "Eases DOM navigation for HTML and XML documents",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/dom-crawler/tree/v8.2.2"
+                "source": "https://github.com/symfony/dom-crawler/tree/v7.4.27"
             },
             "funding": [
                 {
@@ -30925,7 +30966,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T18:50:07+00:00"
+            "time": "2026-12-15T18:49:24+00:00"
         },
         {
             "name": "symfony/phpunit-bridge",
@@ -31155,6 +31196,12 @@
     ],
     "aliases": [
         {
+            "package": "se7enxweb/exponential-platform-dxp-core",
+            "version": "dev-pg-legacy-index-names",
+            "alias": "5.1.1",
+            "alias_normalized": "5.1.1.0"
+        },
+        {
             "package": "se7enxweb/legacy-bridge",
             "version": "dev-php86-session-handler",
             "alias": "5.0.15",
@@ -31165,6 +31212,7 @@
     "stability-flags": {
         "netgen/information-collection-bundle": 15,
         "se7enxweb/exponential-platform-dxp": 20,
+        "se7enxweb/exponential-platform-dxp-core": 20,
         "se7enxweb/legacy-bridge": 20,
         "se7enxweb/site-bundle": 20
     },

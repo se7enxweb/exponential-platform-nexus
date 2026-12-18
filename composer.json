@@ -57,7 +57,8 @@
         "netgen/layouts-ibexa-relation-list-query": "^2.0",
         "netgen/layouts-ibexa-tags-query": "^2.0",
         "se7enxweb/tagsbundle": "~6.0.3",
-        "se7enxweb/legacy-bridge": "dev-php86-session-handler as 5.0.15"
+        "se7enxweb/legacy-bridge": "dev-php86-session-handler as 5.0.15",
+        "se7enxweb/exponential-platform-dxp-core": "dev-pg-legacy-index-names as 5.1.1"
     },
     "require-dev": {
         "symfony/debug-bundle": "7.4.*",
@@ -151,7 +152,8 @@
         "symfony/psr-http-message-bridge": ">=8.0",
         "symfony/twig-bridge": ">=8.0",
         "symfony/uid": ">=8.0",
-        "symfony/var-exporter": ">=8.0"
+        "symfony/var-exporter": ">=8.0",
+        "symfony/dom-crawler": ">=8.0"
     },
     "extra": {
         "symfony": {
@@ -171,6 +173,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/se7enxweb/LegacyBridge"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/core"
         }
     ]
 }
