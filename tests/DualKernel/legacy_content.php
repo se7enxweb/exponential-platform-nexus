@@ -78,7 +78,16 @@ $value = isset( $dataMap[$attribute] ) ? (string)$dataMap[$attribute]->toString(
 if ( $value !== $name )
 {
     $db = eZDB::instance();
-    $rows = $db->arrayQuery( 'SELECT id, version, language_code, data_text, contentclassattribute_id FROM ezcontentobject_attribute WHERE contentobject_id=' . (int)$object->attribute( 'id' ) );
+    $id = (int)$object->attribute( 'id' );
+    $rows = $db->arrayQuery( "SELECT ezcontentobject_attribute.id, ezcontentclass_attribute.identifier AS identifier FROM ezcontentobject_attribute, ezcontentclass_attribute, ezcontentobject_version
+        WHERE ezcontentclass_attribute.version = '0' AND ezcontentclass_attribute.id = ezcontentobject_attribute.contentclassattribute_id
+        AND ezcontentobject_version.contentobject_id = '$id' AND ezcontentobject_version.version = '1'
+        AND ezcontentobject_attribute.contentobject_id = '$id' AND ezcontentobject_attribute.version = '1' AND ezcontentobject_attribute.language_code = 'eng-GB'" );
+    $rows = array( 'joined' => $rows,
+                   'versions' => $db->arrayQuery( "SELECT version, status FROM ezcontentobject_version WHERE contentobject_id = '$id'" ),
+                   'class_attribute' => $db->arrayQuery( "SELECT id, version, identifier FROM ezcontentclass_attribute WHERE id IN (348, 349)" ),
+                   'attributes_api' => count( $object->contentObjectAttributes( true, 1, 'eng-GB' ) ),
+                   'current_language' => $object->currentLanguage() );
     $fail( "object $remoteId (class " . $object->attribute( 'class_identifier' ) . ', version ' . $object->attribute( 'current_version' )
          . ', language ' . $object->attribute( 'initial_language_code' ) . ') has "' . $value . '", expected "' . $name . '"; data map: '
          . implode( ',', array_keys( $dataMap ) ) . '; attribute rows: ' . json_encode( $rows ) . '; db error: ' . $db->errorMessage() );
