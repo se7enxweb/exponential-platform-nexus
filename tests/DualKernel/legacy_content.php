@@ -76,6 +76,12 @@ if ( !$object instanceof eZContentObject )
 $dataMap = $object->dataMap();
 $value = isset( $dataMap[$attribute] ) ? (string)$dataMap[$attribute]->toString() : '';
 if ( $value !== $name )
-    $fail( "object $remoteId has \"$value\", expected \"$name\"" );
+{
+    $db = eZDB::instance();
+    $rows = $db->arrayQuery( 'SELECT id, version, language_code, data_text, contentclassattribute_id FROM ezcontentobject_attribute WHERE contentobject_id=' . (int)$object->attribute( 'id' ) );
+    $fail( "object $remoteId (class " . $object->attribute( 'class_identifier' ) . ', version ' . $object->attribute( 'current_version' )
+         . ', language ' . $object->attribute( 'initial_language_code' ) . ') has "' . $value . '", expected "' . $name . '"; data map: '
+         . implode( ',', array_keys( $dataMap ) ) . '; attribute rows: ' . json_encode( $rows ) . '; db error: ' . $db->errorMessage() );
+}
 echo 'PASS legacy read: read object ', $object->attribute( 'id' ), ' "', $value, "\" ($class.$attribute)\n";
 $script->shutdown( 0 );
