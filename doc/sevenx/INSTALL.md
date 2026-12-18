@@ -1,10 +1,9 @@
-# Exponential Platform Nexus v5 — 7x Installation & Operations Guide
+# Exponential Platform Nexus 6 — 7x Installation & Operations Guide
 
-> **Exponential Platform Nexus v5** is the 7x fork and customisation of the Netgen
-> Media Site skeleton for Ibexa DXP v5 OSS. It runs on **Symfony 7.4 LTS** with
-> **PHP 8.4+** (PHP 8.5 recommended) and includes a suite of 7x-maintained forks that
-> resolve PHP 8.4, Twig 3.24, and Webpack Encore 5.x incompatibilities in upstream
-> packages.
+> **Exponential Platform Nexus 6** is the 7x media site skeleton on Exponential Platform
+> DXP v3.0 (Ibexa 6 based), with the Exponential 6 kernel next to it through Legacy Bridge 6.x.
+> It runs on **Symfony 8 through 7x Synergy 8** with **PHP 8.4 to 8.7** (PHP 8.5 recommended),
+> and takes Exponential Layouts and the site tools from their se7enxweb Ibexa 6 ports.
 >
 > This guide covers everything from first-time installation to day-to-day operations,
 > the 7x forks in full technical detail, production deployment, and troubleshooting.
@@ -17,7 +16,7 @@
 
 > **Console Command Prefix Convention**
 >
-> The kernel of this line (`se7enxweb/exponential-platform-dxp-core` v5.0.x) renames the commands it
+> The kernel of this line (`se7enxweb/exponential-platform-dxp-core` 6.x) renames the commands it
 > ships to the `exponential:` prefix, for example `exponential:install`, `exponential:reindex`,
 > `exponential:urls:regenerate-aliases`, `exponential:content:cleanup-versions`, `exponential:copy-subtree`
 > and `exponential:io:migrate-files`. **The old `ibexa:` names of these commands are not registered as
@@ -67,7 +66,7 @@
    - [7c. Symfony CLI (development only)](#7c-symfony-cli-development-only)
 8. [File & Directory Permissions](#8-file--directory-permissions)
 9. [Frontend Assets (Site CSS/JS)](#9-frontend-assets-site-cssjs)
-10. [Admin UI Assets (Platform v5 Admin UI)](#10-admin-ui-assets-platform-v5-admin-ui)
+10. [Admin UI Assets (Platform v6 Admin UI)](#10-admin-ui-assets-platform-v6-admin-ui)
 11. [JWT Authentication (REST API)](#11-jwt-authentication-rest-api)
 12. [GraphQL Schema](#12-graphql-schema)
 13. [Search Index](#13-search-index)
@@ -180,7 +179,7 @@ sudo mv composer.phar /usr/local/bin/composer
 
 ## 2. Architecture Overview
 
-Exponential Platform Nexus v5 is a **single-kernel Symfony 7.4 LTS application** with:
+Exponential Platform Nexus 6 is a **dual-kernel Symfony 8 application** with:
 
 ```
 Browser Request
@@ -189,14 +188,14 @@ Browser Request
    Web Server (Apache / Nginx)
       │
       ▼
-  public/index.php  ── Symfony Kernel (Platform v5 OSS — Symfony 7.4 LTS)
+  public/index.php  ── Symfony Kernel (DXP v3.0 — Symfony 8, 7x Synergy 8)
       │
-      ├── URI: /adminui/**           → Platform v5 Admin UI (React)       ← siteaccess: adminui
+      ├── URI: /adminui/**           → Platform v6 Admin UI (React)       ← siteaccess: adminui
       ├── URI: /api/ibexa/v2/**      → REST API v2                         ← siteaccess: adminui
       ├── URI: /graphql              → GraphQL API                         ← siteaccess: adminui
       ├── URI: /nglayouts/**         → Netgen Layouts admin + app          ← siteaccess: adminui
       ├── URI: /bold_eng/**, /bold_ger/** → Bold Agency front end          ← siteaccess: bold_eng / bold_ger
-      └── URI: /**                   → Platform v5 Twig/Symfony Front End  ← siteaccess: fh_eng (default)
+      └── URI: /**                   → Platform v6 Twig/Symfony Front End  ← siteaccess: fh_eng (default)
                                           Symfony controllers + Twig templates
 ```
 
@@ -249,7 +248,7 @@ without a siteaccess in its path goes to the default, `fh_eng`.
 | `fh_eng` | `/fh_eng/` or `/` (default) | `frontend_group`, `fh_group` | Public front end (Fit & Healthy design, English) |
 | `bold_eng` | `/bold_eng/` | `frontend_group`, `bold_group` | Public front end (Bold Agency design, English) |
 | `bold_ger` | `/bold_ger/` | `frontend_group`, `bold_group` | Public front end (Bold Agency design, German) |
-| `adminui` | `/adminui/` | `admin_group` | Platform v5 Admin UI (React) + REST API + GraphQL + Netgen Layouts |
+| `adminui` | `/adminui/` | `admin_group` | Platform v6 Admin UI (React) + REST API + GraphQL + Netgen Layouts |
 
 The administration siteaccess's name comes from the parameter `ngsite.admin_siteaccess_name` (`adminui`).
 This line has no `ngadminui` or `legacy_admin` siteaccess (there is no legacy kernel).
@@ -562,15 +561,15 @@ are missing, restore them immediately before proceeding.
 
 - **GitHub**: https://github.com/se7enxweb/exponential-platform-dxp
 - **Packagist**: https://packagist.org/packages/se7enxweb/exponential-platform-dxp
-- **Branch**: `master`
+- **Branch**: `6.0`
 
-This is the **central metapackage** that wires the entire Exponential Platform v5 DXP
+This is the **central metapackage** that wires the entire Exponential Platform DXP v3.0
 dependency graph together. It:
 
-- Requires all Ibexa DXP v5 OSS packages
+- Requires all se7enxweb 6.x platform packages (Ibexa 6 based)
 - Requires `se7enxweb/fieldtype-richtext` (the 7x fork)
 - Requires `se7enxweb/layouts-core` (the 7x fork)
-- Requires all Symfony 7.4 LTS packages
+- Requires 7x Synergy 8 (Symfony 8)
 - Requires all supporting Doctrine, Twig, and Symfony ecosystem packages
 
 **You should not require the 7x forks directly in this project's `composer.json`.** The
@@ -590,7 +589,7 @@ metapackage handles all of that. If a fork needs to be updated:
 ```bash
 git clone git@github.com:se7enxweb/exponential-platform-nexus.git
 cd exponential-platform-nexus
-git checkout 1.3.0.x
+git checkout 6.x
 ```
 
 #### Step 1 — Install PHP dependencies
@@ -675,8 +674,8 @@ All access points after install:
 
 | URL | Description |
 |---|---|
-| `https://127.0.0.1:8000/` | Platform v5 Symfony/Twig public site |
-| `https://127.0.0.1:8000/adminui/` | **Platform v5 Admin UI** (React) |
+| `https://127.0.0.1:8000/` | Platform v6 Symfony/Twig public site |
+| `https://127.0.0.1:8000/adminui/` | **Platform v6 Admin UI** (React) |
 | `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
 | `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin |
@@ -1042,7 +1041,7 @@ On `alpha.se7enx.com`, the FPM pool runs as `alpha:psacln`.
 setfacl -R  -m u:www-data:rwX -m g:www-data:rwX var/
 setfacl -dR -m u:www-data:rwX -m g:www-data:rwX var/
 
-# Platform v5 public var directory (thumbnails, generated content)
+# Platform v6 public var directory (thumbnails, generated content)
 setfacl -R  -m u:www-data:rwX -m g:www-data:rwX public/var/
 setfacl -dR -m u:www-data:rwX -m g:www-data:rwX public/var/
 ```
@@ -1101,9 +1100,9 @@ yarn watch
 
 ---
 
-## 10. Admin UI Assets (Platform v5 Admin UI)
+## 10. Admin UI Assets (Platform v6 Admin UI)
 
-The Platform v5 Admin UI assets (React components, SCSS, icons) are built separately from
+The Platform v6 Admin UI assets (React components, SCSS, icons) are built separately from
 the site frontend. They are not rebuilt automatically on `composer install`.
 
 ### Prerequisites
@@ -1337,7 +1336,7 @@ php bin/console doctrine:migration:migrate --allow-no-migration --env=prod
 # 5. Publish bundle public assets
 php bin/console assets:install --symlink --relative public --env=prod
 
-# 6. Rebuild Platform v5 Admin UI assets (if admin-ui bundle updated)
+# 6. Rebuild Platform v6 Admin UI assets (if admin-ui bundle updated)
 source ~/.nvm/nvm.sh && nvm use 22 && yarn ibexa:build
 
 # 7. Rebuild frontend site assets (if theme/JS/CSS changed)
@@ -1415,7 +1414,7 @@ The forks are versioned packages on Packagist. To pick up a new fix:
 Add to crontab (`crontab -e -u www-data` or for the FPM user):
 
 ```bash
-# Platform v5 cron runner (every 5 minutes)
+# Platform v6 cron runner (every 5 minutes)
 */5 * * * * /usr/bin/php /path/to/project/bin/console ibexa:cron:run --env=prod >> /var/log/nexus-cron.log 2>&1
 ```
 
@@ -1661,7 +1660,7 @@ php bin/console cache:clear
 
 ## 22. Database Conversion
 
-This section covers converting an existing, running Exponential Platform Nexus v5
+This section covers converting an existing, running Exponential Platform Nexus 6
 application from one database engine to another using **free and open-source tools
 only**.
 
@@ -2108,7 +2107,7 @@ php bin/console doctrine:schema:update --dump-sql                  # preview sch
 php bin/console doctrine:database:create                           # create the database
 ```
 
-### 23.3 Platform v5 — `exponential:` Commands
+### 23.3 Platform v6 — `exponential:` Commands
 
 ```bash
 # Install — initial database setup (run ONCE on a fresh install)
@@ -2180,8 +2179,8 @@ yarn watch                              # watch mode — auto-rebuild on change
 yarn start                              # webpack dev server
 
 # Admin UI asset builds
-yarn ibexa:dev                          # build Platform v5 Admin UI — dev mode
-yarn ibexa:build                        # build Platform v5 Admin UI — production
+yarn ibexa:dev                          # build Platform v6 Admin UI — dev mode
+yarn ibexa:build                        # build Platform v6 Admin UI — production
 yarn ibexa:watch                        # watch Admin UI assets
 
 # Code quality
@@ -2230,7 +2229,7 @@ symfony local:php:list                   # list PHP versions available via Symfo
 ```bash
 # Branching
 git checkout -b feature/my-feature       # new feature branch
-git checkout 1.3.0.x                     # switch to the active branch
+git checkout 6.x                          # switch to the active branch
 
 # Save Points
 git add -A && git commit -m "chore: <description>"
@@ -2288,7 +2287,7 @@ git push se7enxweb se7enxweb-2.0.x:master
 | `se7enxweb/layouts-core` | `git@github-as-7x:se7enxweb/layouts-core.git` | `netgen/layouts-core` | `master`, `main`, `2.0.x` |
 | `se7enxweb/site-bundle` | `git@github-as-7x:se7enxweb/site-bundle.git` | upstream site-bundle | `5.0.x` |
 | `se7enxweb/exponential-platform-dxp` | `git@github-as-7x:se7enxweb/exponential-platform-dxp.git` | — (metapackage) | `master` |
-| `se7enxweb/exponential-platform-nexus` | `git@github.com:se7enxweb/exponential-platform-nexus.git` | — (this project) | `1.3.0.x` |
+| `se7enxweb/exponential-platform-nexus` | `git@github.com:se7enxweb/exponential-platform-nexus.git` | — (this project) | `6.x` |
 
 ---
 

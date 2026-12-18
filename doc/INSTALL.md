@@ -1,6 +1,8 @@
 # Installing Exponential Platform Nexus: the short guide
 
-> This copy lives on the `1.3.0.x` branch (Platform v5, Symfony 7.4). The book covers every release line; the newest copy is on
+> This copy lives on the `6.x` branch (Nexus 6: DXP v3.0, Ibexa 6, Symfony 8 through 7x Synergy 8). This guide covers the
+> lines 1.0.0.x to 1.3.0.x; for Nexus 6 follow [the README](../README.md) and [doc/sevenx/INSTALL.md](sevenx/INSTALL.md).
+> The newest copy is on
 > master: <https://github.com/se7enxweb/exponential-platform-nexus/blob/master/doc/INSTALL.md>
 
 This page gets a working Exponential Platform Nexus installation with the demo site on any of the four lines, in the
@@ -15,7 +17,8 @@ the options and says what can go wrong. For a production site, read the book's c
 | 2.5 generation (1.0.0.x) | `master`, also `1.0.0.x` | eZ Platform 2.5 | 3.4 | 8.1 or newer | yes | 22 on `master`, 20 on `1.0.0.x` (`.nvmrc`); the scripts set `NODE_OPTIONS=--openssl-legacy-provider` |
 | 1.1.0.x | `1.1.0.x` | Platform 3.3 | 5.4 | 8.0 or newer | yes | 18 or 20 |
 | 1.2.0.x | `1.2.0.x` | Ibexa OSS 4.6 | 5.4 | 8.2 or newer | yes | 18 |
-| 1.3.0.x | `1.3.0.x` | Platform v5 | 7.4 | 8.4 or newer | no | 22 |
+| 1.3.0.x | `1.3.0.x` | Platform v5 | 7.4 | 8.4 or newer | yes (since 1.3.0.12) | 22 |
+| Nexus 6 | `6.x` | DXP v3.0 (Ibexa 6) | 8 (7x Synergy 8) | 8.4 to 8.7 | yes | 22 |
 
 A new project without legacy code should start on 1.3.0.x. Choose an older line when you need the legacy kernel
 (Exponential 6) beside the Symfony stack, or when you move a site of that platform generation into Nexus.

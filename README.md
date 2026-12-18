@@ -1,520 +1,223 @@
-# Exponential Platform Nexus v5 — Netgen Media Site Variant
+# Exponential Platform Nexus 6
 
-[![PHP](https://img.shields.io/badge/PHP-8.4%2B-8892BF?logo=php&logoColor=white)](https://php.net)
-[![Symfony](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
-[![Platform](https://img.shields.io/badge/Platform-v5%20OSS-orange)](https://github.com/se7enxweb)
+[![PHP](https://img.shields.io/badge/PHP-8.4%20to%208.7-8892BF?logo=php&logoColor=white)](https://php.net)
+[![Symfony](https://img.shields.io/badge/Symfony-8%20(7x%20Synergy%208)-000000?logo=symfony&logoColor=white)](https://github.com/se7enxweb/synergy)
+[![Platform](https://img.shields.io/badge/Platform-DXP%20v3.0%20(Ibexa%206)-orange)](https://github.com/se7enxweb/exponential-platform-dxp)
 [![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
-> **Branch 6.x: Exponential Platform Nexus 6 (in development, first release 6.0.0.0).**
-> This branch moves Nexus to the Exponential Platform 6.x line: Ibexa 6 through the
-> se7enxweb 6.x packages (`se7enxweb/exponential-platform-dxp` 6.0), Symfony 8 through
-> **7x Synergy 8** (`se7enxweb/synergy` 8.1), PHP 8.4 to 8.6 (8.3 once the 6.x line
-> supports it), and the dual kernel kept: the **Exponential 6 kernel** through
-> Legacy Bridge 6.x. Exponential Layouts and the Netgen site tools (Site API, site
-> bundle, Tags, Content Browser, information collection, forms and the rest) come
-> from their se7enxweb Ibexa 6 ports on the `ibexa6` branches. Exponential Layouts
-> keeps its own 2.0 numbering, which has nothing to do with the Nexus 6 version.
-> No release is tagged before it is approved. The 1.3.0.x branch remains the
-> Platform v5 line.
+**Exponential Platform Nexus 6** is the media site skeleton of Exponential Platform: a complete website with a
+content model, demo content and page layouts built with **Exponential Layouts**, running two content kernels in one
+Symfony application on one database:
 
-> **Exponential Platform Nexus v5** is the **7x fork and customisation** of the
-> Netgen Media Site blueprint for Ibexa DXP v5 (Open Source edition). It runs on
-> **Symfony 7.4 LTS** and **PHP 8.4 to 8.6**, and ships with a suite of
-> **7x-maintained forks** for PHP 8.4 to 8.6, Twig 3 and Webpack Encore 5.x.
-> Since 1.3.0.12 it is **dual kernel**: the Platform 5 kernel and the
-> **Exponential 6 kernel** run side by side on one database, through Legacy Bridge 5
-> and the database translator. This repository is the starting skeleton for all new
-> Nexus-branded Exponential Platform v5 projects.
+- **Exponential Platform DXP v3.0**, the Ibexa 6 based platform: content repository, Admin UI, REST API v2,
+  GraphQL and the Twig front end, with the Site API, Tags, Content Browser, information collection and the other
+  site tools of the media site.
+- **The Exponential 6 kernel** (the legacy kernel) with its admin interface and siteaccesses, booted inside Symfony
+  by **Legacy Bridge 6.x**.
+
+Content written by either kernel is read by the other. **7x Synergy 8** provides Symfony 8. Supported PHP versions
+are **8.4 to 8.7**.
+
+The 6.x branch is the Nexus 6 line. Its first release, **6.0.0.0**, is in preparation and is tagged once it is
+approved. Nexus 6 is the release number of this skeleton; Exponential Layouts keeps its own numbering (2.0).
 
 ---
 
-## Table of Contents
+## Contents
 
-1. [Project Notice](#project-notice)
-2. [Project Status](#project-status)
-3. [Who is 7x](#who-is-7x)
-4. [What is Exponential Platform Nexus v5?](#what-is-exponential-platform-nexus-v5)
-5. [Technology Stack](#technology-stack)
-6. [Requirements](#requirements)
-7. [Quick Start](#quick-start)
-9. [Main Features](#main-features)
-10. [Installation](#installation)
-11. [Key CLI Commands Reference](#key-cli-commands-reference)
-12. [Database Conversion](#database-conversion)
-13. [Access Points](#access-points)
-14. [Issue Tracker](#issue-tracker)
-15. [Where to Get More Help](#where-to-get-more-help)
-16. [How to Contribute](#how-to-contribute)
-17. [Copyright](#copyright)
-18. [License](#license)
+1. [Release lines](#release-lines)
+2. [What is in the box](#what-is-in-the-box)
+3. [Requirements](#requirements)
+4. [Installing](#installing)
+5. [Siteaccesses and access points](#siteaccesses-and-access-points)
+6. [One database for both kernels: the language bitmask](#one-database-for-both-kernels-the-language-bitmask)
+7. [Packages of the 6.x line](#packages-of-the-6x-line)
+8. [Documentation and help](#documentation-and-help)
+9. [Contributing](#contributing)
+10. [Credits, copyright and license](#credits-copyright-and-license)
 
 ---
 
-## Project Notice
+## Release lines
 
-> "This project is not associated with the original eZ Publish software or its original
-> developer, eZ Systems. It is an independent, 7x-driven continuation and customisation."
+| Line | Branch | Platform | Symfony | PHP | Legacy kernel | Current version |
+|---|---|---|---|---|---|---|
+| Nexus 6 | `6.x` | DXP v3.0 (Ibexa 6) | 8 (7x Synergy 8) | 8.4 to 8.7 | yes | 6.0.0.0 in preparation |
+| 1.3.0.x | `1.3.0.x` | Platform v5 (Ibexa 5) | 7.4 | 8.4 to 8.6 | yes (since 1.3.0.12) | [1.3.0.13](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/1.3.0.13) |
+| 1.2.0.x | `1.2.0.x` | Ibexa OSS 4.6 | 5.4 | 8.2 or newer | yes | [v1.2.0.5](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/v1.2.0.5) |
+| 1.1.0.x | `1.1.0.x` | Platform 3.3 | 5.4 | 8.0 or newer | yes | [v1.1.0.14](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/v1.1.0.14) |
+| 2.5 generation | `master`, `1.0.0.x` | Platform 2.5 | 3.4 | 8.1 or newer | yes | [v2.5.0.9](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/v2.5.0.9), [1.0.0.11](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/1.0.0.11) |
 
-This skeleton is developed and maintained by [7x (se7enx.com)](https://se7enx.com) and
-is used as the canonical starting point for client projects built on Exponential Platform
-v5 OSS with the Netgen Media Site technology stack.
-
----
-
-## Project Status
-
-**Active — branch `1.3.0.x`** is the current development line.
-
-The Nexus v5 skeleton targets:
-- **Symfony 7.4 LTS** new-stack kernel
-- **PHP 8.4 to 8.6** (all three tested in CI)
-- **Ibexa DXP 5.x Open Source Edition**
-- **The Exponential 6 kernel** next to it (dual kernel, since 1.3.0.12)
-- **Exponential Layouts 2.0.x** with Ibexa Site API integration
-- **Netgen Media Site** content model and demo data
-
-Ongoing work focuses on:
-- PHP 8.4 / PHP 8.5 full compatibility across all dependencies
-- 7x fork maintenance for upstream packages with PHP 8.4 regressions
-- Dependency upgrades across Composer and Yarn ecosystems
-- Symfony Flex recipe maintenance via `se7enxweb/sevenx-recipes`
+Moving a site from one line to the next is described in
+[chapter 11 of the book](doc/book/11-upgrading-between-lines.md).
 
 ---
 
-## Who is 7x
+## What is in the box
 
-[7x](https://se7enx.com) is the North American corporation driving the continued
-development, support, hosting, and community growth of Exponential Platform and related
-open source projects. 7x has supported Exponential Platform customers for over 24 years
-(previously as Brookins Consulting).
-
-**7x offers:**
-- Commercial support subscriptions for Exponential Platform deployments
-- Hosting on the Exponential Platform cloud infrastructure (`exponential.earth`)
-- Custom development, migrations, upgrades, and training
-- Community stewardship via [share.exponential.earth](https://share.exponential.earth)
-
----
-
-## What is Exponential Platform Nexus v5?
-
-Exponential Platform Nexus v5 is a **Symfony 7.4 LTS application skeleton** combining:
-
-- **Ibexa DXP v5 Open Source Edition** — the Symfony-native content management
-  platform providing the content repository, REST API v2, GraphQL, and Platform v5
-  Admin UI
-- **Netgen Media Site** — a production-grade blueprint skeleton with demo content model,
-  Exponential Layouts, Netgen Content Browser, Netgen Information Collection, and the full
-  Netgen toolkit for Ibexa
-- **Exponential 6 kernel** — the legacy kernel (`ezpublish_legacy`) through
-  `se7enxweb/legacy-bridge` 5 and `se7enxweb/sevenx_exponential_platform_v5_database_translator`,
-  which maps the legacy `ez*` tables onto the Platform's `ibexa_*` tables, so both kernels
-  share one database. Content written by either kernel is read by the other.
-- **7x Customisations** — forks and patches that bring the above upstream packages into
-  full PHP 8.4 to 8.6 and Twig 3 compatibility
-
-The skeleton is distributed via the `se7enxweb/exponential-platform-nexus` GitHub
-repository and is composed using the `se7enxweb/exponential-platform-dxp` Composer
-metapackage.
-
-### What the 7x Customisations Solve
-
-Upstream packages in the Netgen / Ibexa ecosystem had several incompatibilities with
-PHP 8.4, Twig 3.24, and Webpack Encore 5.x that were not fixed upstream at the time of
-this project's initial deployment. The 7x forks are the permanent fix:
-
-- **PHP 8.4 `private(set)` property modifier** — PHP 8.4 introduced the `private(set)`
-  syntax for asymmetric property visibility. Twig 3.24's attribute resolver uses
-  `ReflectionProperty::isInitialized()` before falling back to method lookup. Properties
-  declared with `private(set)` fail this check, causing Twig to never find getter methods
-  and throw `"Call to undefined method"` errors. The `se7enxweb/layouts-core` fork adds
-  explicit getter shims to the affected class.
-- **RichText XSL stylesheet paths** — `ibexa/fieldtype-richtext` hardcodes XSL
-  stylesheet paths as `vendor/ibexa/fieldtype-richtext/...`. When replaced by the
-  `se7enxweb/fieldtype-richtext` fork, these paths are rewritten to match the fork's
-  actual vendor location.
-- **Admin UI webpack alias** — the `@ibexa-admin-ui` webpack alias used in Admin UI
-  asset builds needs to resolve to the correct `vendor/se7enxweb/fieldtype-richtext`
-  path rather than the upstream location.
-
----
-
-## Technology Stack
-
-| Component | Value |
+| Component | 6.x line |
 |---|---|
-| Language | PHP 8.4 to 8.6 |
-| Framework | Symfony 7.4 LTS |
-| CMS Core | Ibexa DXP v5 Open Source Edition + Exponential 6 kernel (dual kernel) |
-| ORM / DBAL | Doctrine ORM + DBAL 3.x |
-| Template Engine | Twig 3.x |
-| Frontend Build | Webpack Encore 5.x + Yarn 1.x + **Node.js 22** |
-| Page Builder | Exponential Layouts 2.0.x |
-| Search | Legacy search (default) · Solr 8.x (optional) |
-| HTTP Cache | Symfony HttpCache (default) · Varnish 6/7 (optional) |
-| App Cache | Filesystem (default) · Redis 6+ (optional) |
-| Database | SQLite 3.35+ (dev default) · MySQL 8.0+ · MariaDB 10.3+ · PostgreSQL 14+ |
-| API | REST API v2 · GraphQL (schema auto-generated) · JWT auth (optional, firewalls ship commented out) |
-| Admin UI | Ibexa Platform v5 Admin UI (`/adminui/`) |
-| Dependency Mgmt | Composer 2.x · Yarn 1.x |
-| Metapackage | `se7enxweb/exponential-platform-dxp` |
-
-> **⚠ Node.js 22 is required.** This project requires Node.js **v22** for all Yarn
-> and Webpack Encore builds. Node.js 20 and earlier are not compatible with the
-> dependencies in this project's `package.json`. Always run `nvm use 22` before any
-> `yarn` command.
+| Platform | Exponential Platform DXP v3.0 (`se7enxweb/exponential-platform-dxp` 6.0), Ibexa 6 based |
+| Platform kernel | `se7enxweb/exponential-platform-dxp-core` 6.x (replaces `ibexa/core`) |
+| Symfony | 8, provided by [7x Synergy 8](https://github.com/se7enxweb/synergy) (`se7enxweb/synergy`) |
+| Legacy kernel | Exponential 6 (`se7enxweb/exponential`) in `ezpublish_legacy/`, through Legacy Bridge 6.x and the database translator |
+| Page builder | Exponential Layouts 2.0 with its Ibexa 6 integration, the Site API integration and the relation list and Tags queries |
+| Site tools | Site bundle 6.x, Site API, Tags, search extra, enhanced link, information collection, admin UI extra, toolbar, scheduled visibility, site installer, migration bundle |
+| Demo sites | Fit & Healthy (`fh_eng`, default) and Bold Agency (`bold_eng`, `bold_ger`) |
+| Databases | MariaDB / MySQL, PostgreSQL, SQLite |
+| Front end build | Webpack Encore, Yarn 1.x, Node.js 22 |
+| PHP | 8.4 to 8.7 |
 
 ---
 
 ## Requirements
 
-- **PHP 8.4 to 8.6** (tested in CI on 8.4, 8.5 and 8.6 with MariaDB, PostgreSQL and SQLite)
-- PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`, `pdo_sqlite` or `pdo_mysql` or `pdo_pgsql`
-- **Composer 2.x**
-- **Node.js 22** (via [nvm](https://github.com/nvm-sh/nvm) recommended)
-- **Yarn 1.22.x** (via corepack after `nvm use 22`)
-- A web server: Apache 2.4 or Nginx 1.18+ (or Symfony CLI for development)
-- A database: SQLite 3.35+ (dev), MySQL 8.0+, MariaDB 10.3+, or PostgreSQL 14+
-
-### Full Requirements Summary
-
-| Component | Minimum | Recommended |
-|---|---|---|
-| PHP | 8.4 | 8.5 |
-| Composer | 2.x | latest 2.x |
-| Node.js | **22** | **22 LTS** (via nvm) |
-| Yarn | 1.x | 1.22.22 (corepack) |
-| MySQL | 8.0 | 8.0+ (utf8mb4) |
-| MariaDB | 10.3 | 10.6+ |
-| PostgreSQL | 14 | 16+ |
-| SQLite | 3.35 | 3.39+ (dev/testing) |
-| Redis | 6.0 | 7.x (optional) |
-| Solr | 8.x | 8.11.x (optional) |
-| Varnish | 6.0 | 7.1+ (optional) |
-| Apache | 2.4 | 2.4 (event + PHP-FPM) |
-| Nginx | 1.18 | 1.24+ |
+- **PHP 8.4 to 8.7** with `ctype`, `curl`, `gd`, `iconv`, `intl`, `json`, `mbstring`, `xml`, `xsl`, `zip` and the
+  PDO driver of your database (`pdo_mysql`, `pdo_pgsql`, or `pdo_sqlite` and `sqlite3`); `memory_limit` of 512M or
+  more for Composer.
+- **Composer 2**.
+- **Node.js 22** and **Yarn 1.22** (through corepack).
+- A database: **MariaDB 10.6+ / MySQL 8.0+**, **PostgreSQL 14+**, or **SQLite 3.35+**.
+- A web server: Apache 2.4 or nginx with PHP-FPM, Exponential Velocity, or the Symfony CLI for development.
 
 ---
 
-## Quick Start
+## Installing
 
 ```bash
-# 1. Clone the project
-git clone git@github.com:se7enxweb/exponential-platform-nexus.git
-cd exponential-platform-nexus
+# 1. Get the 6.x branch
+git clone -b 6.x https://github.com/se7enxweb/exponential-platform-nexus.git nexus
+cd nexus
 
-# 2. Install PHP dependencies
-COMPOSER_ALLOW_SUPERUSER=1 composer install
-
-# 3. Configure environment (SQLite zero-config default — no server needed)
+# 2. Configure the environment
 cp .env .env.local
-# Edit .env.local: set APP_SECRET, and adjust DATABASE_URL if using MySQL/PostgreSQL
+# Set APP_SECRET and DATABASE_URL, for example:
+#   MariaDB:    DATABASE_URL="mysql://user:password@127.0.0.1:3306/nexus?serverVersion=10.11.0-MariaDB&charset=utf8mb4"
+#   PostgreSQL: DATABASE_URL="postgresql://user:password@127.0.0.1:5432/nexus?serverVersion=16&charset=utf8"
+#   SQLite:     DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_dev.db"
 
-# 4. Install the demo database (creates var/data_dev.db automatically for SQLite)
+# 3. PHP packages (the branch ships no composer.lock yet, so this resolves the newest 6.x packages)
+composer update --no-scripts
+
+# 4. Install the database: both kernels' tables, Exponential Layouts and the media site demo content
+php bin/install-legacy-links
 php bin/console exponential:install exponential-media --no-interaction
 
-# 5. Fix permissions for the SQLite file (web server must be able to write it)
-chmod 660 var/data_dev.db
-chown $USER:www-data var/data_dev.db   # replace www-data with your FPM user
-
-# 6. Activate Node.js 22 (REQUIRED — do not use Node 20 or earlier)
-source ~/.nvm/nvm.sh && nvm use 22
-corepack enable
-
-# 7. Install Node dependencies
-yarn install
-
-# 8. Build site frontend assets (CSS/JS)
-yarn build:prod
-
-# 9. Publish Symfony bundle assets and build the Admin UI
+# 5. Bundle assets, legacy extensions and autoloads
 php bin/console assets:install --symlink --relative public
-yarn ibexa:build
-
-# 10. Generate JWT keypair for REST API
-php bin/console lexik:jwt:generate-keypair
-
-# 11. Generate GraphQL schema
-php bin/console ibexa:graphql:generate-schema
-
-# 12. Clear the cache
+php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
+php bin/console ezpublish:legacybundles:install_extensions --relative
+php bin/console ngsite:symlink:project
+php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
 php bin/console cache:clear
 
-# 13. Start the Symfony CLI dev server
+# 6. Front end and Admin UI assets (Node.js 22)
+corepack enable
+yarn install
+composer run-script ibexa-assets
+yarn build:dev        # or yarn build:prod
+
+# 7. Start
 symfony server:start
 ```
 
-After install, the following URLs are live:
+The CI of this branch runs these steps on every push, on PHP 8.4, 8.5 and 8.6 with MariaDB, PostgreSQL and SQLite,
+and checks the front end with its Exponential Layouts blocks, the Admin UI sign-in, both legacy siteaccesses, and
+content written by one kernel and read by the other ([dual-kernel.yml](.github/workflows/dual-kernel.yml)). It keeps
+the `composer.lock` it resolved as an artifact.
 
-| URL | Description |
+The full installation and operations guide is [doc/sevenx/INSTALL.md](doc/sevenx/INSTALL.md).
+
+---
+
+## Siteaccesses and access points
+
+| URL | What it is |
 |---|---|
-| `https://127.0.0.1:8000/` | Public Symfony/Twig site (`fh_eng`, the default siteaccess; `/bold_eng/` and `/bold_ger/` for the Bold Agency site) |
-| `https://127.0.0.1:8000/adminui/` | **Platform v5 Admin UI** (React) |
-| `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 (session authentication; JWT firewalls ship commented out in `config/packages/security.yaml`) |
-| `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
-| `https://127.0.0.1:8000/graphql/explorer` | GraphiQL browser (dev mode only) |
-| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Layouts admin |
-| `https://127.0.0.1:8000/nglayouts/app` | Exponential Layouts app (iframe editor) |
+| `/` | Fit & Healthy demo site (`fh_eng`, the default siteaccess); `/bold_eng/` and `/bold_ger/` for Bold Agency |
+| `/adminui/login` | Platform Admin UI sign-in |
+| `/nglayouts/admin` | Exponential Layouts admin |
+| `/nglayouts/app` | Exponential Layouts editor |
+| `/legacy_site/` | Exponential 6 front end (`legacy_site`) |
+| `/legacy_admin/user/login` | Exponential 6 admin interface sign-in (`legacy_admin`) |
+| `/api/ibexa/v2/` | REST API v2 (session authentication; JWT firewalls ship commented out) |
+| `/graphql` | GraphQL |
 
-Default credentials: **`admin` / `publish`** — change immediately after first login.
-
-See [doc/sevenx/INSTALL.md](doc/sevenx/INSTALL.md) for the complete step-by-step
-installation and operations guide, including all 7x fork details.
+The demo installation signs in with `admin` / `publish`. Change the password right after the first sign-in.
 
 ---
 
-## Main Features
+## One database for both kernels: the language bitmask
 
-- Full Ibexa DXP v5 OSS content repository (content classes, versions, translations, locations)
-- Exponential Layouts 2.0.x page builder with Ibexa and Ibexa Site API integration
-- Netgen Content Browser for content selection in layouts
-- Netgen Information Collection (contact forms, data collection)
-- Netgen Ibexa Site API (high-performance content read API, custom `twigGetAttribute`)
-- Netgen Tags field type (taxonomy/tagging)
-- RichText field type with XSL/AlloyEditor/CKEditor 5 support
-- REST API v2 (session authentication; JWT can be enabled)
-- GraphQL API (auto-generated from content model)
-- Platform v5 Admin UI (React, at `/adminui/`)
-- Exponential Layouts Admin UI (at `/nglayouts/admin`)
-- Webpack Encore 5.x frontend build pipeline (Node.js 22, Yarn 1.x)
-- SQLite zero-config database (default for development)
-- MySQL 8.0+ / MariaDB 10.3+ / PostgreSQL 14+ for production
-- Multi-siteaccess support
-- Solr search engine support (optional)
-- Varnish HTTP cache support (optional)
-- Redis application cache support (optional)
-- Sentry error tracking integration
-- Kaliop Migration Bundle for content migrations
-- Lexik JWT Authentication Bundle
-- Google reCAPTCHA v3 integration
+Upstream Ibexa 6.0 removed the language bitmask from the content tables (`language_mask` and the
+always-available bit in `language_id`). The Exponential 6 kernel reads and writes content through that bitmask.
+The se7enxweb 6.x platform kernel keeps it, so both kernels go on sharing one database without a conversion, and
+Tags keeps storing its translations the same way.
 
 ---
 
-## Installation
+## Packages of the 6.x line
 
-```bash
-git clone git@github.com:se7enxweb/exponential-platform-nexus.git
-cd exponential-platform-nexus
-```
+All on Packagist:
 
-See [doc/sevenx/INSTALL.md](doc/sevenx/INSTALL.md) for the complete installation and
-operations guide covering:
-
-- Requirements (PHP 8.4+, Node.js 22, etc.)
-- Environment configuration (`.env.local` reference)
-- Database setup (SQLite, MySQL/MariaDB, PostgreSQL)
-- All 7x forks — what they fix, how to install, how to update
-- Web server setup (Apache 2.4, Nginx, Symfony CLI)
-- File & directory permissions
-- Frontend asset build (Webpack Encore / Yarn — **Node.js 22 required**)
-- Admin UI asset build
-- JWT keypair generation
-- GraphQL schema generation
-- Search index initialisation
-- Cache management
-- Day-to-day operations (start / stop / restart / deploy)
-- Production deployment checklist
-- Cron job setup
-- Solr search engine integration (optional)
-- Varnish HTTP cache integration (optional)
-- Troubleshooting — including all 7x fork-specific issues
-- Database conversion (SQLite ↔ MySQL ↔ PostgreSQL ↔ Oracle)
-
----
-
-## Key CLI Commands Reference
-
-### Symfony Core
-
-```bash
-php bin/console list                                           # list all commands
-php bin/console cache:clear                                    # clear dev cache
-php bin/console cache:clear --env=prod                         # clear prod cache
-php bin/console cache:warmup --env=prod                        # warm up prod cache
-php bin/console assets:install --symlink --relative public     # publish bundle assets
-php bin/console debug:router                                   # list all routes
-php bin/console debug:container                                # list all services
-php bin/console debug:config ibexa                             # dump Ibexa config
-```
-
-### Platform v5
-
-```bash
-php bin/console exponential:install exponential-media --no-interaction  # install demo DB
-php bin/console exponential:reindex                                      # reindex search
-php bin/console ibexa:cron:run                                           # run cron
-php bin/console ibexa:graphql:generate-schema                            # regenerate GraphQL schema
-php bin/console lexik:jwt:generate-keypair                               # generate JWT keys
-php bin/console bazinga:js-translation:dump public/assets --merge-domains  # dump JS translations
-php bin/console liip:imagine:cache:remove                                # clear image variation cache
-php bin/console fos:httpcache:invalidate:tag ez-all                     # purge HTTP cache (every tagged response)
-```
-
-### Doctrine / Migrations
-
-```bash
-php bin/console doctrine:migration:migrate --allow-no-migration   # run migrations
-php bin/console doctrine:migration:status                         # migration status
-php bin/console doctrine:schema:validate                          # validate schema
-```
-
-### Frontend / Asset Build (Node.js 22 required)
-
-```bash
-# Always activate Node.js 22 first
-source ~/.nvm/nvm.sh && nvm use 22
-corepack enable
-
-# Site frontend
-yarn build:prod     # build site CSS/JS for production (minified)
-yarn build:dev      # build site CSS/JS with source maps
-yarn watch          # watch mode — auto-rebuild site assets on change
-
-# Admin UI
-yarn ibexa:build    # build Platform v5 Admin UI — production
-yarn ibexa:dev      # build Platform v5 Admin UI — dev mode
-yarn ibexa:watch    # watch Admin UI assets
-
-# Dependencies
-yarn install        # install / sync all Node dependencies
-```
-
-> **All `ibexa:*` build scripts** route through the project's `webpack.config.js`
-> using `--config-name ibexa`. This ensures the `@ibexa-admin-ui` webpack alias
-> resolves to the correct `vendor/se7enxweb/fieldtype-richtext` path.
-
----
-
-## Database Conversion
-
-See **[doc/sevenx/INSTALL.md — Section 22: Database Conversion](doc/sevenx/INSTALL.md#22-database-conversion)**
-for the full command reference covering all conversion paths, tool install instructions,
-`.env.local` DSN updates, and the post-conversion checklist.
-
-Supported engines and conversion paths:
-
-| From | To | Tool |
-|---|---|---|
-| MySQL / MariaDB | SQLite | `mysql2sqlite` (MIT) |
-| PostgreSQL | SQLite | `pgloader` (BSD-like) |
-| SQLite | MySQL / MariaDB | `sqlite3-to-mysql` (MIT) |
-| SQLite | PostgreSQL | `pgloader` (BSD-like) |
-| MySQL / MariaDB | PostgreSQL | `pgloader` (BSD-like) |
-| PostgreSQL | MySQL / MariaDB | `pgloader` + CSV export |
-| Oracle | PostgreSQL | `ora2pg` (GPL v3) — then use any path above |
-
----
-
-## Access Points
-
-After a fresh install with the Symfony CLI dev server (`symfony server:start`), all of
-the following URLs are live. Replace `https://127.0.0.1:8000` with your actual domain
-in production.
-
-| URL | Description |
+| Area | Packages (branch) |
 |---|---|
-| `https://127.0.0.1:8000/` | Public Symfony/Twig site (`fh_eng`, the default siteaccess; `/bold_eng/` and `/bold_ger/` for the Bold Agency site) |
-| `https://127.0.0.1:8000/adminui/` | **Platform v5 Admin UI** (React) — login: `admin` / `publish` |
-| `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 (session authentication; JWT optional) |
-| `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
-| `https://127.0.0.1:8000/graphql/explorer` | GraphiQL browser (APP_ENV=dev only) |
-| `https://127.0.0.1:8000/legacy_site/` | Exponential 6 kernel site (`legacy_site` siteaccess) |
-| `https://127.0.0.1:8000/legacy_admin/` | Exponential 6 kernel admin (`legacy_admin` siteaccess) |
-| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Layouts admin interface |
-| `https://127.0.0.1:8000/nglayouts/app` | Exponential Layouts iframe editor |
+| Platform | `se7enxweb/exponential-platform-dxp` 6.0, `se7enxweb/exponential-platform-dxp-core`, `se7enxweb/rest`, `se7enxweb/admin-ui` and the other `se7enxweb` 6.x platform packages (`6.x`) |
+| Symfony | `se7enxweb/synergy` 8 |
+| Legacy | `se7enxweb/exponential`, `se7enxweb/legacy-bridge`, `se7enxweb/ezplatform-xmltext-fieldtype` (`6.x`), `se7enxweb/sevenx_exponential_platform_v5_database_translator` |
+| Exponential Layouts | `se7enxweb/layouts-core`; `se7enxweb/layouts-ibexa`, `se7enxweb/layouts-ibexa-site-api`, `se7enxweb/layouts-ibexa-relation-list-query`, `se7enxweb/layouts-ibexa-tags-query`, `se7enxweb/content-browser-ibexa` (`ibexa6`); `netgen/layouts-standard`, `netgen/layouts-ui`, `netgen/content-browser` 2.0 |
+| Site tools | `se7enxweb/site-bundle` (`6.x`); `se7enxweb/ibexa-site-api`, `se7enxweb/tagsbundle`, `se7enxweb/ibexa-search-extra`, `se7enxweb/ibexa-fieldtype-enhanced-link`, `se7enxweb/information-collection-bundle`, `se7enxweb/ibexa-admin-ui-extra`, `se7enxweb/toolbar`, `se7enxweb/ibexa-scheduled-visibility`, `se7enxweb/site-installer-bundle`, `se7enxweb/ibexa-migration-bundle2`, `se7enxweb/enhanced-selection-bundle`, `se7enxweb/ibexa-forms-bundle`, `se7enxweb/content-type-list-bundle`, `se7enxweb/birthday-bundle`, `se7enxweb/open-graph-bundle`, `se7enxweb/siteaccess-routes-bundle`, `se7enxweb/ez-core-extra-bundle` (`ibexa6`) |
 
-**Default credentials: `admin` / `publish` — change immediately after first login.**
+Packages that keep their own version numbers carry their Ibexa 6 work on an `ibexa6` branch; the others use `6.x`.
 
 ---
 
-## Issue Tracker
+## Documentation and help
 
-Bugs, improvements and feature requests:
-https://github.com/se7enxweb/exponential-platform-nexus/issues
-
-Security issues: please report responsibly via email to
-[security@exponential.one](mailto:security@exponential.one)
-
----
-
-## Where to Get More Help
-
-| Resource | URL |
+| Resource | Where |
 |---|---|
-| Platform Website | platform.exponential.earth |
-| Documentation Hub | doc.exponential.earth |
-| Community Forums | share.exponential.earth |
-| GitHub Organisation | github.com/se7enxweb |
-| This Repository | github.com/se7enxweb/exponential-platform-nexus |
-| DXP Metapackage | github.com/se7enxweb/exponential-platform-dxp |
-| Issue Tracker | [Issues](https://github.com/se7enxweb/exponential-platform-nexus/issues) |
-| Telegram Chat | t.me/exponentialcms |
-| 7x Corporate | se7enx.com |
-| Support Subscriptions | support.exponential.earth |
+| Installation and operations guide | [doc/sevenx/INSTALL.md](doc/sevenx/INSTALL.md) |
+| The short guide and the book (all release lines) | [doc/INSTALL.md](doc/INSTALL.md), [doc/book/README.md](doc/book/README.md) |
+| Documentation hub | [doc.exponential.earth](https://doc.exponential.earth) |
+| Exponential Platform Legacy 6 (the same 6.x stack as a starter skeleton) | [exponential-platform-legacy, branch 6.x](https://github.com/se7enxweb/exponential-platform-legacy/tree/6.x) |
+| The Exponential 6 kernel | [github.com/se7enxweb/exponential](https://github.com/se7enxweb/exponential) |
+| Platform website | [platform.exponential.earth](https://platform.exponential.earth) |
+| 7x | [se7enx.com](https://se7enx.com) |
+| Issues | [github.com/se7enxweb/exponential-platform-nexus/issues](https://github.com/se7enxweb/exponential-platform-nexus/issues) |
+| Security reports | privately to [security@se7enx.com](mailto:security@se7enx.com) |
+| Support subscriptions | [support.exponential.earth](https://support.exponential.earth) |
 
 ---
 
-## How to Contribute
+## Contributing
 
-1. Fork `se7enxweb/exponential-platform-nexus` on GitHub
-2. Clone your fork and create a feature branch: `git checkout -b feature/my-improvement`
-3. Install the dev stack per [doc/sevenx/INSTALL.md](doc/sevenx/INSTALL.md)
-4. Make your changes and test thoroughly
-5. Push your branch and open a Pull Request against `1.3.0.x`
+1. Fork [the repository](https://github.com/se7enxweb/exponential-platform-nexus) and branch from `6.x`.
+2. Install as above and make your change.
+3. Open a pull request against `6.x`. The dual kernel CI runs on it.
 
-When contributing fixes that touch upstream forks (`se7enxweb/fieldtype-richtext`,
-`se7enxweb/layouts-core`, `se7enxweb/site-bundle`), changes must be committed to the
-respective fork repositories first, then the updated `composer.lock` committed here.
+A change to one of the ported packages goes to that package's repository first (on its `6.x` or `ibexa6` branch).
 
 ---
 
-## Copyright
+## Credits, copyright and license
 
-Copyright (C) 1998–2026 7x (formerly Brookins Consulting). All rights reserved.
+Exponential Platform Nexus is maintained by [7x](https://se7enx.com) and the Exponential community. It builds on:
 
-Copyright (C) 1999–2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
+- the media site by [Netgen](https://netgen.io), with its site, Layouts, Content Browser, Site API and Tags
+  packages, maintained for the 6.x line in their se7enxweb ports;
+- the open source edition of the Ibexa DXP by Ibexa AS (formerly eZ Systems AS), the base of the Exponential
+  Platform kernel;
+- Symfony by Symfony SAS and its contributors, provided here through 7x Synergy.
 
-Copyright (C) 2013–2026 Netgen. All rights reserved.
+Copyright (C) 1998-2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
 
----
+Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
-## License
+Copyright (C) 2013-2026 Netgen. All rights reserved.
 
-This source code is available under the following licenses:
-
-**A — Ibexa Business Use License Agreement (Ibexa BUL)**
-version 2.4 or later. Granted by having a valid Ibexa DXP subscription.
-See: https://www.ibexa.co/software-information/licenses-and-agreements
-
-**AND**
-
-**B — GNU General Public License, version 2**
-Copyleft open source license with ABSOLUTELY NO WARRANTY.
-See: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-
-Copyright © 1998–2026 7x (se7enx.com). All rights reserved unless otherwise noted.
-
----
-
-## Documentation
-
-* [The short installation guide](doc/INSTALL.md): a working installation of any line in the fewest safe steps.
-* [The book](doc/book/README.md): installing and running Exponential Platform Nexus on all four lines (1.0.0.x / 2.5,
-  1.1.0.x, 1.2.0.x, 1.3.0.x), from the requirements to serving the site with Exponential Velocity, databases,
-  configuration, the front end and operations, and on to
-  [upgrading between lines](doc/book/11-upgrading-between-lines.md),
-  [migrating a site into Nexus](doc/book/12-migrating-into.md), [troubleshooting](doc/book/13-troubleshooting.md) and
-  [security hardening](doc/book/14-security-hardening.md). The copy on this branch is the one released with it; the
-  newest copy is on [master](https://github.com/se7enxweb/exponential-platform-nexus/blob/master/doc/book/README.md).
-* Before going live, read [chapter 14](doc/book/14-security-hardening.md): the releases of 5 October 2026
-  (`v2.5.0.7`, `1.0.0.11`, `v1.1.0.8`, `v1.2.0.1`, `1.3.0.6`) fix the `dev` host switch and the cache header rewriting
-  of the 2.5 generation and wire trusted proxies and the HTTP cache switch of the newer lines; the chapter says how to
-  check an installation made from an older tag and how to take the fixes.
-* [7x Installation & Operations Guide](doc/sevenx/INSTALL.md) — **start here** for all
-  installation, configuration, and operations details including 7x fork specifics
-* [Netgen Install Instructions](doc/netgen/INSTALL.md) — upstream Netgen Media Site install guide
-* [Frontend Setup](doc/netgen/FRONTEND.md) — webpack/yarn frontend asset guide
-* [Search Suggestions](doc/netgen/SEARCH_SUGGESTIONS.md) — search configuration
-* [Ibexa Migrations](doc/netgen/IBEXA_MIGRATIONS.md) — Ibexa content migration guide
-* [Apache vhost example](doc/apache2/media-site-vhost.conf)
-* [Nginx vhost example](doc/nginx/media-site.conf)
+Exponential Platform Nexus is open source software released under the
+[GNU General Public License, version 2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), or any later
+version, with ABSOLUTELY NO WARRANTY. Parts that come from Ibexa are also available under the Ibexa Business Use
+License Agreement to holders of an Ibexa DXP subscription
+([license terms](https://www.ibexa.co/software-information/licenses-and-agreements)). See [LICENSE](LICENSE) and
+[COPYRIGHT](COPYRIGHT).

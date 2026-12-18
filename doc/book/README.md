@@ -1,6 +1,8 @@
 # Installing and running Exponential Platform Nexus: the book
 
-> This copy lives on the `1.3.0.x` branch (Platform v5, Symfony 7.4). The book covers every release line; the newest copy is on
+> This copy lives on the `6.x` branch (Nexus 6: DXP v3.0, Ibexa 6, Symfony 8 through 7x Synergy 8). The book covers the
+> lines 1.0.0.x to 1.3.0.x in depth; for Nexus 6 start with [the README](../../README.md) and
+> [doc/sevenx/INSTALL.md](../sevenx/INSTALL.md). The newest copy of the book is on
 > master: <https://github.com/se7enxweb/exponential-platform-nexus/blob/master/doc/book/README.md>
 
 This book takes you from an empty server to a production Exponential Platform Nexus site, on any of its four lines,
@@ -20,7 +22,8 @@ chapters here.
 | 1.0.0.x | `master` (`v2.5.0.x` tags) and `1.0.0.x` | eZ Platform 2.5 | 3.4 | 8.1 and newer in practice | yes |
 | 1.1.0.x | `1.1.0.x` | Platform 3.3 | 5.4 | 8.0 and newer | yes |
 | 1.2.0.x | `1.2.0.x` | Ibexa OSS 4.6 | 5.4 | 8.2 and newer | yes |
-| 1.3.0.x | `1.3.0.x` | Platform v5 | 7.4 | 8.4 and newer | no |
+| 1.3.0.x | `1.3.0.x` | Platform v5 | 7.4 | 8.4 and newer | yes (since 1.3.0.12) |
+| Nexus 6 | `6.x` | DXP v3.0 (Ibexa 6) | 8 (7x Synergy 8) | 8.4 to 8.7 | yes |
 
 [Chapter 1](01-introduction.md) explains the lines and how to choose one; [chapter 11](11-upgrading-between-lines.md#111-the-four-lines-side-by-side)
 compares them package by package.

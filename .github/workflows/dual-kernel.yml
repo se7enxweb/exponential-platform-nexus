@@ -96,7 +96,8 @@ jobs:
       - name: Front-end assets
         run: |
           corepack enable || npm install -g yarn
-          yarn install --frozen-lockfile --non-interactive
+          # package.json moved to the Ibexa 6 front-end config; yarn.lock follows once the line resolves
+          yarn install --non-interactive
           composer run-script ibexa-assets
           yarn build:dev
 

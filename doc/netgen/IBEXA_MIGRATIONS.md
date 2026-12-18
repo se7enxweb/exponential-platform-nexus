@@ -1,7 +1,7 @@
-Ibexa Migration Bundle for Ibexa 5
+Ibexa Migration Bundle for Ibexa 6
 ==================================
 
-For migrating content types, users, user groups, permissions and other between installations this line installs `mrk-te/ibexa-migration-bundle2` (`^3.0`, registered in `config/bundles.php` as `Kaliop\IbexaMigrationBundle\KaliopMigrationBundle`). It is the Ibexa 5 port of [tanoconsulting/ibexa-migration-bundle](https://github.com/tanoconsulting/ibexa-migration-bundle) (the Ibexa 4 bundle), which in turn continues [kaliop/ezmigrationbundle](https://github.com/kaliop-uk/ezmigrationbundle). Its commands keep the `kaliop:migration:` prefix.
+For migrating content types, users, user groups, permissions and other between installations this line installs `se7enxweb/ibexa-migration-bundle2` (the Ibexa 6 port of `mrk-te/ibexa-migration-bundle2`, branch `ibexa6`, registered in `config/bundles.php` as `Kaliop\IbexaMigrationBundle\KaliopMigrationBundle`). `mrk-te/ibexa-migration-bundle2` is the Ibexa 5 port of [tanoconsulting/ibexa-migration-bundle](https://github.com/tanoconsulting/ibexa-migration-bundle) (the Ibexa 4 bundle), which in turn continues [kaliop/ezmigrationbundle](https://github.com/kaliop-uk/ezmigrationbundle). Its commands keep the `kaliop:migration:` prefix.
 
 For example, when implementing a feature that requires adding a field to some content type, it would be best to include migration file into the commit.
 
