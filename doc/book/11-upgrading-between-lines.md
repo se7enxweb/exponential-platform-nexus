@@ -381,7 +381,7 @@ The last step changes the Symfony major version twice (5.4 to 7.4), renames ever
 
 | 1.2.0.x | 1.3.0.x |
 |---|---|
-| `se7enxweb/oss ~4.6.0` | `se7enxweb/exponential-platform-dxp` (`dev-master`; the lock file has `se7enxweb/exponential-platform-dxp-core v5.0.7`) |
+| `se7enxweb/oss ~4.6.0` | `se7enxweb/exponential-platform-dxp` (`dev-master`, now `5.x-dev`; the lock file has `se7enxweb/exponential-platform-dxp-core v5.0.7`) |
 | PHP `>=8.2`, Symfony 5.4 | PHP `>=8.4`, Symfony `7.4.*`, `symfony/flex ^2` |
 | `netgen/layouts-* ~1.4.0` | `netgen/layouts-* ~2.0.0`, with the fork `se7enxweb/layouts-core` installed through the metapackage |
 | `netgen/ibexa-site-api ^6.1.2`, `netgen/ibexa-search-extra ^3.2.1` | `netgen/ibexa-site-api ^7.0`, `netgen/ibexa-search-extra ^4.0` |

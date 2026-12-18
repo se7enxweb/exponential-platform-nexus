@@ -83,7 +83,7 @@ release tag; [chapter 3](03-getting-the-code.md#31-branches-tags-and-packagist-v
 | **1.0.0.x** | `1.0.0.x` | `v1.0.0.0.1` to `v1.0.0.0.3`, `1.0.0.4` to `1.0.0.7`, `1.0.0.9`, `1.0.0.11` | as 2.5 | 3.4 | as 2.5 | yes, as 2.5 |
 | **1.1.0.x** | `1.1.0.x` | `v1.1.0.0` to `v1.1.0.8` | 3.3 (eZ Platform 3.3): `se7enxweb/oss ~3.3.0`, `se7enxweb/ezplatform-kernel ~1.3` | 5.4 (`symfony/framework-bundle 5.4.*`) | `^8.0` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` |
 | **1.2.0.x** | `1.2.0.x` | `v1.2.0.0`, `v1.2.0.1` | 4.6 (Ibexa OSS 4.6): `se7enxweb/oss ~4.6.0` | 5.4 | `>=8.2` | yes: `se7enxweb/site-legacy-bundle v2.0.0` pulls `se7enxweb/ibexa-legacy-bridge 4.x` and `se7enxweb/exponential` |
-| **1.3.0.x** | `1.3.0.x` | `1.3.0.0.0`, `1.3.0.1` to `1.3.0.6` (the newest release) | 5 (Ibexa OSS 5.0): `se7enxweb/exponential-platform-dxp dev-master` | 7.4 (`symfony/framework-bundle 7.4.*`) | `>=8.4` | no |
+| **1.3.0.x** | `1.3.0.x` | `1.3.0.0.0`, `1.3.0.1` to `1.3.0.6` (the newest release) | 5 (Ibexa OSS 5.0): `se7enxweb/exponential-platform-dxp dev-master` (now `5.x-dev`) | 7.4 (`symfony/framework-bundle 7.4.*`) | `>=8.4` | no |
 
 How to read the table:
 
@@ -107,7 +107,7 @@ How to read the table:
   into `ezpublish_legacy/` and offer its administration as the `legacy_admin` siteaccess; 1.3.0.x is a Symfony-only
   project.
 - **The newer lines resolve development versions.** Every line sets `"minimum-stability": "dev"` with
-  `"prefer-stable": true`, and several requirements are branches (`se7enxweb/exponential-platform-dxp dev-master` and
+  `"prefer-stable": true`, and several requirements are branches (`se7enxweb/exponential-platform-dxp dev-master` (now `5.x-dev`) and
   `se7enxweb/site-bundle 5.0.x-dev` on 1.3.0.x, `se7enxweb/oss 4.6.x-dev` in the lock file of 1.2.0.x). Two
   installations of the same tag made on different days can therefore differ. Keep the `composer.lock` your
   installation produced ([chapter 3](03-getting-the-code.md#36-the-lock-file-is-part-of-your-site)).

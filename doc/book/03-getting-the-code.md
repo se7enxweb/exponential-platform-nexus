@@ -216,7 +216,7 @@ The `require` section of each line, reduced to the packages that define it:
 
 | Package | 2.5 | 1.0.0.x | 1.1.0.x | 1.2.0.x | 1.3.0.x |
 |---|---|---|---|---|---|
-| Platform | `se7enxweb/ezpublish-kernel ~7.5.40` | same | `se7enxweb/oss ~3.3.0`, `se7enxweb/ezplatform-kernel ~1.3` | `se7enxweb/oss ~4.6.0` | `se7enxweb/exponential-platform-dxp dev-master` |
+| Platform | `se7enxweb/ezpublish-kernel ~7.5.40` | same | `se7enxweb/oss ~3.3.0`, `se7enxweb/ezplatform-kernel ~1.3` | `se7enxweb/oss ~4.6.0` | `se7enxweb/exponential-platform-dxp dev-master` (now `5.x-dev`) |
 | Symfony | `se7enxweb/symfony v3.4.55` | same | `se7enxweb/symfony 5.4.x-dev`, `symfony/framework-bundle 5.4.*` | `symfony/framework-bundle 5.4.*` | `symfony/framework-bundle 7.4.*` |
 | Legacy kernel | `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` | same | `se7enxweb/legacy-bridge ^3.0` | through `se7enxweb/site-legacy-bundle v2.0.0` | none |
 | Site bundle | `se7enxweb/site-bundle ^1.7.4`, `se7enxweb/site-legacy-bundle ^1.4.5` | same | `se7enxweb/site-bundle ~2.1.5.1`, `se7enxweb/site-legacy-bundle ^2.0` | `se7enxweb/site-bundle ~3.0.6` | `se7enxweb/site-bundle 5.0.x-dev` |
