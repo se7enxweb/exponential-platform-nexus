@@ -4,48 +4,51 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df0c1a17852cceffe44536c19379385d",
+    "content-hash": "87555e1f59102c3106b30e0075280d31",
     "packages": [
         {
             "name": "api-platform/core",
-            "version": "v4.1.30",
+            "version": "v4.4.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/core.git",
-                "reference": "0720d3bbace33e74111c44d566ad77fec5b963c9"
+                "reference": "4b9bd2f30349bd3ddd2b0b776e108c27e72f4b4a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/core/zipball/0720d3bbace33e74111c44d566ad77fec5b963c9",
-                "reference": "0720d3bbace33e74111c44d566ad77fec5b963c9",
+                "url": "https://api.github.com/repos/api-platform/core/zipball/4b9bd2f30349bd3ddd2b0b776e108c27e72f4b4a",
+                "reference": "4b9bd2f30349bd3ddd2b0b776e108c27e72f4b4a",
                 "shasum": ""
             },
             "require": {
+                "composer/semver": "^3.4",
                 "doctrine/inflector": "^2.0",
                 "php": ">=8.2",
                 "psr/cache": "^1.0 || ^2.0 || ^3.0",
                 "psr/container": "^1.0 || ^2.0",
+                "symfony/asset": "^7.4 || ^8.0",
                 "symfony/deprecation-contracts": "^3.1",
-                "symfony/http-foundation": "^6.4.14 || ^7.0",
-                "symfony/http-kernel": "^6.4 || ^7.0",
-                "symfony/property-access": "^6.4 || ^7.0",
-                "symfony/property-info": "^6.4 || ^7.1",
-                "symfony/serializer": "^6.4 || ^7.0",
+                "symfony/http-foundation": "^7.4 || ^8.0",
+                "symfony/http-kernel": "^7.4 || ^8.0",
+                "symfony/property-access": "^7.4 || ^8.0",
+                "symfony/property-info": "^7.4 || ^8.0",
+                "symfony/serializer": "^7.4.23 || ^8.1.11",
                 "symfony/translation-contracts": "^3.3",
-                "symfony/type-info": "^7.2",
-                "symfony/validator": "^6.4.11 || ^7.1",
-                "symfony/web-link": "^6.4 || ^7.1",
+                "symfony/type-info": "^7.4 || ^8.0",
+                "symfony/validator": "^7.4 || ^8.0",
+                "symfony/web-link": "^7.4 || ^8.0",
                 "willdurand/negotiation": "^3.1"
             },
             "conflict": {
                 "doctrine/common": "<3.2.2",
                 "doctrine/dbal": "<2.10",
                 "doctrine/mongodb-odm": "<2.4",
-                "doctrine/orm": "<2.14.0",
+                "doctrine/orm": "<2.14.0 || 3.0.0",
                 "doctrine/persistence": "<1.3",
                 "phpspec/prophecy": "<1.15",
                 "phpunit/phpunit": "<9.5",
-                "symfony/framework-bundle": "6.4.6 || 7.0.6",
+                "symfony/framework-bundle": "<7.4",
+                "symfony/object-mapper": "<7.3.4",
                 "symfony/var-exporter": "<6.1.1"
             },
             "replace": {
@@ -55,13 +58,14 @@
                 "api-platform/documentation": "self.version",
                 "api-platform/elasticsearch": "self.version",
                 "api-platform/graphql": "self.version",
+                "api-platform/hal": "self.version",
                 "api-platform/http-cache": "self.version",
                 "api-platform/hydra": "self.version",
                 "api-platform/json-api": "self.version",
-                "api-platform/json-hal": "self.version",
                 "api-platform/json-schema": "self.version",
                 "api-platform/jsonld": "self.version",
                 "api-platform/laravel": "self.version",
+                "api-platform/mcp": "self.version",
                 "api-platform/metadata": "self.version",
                 "api-platform/openapi": "self.version",
                 "api-platform/parameter-validator": "self.version",
@@ -72,81 +76,77 @@
                 "api-platform/validator": "self.version"
             },
             "require-dev": {
-                "behat/behat": "^3.11",
-                "behat/mink": "^1.9",
-                "doctrine/cache": "^1.11 || ^2.1",
                 "doctrine/common": "^3.2.2",
                 "doctrine/dbal": "^4.0",
-                "doctrine/doctrine-bundle": "^2.11",
-                "doctrine/mongodb-odm": "^2.10",
-                "doctrine/mongodb-odm-bundle": "^5.0",
-                "doctrine/orm": "^2.17 || ^3.0",
+                "doctrine/doctrine-bundle": "^2.11.1 || ^3.1",
+                "doctrine/orm": "^2.17 || ^3.3",
                 "elasticsearch/elasticsearch": "^7.17 || ^8.4 || ^9.0",
-                "friends-of-behat/mink-browserkit-driver": "^1.3.1",
-                "friends-of-behat/mink-extension": "^2.2",
-                "friends-of-behat/symfony-extension": "^2.1",
+                "friendsofphp/php-cs-fixer": "^3.93",
                 "guzzlehttp/guzzle": "^6.0 || ^7.0",
-                "illuminate/config": "^11.0 || ^12.0",
-                "illuminate/contracts": "^11.0 || ^12.0",
-                "illuminate/database": "^11.0 || ^12.0",
-                "illuminate/http": "^11.0 || ^12.0",
-                "illuminate/pagination": "^11.0 || ^12.0",
-                "illuminate/routing": "^11.0 || ^12.0",
-                "illuminate/support": "^11.0 || ^12.0",
-                "jangregor/phpstan-prophecy": "^1.0",
-                "justinrainbow/json-schema": "^5.2.11",
-                "laravel/framework": "^11.0 || ^12.0",
-                "orchestra/testbench": "^9.1",
+                "illuminate/config": "^11.0 || ^12.0 || ^13.0",
+                "illuminate/contracts": "^11.0 || ^12.0 || ^13.0",
+                "illuminate/database": "^11.0 || ^12.0 || ^13.0",
+                "illuminate/http": "^11.0 || ^12.0 || ^13.0",
+                "illuminate/pagination": "^11.0 || ^12.0 || ^13.0",
+                "illuminate/routing": "^11.0 || ^12.0 || ^13.0",
+                "illuminate/support": "^11.0 || ^12.0 || ^13.0",
+                "jangregor/phpstan-prophecy": "^2.1.11",
+                "justinrainbow/json-schema": "^6.5.2",
+                "laravel/framework": "^11.0 || ^12.0 || ^13.0",
+                "mcp/sdk": "^0.9",
+                "orchestra/testbench": "^10.9 || ^11.0",
                 "phpspec/prophecy-phpunit": "^2.2",
                 "phpstan/extension-installer": "^1.1",
                 "phpstan/phpdoc-parser": "^1.29 || ^2.0",
-                "phpstan/phpstan": "^1.10",
-                "phpstan/phpstan-doctrine": "^1.0",
-                "phpstan/phpstan-phpunit": "^1.0",
-                "phpstan/phpstan-symfony": "^1.0",
-                "phpunit/phpunit": "11.5.x-dev",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-doctrine": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-symfony": "^2.0",
+                "phpunit/phpunit": "^11.5 || ^12.2",
                 "psr/log": "^1.0 || ^2.0 || ^3.0",
                 "ramsey/uuid": "^4.7",
                 "ramsey/uuid-doctrine": "^2.0",
-                "soyuka/contexts": "^3.3.10",
                 "soyuka/pmu": "^0.2.0",
                 "soyuka/stubs-mongodb": "^1.0",
-                "symfony/asset": "^6.4 || ^7.0",
-                "symfony/browser-kit": "^6.4 || ^7.0",
-                "symfony/cache": "^6.4 || ^7.0",
-                "symfony/config": "^6.4 || ^7.0",
-                "symfony/console": "^6.4 || ^7.0",
-                "symfony/css-selector": "^6.4 || ^7.0",
-                "symfony/dependency-injection": "^6.4 || ^7.0",
-                "symfony/doctrine-bridge": "^6.4.2 || ^7.0.2",
-                "symfony/dom-crawler": "^6.4 || ^7.0",
-                "symfony/error-handler": "^6.4 || ^7.0",
-                "symfony/event-dispatcher": "^6.4 || ^7.0",
-                "symfony/expression-language": "^6.4 || ^7.0",
-                "symfony/finder": "^6.4 || ^7.0",
-                "symfony/form": "^6.4 || ^7.0",
-                "symfony/framework-bundle": "^6.4 || ^7.0",
-                "symfony/http-client": "^6.4 || ^7.0",
-                "symfony/intl": "^6.4 || ^7.0",
+                "symfony/browser-kit": "^7.4 || ^8.0",
+                "symfony/cache": "^7.4 || ^8.0",
+                "symfony/config": "^7.4 || ^8.0",
+                "symfony/console": "^7.4 || ^8.0",
+                "symfony/css-selector": "^7.4 || ^8.0",
+                "symfony/dependency-injection": "^7.4 || ^8.0",
+                "symfony/doctrine-bridge": "^7.4 || ^8.0",
+                "symfony/dom-crawler": "^7.4 || ^8.0",
+                "symfony/error-handler": "^7.4 || ^8.0",
+                "symfony/event-dispatcher": "^7.4 || ^8.0",
+                "symfony/expression-language": "^7.4 || ^8.0",
+                "symfony/finder": "^7.4 || ^8.0",
+                "symfony/form": "^7.4 || ^8.0",
+                "symfony/framework-bundle": "^7.4 || ^8.0",
+                "symfony/http-client": "^7.4 || ^8.0",
+                "symfony/intl": "^7.4 || ^8.0",
+                "symfony/json-streamer": "^7.4 || ^8.0",
                 "symfony/maker-bundle": "^1.24",
-                "symfony/mercure-bundle": "*",
-                "symfony/messenger": "^6.4 || ^7.0",
-                "symfony/routing": "^6.4 || ^7.0",
-                "symfony/security-bundle": "^6.4 || ^7.0",
-                "symfony/security-core": "^6.4 || ^7.0",
-                "symfony/stopwatch": "^6.4 || ^7.0",
-                "symfony/string": "^6.4 || ^7.0",
-                "symfony/twig-bundle": "^6.4 || ^7.0",
-                "symfony/uid": "^6.4 || ^7.0",
-                "symfony/web-profiler-bundle": "^6.4 || ^7.0",
-                "symfony/yaml": "^6.4 || ^7.0",
+                "symfony/mcp-bundle": "^0.15",
+                "symfony/mercure-bundle": "^0.5",
+                "symfony/messenger": "^7.4 || ^8.0",
+                "symfony/object-mapper": "^7.4 || ^8.0",
+                "symfony/routing": "^7.4 || ^8.0",
+                "symfony/security-bundle": "^7.4 || ^8.0",
+                "symfony/security-core": "^7.4 || ^8.0",
+                "symfony/stopwatch": "^7.4 || ^8.0",
+                "symfony/string": "^7.4 || ^8.0",
+                "symfony/twig-bundle": "^7.4 || ^8.0",
+                "symfony/uid": "^7.4 || ^8.0",
+                "symfony/var-exporter": "^7.4 || ^8.0",
+                "symfony/web-profiler-bundle": "^7.4 || ^8.0",
+                "symfony/yaml": "^7.4 || ^8.0",
                 "twig/twig": "^1.42.3 || ^2.12 || ^3.0",
                 "webonyx/graphql-php": "^15.0"
             },
             "suggest": {
                 "doctrine/mongodb-odm-bundle": "To support MongoDB. Only versions 4.0 and later are supported.",
                 "elasticsearch/elasticsearch": "To support Elasticsearch.",
-                "ocramius/package-versions": "To display the API Platform's version in the debug bar.",
+                "opensearch-project/opensearch-php": "To support OpenSearch (^2.5).",
                 "phpstan/phpdoc-parser": "To support extracting metadata from PHPDoc.",
                 "psr/cache-implementation": "To use metadata caching.",
                 "ramsey/uuid": "To support Ramsey's UUID identifiers.",
@@ -154,6 +154,7 @@
                 "symfony/config": "To load XML configuration files.",
                 "symfony/expression-language": "To use authorization features.",
                 "symfony/http-client": "To use the HTTP cache invalidation system.",
+                "symfony/json-streamer": "To use the JSON Streamer component.",
                 "symfony/messenger": "To support messenger integration.",
                 "symfony/security": "To use authorization features.",
                 "symfony/twig-bundle": "To use the Swagger UI integration.",
@@ -174,12 +175,13 @@
                     "name": "api-platform/api-platform"
                 },
                 "symfony": {
-                    "require": "^6.4 || ^7.1"
+                    "require": "^7.4 || ^8.0"
                 },
                 "branch-alias": {
                     "dev-3.4": "3.4.x-dev",
                     "dev-4.1": "4.1.x-dev",
-                    "dev-main": "4.2.x-dev"
+                    "dev-4.2": "4.2.x-dev",
+                    "dev-main": "4.4.x-dev"
                 }
             },
             "autoload": {
@@ -218,9 +220,9 @@
             ],
             "support": {
                 "issues": "https://github.com/api-platform/core/issues",
-                "source": "https://github.com/api-platform/core/tree/v4.1.30"
+                "source": "https://github.com/api-platform/core/tree/v4.4.12"
             },
-            "time": "2026-06-13T05:00:33+00:00"
+            "time": "2026-12-14T09:38:45+00:00"
         },
         {
             "name": "babdev/pagerfanta-bundle",
@@ -1492,24 +1494,32 @@
         },
         {
             "name": "doctrine/doctrine-migrations-bundle",
-            "version": "3.7.0",
+            "version": "3.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/doctrine/DoctrineMigrationsBundle.git",
-                "reference": "1e380c6dd8ac8488217f39cff6b77e367f1a644b"
+                "reference": "00056695242a3e88369fe7a6e10669d8f6d7496a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/DoctrineMigrationsBundle/zipball/1e380c6dd8ac8488217f39cff6b77e367f1a644b",
-                "reference": "1e380c6dd8ac8488217f39cff6b77e367f1a644b",
+                "url": "https://api.github.com/repos/doctrine/DoctrineMigrationsBundle/zipball/00056695242a3e88369fe7a6e10669d8f6d7496a",
+                "reference": "00056695242a3e88369fe7a6e10669d8f6d7496a",
                 "shasum": ""
             },
             "require": {
+                "doctrine/dbal": "^2 || ^3 || ^4",
                 "doctrine/doctrine-bundle": "^2.4 || ^3.0",
                 "doctrine/migrations": "^3.2",
                 "php": "^7.2 || ^8.0",
+                "psr/log": "^1 || ^2 || ^3",
+                "symfony/config": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+                "symfony/console": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+                "symfony/dependency-injection": "^5.4 || ^6.0 || ^7.0 || ^8.0",
                 "symfony/deprecation-contracts": "^2.1 || ^3",
-                "symfony/framework-bundle": "^5.4 || ^6.0 || ^7.0 || ^8.0"
+                "symfony/framework-bundle": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+                "symfony/http-foundation": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+                "symfony/http-kernel": "^5.4 || ^6.0 || ^7.0",
+                "symfony/service-contracts": "^1.0 || ^2.0 || ^3.0"
             },
             "require-dev": {
                 "composer/semver": "^3.0",
@@ -1557,7 +1567,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/DoctrineMigrationsBundle/issues",
-                "source": "https://github.com/doctrine/DoctrineMigrationsBundle/tree/3.7.0"
+                "source": "https://github.com/doctrine/DoctrineMigrationsBundle/tree/3.7.1"
             },
             "funding": [
                 {
@@ -1573,7 +1583,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-11-15T19:02:59+00:00"
+            "time": "2026-08-26T05:40:19+00:00"
         },
         {
             "name": "doctrine/event-manager",
@@ -4172,88 +4182,6 @@
                 "source": "https://github.com/ibexa/post-install/tree/5.0"
             },
             "time": "2026-10-29T10:47:56+00:00"
-        },
-        {
-            "name": "ibexa/rest",
-            "version": "5.0.x-dev",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ibexa/rest.git",
-                "reference": "6a154e959ab12e404c97e74f652e4a0eacaacc68"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/ibexa/rest/zipball/6a154e959ab12e404c97e74f652e4a0eacaacc68",
-                "reference": "6a154e959ab12e404c97e74f652e4a0eacaacc68",
-                "shasum": ""
-            },
-            "require": {
-                "api-platform/core": "~4.1.18",
-                "ext-dom": "*",
-                "ext-json": "*",
-                "ext-libxml": "*",
-                "ext-simplexml": "*",
-                "ext-xmlwriter": "*",
-                "ibexa/core": "~5.0.x-dev",
-                "ibexa/templated-uri-bundle": "^4.0",
-                "lexik/jwt-authentication-bundle": "^2.8",
-                "php": " >=8.3",
-                "symfony/config": "^7.4",
-                "symfony/dependency-injection": "^7.4",
-                "symfony/event-dispatcher": "^7.4",
-                "symfony/expression-language": "^7.4",
-                "symfony/form": "^7.4",
-                "symfony/http-foundation": "^7.4",
-                "symfony/http-kernel": "^7.4",
-                "symfony/routing": "^7.4",
-                "symfony/security-bundle": "^7.4",
-                "symfony/security-csrf": "^7.4",
-                "symfony/yaml": "^7.4",
-                "twig/twig": "^3.0",
-                "webmozart/assert": "^2.3"
-            },
-            "replace": {
-                "ezsystems/ezplatform-rest": "*"
-            },
-            "require-dev": {
-                "ibexa/code-style": "~2.3.1",
-                "ibexa/doctrine-migrations": "~5.0.x-dev",
-                "ibexa/doctrine-schema": "~5.0.x-dev",
-                "ibexa/rector": "~5.0.x-dev",
-                "ibexa/test-core": "~5.0.x-dev",
-                "justinrainbow/json-schema": "^5.2",
-                "matthiasnoback/symfony-dependency-injection-test": "^5.0",
-                "nyholm/psr7": "^1.1",
-                "phpstan/phpstan": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
-                "phpstan/phpstan-webmozart-assert": "^2.0",
-                "phpunit/phpunit": "^9.6.11",
-                "symfony/browser-kit": "^7.4",
-                "symfony/http-client": "^7.4"
-            },
-            "type": "ibexa-bundle",
-            "extra": {
-                "branch-alias": {
-                    "dev-main": "5.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Ibexa\\Rest\\": "src/lib/",
-                    "Ibexa\\Bundle\\Rest\\": "src/bundle/",
-                    "Ibexa\\Contracts\\Rest\\": "src/contracts/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "(GPL-2.0-only or proprietary)"
-            ],
-            "description": "Ibexa REST bundle",
-            "support": {
-                "source": "https://github.com/ibexa/rest/tree/5.0"
-            },
-            "time": "2026-12-14T07:23:24+00:00"
         },
         {
             "name": "ibexa/search",
@@ -7825,16 +7753,16 @@
         },
         {
             "name": "netgen/ibexa-search-extra",
-            "version": "4.0.0",
+            "version": "4.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/netgen/ibexa-search-extra.git",
-                "reference": "5cae118873dbcbec464194b848507f4c2e845f83"
+                "reference": "3a1c842cf7a28f92d4dd6db5acdef15480e4baca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/netgen/ibexa-search-extra/zipball/5cae118873dbcbec464194b848507f4c2e845f83",
-                "reference": "5cae118873dbcbec464194b848507f4c2e845f83",
+                "url": "https://api.github.com/repos/netgen/ibexa-search-extra/zipball/3a1c842cf7a28f92d4dd6db5acdef15480e4baca",
+                "reference": "3a1c842cf7a28f92d4dd6db5acdef15480e4baca",
                 "shasum": ""
             },
             "require": {
@@ -7855,6 +7783,7 @@
                 "friends-of-behat/mink-extension": "^2.7",
                 "ibexa/fieldtype-richtext": "^5.0",
                 "ibexa/solr": "^5.0",
+                "ibexa/test-core": "5.0.x-dev",
                 "matthiasnoback/symfony-dependency-injection-test": "^5.1",
                 "phpunit/phpunit": "^9.6",
                 "symfony/phpunit-bridge": "^8.0"
@@ -7867,7 +7796,7 @@
             "type": "ibexa-bundle",
             "extra": {
                 "branch-alias": {
-                    "dev-ibexa5": "4.0-dev"
+                    "dev-ibexa5": "4.1-dev"
                 }
             },
             "autoload": {
@@ -7889,9 +7818,9 @@
             "description": "Netgen's extra search bits for Ibexa CMS",
             "support": {
                 "issues": "https://github.com/netgen/ibexa-search-extra/issues",
-                "source": "https://github.com/netgen/ibexa-search-extra/tree/4.0.0"
+                "source": "https://github.com/netgen/ibexa-search-extra/tree/4.0.1"
             },
-            "time": "2026-03-04T04:29:23+00:00"
+            "time": "2026-12-10T03:39:57+00:00"
         },
         {
             "name": "netgen/ibexa-site-api",
@@ -7961,16 +7890,16 @@
         },
         {
             "name": "netgen/information-collection-bundle",
-            "version": "4.0.0-alpha2",
+            "version": "4.0.0-alpha3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/netgen/NetgenInformationCollectionBundle.git",
-                "reference": "efdf42e102884b65e7a0d3d7c2b39b1654c95fb9"
+                "reference": "b29b476fff1dbb6a27df0ad1437175f47bce8a4b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/netgen/NetgenInformationCollectionBundle/zipball/efdf42e102884b65e7a0d3d7c2b39b1654c95fb9",
-                "reference": "efdf42e102884b65e7a0d3d7c2b39b1654c95fb9",
+                "url": "https://api.github.com/repos/netgen/NetgenInformationCollectionBundle/zipball/b29b476fff1dbb6a27df0ad1437175f47bce8a4b",
+                "reference": "b29b476fff1dbb6a27df0ad1437175f47bce8a4b",
                 "shasum": ""
             },
             "require": {
@@ -7982,7 +7911,7 @@
                 "ibexa/content-forms": "^5.0",
                 "ibexa/core": "^5.0",
                 "php": "^8.3",
-                "phpoffice/phpspreadsheet": "^5.3",
+                "phpoffice/phpspreadsheet": ">=5.3",
                 "symfony/mailer": "^7.3",
                 "symfony/polyfill-php84": "^1.33",
                 "symfony/string": "^7.3",
@@ -8033,9 +7962,9 @@
             ],
             "support": {
                 "issues": "https://github.com/netgen/NetgenInformationCollectionBundle/issues",
-                "source": "https://github.com/netgen/NetgenInformationCollectionBundle/tree/4.0.0-alpha2"
+                "source": "https://github.com/netgen/NetgenInformationCollectionBundle/tree/4.0.0-alpha3"
             },
-            "time": "2026-03-04T09:24:25+00:00"
+            "time": "2026-11-04T14:56:44+00:00"
         },
         {
             "name": "netgen/layouts-ibexa",
@@ -10173,16 +10102,16 @@
         },
         {
             "name": "phpoffice/phpspreadsheet",
-            "version": "5.10.0",
+            "version": "5.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPOffice/PhpSpreadsheet.git",
-                "reference": "eb18727acf6b1f4cc67145a52ab04f9fd4c28d53"
+                "reference": "5b1987f100a008392e774da82413fb08c9ff13dd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPOffice/PhpSpreadsheet/zipball/eb18727acf6b1f4cc67145a52ab04f9fd4c28d53",
-                "reference": "eb18727acf6b1f4cc67145a52ab04f9fd4c28d53",
+                "url": "https://api.github.com/repos/PHPOffice/PhpSpreadsheet/zipball/5b1987f100a008392e774da82413fb08c9ff13dd",
+                "reference": "5b1987f100a008392e774da82413fb08c9ff13dd",
                 "shasum": ""
             },
             "require": {
@@ -10205,9 +10134,11 @@
                 "markbaker/complex": "^3.0",
                 "markbaker/matrix": "^3.0",
                 "php": "^8.2",
+                "phpoffice/wmf": "^0.2.1",
                 "psr/simple-cache": "^1.0 || ^2.0 || ^3.0"
             },
             "require-dev": {
+                "cyclonedx/cyclonedx-php-composer": "^6.2",
                 "dealerdirect/phpcodesniffer-composer-installer": "dev-main",
                 "dompdf/dompdf": "^2.0 || ^3.0",
                 "ext-intl": "*",
@@ -10215,13 +10146,14 @@
                 "friendsofphp/php-cs-fixer": "^3.2",
                 "mitoteam/jpgraph": "^10.5",
                 "mpdf/mpdf": "^8.1.1",
+                "phpbench/phpbench": "^1.7",
                 "phpcompatibility/php-compatibility": "^9.3",
                 "phpstan/phpstan": "^1.1 || ^2.0",
                 "phpstan/phpstan-deprecation-rules": "^1.0 || ^2.0",
                 "phpstan/phpstan-phpunit": "^1.0 || ^2.0",
                 "phpunit/phpunit": "^10.5 || ^11.0",
                 "squizlabs/php_codesniffer": "^3.7",
-                "tecnickcom/tcpdf": ">=6.8.0 <7.0.0"
+                "tecnickcom/tcpdf": "^6.8 || ^7.0"
             },
             "suggest": {
                 "dompdf/dompdf": "Option for rendering PDF with PDF Writer",
@@ -10278,9 +10210,61 @@
             ],
             "support": {
                 "issues": "https://github.com/PHPOffice/PhpSpreadsheet/issues",
-                "source": "https://github.com/PHPOffice/PhpSpreadsheet/tree/5.10.0"
+                "source": "https://github.com/PHPOffice/PhpSpreadsheet/tree/5.13.0"
             },
-            "time": "2026-09-17T03:54:50+00:00"
+            "time": "2026-12-14T06:20:14+00:00"
+        },
+        {
+            "name": "phpoffice/wmf",
+            "version": "0.2.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/PHPOffice/WMF.git",
+                "reference": "d1eafbab74509ee2adfcdda3888737cd8d349820"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/PHPOffice/WMF/zipball/d1eafbab74509ee2adfcdda3888737cd8d349820",
+                "reference": "d1eafbab74509ee2adfcdda3888737cd8d349820",
+                "shasum": ""
+            },
+            "require": {
+                "ext-gd": "*",
+                "php": "^7.1|^8.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^0.12.88 || ^1.0.0",
+                "phpunit/phpunit": "^7.0 || ^8.0 || ^9.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PhpOffice\\WMF\\": "src/WMF/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Progi1984",
+                    "homepage": "https://lefevre.dev"
+                }
+            ],
+            "description": "WMF - Manipulate WMF Images",
+            "homepage": "https://phpoffice.github.io/WMF/",
+            "keywords": [
+                "emf",
+                "image",
+                "php",
+                "wmf"
+            ],
+            "support": {
+                "issues": "https://github.com/PHPOffice/WMF/issues",
+                "source": "https://github.com/PHPOffice/WMF/tree/0.2.1"
+            },
+            "time": "2026-10-08T19:34:28+00:00"
         },
         {
             "name": "phpstan/phpdoc-parser",
@@ -11312,12 +11296,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/admin-ui-assets.git",
-                "reference": "a937849de8663413ad503fbbb1ecb4ecfa34042c"
+                "reference": "de277a2d6c1e5462e727586012afcf39483ab062"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/admin-ui-assets/zipball/a937849de8663413ad503fbbb1ecb4ecfa34042c",
-                "reference": "a937849de8663413ad503fbbb1ecb4ecfa34042c",
+                "url": "https://api.github.com/repos/se7enxweb/admin-ui-assets/zipball/de277a2d6c1e5462e727586012afcf39483ab062",
+                "reference": "de277a2d6c1e5462e727586012afcf39483ab062",
                 "shasum": ""
             },
             "require": {
@@ -11376,7 +11360,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-04-16T14:48:22+00:00"
+            "time": "2026-10-22T03:32:58+00:00"
         },
         {
             "name": "se7enxweb/bccie",
@@ -15347,12 +15331,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-platform-dxp.git",
-                "reference": "ccc350c6d3872f465602f9478ef20fc0f48bcb04"
+                "reference": "c00fbdab858f86535ae7c95f39ce632bb0704471"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-platform-dxp/zipball/ccc350c6d3872f465602f9478ef20fc0f48bcb04",
-                "reference": "ccc350c6d3872f465602f9478ef20fc0f48bcb04",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-platform-dxp/zipball/c00fbdab858f86535ae7c95f39ce632bb0704471",
+                "reference": "c00fbdab858f86535ae7c95f39ce632bb0704471",
                 "shasum": ""
             },
             "require": {
@@ -15375,7 +15359,6 @@
                 "ibexa/messenger": "~5.0.x-dev",
                 "ibexa/notifications": "~5.0.x-dev",
                 "ibexa/post-install": "~5.0.x-dev",
-                "ibexa/rest": "~5.0.x-dev",
                 "ibexa/search": "~5.0.x-dev",
                 "ibexa/solr": "~5.0.x-dev",
                 "ibexa/standard-design": "~5.0.x-dev",
@@ -15390,7 +15373,7 @@
                 "se7enxweb/admin-ui-assets": "5.0.0.x-dev",
                 "se7enxweb/exponential-platform-dxp-core": "^5.0.1.0",
                 "se7enxweb/fieldtype-richtext": "5.0.x-dev",
-                "se7enxweb/layouts-core": "2.0.x-dev",
+                "se7enxweb/rest": "^5.0.11.0",
                 "se7enxweb/system-info": "~5.0.x-dev",
                 "symfony/asset": "^7.4",
                 "symfony/cache": "^7.4",
@@ -15433,7 +15416,7 @@
             "license": [
                 "(GPL-2.0-or-later or proprietary)"
             ],
-            "description": "A meta package for installing 7x Exponential Platform DXP (Stable; Open Source)",
+            "description": "A meta package for installing 7x Exponential Platform DXP (Stable; Open Source; PHP 8.3 to 8.6)",
             "support": {
                 "issues": "https://github.com/se7enxweb/exponential-platform-dxp/issues",
                 "source": "https://github.com/se7enxweb/exponential-platform-dxp/tree/master"
@@ -15464,20 +15447,20 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-04-20T00:44:13+00:00"
+            "time": "2026-12-18T11:47:21+00:00"
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v5.1.1",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "cc8775b57fd448cdb9b9e20385e87b37688c5caa"
+                "reference": "e870164f1ad0172b8127c2c2316201a83258f90e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/cc8775b57fd448cdb9b9e20385e87b37688c5caa",
-                "reference": "cc8775b57fd448cdb9b9e20385e87b37688c5caa",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/e870164f1ad0172b8127c2c2316201a83258f90e",
+                "reference": "e870164f1ad0172b8127c2c2316201a83258f90e",
                 "shasum": ""
             },
             "require": {
@@ -15501,12 +15484,13 @@
                 "friendsofphp/proxy-manager-lts": "^1.0",
                 "friendsofsymfony/http-cache-bundle": "^3.0",
                 "friendsofsymfony/jsrouting-bundle": "^3.5",
+                "ibexa/doctrine-migrations": "~5.0.x-dev",
                 "ibexa/doctrine-schema": "~5.0.x-dev",
-                "ibexa/jms-translation-bundle": "^2.6.0",
-                "ibexa/polyfill-php82": "^1.0",
+                "ibexa/jms-translation-bundle": "^2.6.1",
                 "league/flysystem": "^3.35.3",
                 "league/flysystem-local": "^3.0",
                 "league/flysystem-memory": "^3.0",
+                "league/mime-type-detection": "^1.0",
                 "liip/imagine-bundle": "^2.3",
                 "nelmio/cors-bundle": "^2.0",
                 "oneup/flysystem-bundle": "^4.4.2",
@@ -15524,6 +15508,7 @@
                 "symfony/http-foundation": "^7.4",
                 "symfony/http-kernel": "^7.4",
                 "symfony/mime": "^7.4",
+                "symfony/options-resolver": "^7.4 || ^8.0",
                 "symfony/polyfill-php80": "^1.27",
                 "symfony/process": "^7.4",
                 "symfony/security-bundle": "^7.4",
@@ -15554,21 +15539,29 @@
             },
             "require-dev": {
                 "behat/behat": "^3.6.1",
+                "composer-runtime-api": "^2.0",
+                "dama/doctrine-test-bundle": "^8.0",
+                "doctrine/doctrine-migrations-bundle": "^3.2",
                 "friends-of-behat/mink-extension": "^2.4",
-                "ibexa/code-style": "~2.1.0",
+                "ibexa/code-style": "~2.3.1",
                 "ibexa/rector": "~5.0.x-dev",
+                "ibexa/test-core": "~5.0.x-dev",
                 "jenner/simple_fork": "^1.2",
+                "league/flysystem-memory": "^2.0.6 || ^3.0",
                 "matthiasnoback/symfony-dependency-injection-test": "^5.0",
                 "phpstan/phpstan": "^2.0",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-symfony": "^2.0",
                 "phpunit/phpunit": "^9.6",
+                "symfony/asset": "^7.4",
                 "symfony/phpunit-bridge": "^7.4",
-                "symfony/runtime": "^7.4"
+                "symfony/runtime": "^7.4",
+                "webmozart/assert": "^2.3"
             },
             "suggest": {
                 "php-64bit": "For support of more than 30 languages, a 64bit php installation on all involved prod/dev machines is required"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -15597,7 +15590,7 @@
             "description": "7x Exponential Platform DXP (Stable; Open Source) core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://se7enx.com",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v5.1.1"
+                "source": "https://github.com/se7enxweb/core/tree/main"
             },
             "funding": [
                 {
@@ -15625,7 +15618,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-18T10:11:53+00:00"
+            "time": "2026-12-18T12:46:14+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
@@ -18731,6 +18724,115 @@
             "time": "2026-12-03T18:59:30+00:00"
         },
         {
+            "name": "se7enxweb/rest",
+            "version": "v5.0.11.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/rest.git",
+                "reference": "f31ceb18191aa832a600a9a43a8fc0d5713ac872"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/rest/zipball/f31ceb18191aa832a600a9a43a8fc0d5713ac872",
+                "reference": "f31ceb18191aa832a600a9a43a8fc0d5713ac872",
+                "shasum": ""
+            },
+            "require": {
+                "api-platform/core": "~4.3.23 || ^4.4.11",
+                "ext-dom": "*",
+                "ext-json": "*",
+                "ext-libxml": "*",
+                "ext-simplexml": "*",
+                "ext-xmlwriter": "*",
+                "ibexa/core": "~5.0.x-dev",
+                "ibexa/templated-uri-bundle": "^4.0",
+                "lexik/jwt-authentication-bundle": "^2.8",
+                "php": " >=8.3",
+                "symfony/config": "^7.4",
+                "symfony/dependency-injection": "^7.4",
+                "symfony/event-dispatcher": "^7.4",
+                "symfony/expression-language": "^7.4",
+                "symfony/form": "^7.4",
+                "symfony/http-foundation": "^7.4",
+                "symfony/http-kernel": "^7.4",
+                "symfony/routing": "^7.4",
+                "symfony/security-bundle": "^7.4",
+                "symfony/security-csrf": "^7.4",
+                "symfony/yaml": "^7.4",
+                "twig/twig": "^3.0",
+                "webmozart/assert": "^2.3"
+            },
+            "replace": {
+                "ezsystems/ezplatform-rest": "*",
+                "ibexa/rest": "*"
+            },
+            "require-dev": {
+                "ibexa/code-style": "~2.3.1",
+                "ibexa/doctrine-migrations": "~5.0.x-dev",
+                "ibexa/doctrine-schema": "~5.0.x-dev",
+                "ibexa/rector": "~5.0.x-dev",
+                "ibexa/test-core": "~5.0.x-dev",
+                "justinrainbow/json-schema": "^5.2",
+                "matthiasnoback/symfony-dependency-injection-test": "^5.0",
+                "nyholm/psr7": "^1.1",
+                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-symfony": "^2.0",
+                "phpstan/phpstan-webmozart-assert": "^2.0",
+                "phpunit/phpunit": "^9.6.11",
+                "symfony/browser-kit": "^7.4",
+                "symfony/http-client": "^7.4"
+            },
+            "type": "ibexa-bundle",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "5.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Ibexa\\Rest\\": "src/lib/",
+                    "Ibexa\\Bundle\\Rest\\": "src/bundle/",
+                    "Ibexa\\Contracts\\Rest\\": "src/contracts/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "(GPL-2.0-only or proprietary)"
+            ],
+            "description": "Exponential Platform REST bundle (fork of ibexa/rest on api-platform/core releases without known security advisories)",
+            "support": {
+                "source": "https://github.com/se7enxweb/rest/tree/v5.0.11.0"
+            },
+            "funding": [
+                {
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://se7enx.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-12-18T11:31:58+00:00"
+        },
+        {
             "name": "se7enxweb/sevenx-themes-media",
             "version": "v1.5.105",
             "source": {
@@ -19274,22 +19376,22 @@
         },
         {
             "name": "se7enxweb/site-bundle",
-            "version": "5.0.x-dev",
+            "version": "5.1.x-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-bundle.git",
-                "reference": "1d114d833174aa9fe132616f877ec7979394befb"
+                "reference": "de4e54fd765ffaa4216e0ce4ec332b9a02a7c9a9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/1d114d833174aa9fe132616f877ec7979394befb",
-                "reference": "1d114d833174aa9fe132616f877ec7979394befb",
+                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/de4e54fd765ffaa4216e0ce4ec332b9a02a7c9a9",
+                "reference": "de4e54fd765ffaa4216e0ce4ec332b9a02a7c9a9",
                 "shasum": ""
             },
             "require": {
                 "doctrine/orm": "^2.20",
                 "ibexa/content-forms": "^5.0",
-                "ibexa/core": "^5.0",
+                "ibexa/core": "^5.0.10",
                 "knplabs/knp-menu-bundle": "^3.7",
                 "mailerlite/mailerlite-api-v2-php-sdk": "^0.3.2",
                 "netgen/birthday-bundle": "^4.0",
@@ -19306,7 +19408,6 @@
                 "php": "^8.4",
                 "sebastianfeldmann/git": "^3.15",
                 "symfony/mailer": "^7.3",
-                "symfony/polyfill-php84": "^1.33",
                 "twig/twig": "^3.9"
             },
             "conflict": {
@@ -19316,18 +19417,20 @@
                 "netgen/site-bundle": "*"
             },
             "require-dev": {
+                "monolog/monolog": "^3.10",
+                "netgen/coding-standard": "^1.0",
                 "netgen/layouts-ibexa": "^2.0",
                 "netgen/layouts-standard": "^2.0",
-                "php-cs-fixer/shim": "^3.14",
-                "phpstan/phpstan": "^1.9",
-                "phpstan/phpstan-doctrine": "^1.3",
-                "phpstan/phpstan-strict-rules": "^1.4",
-                "phpstan/phpstan-symfony": "^1.2"
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-doctrine": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpstan/phpstan-symfony": "^2.0",
+                "se7enxweb/rest": "^5.0.11.0"
             },
             "type": "ibexa-bundle",
             "extra": {
                 "branch-alias": {
-                    "dev-5.0.x": "5.0.x-dev"
+                    "dev-5.1.x": "5.1.x-dev"
                 }
             },
             "autoload": {
@@ -19357,7 +19460,7 @@
                 "site-bundle"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/site-bundle/tree/5.0.x"
+                "source": "https://github.com/se7enxweb/site-bundle/tree/5.1.x"
             },
             "funding": [
                 {
@@ -19385,7 +19488,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-04-20T03:33:49+00:00"
+            "time": "2026-12-18T12:46:21+00:00"
         },
         {
             "name": "se7enxweb/sqliimport",
@@ -31176,11 +31279,19 @@
             "time": "2026-12-16T07:08:23+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "se7enxweb/exponential-platform-dxp-core",
+            "version": "dev-main",
+            "alias": "5.1.2",
+            "alias_normalized": "5.1.2.0"
+        }
+    ],
     "minimum-stability": "dev",
     "stability-flags": {
         "netgen/information-collection-bundle": 15,
         "se7enxweb/exponential-platform-dxp": 20,
+        "se7enxweb/exponential-platform-dxp-core": 20,
         "se7enxweb/site-bundle": 20
     },
     "prefer-stable": true,
