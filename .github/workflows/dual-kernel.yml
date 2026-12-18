@@ -76,6 +76,17 @@ jobs:
           php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
           php bin/console cache:clear -vvv
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Front-end assets
+        run: |
+          corepack enable || npm install -g yarn
+          yarn install --frozen-lockfile --non-interactive
+          composer run-script ibexa-assets
+          yarn build:dev
+
       - name: Start the web server
         run: |
           php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &

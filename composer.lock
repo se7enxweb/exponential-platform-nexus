@@ -15472,12 +15472,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "df4793abeb6205464f9859a3f98644d83c44efac"
+                "reference": "58c9a35bf9f7e03f5c260a0c52073bdeaf73d1d8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/df4793abeb6205464f9859a3f98644d83c44efac",
-                "reference": "df4793abeb6205464f9859a3f98644d83c44efac",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/58c9a35bf9f7e03f5c260a0c52073bdeaf73d1d8",
+                "reference": "58c9a35bf9f7e03f5c260a0c52073bdeaf73d1d8",
                 "shasum": ""
             },
             "require": {
@@ -15664,7 +15664,7 @@
                     "url": "https://se7enx.com"
                 }
             ],
-            "time": "2026-12-18T08:30:51+00:00"
+            "time": "2026-12-18T08:48:58+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
