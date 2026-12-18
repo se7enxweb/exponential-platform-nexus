@@ -120,5 +120,5 @@ jobs:
         run: |
           tail -n 60 var/server.log || true
           tail -n 40 var/log/dev.log 2>/dev/null | cut -c1-400 || true
-          grep -h 'CRITICAL\|ERROR' var/log/dev.log 2>/dev/null | tail -n 2 | sed 's/\\\\n/\n/g; s/\\n/\n/g' | head -n 80 | cut -c1-300 || true
+          grep -h 'CRITICAL' var/log/dev.log 2>/dev/null | tail -n 1 | sed 's/#[0-9]\+ /\n&/g' | fold -w 250 | head -n 120 || true
           tail -n 60 ezpublish_legacy/var/log/error.log ezpublish_legacy/var/site/log/error.log 2>/dev/null || true
