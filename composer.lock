@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7fc917e59d6d42fab8322aea38536793",
+    "content-hash": "e2b55560f2d76fdab2a00946c7d18f7f",
     "packages": [
         {
             "name": "api-platform/core",
@@ -15468,16 +15468,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "dev-pg-legacy-index-names",
+            "version": "v5.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "bf66aacad9f949c839429684a2e59f2a269fc6a0"
+                "reference": "cc8775b57fd448cdb9b9e20385e87b37688c5caa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/bf66aacad9f949c839429684a2e59f2a269fc6a0",
-                "reference": "bf66aacad9f949c839429684a2e59f2a269fc6a0",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/cc8775b57fd448cdb9b9e20385e87b37688c5caa",
+                "reference": "cc8775b57fd448cdb9b9e20385e87b37688c5caa",
                 "shasum": ""
             },
             "require": {
@@ -15577,94 +15577,55 @@
             },
             "autoload": {
                 "psr-4": {
+                    "Ibexa\\Core\\": "src/lib",
+                    "Ibexa\\Bundle\\IO\\": "src/bundle/IO",
+                    "Ibexa\\Tests\\Core\\": "tests/lib",
                     "Ibexa\\Bundle\\Core\\": "src/bundle/Core",
                     "Ibexa\\Bundle\\Debug\\": "src/bundle/Debug",
-                    "Ibexa\\Bundle\\IO\\": "src/bundle/IO",
-                    "Ibexa\\Bundle\\RepositoryInstaller\\": "src/bundle/RepositoryInstaller",
-                    "Ibexa\\Bundle\\LegacySearchEngine\\": "src/bundle/LegacySearchEngine",
                     "Ibexa\\Contracts\\Core\\": "src/contracts",
-                    "Ibexa\\Core\\": "src/lib",
-                    "Ibexa\\Tests\\Core\\": "tests/lib",
-                    "Ibexa\\Tests\\Integration\\Core\\": "tests/integration/Core",
                     "Ibexa\\Tests\\Bundle\\Core\\": "tests/bundle/Core",
-                    "Ibexa\\Tests\\Integration\\Stub\\": "tests/integration/Stub"
+                    "Ibexa\\Tests\\Integration\\Core\\": "tests/integration/Core",
+                    "Ibexa\\Tests\\Integration\\Stub\\": "tests/integration/Stub",
+                    "Ibexa\\Bundle\\LegacySearchEngine\\": "src/bundle/LegacySearchEngine",
+                    "Ibexa\\Bundle\\RepositoryInstaller\\": "src/bundle/RepositoryInstaller"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Ibexa\\Tests\\Bundle\\Core\\": "tests/bundle/Core",
-                    "Ibexa\\Tests\\Bundle\\Debug\\": "tests/bundle/Debug",
-                    "Ibexa\\Tests\\Bundle\\IO\\": "tests/bundle/IO",
-                    "Ibexa\\Tests\\Bundle\\RepositoryInstaller\\": "tests/bundle/RepositoryInstaller",
-                    "Ibexa\\Tests\\Bundle\\LegacySearchEngine\\": "tests/bundle/LegacySearchEngine",
-                    "Ibexa\\Tests\\Integration\\Core\\": "tests/integration/Core",
-                    "Ibexa\\Tests\\Integration\\Debug\\": "tests/integration/Debug",
-                    "Ibexa\\Tests\\Integration\\IO\\": "tests/integration/IO",
-                    "Ibexa\\Tests\\Integration\\RepositoryInstaller\\": "tests/integration/RepositoryInstaller",
-                    "Ibexa\\Tests\\Integration\\LegacySearchEngine\\": "tests/integration/LegacySearchEngine",
-                    "Ibexa\\Tests\\Core\\": "tests/lib"
-                }
-            },
-            "scripts": {
-                "check-cs": [
-                    "@fix-cs --dry-run"
-                ],
-                "fix-cs": [
-                    "php-cs-fixer fix --config=.php-cs-fixer.php -v --show-progress=dots"
-                ],
-                "unit": [
-                    "phpunit -c phpunit.xml"
-                ],
-                "phpstan": [
-                    "phpstan analyse"
-                ],
-                "integration": [
-                    "Composer\\Config::disableProcessTimeout",
-                    "phpunit -c phpunit-integration-legacy.xml"
-                ],
-                "test-integration-solr": [
-                    "phpunit -c phpunit-integration-legacy-solr.xml"
-                ],
-                "test": [
-                    "@unit",
-                    "@integration"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "(GPL-2.0-or-later or proprietary)"
             ],
             "description": "7x Exponential Platform DXP (Stable; Open Source) core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://se7enx.com",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/pg-legacy-index-names"
+                "source": "https://github.com/se7enxweb/core/tree/v5.1.1"
             },
             "funding": [
                 {
-                    "type": "github",
-                    "url": "https://github.com/se7enxweb"
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
                 },
                 {
-                    "type": "patreon",
-                    "url": "https://www.patreon.com/7xweb"
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
                 },
                 {
-                    "type": "custom",
-                    "url": "https://www.paypal.me/7xweb"
+                    "url": "https://se7enx.com",
+                    "type": "custom"
                 },
                 {
-                    "type": "custom",
-                    "url": "https://account.venmo.com/u/se7enxweb"
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
                 },
                 {
-                    "type": "custom",
-                    "url": "https://cash.app/$7xweb"
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
                 },
                 {
-                    "type": "custom",
-                    "url": "https://se7enx.com"
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
                 }
             ],
-            "time": "2026-12-18T09:21:37+00:00"
+            "time": "2026-12-18T10:11:53+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
@@ -18260,16 +18221,16 @@
         },
         {
             "name": "se7enxweb/legacy-bridge",
-            "version": "dev-php86-session-handler",
+            "version": "v5.0.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/LegacyBridge.git",
-                "reference": "41b760095388ad346fbec65fd5caeb5dd5d6750b"
+                "reference": "0d8b37a93f23d10856eebe670705b05dfbfa60de"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/41b760095388ad346fbec65fd5caeb5dd5d6750b",
-                "reference": "41b760095388ad346fbec65fd5caeb5dd5d6750b",
+                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/0d8b37a93f23d10856eebe670705b05dfbfa60de",
+                "reference": "0d8b37a93f23d10856eebe670705b05dfbfa60de",
                 "shasum": ""
             },
             "require": {
@@ -18290,26 +18251,19 @@
             },
             "type": "ibexa-bundle",
             "extra": {
-                "ezpublish-legacy-dir": "ezpublish_legacy",
                 "branch-alias": {
                     "dev-4.x": "4.0.0.x-dev",
                     "dev-5.x": "5.0.0.x-dev"
-                }
+                },
+                "ezpublish-legacy-dir": "ezpublish_legacy"
             },
             "autoload": {
                 "psr-4": {
-                    "eZ\\Bundle\\EzPublishLegacyBundle\\": "bundle/",
-                    "eZ\\Publish\\Core\\MVC\\Legacy\\": "mvc"
+                    "eZ\\Publish\\Core\\MVC\\Legacy\\": "mvc",
+                    "eZ\\Bundle\\EzPublishLegacyBundle\\": "bundle/"
                 }
             },
-            "scripts": {
-                "fix-cs": [
-                    "php-cs-fixer fix -v --show-progress=estimating"
-                ],
-                "test": [
-                    "vendor/bin/phpunit"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "GPL-2.0-or-later"
             ],
@@ -18325,35 +18279,35 @@
             ],
             "description": "eZ Publish Legacy bridge for Ibexa 5.x / Symfony 7 — PHP 8.3+",
             "support": {
-                "source": "https://github.com/se7enxweb/LegacyBridge/tree/php86-session-handler"
+                "source": "https://github.com/se7enxweb/LegacyBridge/tree/v5.0.15"
             },
             "funding": [
                 {
-                    "type": "github",
-                    "url": "https://github.com/se7enxweb"
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
                 },
                 {
-                    "type": "patreon",
-                    "url": "https://www.patreon.com/7xweb"
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
                 },
                 {
-                    "type": "custom",
-                    "url": "https://www.paypal.me/7xweb"
+                    "url": "https://se7enx.com",
+                    "type": "custom"
                 },
                 {
-                    "type": "custom",
-                    "url": "https://account.venmo.com/u/se7enxweb"
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
                 },
                 {
-                    "type": "custom",
-                    "url": "https://cash.app/$7xweb"
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
                 },
                 {
-                    "type": "custom",
-                    "url": "https://se7enx.com"
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
                 }
             ],
-            "time": "2026-12-18T08:06:18+00:00"
+            "time": "2026-12-18T09:06:29+00:00"
         },
         {
             "name": "se7enxweb/ngclasslist",
@@ -19093,22 +19047,23 @@
         },
         {
             "name": "se7enxweb/sevenx_exponential_platform_v5_database_translator",
-            "version": "dev-pg-serial-and-md5",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator.git",
-                "reference": "75d2843e81283a07ae13812f4e47a043442eb30e"
+                "reference": "63d936bac7248595f06892e3586844c1773096f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/sevenx_exponential_platform_v5_database_translator/zipball/75d2843e81283a07ae13812f4e47a043442eb30e",
-                "reference": "75d2843e81283a07ae13812f4e47a043442eb30e",
+                "url": "https://api.github.com/repos/se7enxweb/sevenx_exponential_platform_v5_database_translator/zipball/63d936bac7248595f06892e3586844c1773096f6",
+                "reference": "63d936bac7248595f06892e3586844c1773096f6",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.0.0",
                 "se7enxweb/exponential-legacy-installer": "^2.2.6"
             },
+            "default-branch": true,
             "type": "exponential-extension",
             "extra": {
                 "exponential": {
@@ -19117,37 +19072,38 @@
                 "exponential-extension-name": "sevenx_exponential_platform_v5_database_translator",
                 "ezpublish-legacy-extension-name": "sevenx_exponential_platform_v5_database_translator"
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "GPL-2.0-or-later"
             ],
             "authors": [
                 {
                     "name": "7x",
-                    "homepage": "https://se7enx.com",
                     "email": "info@se7enx.com",
+                    "homepage": "https://se7enx.com",
                     "role": "Creator"
                 }
             ],
             "description": "7x Exponential Platform v5 Database Translator is an Exponenital Platform Legacy Extension which provides for dynamic sql query drivers which translate all queries and results ensuring compatiblity is retained between the two cms/dxp software stacks. Required to use Exponential 6.x (Legacy) within Exponential Platform v5 due to DXP Internal API Changes. This provides for pain free use of all of legacy within a symfony platform v5 database. Supports MySQL, SQLite, PostgreSQL. Great for all developers! Officially Supported for Exponential 6.",
             "homepage": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator",
             "keywords": [
-                "Database",
-                "Exponential",
                 "Exponential Platform",
-                "Query",
-                "Results",
-                "Translation",
-                "Translator",
-                "eZ Publish",
+                "database",
                 "eZ Publish Legacy",
                 "eZ Publish Platform",
+                "exponential",
+                "ez publish",
+                "query",
+                "results",
+                "translation",
+                "translator",
                 "v5"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/tree/pg-serial-and-md5",
-                "issues": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/issues"
+                "issues": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/issues",
+                "source": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/tree/main"
             },
-            "time": "2026-12-18T09:29:46+00:00"
+            "time": "2026-12-18T10:01:53+00:00"
         },
         {
             "name": "se7enxweb/sevenx_smarty",
@@ -31192,33 +31148,11 @@
             "time": "2025-12-08T11:19:18+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "se7enxweb/exponential-platform-dxp-core",
-            "version": "dev-pg-legacy-index-names",
-            "alias": "5.1.1",
-            "alias_normalized": "5.1.1.0"
-        },
-        {
-            "package": "se7enxweb/legacy-bridge",
-            "version": "dev-php86-session-handler",
-            "alias": "5.0.15",
-            "alias_normalized": "5.0.15.0"
-        },
-        {
-            "package": "se7enxweb/sevenx_exponential_platform_v5_database_translator",
-            "version": "dev-pg-serial-and-md5",
-            "alias": "dev-main",
-            "alias_normalized": "dev-main"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
         "netgen/information-collection-bundle": 15,
         "se7enxweb/exponential-platform-dxp": 20,
-        "se7enxweb/exponential-platform-dxp-core": 20,
-        "se7enxweb/legacy-bridge": 20,
-        "se7enxweb/sevenx_exponential_platform_v5_database_translator": 20,
         "se7enxweb/site-bundle": 20
     },
     "prefer-stable": true,
