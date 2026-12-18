@@ -57,7 +57,7 @@
         "netgen/layouts-ibexa-relation-list-query": "^2.0",
         "netgen/layouts-ibexa-tags-query": "^2.0",
         "se7enxweb/tagsbundle": "~6.0.3",
-        "se7enxweb/legacy-bridge": "^5.0.14"
+        "se7enxweb/legacy-bridge": "dev-php86-session-handler as 5.0.15"
     },
     "require-dev": {
         "symfony/debug-bundle": "7.4.*",
@@ -142,7 +142,16 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "conflict": {
-        "symfony/symfony": "*"
+        "symfony/symfony": "*",
+        "symfony/clock": ">=8.0",
+        "symfony/emoji": ">=8.0",
+        "symfony/error-handler": ">=8.0",
+        "symfony/html-sanitizer": ">=8.0",
+        "symfony/password-hasher": ">=8.0",
+        "symfony/psr-http-message-bridge": ">=8.0",
+        "symfony/twig-bridge": ">=8.0",
+        "symfony/uid": ">=8.0",
+        "symfony/var-exporter": ">=8.0"
     },
     "extra": {
         "symfony": {
@@ -157,5 +166,11 @@
             "docker": false
         },
         "ezpublish-legacy-dir": "ezpublish_legacy"
-    }
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/LegacyBridge"
+        }
+    ]
 }
