@@ -30,7 +30,6 @@
         "ext-iconv": "*",
         "guzzlehttp/promises": "^2.3",
         "se7enxweb/exponential-platform-dxp": "dev-6.0-exponential-name",
-        "se7enxweb/synergy": "8.1.x-dev",
         "nyholm/psr7": "^1.8",
         "symfony/console": "^8.1",
         "symfony/dotenv": "^8.1",
@@ -151,7 +150,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": true,
-            "require": "8.1.*",
+            "require": "^8.1",
             "endpoint": [
                 "https://api.github.com/repos/se7enxweb/sevenx-recipes/contents/index.json?ref=master",
                 "https://api.github.com/repos/netgen/recipes/contents/index.json?ref=flex",
