@@ -1,0 +1,81 @@
+<?php
+/**
+ * Dual kernel check, Exponential 6 (Legacy) side. Runs inside the legacy kernel
+ * through the Legacy Bridge and either creates and publishes a content object or
+ * reads one back, both by remote id:
+ *
+ *   php bin/console ezpublish:legacy:script ../tests/DualKernel/legacy_content.php \
+ *       --dk-mode=write|read --dk-remote-id=<remote_id> --dk-name=<name>
+ *
+ * Class and attribute: DUAL_KERNEL_TYPE and DUAL_KERNEL_FIELD, else the first of
+ * folder.name, ng_folder.title, ng_folder.name, ng_article.title, article.title
+ * that exists; parent node: DUAL_KERNEL_PARENT (default 2). The work runs as
+ * the administrator (user id 14). Prints PASS or FAIL; exit code 0 or 1.
+ */
+
+require_once 'autoload.php';
+
+$script = eZScript::instance( array( 'description' => 'Dual kernel content check (legacy side)',
+                                     'use-session' => false, 'use-modules' => true, 'use-extensions' => true ) );
+$script->startup();
+$options = $script->getOptions( '[dk-mode:][dk-remote-id:][dk-name:]', '', array() );
+$script->initialize();
+
+$mode = $options['dk-mode'];
+$remoteId = $options['dk-remote-id'];
+$name = $options['dk-name'];
+$candidates = getenv( 'DUAL_KERNEL_TYPE' )
+    ? array( array( getenv( 'DUAL_KERNEL_TYPE' ), getenv( 'DUAL_KERNEL_FIELD' ) ?: 'name' ) )
+    : array( array( 'folder', 'name' ), array( 'ng_folder', 'title' ), array( 'ng_folder', 'name' ), array( 'ng_article', 'title' ), array( 'article', 'title' ) );
+$class = $attribute = null;
+foreach ( $candidates as $candidate )
+{
+    $contentClass = eZContentClass::fetchByIdentifier( $candidate[0] );
+    if ( $contentClass instanceof eZContentClass && $contentClass->fetchAttributeByIdentifier( $candidate[1] ) )
+    {
+        list( $class, $attribute ) = $candidate;
+        break;
+    }
+}
+$parent = (int)( getenv( 'DUAL_KERNEL_PARENT' ) ?: 2 );
+
+$fail = function( $message ) use ( $script, $mode )
+{
+    echo "FAIL legacy $mode: $message\n";
+    $script->shutdown( 1 );
+};
+
+if ( !in_array( $mode, array( 'write', 'read' ), true ) || !$remoteId || !$name )
+    $fail( 'usage: --dk-mode=write|read --dk-remote-id=<id> --dk-name=<name>' );
+if ( $class === null )
+    $fail( 'none of the classes ' . json_encode( $candidates ) . ' exists' );
+
+$admin = eZUser::fetch( 14 );
+if ( !$admin instanceof eZUser )
+    $fail( 'no administrator user 14' );
+eZUser::setCurrentlyLoggedInUser( $admin, 14 );
+
+if ( $mode === 'write' )
+{
+    $object = eZContentFunctions::createAndPublishObject( array(
+        'class_identifier' => $class,
+        'parent_node_id' => $parent,
+        'remote_id' => $remoteId,
+        'attributes' => array( $attribute => $name ),
+    ) );
+    if ( !$object instanceof eZContentObject )
+        $fail( "could not create a $class below node $parent" );
+    echo 'PASS legacy write: written object ', $object->attribute( 'id' ), " ($class.$attribute)\n";
+    $script->shutdown( 0 );
+}
+
+eZContentObject::clearCache();
+$object = eZContentObject::fetchByRemoteID( $remoteId );
+if ( !$object instanceof eZContentObject )
+    $fail( "no object with remote id $remoteId" );
+$dataMap = $object->dataMap();
+$value = isset( $dataMap[$attribute] ) ? (string)$dataMap[$attribute]->toString() : '';
+if ( $value !== $name )
+    $fail( "object $remoteId has \"$value\", expected \"$name\"" );
+echo 'PASS legacy read: read object ', $object->attribute( 'id' ), ' "', $value, "\" ($class.$attribute)\n";
+$script->shutdown( 0 );

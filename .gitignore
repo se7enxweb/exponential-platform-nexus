@@ -41,6 +41,7 @@ yarn-error.log
 /bin/*
 !bin/console
 !bin/sync_db_and_var.sh
+!bin/install-legacy-links
 
 /config/graphql/
 /config/app/server/local/
@@ -61,3 +62,13 @@ studio.json
 .php_cs.cache
 .php-cs-fixer.cache
 .php-version
+
+###> se7enxweb/legacy-bridge ###
+/ezpublish_legacy/
+/public/legacy_assets
+/public/var
+/public/extension
+/public/design
+/public/share
+/public/lib
+###< se7enxweb/legacy-bridge ###

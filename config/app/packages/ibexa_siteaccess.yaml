@@ -9,6 +9,9 @@ ibexa:
             - bold_eng
             - bold_ger
             - '%ngsite.admin_siteaccess_name%'
+            # The Exponential 6 (Legacy) kernel, served through the Legacy Bridge
+            - legacy_site
+            - legacy_admin
         groups:
             admin_group:
                 - '%ngsite.admin_siteaccess_name%'
@@ -17,6 +20,9 @@ ibexa:
             bold_group:
                 - bold_eng
                 - bold_ger
+            legacy_group:
+                - legacy_site
+                - legacy_admin
             frontend_group:
                 - fh_eng
                 - bold_eng
@@ -57,6 +63,12 @@ ibexa:
         bold_ger:
             languages:
                 - ger-DE
+        legacy_group:
+            languages:
+                - eng-GB
+                - ger-DE
+            session:
+                name: IBX_SESSION_ID
 
 netgen_layouts:
     design_list:
