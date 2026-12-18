@@ -7,6 +7,10 @@ name: Dual kernel
 
 on: [push, pull_request, workflow_dispatch]
 
+concurrency:
+  group: dual-kernel-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   install:
     runs-on: ubuntu-latest
@@ -56,11 +60,20 @@ jobs:
       - name: Composer install
         run: |
           echo "APP_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> .env.local
-          composer install --no-progress --no-scripts
-          for p in se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/sevenx_exponential_platform_v5_database_translator se7enxweb/exponential-php-floor mcp/sdk netgen/layouts-ibexa; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
+          # The 6.x line has no lock file yet: resolve it here and keep the result as an artifact.
+          if [ -f composer.lock ]; then composer install --no-progress --no-scripts; else composer update --no-progress --no-scripts; fi
+          for p in se7enxweb/exponential-platform-dxp se7enxweb/exponential-platform-dxp-core se7enxweb/synergy se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/sevenx_exponential_platform_v5_database_translator se7enxweb/exponential-php-floor se7enxweb/layouts-ibexa se7enxweb/layouts-core se7enxweb/ibexa-site-api se7enxweb/site-bundle se7enxweb/tagsbundle; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
           ls ezpublish_legacy | head
           test -f ezpublish_legacy/index.php
           test -d ezpublish_legacy/extension/sevenx_exponential_platform_v5_database_translator
+
+      - name: Keep the resolved lock file
+        if: always() && matrix.php == '8.5' && matrix.db == 'mariadb'
+        uses: actions/upload-artifact@v4
+        with:
+          name: composer-lock-6.x
+          path: composer.lock
+          if-no-files-found: ignore
 
       - name: Install the demo database
         run: |

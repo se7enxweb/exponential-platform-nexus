@@ -5,6 +5,18 @@
 [![Platform](https://img.shields.io/badge/Platform-v5%20OSS-orange)](https://github.com/se7enxweb)
 [![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
+> **Branch 6.x: Exponential Platform Nexus 6 (in development, first release 6.0.0.0).**
+> This branch moves Nexus to the Exponential Platform 6.x line: Ibexa 6 through the
+> se7enxweb 6.x packages (`se7enxweb/exponential-platform-dxp` 6.0), Symfony 8 through
+> **7x Synergy 8** (`se7enxweb/synergy` 8.1), PHP 8.4 to 8.6 (8.3 once the 6.x line
+> supports it), and the dual kernel kept: the **Exponential 6 kernel** through
+> Legacy Bridge 6.x. Exponential Layouts and the Netgen site tools (Site API, site
+> bundle, Tags, Content Browser, information collection, forms and the rest) come
+> from their se7enxweb Ibexa 6 ports on the `ibexa6` branches. Exponential Layouts
+> keeps its own 2.0 numbering, which has nothing to do with the Nexus 6 version.
+> No release is tagged before it is approved. The 1.3.0.x branch remains the
+> Platform v5 line.
+
 > **Exponential Platform Nexus v5** is the **7x fork and customisation** of the
 > Netgen Media Site blueprint for Ibexa DXP v5 (Open Source edition). It runs on
 > **Symfony 7.4 LTS** and **PHP 8.4 to 8.6**, and ships with a suite of
