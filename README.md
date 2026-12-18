@@ -7,9 +7,11 @@
 
 > **Exponential Platform Nexus v5** is the **7x fork and customisation** of the
 > Netgen Media Site blueprint for Ibexa DXP v5 (Open Source edition). It runs on
-> **Symfony 7.4 LTS**, **PHP 8.4+** (tested on PHP 8.5), and ships with a suite of
-> **7x-maintained forks** that fix upstream incompatibilities with PHP 8.4, Twig 3.24,
-> and Webpack Encore 5.x. This repository is the starting skeleton for all new
+> **Symfony 7.4 LTS** and **PHP 8.4 to 8.6**, and ships with a suite of
+> **7x-maintained forks** for PHP 8.4 to 8.6, Twig 3 and Webpack Encore 5.x.
+> Since 1.3.0.12 it is **dual kernel**: the Platform 5 kernel and the
+> **Exponential 6 kernel** run side by side on one database, through Legacy Bridge 5
+> and the database translator. This repository is the starting skeleton for all new
 > Nexus-branded Exponential Platform v5 projects.
 
 ---
@@ -53,9 +55,10 @@ v5 OSS with the Netgen Media Site technology stack.
 
 The Nexus v5 skeleton targets:
 - **Symfony 7.4 LTS** new-stack kernel
-- **PHP 8.4+** (PHP 8.5 is the tested and recommended runtime)
+- **PHP 8.4 to 8.6** (all three tested in CI)
 - **Ibexa DXP 5.x Open Source Edition**
-- **Netgen Layouts 2.0.x** with Ibexa Site API integration
+- **The Exponential 6 kernel** next to it (dual kernel, since 1.3.0.12)
+- **Exponential Layouts 2.0.x** with Ibexa Site API integration
 - **Netgen Media Site** content model and demo data
 
 Ongoing work focuses on:
@@ -89,10 +92,14 @@ Exponential Platform Nexus v5 is a **Symfony 7.4 LTS application skeleton** comb
   platform providing the content repository, REST API v2, GraphQL, and Platform v5
   Admin UI
 - **Netgen Media Site** — a production-grade blueprint skeleton with demo content model,
-  Netgen Layouts, Netgen Content Browser, Netgen Information Collection, and the full
+  Exponential Layouts, Netgen Content Browser, Netgen Information Collection, and the full
   Netgen toolkit for Ibexa
+- **Exponential 6 kernel** — the legacy kernel (`ezpublish_legacy`) through
+  `se7enxweb/legacy-bridge` 5 and `se7enxweb/sevenx_exponential_platform_v5_database_translator`,
+  which maps the legacy `ez*` tables onto the Platform's `ibexa_*` tables, so both kernels
+  share one database. Content written by either kernel is read by the other.
 - **7x Customisations** — forks and patches that bring the above upstream packages into
-  full PHP 8.4/8.5 and Twig 3.24 compatibility
+  full PHP 8.4 to 8.6 and Twig 3 compatibility
 
 The skeleton is distributed via the `se7enxweb/exponential-platform-nexus` GitHub
 repository and is composed using the `se7enxweb/exponential-platform-dxp` Composer
@@ -124,13 +131,13 @@ this project's initial deployment. The 7x forks are the permanent fix:
 
 | Component | Value |
 |---|---|
-| Language | PHP 8.4+ (PHP 8.5 recommended) |
+| Language | PHP 8.4 to 8.6 |
 | Framework | Symfony 7.4 LTS |
-| CMS Core | Ibexa DXP v5 Open Source Edition |
+| CMS Core | Ibexa DXP v5 Open Source Edition + Exponential 6 kernel (dual kernel) |
 | ORM / DBAL | Doctrine ORM + DBAL 3.x |
 | Template Engine | Twig 3.x |
 | Frontend Build | Webpack Encore 5.x + Yarn 1.x + **Node.js 22** |
-| Page Builder | Netgen Layouts 2.0.x |
+| Page Builder | Exponential Layouts 2.0.x |
 | Search | Legacy search (default) · Solr 8.x (optional) |
 | HTTP Cache | Symfony HttpCache (default) · Varnish 6/7 (optional) |
 | App Cache | Filesystem (default) · Redis 6+ (optional) |
@@ -149,7 +156,7 @@ this project's initial deployment. The 7x forks are the permanent fix:
 
 ## Requirements
 
-- **PHP 8.4+** (PHP 8.5 recommended, tested on PHP 8.5.5)
+- **PHP 8.4 to 8.6** (tested in CI on 8.4, 8.5 and 8.6 with MariaDB, PostgreSQL and SQLite)
 - PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`, `pdo_sqlite` or `pdo_mysql` or `pdo_pgsql`
 - **Composer 2.x**
 - **Node.js 22** (via [nvm](https://github.com/nvm-sh/nvm) recommended)
@@ -234,8 +241,8 @@ After install, the following URLs are live:
 | `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 (session authentication; JWT firewalls ship commented out in `config/packages/security.yaml`) |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
 | `https://127.0.0.1:8000/graphql/explorer` | GraphiQL browser (dev mode only) |
-| `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin |
-| `https://127.0.0.1:8000/nglayouts/app` | Netgen Layouts app (iframe editor) |
+| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Layouts admin |
+| `https://127.0.0.1:8000/nglayouts/app` | Exponential Layouts app (iframe editor) |
 
 Default credentials: **`admin` / `publish`** — change immediately after first login.
 
@@ -247,7 +254,7 @@ installation and operations guide, including all 7x fork details.
 ## Main Features
 
 - Full Ibexa DXP v5 OSS content repository (content classes, versions, translations, locations)
-- Netgen Layouts 2.0.x page builder with Ibexa and Ibexa Site API integration
+- Exponential Layouts 2.0.x page builder with Ibexa and Ibexa Site API integration
 - Netgen Content Browser for content selection in layouts
 - Netgen Information Collection (contact forms, data collection)
 - Netgen Ibexa Site API (high-performance content read API, custom `twigGetAttribute`)
@@ -256,7 +263,7 @@ installation and operations guide, including all 7x fork details.
 - REST API v2 (session authentication; JWT can be enabled)
 - GraphQL API (auto-generated from content model)
 - Platform v5 Admin UI (React, at `/adminui/`)
-- Netgen Layouts Admin UI (at `/nglayouts/admin`)
+- Exponential Layouts Admin UI (at `/nglayouts/admin`)
 - Webpack Encore 5.x frontend build pipeline (Node.js 22, Yarn 1.x)
 - SQLite zero-config database (default for development)
 - MySQL 8.0+ / MariaDB 10.3+ / PostgreSQL 14+ for production
@@ -399,8 +406,10 @@ in production.
 | `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 (session authentication; JWT optional) |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
 | `https://127.0.0.1:8000/graphql/explorer` | GraphiQL browser (APP_ENV=dev only) |
-| `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin interface |
-| `https://127.0.0.1:8000/nglayouts/app` | Netgen Layouts iframe editor |
+| `https://127.0.0.1:8000/legacy_site/` | Exponential 6 kernel site (`legacy_site` siteaccess) |
+| `https://127.0.0.1:8000/legacy_admin/` | Exponential 6 kernel admin (`legacy_admin` siteaccess) |
+| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Layouts admin interface |
+| `https://127.0.0.1:8000/nglayouts/app` | Exponential Layouts iframe editor |
 
 **Default credentials: `admin` / `publish` — change immediately after first login.**
 
