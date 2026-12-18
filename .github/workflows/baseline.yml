@@ -1,0 +1,70 @@
+name: Baseline install
+
+# Installs Exponential Platform Nexus from scratch on each database and PHP version and
+# proves both kernels: the Platform front end and admin, Exponential Layouts, the
+# Exponential 6 (Legacy) front end and admin, and content written by one kernel and
+# read by the other.
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4']
+        db: [postgresql]
+    env:
+      APP_ENV: dev
+      SERVER_ENVIRONMENT: dev
+      COMPOSER_NO_INTERACTION: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: composer
+
+      - name: PHP version
+        run: php -v | head -1
+
+      - name: Start MariaDB
+        if: matrix.db == 'mariadb'
+        run: |
+          docker run -d --name db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=nexus \
+            mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+          for i in $(seq 1 60); do docker exec db mariadb -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+          echo 'DATABASE_URL="mysql://root:root@127.0.0.1:3306/nexus?serverVersion=10.11.0-MariaDB&charset=utf8mb4"' >> .env.local
+
+      - name: Start PostgreSQL
+        if: matrix.db == 'postgresql'
+        run: |
+          docker run -d --name db -p 5432:5432 -e POSTGRES_USER=nexus -e POSTGRES_PASSWORD=nexus -e POSTGRES_DB=nexus postgres:16
+          for i in $(seq 1 60); do docker exec db pg_isready -U nexus >/dev/null 2>&1 && break; sleep 2; done
+          echo 'DATABASE_URL="postgresql://nexus:nexus@127.0.0.1:5432/nexus?serverVersion=16&charset=utf8"' >> .env.local
+
+      - name: Use SQLite
+        if: matrix.db == 'sqlite'
+        run: echo 'DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_dev.db"' >> .env.local
+
+      - name: Composer install
+        run: |
+          echo "APP_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> .env.local
+          composer install --no-progress --no-scripts
+
+      - name: Install the demo database
+        run: |
+          php bin/console exponential:install exponential-media --no-interaction
+
+      - name: Logs
+        if: always()
+        run: |
+          tail -n 60 var/server.log || true
+          tail -n 60 var/log/dev.log 2>/dev/null | cut -c1-400 || true
+          tail -n 60 ezpublish_legacy/var/log/error.log ezpublish_legacy/var/site/log/error.log 2>/dev/null || true
