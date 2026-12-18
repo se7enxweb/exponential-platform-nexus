@@ -65,7 +65,11 @@ if ( $mode === 'write' )
     ) );
     if ( !$object instanceof eZContentObject )
         $fail( "could not create a $class below node $parent" );
-    echo 'PASS legacy write: written object ', $object->attribute( 'id' ), " ($class.$attribute)\n";
+    $id = (int)$object->attribute( 'id' );
+    echo 'PASS legacy write: written object ', $id, " ($class.$attribute); stored rows: ",
+        json_encode( eZDB::instance()->arrayQuery( "SELECT version, language_code, language_id, data_type_string, data_text FROM ezcontentobject_attribute WHERE contentobject_id = $id AND data_text IS NOT NULL" ) ),
+        '; versions: ', json_encode( eZDB::instance()->arrayQuery( "SELECT version, status, language_mask, initial_language_id FROM ezcontentobject_version WHERE contentobject_id = $id" ) ),
+        '; object: ', json_encode( eZDB::instance()->arrayQuery( "SELECT current_version, status, language_mask, initial_language_id FROM ezcontentobject WHERE id = $id" ) ), "\n";
     $script->shutdown( 0 );
 }
 

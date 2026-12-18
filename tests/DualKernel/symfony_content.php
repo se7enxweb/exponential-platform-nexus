@@ -73,7 +73,12 @@ try {
         $content = $contentService->loadContentByRemoteId($remoteId);
         $value = (string) $content->getFieldValue($field);
         if ($value !== $name) {
-            throw new RuntimeException("content $remoteId has \"$value\", expected \"$name\"");
+            $fields = [];
+            foreach ($content->getFields() as $f) {
+                $fields[] = $f->fieldDefIdentifier . '/' . $f->fieldTypeIdentifier . '/' . $f->languageCode . '=' . substr((string) $f->value, 0, 40);
+            }
+            throw new RuntimeException("content $remoteId has \"$value\", expected \"$name\"; version " . $content->getVersionInfo()->versionNo
+                . ', languages ' . implode(',', $content->getVersionInfo()->languageCodes) . '; fields: ' . implode('; ', $fields));
         }
 
         return 'read content ' . $content->id . ' "' . $value . '"';
