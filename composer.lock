@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0826eb537577acddc574587345759761",
+    "content-hash": "2e603a036056ecbc866c857d45674ce2",
     "packages": [
         {
             "name": "api-platform/core",
@@ -15327,7 +15327,7 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp",
-            "version": "5.x-dev",
+            "version": "v0.0.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-platform-dxp.git",
@@ -15405,7 +15405,6 @@
                 "lexik/jwt-authentication-bundle": "2.12.0 || 2.18.0",
                 "symfony/webpack-encore-bundle": "1.14.0"
             },
-            "default-branch": true,
             "type": "metapackage",
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -15414,7 +15413,7 @@
             "description": "A meta package for installing 7x Exponential Platform DXP (Stable; Open Source; PHP 8.3 to 8.6)",
             "support": {
                 "issues": "https://github.com/se7enxweb/exponential-platform-dxp/issues",
-                "source": "https://github.com/se7enxweb/exponential-platform-dxp/tree/5.x"
+                "source": "https://github.com/se7enxweb/exponential-platform-dxp/tree/v0.0.0.6"
             },
             "funding": [
                 {
@@ -31276,8 +31275,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "netgen/information-collection-bundle": 15,
-        "se7enxweb/exponential-platform-dxp": 20
+        "netgen/information-collection-bundle": 15
     },
     "prefer-stable": true,
     "prefer-lowest": false,
