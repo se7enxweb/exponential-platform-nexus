@@ -73,8 +73,15 @@ eZContentObject::clearCache();
 $object = eZContentObject::fetchByRemoteID( $remoteId );
 if ( !$object instanceof eZContentObject )
     $fail( "no object with remote id $remoteId" );
+// A command line script has no siteaccess languages, so the attributes are read in the
+// object's initial language rather than through the prioritized language list.
+$value = '';
+foreach ( $object->contentObjectAttributes( true, false, $object->attribute( 'initial_language_code' ) ) as $objectAttribute )
+{
+    if ( $objectAttribute->attribute( 'contentclass_attribute_identifier' ) === $attribute )
+        $value = (string)$objectAttribute->toString();
+}
 $dataMap = $object->dataMap();
-$value = isset( $dataMap[$attribute] ) ? (string)$dataMap[$attribute]->toString() : '';
 if ( $value !== $name )
 {
     $db = eZDB::instance();
