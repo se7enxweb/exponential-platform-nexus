@@ -70,7 +70,7 @@ into `ezpublish_legacy/` and link the project's legacy files into it.
 **Security blocking stays on.** Composer 2.9 and later refuse packages with known security advisories, and Composer
 2.11 refuses development versions with advisories as well. The 2.5 stack needs several packages at versions upstream
 no longer fixes, so the project requires se7enxweb forks that carry the backported fixes and replace the upstream
-names: `se7enxweb/symfony` (`symfony/*` 3.4), `se7enxweb/twig` (`twig/twig` 2.x), `se7enxweb/flysystem`
+names: `se7enxweb/synergy` (7x Synergy, formerly `se7enxweb/symfony`; `symfony/*` 3.4), `se7enxweb/twig` (`twig/twig` 2.x), `se7enxweb/flysystem`
 (`league/flysystem` 1.x), `se7enxweb/graphql-php` (`webonyx/graphql-php` 0.13), `se7enxweb/symfony-mime`
 (`symfony/mime`), `se7enxweb/ezplatform-http-cache` 0.9.6 (`ezsystems/ezplatform-http-cache`) and
 `se7enxweb/information-collection-bundle` 1.9.6 (`netgen/information-collection-bundle`, whose XLS export uses
