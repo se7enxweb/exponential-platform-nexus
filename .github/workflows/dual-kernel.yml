@@ -76,12 +76,6 @@ jobs:
           php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
           php bin/console cache:clear -vvv
 
-      - name: Diagnose a failing cache clear
-        if: failure()
-        run: |
-          php tests/DualKernel/diagnose_twig_null_nodes.php
-          php bin/console cache:clear 2>&1 | grep -E 'TWIG NULL NODES' | sort -u | head -20 || true
-
       - name: Start the web server
         run: |
           php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &

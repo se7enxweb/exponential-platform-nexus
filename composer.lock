@@ -7895,21 +7895,21 @@
         },
         {
             "name": "netgen/ibexa-site-api",
-            "version": "7.0.0",
+            "version": "7.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/netgen/ibexa-site-api.git",
-                "reference": "cda3bf3c53a86e9dbfbc5eca16712a3d80430436"
+                "reference": "40d4571869aeedbfd80267e1e97c26b70a657f91"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/netgen/ibexa-site-api/zipball/cda3bf3c53a86e9dbfbc5eca16712a3d80430436",
-                "reference": "cda3bf3c53a86e9dbfbc5eca16712a3d80430436",
+                "url": "https://api.github.com/repos/netgen/ibexa-site-api/zipball/40d4571869aeedbfd80267e1e97c26b70a657f91",
+                "reference": "40d4571869aeedbfd80267e1e97c26b70a657f91",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
-                "ibexa/core": "^5.0",
+                "ibexa/core": "^5.0.11",
                 "ibexa/fieldtype-richtext": "^5.0",
                 "ibexa/http-cache": "^5.0",
                 "netgen/ibexa-search-extra": "^4.0",
@@ -7933,7 +7933,7 @@
             "type": "ibexa-bundle",
             "extra": {
                 "branch-alias": {
-                    "dev-ibexa5": "7.0-dev"
+                    "dev-ibexa5": "7.1-dev"
                 }
             },
             "autoload": {
@@ -7955,9 +7955,9 @@
             "description": "Netgen's Site API for Ibexa CMS",
             "support": {
                 "issues": "https://github.com/netgen/ibexa-site-api/issues",
-                "source": "https://github.com/netgen/ibexa-site-api/tree/7.0.0"
+                "source": "https://github.com/netgen/ibexa-site-api/tree/7.0.4"
             },
-            "time": "2026-03-04T04:41:43+00:00"
+            "time": "2026-12-09T10:14:08+00:00"
         },
         {
             "name": "netgen/information-collection-bundle",
