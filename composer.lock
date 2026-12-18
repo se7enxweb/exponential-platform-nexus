@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae98415d28f23fdaa79f1980e07655af",
+    "content-hash": "c7c318756737ff33d9fc422ca29703f1",
     "packages": [
         {
             "name": "api-platform/core",
@@ -15244,49 +15244,6 @@
             "time": "2026-12-03T18:53:44+00:00"
         },
         {
-            "name": "se7enxweb/exponential-graphql",
-            "version": "1.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/se7enxweb/exponential-graphql.git",
-                "reference": "d738e9398b4f2fcdc778c313549e7e96379b5b7f"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-graphql/zipball/d738e9398b4f2fcdc778c313549e7e96379b5b7f",
-                "reference": "d738e9398b4f2fcdc778c313549e7e96379b5b7f",
-                "shasum": ""
-            },
-            "require": {
-                "webonyx/graphql-php": "^15.32.3"
-            },
-            "type": "metapackage",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Exponential Foundation and 7x",
-                    "email": "info@se7enx.com",
-                    "homepage": "https://se7enx.com"
-                }
-            ],
-            "description": "Brings the GraphQL library of Exponential's headless API (webonyx/graphql-php 15) into every Exponential 6.0.15 installation by default, through se7enxweb/exponential-php-floor. Platforms that ship their own GraphQL library replace this package.",
-            "homepage": "https://github.com/se7enxweb/exponential-graphql",
-            "keywords": [
-                "exponential",
-                "graphql",
-                "headless",
-                "metapackage"
-            ],
-            "support": {
-                "issues": "https://github.com/se7enxweb/exponential-graphql/issues",
-                "source": "https://github.com/se7enxweb/exponential-graphql/tree/1.0.0"
-            },
-            "time": "2026-12-16T03:50:44+00:00"
-        },
-        {
             "name": "se7enxweb/exponential-legacy-installer",
             "version": "2.2.6",
             "source": {
@@ -15372,16 +15329,16 @@
         },
         {
             "name": "se7enxweb/exponential-php-floor",
-            "version": "dev-mcp-sdk-09-or-010",
+            "version": "1.3.20",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-php-floor.git",
-                "reference": "51bf5e897f714d8dd1d30d1dc02779bcf0c8f949"
+                "reference": "58faa681d2d5f0cf7f5be77d3e5995f548849523"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-php-floor/zipball/51bf5e897f714d8dd1d30d1dc02779bcf0c8f949",
-                "reference": "51bf5e897f714d8dd1d30d1dc02779bcf0c8f949",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-php-floor/zipball/58faa681d2d5f0cf7f5be77d3e5995f548849523",
+                "reference": "58faa681d2d5f0cf7f5be77d3e5995f548849523",
                 "shasum": ""
             },
             "require": {
@@ -15434,6 +15391,7 @@
                 "twig/twig": "^2.16.6 || ^3.31.1 || ~3.19.2"
             },
             "type": "metapackage",
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "GPL-2.0-or-later"
             ],
@@ -15447,10 +15405,10 @@
                 "php74"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/exponential-php-floor/tree/mcp-sdk-09-or-010",
-                "issues": "https://github.com/se7enxweb/exponential-php-floor/issues"
+                "issues": "https://github.com/se7enxweb/exponential-php-floor/issues",
+                "source": "https://github.com/se7enxweb/exponential-php-floor/tree/1.3.20"
             },
-            "time": "2026-12-18T07:08:38+00:00"
+            "time": "2026-12-18T07:44:37+00:00"
         },
         {
             "name": "se7enxweb/exponential-platform-dxp",
@@ -31325,18 +31283,10 @@
             "time": "2026-12-16T07:08:23+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "se7enxweb/exponential-php-floor",
-            "version": "dev-mcp-sdk-09-or-010",
-            "alias": "1.3.20",
-            "alias_normalized": "1.3.20.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
         "netgen/information-collection-bundle": 15,
-        "se7enxweb/exponential-php-floor": 20,
         "se7enxweb/exponential-platform-dxp": 20,
         "se7enxweb/site-bundle": 20
     },

@@ -1,0 +1,49 @@
+# The Legacy Bridge services of the dual kernel. This file is loaded after
+# config/app/services.yaml, whose App\ prototype would otherwise replace
+# these definitions with autowired ones.
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\EventSubscriber\LegacyInjectedSettingsSubscriber:
+        arguments:
+            $injectedSettings: '%app.legacy.injected_settings%'
+            $injectedMergeSettings: '%app.legacy.injected_merge_settings%'
+            $siteaccessInjectedSettings: '%app.legacy.siteaccess_injected_settings%'
+            $siteaccessInjectedMergeSettings: '%app.legacy.siteaccess_injected_merge_settings%'
+            $siteAccess: '@ezpublish.siteaccess'
+
+    # Override the legacy bridge RestListener with a safe version that guards
+    # against ezxFormToken not being loaded (it's only available after the legacy
+    # kernel boots, which never happens on pure-Symfony siteaccesses like /admin/).
+    ezpublish_legacy.rest_listener:
+        class: App\EventListener\LegacyRestListener
+        arguments: ['%ibexa.rest.csrf_token_intention%']
+        tags:
+            - { name: kernel.event_subscriber }
+
+    # Prevent App\ autoconfig from registering a second instance of LegacyRestListener.
+    App\EventListener\LegacyRestListener:
+        autoconfigure: false
+        arguments: ['%ibexa.rest.csrf_token_intention%']
+
+    # Override the legacy bridge RequestListener: the upstream calls the removed
+    # $repository->setCurrentUser() / ->getCurrentUserReference() methods.
+    # Ibexa 4.x moved those to $repository->getPermissionResolver()->{set,get}CurrentUserReference().
+    ezpublish_legacy.request_listener:
+        class: App\EventListener\LegacyRequestListener
+        arguments:
+            - '@ezpublish.config.resolver'
+            - '@ezpublish.api.repository'
+            - '@security.token_storage'
+        tags:
+            - { name: kernel.event_subscriber }
+
+    App\EventListener\LegacyRequestListener:
+        autoconfigure: false
+        arguments:
+            - '@ezpublish.config.resolver'
+            - '@ezpublish.api.repository'
+            - '@security.token_storage'
