@@ -86,9 +86,9 @@
             "symfony/runtime": true,
             "netgen/git-hooks": true,
             "phpstan/extension-installer": true,
-            "*": false,
             "se7enxweb/exponential-legacy-installer": true,
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "*": false
         },
         "optimize-autoloader": true,
         "preferred-install": {
