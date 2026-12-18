@@ -57,7 +57,8 @@ jobs:
         run: |
           echo "APP_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> .env.local
           composer install --no-progress --no-scripts
-          composer show se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/sevenx_exponential_platform_v5_database_translator se7enxweb/exponential-php-floor mcp/sdk | grep -E '^(name|versions)'
+          for p in se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/sevenx_exponential_platform_v5_database_translator se7enxweb/exponential-php-floor mcp/sdk netgen/layouts-ibexa; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
+          ls ezpublish_legacy | head
           test -f ezpublish_legacy/index.php
           test -d ezpublish_legacy/extension/sevenx_exponential_platform_v5_database_translator
 
