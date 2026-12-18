@@ -32,7 +32,6 @@ parameters:
             - ezoe
             - eztags
             - ezstarrating
-            - ezrichtext
             - ngsymfonytools
             - recaptcha
             - xrowmetadata

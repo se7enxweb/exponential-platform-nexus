@@ -26,7 +26,6 @@ ActiveExtensions[]
 # DatabaseSettings.ImplementationAlias before any other extension opens a DB connection.
 ActiveExtensions[]=sevenx_exponential_platform_v5_database_translator
 ActiveExtensions[]=app
-ActiveExtensions[]=ngsite
 ActiveExtensions[]=sevenx_themes_simple
 ActiveExtensions[]=xrowmetadata
 ActiveExtensions[]=hcaptcha
@@ -37,22 +36,18 @@ ActiveExtensions[]=ezoe
 ActiveExtensions[]=bcwebsitestatistics
 ActiveExtensions[]=bcgooglesitemaps
 ActiveExtensions[]=ezjscore
-ActiveExtensions[]=ezoe
 ActiveExtensions[]=ezformtoken
 ActiveExtensions[]=ezstarrating
 ActiveExtensions[]=ezgmaplocation
 ActiveExtensions[]=ezwebin
-ActiveExtensions[]=ezwt
 ActiveExtensions[]=ezflow
 ActiveExtensions[]=ezie
 ActiveExtensions[]=ezodf
-ActiveExtensions[]=ezprestapiprovider
 ActiveExtensions[]=ezmultiupload
 ActiveExtensions[]=ezautosave
 # ActiveExtensions[]=ezmbpaex
 
 # Optional, see: https://packagist.org/packages/ezsystems/eztags-ls
-ActiveExtensions[]=eztags
 
 ## Some recommended bundles/extensions for use with legacy bridge setups:
 # Extra features to reuse code from Symfony in legacy: https://packagist.org/packages/netgen/ngsymfonytools
@@ -61,8 +56,6 @@ ActiveExtensions[]=ngsymfonytools
 # Use SolrBundle from legacy: https://packagist.org/packages/netgen/ezplatformsearch
 #ActiveExtensions[]=ezplatformsearch
 
-# Edit eZ Platform richtext in raw xml on legacy: https://packagist.org/packages/netgen/richtext-datatype-bundle
-ActiveExtensions[]=ezrichtext
 
 [Session]
 SessionNameHandler=custom

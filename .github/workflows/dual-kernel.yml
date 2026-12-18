@@ -70,11 +70,11 @@ jobs:
       - name: Project scripts
         run: |
           php bin/console assets:install --symlink --relative public
-          php bin/console ezpublish:legacy:assets_install --symlink --relative public
+          php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
           php bin/console ezpublish:legacybundles:install_extensions --relative
           php bin/console ngsite:symlink:project
           php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
-          php bin/console cache:clear
+          php bin/console cache:clear -vvv
 
       - name: Start the web server
         run: |
