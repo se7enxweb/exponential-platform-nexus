@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "87555e1f59102c3106b30e0075280d31",
+    "content-hash": "575ee12573ee581dc4ab3a371b38441f",
     "packages": [
         {
             "name": "api-platform/core",
@@ -15451,7 +15451,7 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "dev-main",
+            "version": "v5.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
@@ -15561,7 +15561,6 @@
             "suggest": {
                 "php-64bit": "For support of more than 30 languages, a 64bit php installation on all involved prod/dev machines is required"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -15590,7 +15589,7 @@
             "description": "7x Exponential Platform DXP (Stable; Open Source) core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://se7enx.com",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/main"
+                "source": "https://github.com/se7enxweb/core/tree/v5.1.2"
             },
             "funding": [
                 {
@@ -19376,7 +19375,7 @@
         },
         {
             "name": "se7enxweb/site-bundle",
-            "version": "5.1.x-dev",
+            "version": "v5.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-bundle.git",
@@ -19460,7 +19459,7 @@
                 "site-bundle"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/site-bundle/tree/5.1.x"
+                "source": "https://github.com/se7enxweb/site-bundle/tree/v5.1.0"
             },
             "funding": [
                 {
@@ -31279,20 +31278,11 @@
             "time": "2026-12-16T07:08:23+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "se7enxweb/exponential-platform-dxp-core",
-            "version": "dev-main",
-            "alias": "5.1.2",
-            "alias_normalized": "5.1.2.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
         "netgen/information-collection-bundle": 15,
-        "se7enxweb/exponential-platform-dxp": 20,
-        "se7enxweb/exponential-platform-dxp-core": 20,
-        "se7enxweb/site-bundle": 20
+        "se7enxweb/exponential-platform-dxp": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
