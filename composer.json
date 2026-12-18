@@ -42,7 +42,7 @@
         "twig/intl-extra": "^3.24",
         "mrk-te/ibexa-migration-bundle2": "^3.0",
         "netgen/media-site-data": "^4.0",
-        "se7enxweb/site-bundle": "5.0.x-dev",
+        "se7enxweb/site-bundle": "5.1.x-dev",
         "netgen/site-installer-bundle": "^4.0",
         "netgen/ibexa-site-api": "^7.0",
         "netgen/ibexa-search-extra": "^4.0",
