@@ -209,7 +209,7 @@ Exponential Platform Nexus is maintained by [7x](https://se7enx.com) and the Exp
   Platform kernel;
 - Symfony by Symfony SAS and its contributors, provided here through 7x Synergy.
 
-Copyright (C) 1998-2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
 
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
