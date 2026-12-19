@@ -9,6 +9,8 @@ declare(strict_types=1);
 namespace App\RepositoryInstaller\Installer;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Platforms\PostgreSQL94Platform;
+use Doctrine\DBAL\Platforms\SqlitePlatform;
 use Doctrine\DBAL\Schema\Comparator;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\DBAL\Schema\Table;
@@ -37,6 +39,9 @@ use Doctrine\DBAL\Schema\Table;
  */
 final class LegacyKernelSchemaCompleter
 {
+    /** @var string[] tables whose primary key completePrimaryKey() replaces */
+    private array $primaryKeyReplaced = [];
+
     public function __construct(
         private readonly Connection $db,
         private readonly string $schemaFile,
@@ -124,7 +129,24 @@ final class LegacyKernelSchemaCompleter
             }
         }
 
-        $queries = (new Comparator())->compare($current, $target)->toSaveSql($this->db->getDatabasePlatform());
+        // On PostgreSQL the comparator drops a changed primary key as DROP INDEX "primary", which
+        // names no object there: the key is the constraint <table>_pkey. Those keys are dropped
+        // here by their real name, and the comparator only adds the new ones.
+        $dropped = [];
+        if ($platform instanceof PostgreSQL94Platform) {
+            foreach ($this->primaryKeyReplaced as $tableName) {
+                $constraint = $this->db->fetchOne(
+                    "SELECT conname FROM pg_constraint WHERE conrelid = CAST(? AS regclass) AND contype = 'p'",
+                    [$tableName],
+                );
+                if (\is_string($constraint)) {
+                    $dropped[] = \sprintf('ALTER TABLE %s DROP CONSTRAINT %s', $platform->quoteIdentifier($tableName), $platform->quoteIdentifier($constraint));
+                }
+                $current->getTable($tableName)->dropPrimaryKey();
+            }
+        }
+
+        $queries = array_merge($dropped, (new Comparator())->compare($current, $target)->toSaveSql($platform));
         foreach ($queries as $query) {
             $this->db->executeStatement($query);
         }
@@ -200,6 +222,7 @@ final class LegacyKernelSchemaCompleter
 
         $table->dropPrimaryKey();
         $table->setPrimaryKey($legacy);
+        $this->primaryKeyReplaced[] = $table->getName();
         $this->keepSerialColumnsOutOfCompositeKey($table);
     }
 
@@ -207,9 +230,14 @@ final class LegacyKernelSchemaCompleter
      * SQLite numbers only a single INTEGER PRIMARY KEY; Doctrine turns an AUTOINCREMENT column into
      * that key and drops the rest of a composite key. A serial column of a composite key is a plain
      * NOT NULL integer: the legacy kernel and the Platform give it the next value themselves.
+     * MySQL and PostgreSQL number a column of a composite key, and the legacy kernel inserts there
+     * without a value, so the column keeps its AUTO_INCREMENT or sequence default.
      */
     private function keepSerialColumnsOutOfCompositeKey(Table $table): void
     {
+        if (!$this->db->getDatabasePlatform() instanceof SqlitePlatform) {
+            return;
+        }
         $primary = $table->getPrimaryKey();
         if ($primary === null || \count($primary->getColumns()) < 2) {
             return;
