@@ -149,8 +149,9 @@ jobs:
             - name: Start the web server
               working-directory: project
               run: |
-                  nohup php -S 127.0.0.1:8000 -t public "$GITHUB_WORKSPACE/.gh-workflows/actions/exponential-browser-tests/router.php" > var/php-server.log 2>&1 &
-                  echo $! > var/php-server.pid
+                  # The subshell records how the server ended (139: segmentation fault).
+                  nohup bash -c 'php -S 127.0.0.1:8000 -t public "$0" > var/php-server.log 2>&1; echo "php -S ended with exit code $?" >> var/php-server.log' \
+                      "$GITHUB_WORKSPACE/.gh-workflows/actions/exponential-browser-tests/router.php" > /dev/null 2>&1 &
                   for i in $(seq 1 60); do
                       curl -s -o /dev/null http://127.0.0.1:8000/ && break
                       sleep 2
@@ -172,7 +173,7 @@ jobs:
                   echo "Exponential Layouts blocks on the front page: $(grep -c 'ngl-' var/front.html || true)"
                   check 'Platform admin login' /adminui/login admin-login.html 'password'
                   check 'Legacy admin login' /legacy_admin/user/login legacy-admin-login.html 'password'
-                  kill -0 "$(cat var/php-server.pid)" || { echo "::error::the PHP web server is no longer running"; fail=1; }
+                  if grep -q 'php -S ended' var/php-server.log; then echo "::error::$(grep 'php -S ended' var/php-server.log)"; fail=1; fi
                   exit $fail
 
             - name: Install Chromium
@@ -189,6 +190,7 @@ jobs:
             - name: Logs on failure
               if: failure()
               run: |
+                  sudo dmesg 2>/dev/null | grep -iE 'segfault|php' | tail -n 20 || true
                   tail -n 100 project/var/php-server.log 2>/dev/null || true
                   tail -n 200 project/var/log/*.log 2>/dev/null | cut -c1-600 || true
                   tail -n 80 project/ezpublish_legacy/var/log/*.log project/ezpublish_legacy/var/*/log/*.log 2>/dev/null || true
