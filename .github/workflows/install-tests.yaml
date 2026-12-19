@@ -159,7 +159,7 @@ jobs:
               run: |
                   corepack enable || true
                   yarn install --non-interactive --network-timeout 600000
-                  yarn build:dev
+                  yarn build:prod
                   php bin/console bazinga:js-translation:dump public/assets --merge-domains
                   yarn ez
                   php bin/console cache:clear
