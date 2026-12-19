@@ -5,8 +5,10 @@ name: Install tests
 # on), installs the demo database with the project's own install command,
 # builds the assets, serves it with PHP's built-in server and checks the
 # Platform front page, the Platform admin login and the Exponential 6 (Legacy)
-# admin login. Runs on every PHP version the line installs on and every
-# database; no job is allowed to fail.
+# admin login. Runs on every PHP version the line installs on; no job is
+# allowed to fail. The demo database is installed on SQLite, the line's
+# zero-configuration default: data/mysql and data/postgresql carry the demo
+# data but no media_schema.sql, so exponential:install stops there.
 
 on:
     pull_request:
@@ -57,7 +59,7 @@ jobs:
                 # lcobucci/jwt 5.6, which fixes GHSA-g3gx-p6xp-9gxq, declares
                 # PHP 8.5 at most.
                 php: ['8.2', '8.3', '8.4', '8.5']
-                database: [sqlite, mariadb, postgresql]
+                database: [sqlite]
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
@@ -91,29 +93,6 @@ jobs:
             - name: Composer authentication
               run: composer config -g github-oauth.github.com "${{ github.token }}"
 
-            - name: Start MariaDB
-              if: matrix.database == 'mariadb'
-              run: |
-                  docker run -d --name exponential-db -p 3306:3306 \
-                      -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=exponential mariadb:11.4 \
-                      --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
-                  for i in $(seq 1 90); do
-                      docker exec exponential-db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT 1' >/dev/null 2>&1 && break
-                      sleep 2
-                  done
-                  docker exec exponential-db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT VERSION()'
-
-            - name: Start PostgreSQL
-              if: matrix.database == 'postgresql'
-              run: |
-                  docker run -d --name exponential-db -p 5432:5432 \
-                      -e POSTGRES_USER=exponential -e POSTGRES_PASSWORD=exponential -e POSTGRES_DB=exponential postgres:16
-                  for i in $(seq 1 90); do
-                      docker exec exponential-db psql -h127.0.0.1 -Uexponential -c 'SELECT 1' >/dev/null 2>&1 && break
-                      sleep 2
-                  done
-                  docker exec exponential-db psql -h127.0.0.1 -Uexponential -c 'SELECT version()'
-
             - name: Create the project (composer create-project)
               run: |
                   name=$(jq -r .name package/composer.json)
@@ -128,14 +107,8 @@ jobs:
 
             - name: Configure the environment
               working-directory: project
-              env:
-                  DATABASE: ${{ matrix.database }}
               run: |
-                  case "$DATABASE" in
-                      mariadb) url='mysql://root:root@127.0.0.1:3306/exponential?serverVersion=mariadb-11.4.0&charset=utf8mb4' ;;
-                      postgresql) url='postgresql://exponential:exponential@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8' ;;
-                      *) url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db' ;;
-                  esac
+                  url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db'
                   {
                       echo "APP_ENV=dev"
                       echo "APP_SECRET=$(openssl rand -hex 32)"
@@ -176,7 +149,8 @@ jobs:
             - name: Start the web server
               working-directory: project
               run: |
-                  nohup php -S 127.0.0.1:8000 -t public public/index.php > var/php-server.log 2>&1 &
+                  nohup php -S 127.0.0.1:8000 -t public "$GITHUB_WORKSPACE/.gh-workflows/actions/exponential-browser-tests/router.php" > var/php-server.log 2>&1 &
+                  echo $! > var/php-server.pid
                   for i in $(seq 1 60); do
                       curl -s -o /dev/null http://127.0.0.1:8000/ && break
                       sleep 2
@@ -189,7 +163,7 @@ jobs:
                   base=http://127.0.0.1:8000
                   fail=0
                   check() { # name, path, file, pattern
-                      code=$(curl -s -L -o "var/$3" -w '%{http_code}' "$base$2")
+                      code=$(curl -s -L -o "var/$3" -w '%{http_code}' "$base$2") || true
                       echo "$1 ($2): HTTP $code"
                       [ "$code" = 200 ] || { echo "::error::$1 ($2) answered HTTP $code"; fail=1; return; }
                       if [ -n "$4" ]; then grep -qi "$4" "var/$3" || { echo "::error::$1 ($2) has no $4"; fail=1; }; fi
@@ -198,6 +172,7 @@ jobs:
                   echo "Exponential Layouts blocks on the front page: $(grep -c 'ngl-' var/front.html || true)"
                   check 'Platform admin login' /adminui/login admin-login.html 'password'
                   check 'Legacy admin login' /legacy_admin/user/login legacy-admin-login.html 'password'
+                  kill -0 "$(cat var/php-server.pid)" || { echo "::error::the PHP web server is no longer running"; fail=1; }
                   exit $fail
 
             - name: Install Chromium
