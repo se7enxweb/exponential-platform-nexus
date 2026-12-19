@@ -59,7 +59,7 @@
         "se7enxweb/layouts-ibexa-tags-query": "dev-ibexa6",
         "se7enxweb/tagsbundle": "dev-ibexa6",
         "se7enxweb/legacy-bridge": "6.x-dev",
-        "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
+        "se7enxweb/exponential-platform-dxp-core": "^6.0.0.3",
         "se7enxweb/rest": "^6.0.0.1",
         "se7enxweb/post-install": "^6.0.0.3"
     },
