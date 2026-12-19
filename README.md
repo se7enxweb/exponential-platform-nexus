@@ -7,7 +7,7 @@
 
 > **Exponential Platform Nexus v3** is the **7x fork and customisation** of the
 > Netgen Media Site blueprint for eZ Platform 3.3 OSS. It runs on
-> **Symfony 5.4 LTS**, **PHP 8.0+** (tested on PHP 8.5), and includes the 7x
+> **Symfony 5.4 LTS**, **PHP 8.0+** (`^8.0`: tested on PHP 8.0 to 8.6; the constraint also admits 8.7), and includes the 7x
 > `se7enxweb/site-bundle` 2.x fork that replaces `netgen/site-bundle` via Composer's
 > `replace` directive, and the `ExponentialMediaInstaller` with SQLite composite
 > primary key workaround for correct content versioning on SQLite databases.
@@ -58,13 +58,13 @@ v3 OSS with the Netgen Media Site technology stack.
 
 The Nexus v3 skeleton targets:
 - **Symfony 5.4 LTS** kernel
-- **PHP 8.0+** (PHP 8.5 is the tested and recommended runtime)
+- **PHP 8.0+** (`"php": "^8.0"`): the install tests run on PHP 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6; the constraint also admits PHP 8.7
 - **eZ Platform 3.3 Open Source Edition** (via `se7enxweb/ezplatform-kernel ~1.3`)
 - **Netgen Layouts 1.4.x** with eZ Platform Site API integration
 - **Netgen Media Site** content model and demo data
 
 Ongoing work focuses on:
-- PHP 8.0 / 8.1 / 8.2 / 8.5 full compatibility across all dependencies
+- PHP 8.0 to 8.6 tested across all dependencies, on SQLite, MariaDB and PostgreSQL
 - SQLite zero-config development database (including composite PK workaround via
   `ExponentialMediaInstaller::fixSqliteCompositePrimaryKeys()`)
 - Dependency upgrades across Composer and Yarn ecosystems
@@ -110,7 +110,7 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 
 | Component | Value |
 |---|---|
-| Language | PHP 8.0+ (PHP 8.5 recommended) |
+| Language | PHP 8.0+ (`^8.0`; tested on 8.0 to 8.6) |
 | Framework | Symfony 5.4 LTS |
 | CMS Core | eZ Platform 3.3 Open Source Edition |
 | ORM / DBAL | Doctrine ORM + DBAL 3.x |
@@ -130,7 +130,7 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 
 ## Requirements
 
-- **PHP 8.0+** (PHP 8.5 recommended, tested on PHP 8.5.5)
+- **PHP 8.0+** (`^8.0`; tested on PHP 8.0 to 8.6, also admits 8.7)
 - PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`,
   `pdo_sqlite` or `pdo_mysql` or `pdo_pgsql`
 - **Composer 2.x**
