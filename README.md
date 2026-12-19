@@ -3,7 +3,7 @@
 [![PHP](https://img.shields.io/badge/PHP-8.4%2B-8892BF?logo=php&logoColor=white)](https://php.net)
 [![Symfony](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
 [![Platform](https://img.shields.io/badge/Platform-v5%20OSS-orange)](https://github.com/se7enxweb)
-[![License: GPL v2 or Ibexa BUL](https://img.shields.io/badge/License-GPL%20v2%20or%20Ibexa%20BUL-blue.svg)](LICENSE)
+[![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
 > **Exponential Platform Nexus v5** is the **7x fork and customisation** of the
 > Netgen Media Site blueprint for Ibexa DXP v5 (Open Source edition). It runs on
@@ -458,9 +458,9 @@ respective fork repositories first, then the updated `composer.lock` committed h
 
 ## Copyright
 
-Copyright (C) 1999–2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
 
-Copyright (C) 2025-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
+Copyright (C) 1999–2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
 Copyright (C) 2013–2026 Netgen. All rights reserved.
 
@@ -479,6 +479,8 @@ See: https://www.ibexa.co/software-information/licenses-and-agreements
 **B — GNU General Public License, version 2**
 Copyleft open source license with ABSOLUTELY NO WARRANTY.
 See: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+Copyright © 1998 – 2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
 
 ---
 
