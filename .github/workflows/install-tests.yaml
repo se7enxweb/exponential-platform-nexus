@@ -77,8 +77,8 @@ jobs:
               with:
                   php-version: ${{ matrix.php }}
                   coverage: none
-                  extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
-                  ini-values: memory_limit=-1, date.timezone=UTC
+                  extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql${{ matrix.php == '8.2' && ', xdebug' || '' }}
+                  ini-values: memory_limit=-1, date.timezone=UTC, xdebug.mode=off
                   tools: composer:v2
 
             - name: PHP version
@@ -152,14 +152,10 @@ jobs:
                   # The subshell records how the server ended (139: segmentation fault).
                   if [ "${{ matrix.php }}" = 8.2 ]; then
                       sudo apt-get install -y -qq gdb > /dev/null
-                      codename=$(. /etc/os-release && echo "$VERSION_CODENAME")
-                      echo "deb [trusted=yes] https://ppa.launchpadcontent.net/ondrej/php/ubuntu $codename main/debug" | sudo tee /etc/apt/sources.list.d/ondrej-debug.list
-                      sudo apt-get update -qq || true
-                      v=$(dpkg-query -W -f='${Version}' php8.2-cli)
-                      sudo apt-get install -y -qq "php8.2-cli-dbgsym=$v" || echo "no debug symbols for php8.2-cli $v"
-                      curl -sSL -o var/php-gdbinit "https://raw.githubusercontent.com/php/php-src/PHP-8.2/.gdbinit" || true
                       sudo sysctl -w kernel.core_pattern="$PWD/var/core.%p"
                       ulimit -c unlimited
+                      export XDEBUG_MODE=trace XDEBUG_CONFIG="start_with_request=trigger output_dir=$PWD/var trace_output_name=trace.%r"
+                      php -m | grep -i xdebug || echo "no xdebug"
                   fi
                   nohup bash -c 'php -S 127.0.0.1:8000 -t public "$0" > var/php-server.log 2>&1; echo "php -S ended with exit code $?" >> var/php-server.log' \
                       "$GITHUB_WORKSPACE/.gh-workflows/actions/exponential-browser-tests/router.php" > /dev/null 2>&1 &
@@ -180,6 +176,7 @@ jobs:
                       [ "$code" = 200 ] || { echo "::error::$1 ($2) answered HTTP $code"; fail=1; return; }
                       if [ -n "$4" ]; then grep -qi "$4" "var/$3" || { echo "::error::$1 ($2) has no $4"; fail=1; }; fi
                   }
+                  if [ "${{ matrix.php }}" = 8.2 ]; then curl -s -o /dev/null -w 'traced request: %{http_code}\n' "$base/?XDEBUG_TRIGGER=1" || true; fi
                   check 'Platform front page' / front.html ''
                   echo "Exponential Layouts blocks on the front page: $(grep -c 'ngl-' var/front.html || true)"
                   check 'Platform admin login' /adminui/login admin-login.html 'password'
@@ -203,7 +200,8 @@ jobs:
               run: |
                   sudo dmesg 2>/dev/null | grep -iE 'segfault|php' | tail -n 20 || true
                   tail -n 100 project/var/php-server.log 2>/dev/null || true
-                  for c in project/var/core.*; do [ -f "$c" ] && gdb -batch -x project/var/php-gdbinit -ex 'bt 40' -ex 'zbacktrace' "$(readlink -f "$(command -v php)")" "$c" 2>&1 | grep -vE '^\[|^warning' | head -n 120; done || true
+                  for t in project/var/trace.*; do [ -f "$t" ] && { echo "== $t"; tail -n 60 "$t" | cut -c1-300; }; done || true
+                  for c in project/var/core.*; do [ -f "$c" ] && gdb -batch -ex 'bt 20' "$(readlink -f "$(command -v php)")" "$c" 2>&1 | grep -vE '^\[|^warning' | head -n 120; done || true
                   tail -n 200 project/var/log/*.log 2>/dev/null | cut -c1-600 || true
                   tail -n 80 project/ezpublish_legacy/var/log/*.log project/ezpublish_legacy/var/*/log/*.log 2>/dev/null || true
                   for f in front admin-login legacy-admin-login; do echo "== $f"; head -c 2000 "project/var/$f.html" 2>/dev/null || true; echo; done
