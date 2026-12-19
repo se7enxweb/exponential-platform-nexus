@@ -35,10 +35,10 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                # The 1.1 line installs on PHP 8.0 and later. setup-php turns the
-                # tracing JIT on; PHP 8.2's tracing JIT crashes the built-in
+                # The 1.1 line requires PHP ^8.0 and is tested on 8.0 to 8.6. setup-php
+                # turns the tracing JIT on; PHP 8.2's tracing JIT crashes the built-in
                 # server, so PHP 8.2 runs with the function JIT.
-                php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+                php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
                 database: [sqlite, mariadb, postgresql]
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -107,9 +107,11 @@ jobs:
                   repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
                          '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
                   echo "Creating ${name}:${version} from the checkout"
-                  composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-scripts
+                  composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-scripts --no-install
                   cd project
-                  composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|site-legacy-bundle|flysystem|psr-http-message-bridge)|symfony/(framework-bundle|http-kernel|notifier)|twig/twig|netgen/ibexa-site-api|webonyx/graphql-php|lcobucci/jwt) ' || true
+                  # se7enxweb/synergy ~5.4.60 resolves to the Synergy 5.4 branch (5.4.x-dev) until that release is tagged.
+                  composer update --no-progress --no-scripts
+                  composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|site-legacy-bundle|flysystem|psr-http-message-bridge)|se7enxweb/synergy|symfony/(framework-bundle|http-kernel|notifier|runtime)|twig/twig|netgen/ibexa-site-api|webonyx/graphql-php|lcobucci/jwt) ' || true
                   test -f ezpublish_legacy/index.php
 
             - name: Configure the environment
