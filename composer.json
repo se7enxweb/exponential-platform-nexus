@@ -132,9 +132,9 @@
             "@project-scripts"
         ],
         "ibexa-assets": [
-            "@php bin/console ibexa:encore:compile --frontend-configs-name ibexa,internals,libs,richtext",
             "yarn ibexa-generate-tsconfig --use-relative-paths",
             "@php bin/console bazinga:js-translation:dump public/assets --merge-domains",
+            "@php bin/console ibexa:encore:compile --frontend-configs-name ibexa,internals,libs,richtext",
             "@php bin/console ibexa:encore:compile"
         ],
         "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi src tests"
