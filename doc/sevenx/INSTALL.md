@@ -232,7 +232,7 @@ project-root/
 | `fh_eng` | `/fh_eng/` or `/` (default) | Public front end (Fit & Healthy design, English) |
 | `bold_eng` | `/bold_eng/` | Public front end (Bold Agency design, English) |
 | `bold_ger` | `/bold_ger/` | Public front end (Bold Agency design, German) |
-| `adminui` | `/adminui/` | Platform v4 Admin UI (React) + REST API + GraphQL + Netgen Layouts |
+| `adminui` | `/adminui/` | Platform v4 Admin UI (React) + REST API + GraphQL + Exponential Platform Layouts |
 | `ngadminui` | `/ngadminui/` | Netgen Admin UI |
 | `legacy_admin` | `/legacy_admin/` | Legacy Exponential Admin (legacy mode) |
 
@@ -477,8 +477,8 @@ All access points after install:
 | `https://127.0.0.1:8000/legacy_admin/` | Legacy Exponential Admin |
 | `https://127.0.0.1:8000/api/ezp/v2/` | REST API v2 |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
-| `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin |
-| `https://127.0.0.1:8000/nglayouts/app` | Netgen Layouts app editor |
+| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Platform Layouts admin |
+| `https://127.0.0.1:8000/nglayouts/app` | Exponential Platform Layouts app editor |
 
 Default credentials: `admin` / `publish` — **change immediately after first login**.
 
