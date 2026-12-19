@@ -1,9 +1,9 @@
-# 5. The demo site and Netgen Layouts
+# 5. The demo site and Exponential Platform Layouts
 
 This chapter explains what the installer put into your database and how the pieces work together, so that you can
 change the demo into your own site instead of guessing. It describes the two demo data sets, the content tree of the
 Netgen Media Site demo (Fit & Healthy and Bold Agency) as it stands in a working 1.3.0.x installation, its
-siteaccesses, designs and languages, and its content types. It then explains Netgen Layouts: its concepts, the layout
+siteaccesses, designs and languages, and its content types. It then explains Exponential Platform Layouts: its concepts, the layout
 types and zones, the layouts and mapping rules of the demo, shared layouts and linked zones, blocks and collections,
 and the Layouts administration. It ends with Netgen Tags, the Netgen Site API and how the demo uses it, the CJW demo
 of the 2.5 line, and how to take the demo apart.
@@ -116,7 +116,7 @@ ibexa_design_engine:
 ```
 
 So `templates/themes/fh/` holds only what Fit & Healthy does differently, `templates/themes/app/` what both sites share,
-and Twig templates refer to `@ibexadesign/...` without naming a theme. Netgen Layouts has its own design list
+and Twig templates refer to `@ibexadesign/...` without naming a theme. Exponential Platform Layouts has its own design list
 (`netgen_layouts.design_list.app: [app]`, used by `frontend_group`). [Chapter 9](09-frontend-and-themes.md) explains
 building and overriding them.
 
@@ -140,9 +140,9 @@ Change them before the site sends mail: in `config/app/server/dev/app.yaml` for 
 `COLLECTED_INFO_SENDER` and `COLLECTED_INFO_RECIPIENT` (1.2.0.x, 1.3.0.x) or `MAIL_FROM` and `MAIL_TO` (1.1.0.x) for
 the `prod.yaml` server file (section 5.11).
 
-## 5.5 Netgen Layouts: the concepts
+## 5.5 Exponential Platform Layouts: the concepts
 
-Netgen Layouts separates **what a page shows** (content in the repository) from **how the page is arranged** (a
+Exponential Platform Layouts separates **what a page shows** (content in the repository) from **how the page is arranged** (a
 layout). Editors change the arrangement in a browser without touching templates. The vocabulary, from the
 [Netgen Layouts documentation](https://docs.netgen.io/projects/layouts/en/latest/overview/main_concepts.html):
 
@@ -338,7 +338,7 @@ configuration; `content_view` (without the prefix) is the platform's own and is 
 
 The site bundle also defines **named objects**, so templates can reach fixed places by name instead of by ID
 (`homepage` is the siteaccess's tree root, `site_info` and `showcase` come from the parameters of
-[5.2](#52-the-content-tree)). And Netgen Layouts and the Content Browser search through the Site API's filter adapter
+[5.2](#52-the-content-tree)). And Exponential Platform Layouts and the Content Browser search through the Site API's filter adapter
 (`netgen_layouts_ibexa_site_api.search_service_adapter: filter` in `config/packages/netgen_layouts.yaml`), which reads
 the database directly rather than the search index.
 
@@ -358,7 +358,7 @@ The 2.5 line (`master`) installs the CJW content instead, with `cjw-exponential-
 - two public siteaccesses, `de` (default) and `en`, with the design `cjw_app`, languages ger-DE and eng-GB, and the
   start page `index_page: /startseite`;
 - the administration `admin`, the Netgen admin UI `ngadminui` and the legacy kernel's administration `legacy_admin`;
-- Netgen Layouts 1.4 on the 2.5 platform (`se7enxweb/layouts-ezplatform`), plus the project's own
+- Exponential Platform Layouts 1.4 on the 2.5 platform (`se7enxweb/layouts-ezplatform`), plus the project's own
   `Cjw\NetgenLayoutsExtendedBundle`;
 - the legacy extension `app` and the image storage in `src/AppBundle/ezpublish_legacy/`, linked into
   `ezpublish_legacy/` ([chapter 4](04-installing.md#step-4-the-symlinks-into-the-legacy-kernel)).

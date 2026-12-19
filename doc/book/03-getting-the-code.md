@@ -110,7 +110,7 @@ To follow the line instead of a fixed release, use a constraint that floats the 
 upstream `1.12.2` (section 3.1).
 
 The lock file of `1.3.0.6` (and of `1.3.0.5`) pins `se7enxweb/exponential-platform-dxp-core` at `v5.0.7`, whose installer does not find
-the Netgen Layouts schema of the `se7enxweb/layouts-core` fork; `v5.0.9` (2026-10-05) fixes that. Update that one
+the Exponential Platform Layouts schema of the `se7enxweb/layouts-core` fork; `v5.0.9` (2026-10-05) fixes that. Update that one
 package before you run the installer ([chapter 4](04-installing.md#47-the-130x-line)):
 
 ```bash
@@ -222,7 +222,7 @@ The `require` section of each line, reduced to the packages that define it:
 | Site bundle | `se7enxweb/site-bundle ^1.7.4`, `se7enxweb/site-legacy-bundle ^1.4.5` | same | `se7enxweb/site-bundle ~2.1.5.1`, `se7enxweb/site-legacy-bundle ^2.0` | `se7enxweb/site-bundle ~3.0.6` | `se7enxweb/site-bundle 5.0.x-dev` |
 | Demo data | `se7enxweb/cjw-exponential-media-site-data ^1.0` | `netgen/media-site-data ~1.8.1` | `se7enxweb/media-site-data ~2.2.5.2` | `netgen/media-site-data ^3.3` | `netgen/media-site-data ^4.0` |
 | Installer bundle | `netgen/site-installer-bundle ^1.3` | same | `netgen/site-installer-bundle ^2.0` | `^3.1` | `^4.0` |
-| Netgen Layouts | `netgen/layouts-standard ~1.4.0`, `se7enxweb/layouts-ezplatform ^1.4.11` | same | `netgen/layouts-standard ~1.4.0`, `netgen/layouts-ezplatform ~1.4.0` | `netgen/layouts-standard ~1.4.0`, `netgen/layouts-ibexa ~1.4.0` | `netgen/layouts-standard ~2.0.0`, `netgen/layouts-ibexa ~2.0.0` |
+| Exponential Platform Layouts | `netgen/layouts-standard ~1.4.0`, `se7enxweb/layouts-ezplatform ^1.4.11` | same | `netgen/layouts-standard ~1.4.0`, `netgen/layouts-ezplatform ~1.4.0` | `netgen/layouts-standard ~1.4.0`, `netgen/layouts-ibexa ~1.4.0` | `netgen/layouts-standard ~2.0.0`, `netgen/layouts-ibexa ~2.0.0` |
 | Site API | `netgen/ezplatform-site-api ^3.7` | same | `se7enxweb/ezplatform-site-api ~4.3` | `netgen/ibexa-site-api ^6.1.2` | `netgen/ibexa-site-api ^7.0` |
 | Admin | `se7enxweb/ezplatform-admin-ui ~1.5.33`, `se7enxweb/admin-ui-bundle ^2.9.15` | same | `se7enxweb/admin-ui-bundle ^3.0` | `se7enxweb/admin-ui-bundle ^4.0` | through the metapackage (`se7enxweb/admin-ui`) |
 

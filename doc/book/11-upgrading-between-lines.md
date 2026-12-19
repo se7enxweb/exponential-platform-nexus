@@ -5,7 +5,7 @@ Symfony major version and its own Netgen package set. Moving a site from one lin
 `composer update`. It is the same kind of step as a platform generation change: new packages, a new project layout or
 new configuration keys, and a database step. This chapter takes a site from 1.0.0.x to 1.1.0.x, then to 1.2.0.x, then
 to 1.3.0.x, one step at a time. For each step it lists the package swaps, the Symfony upgrade, the database work (with
-the SQL), the Netgen Layouts, Site API and Tags changes, the configuration renames, and what happens to the legacy
+the SQL), the Exponential Platform Layouts, Site API and Tags changes, the configuration renames, and what happens to the legacy
 kernel. It ends with patch updates inside a line, verification, rollback and a checklist.
 
 [Previous: 10. Operations](10-operations.md) · [Next: 12. Migrating into Nexus](12-migrating-into.md) ·
@@ -21,7 +21,7 @@ kernel. It ends with patch updates inside a line, verification, rollback and a c
 4. [From 1.0.0.x to 1.1.0.x: Platform 2.5 to 3.3, Symfony 3.4 to 5.4](#114-from-100x-to-110x-platform-25-to-33-symfony-34-to-54)
 5. [From 1.1.0.x to 1.2.0.x: Platform 3.3 to Ibexa OSS 4.6](#115-from-110x-to-120x-platform-33-to-ibexa-oss-46)
 6. [From 1.2.0.x to 1.3.0.x: Ibexa OSS 4.6 to Platform v5, Symfony 7.4](#116-from-120x-to-130x-ibexa-oss-46-to-platform-v5-symfony-74)
-7. [Netgen Layouts across the lines](#117-netgen-layouts-across-the-lines)
+7. [Exponential Platform Layouts across the lines](#117-exponential-platform-layouts-across-the-lines)
 8. [The migration bundle across the lines](#118-the-migration-bundle-across-the-lines)
 9. [Patch updates inside a line](#119-patch-updates-inside-a-line)
 10. [Verify the upgrade](#1110-verify-the-upgrade)
@@ -46,7 +46,7 @@ the branch named, on 5 October 2026. Old product names appear only where they na
 | Node.js | `.nvmrc` (added 2026-10-05): `v22` on `master`, `v20` on the branch `1.0.0.x`; no `engines`; Webpack 4 with `NODE_OPTIONS=--openssl-legacy-provider` in every script | `.nvmrc` `v18`, `engines` `^18 \|\| ^20` | `.nvmrc` `v18`, `engines` `^18` | `.nvmrc` `v22`, `engines` `^22` |
 | Project layout | `app/`, `src/AppBundle/`, `web/` | `config/`, `src/` (`App\`), `templates/`, `public/` | as 1.1 | as 1.1 |
 | Legacy kernel | yes: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` | yes: `se7enxweb/site-legacy-bundle v2.0.0`, which locks `se7enxweb/ibexa-legacy-bridge 4.x-dev` and `se7enxweb/exponential dev-main`; the legacy bundle is registered in `config/bundles.php` | **no** |
-| Netgen Layouts | 1.4 (`se7enxweb/layouts-ezplatform ^1.4.11`) | 1.4 (`netgen/layouts-ezplatform ~1.4.0`) | 1.4 (`netgen/layouts-ibexa ~1.4.0`, locked `layouts-core 1.4.13`) | 2.0 (`netgen/layouts-ibexa ~2.0.0`, locked fork `se7enxweb/layouts-core`) |
+| Exponential Platform Layouts | 1.4 (`se7enxweb/layouts-ezplatform ^1.4.11`) | 1.4 (`netgen/layouts-ezplatform ~1.4.0`) | 1.4 (`netgen/layouts-ibexa ~1.4.0`, locked `layouts-core 1.4.13`) | 2.0 (`netgen/layouts-ibexa ~2.0.0`, locked fork `se7enxweb/layouts-core`) |
 | Netgen Site API | `netgen/ezplatform-site-api ^3.7` | `se7enxweb/ezplatform-site-api ~4.3` | `netgen/ibexa-site-api ^6.1.2` (locked 6.3.1) | `netgen/ibexa-site-api ^7.0` (locked 7.0.0) |
 | Netgen Tags | `se7enxweb/tagsbundle ^3.4` | 4.x, through the site bundle (not required directly) | `netgen/tagsbundle` (locked 5.3.1) | `netgen/tagsbundle` (locked 6.0.2) |
 | Site bundle | `se7enxweb/site-bundle ^1.7.4` | `se7enxweb/site-bundle ~2.1.5.1` | `se7enxweb/site-bundle ~3.0.6` | `se7enxweb/site-bundle 5.0.x-dev` |
@@ -111,7 +111,7 @@ Take stock on a copy of the production database. MySQL syntax is shown; the stat
 -- Which release the database says it is (2.5 writes ezpublish-version; 3.0 and later write ezplatform-release)
 SELECT name, value FROM ezsite_data;
 
--- Netgen Layouts: which schema migrations have run
+-- Exponential Platform Layouts: which schema migrations have run
 SELECT version FROM nglayouts_migration_versions ORDER BY version;
 
 -- The migration bundle: which project migrations have run
@@ -223,8 +223,8 @@ Run, in this order, on the copy:
    ALTER TABLE ezkeyword_attribute_link ALTER COLUMN version SET DEFAULT 0;           -- PostgreSQL
    ```
 
-6. **Netgen Layouts**: no schema change (1.4 on both lines). Check the state with the migrations file that matches
-   the installed Doctrine Migrations version ([11.7](#117-netgen-layouts-across-the-lines)).
+6. **Exponential Platform Layouts**: no schema change (1.4 on both lines). Check the state with the migrations file that matches
+   the installed Doctrine Migrations version ([11.7](#117-exponential-platform-layouts-across-the-lines)).
 7. **Netgen Tags 3 to 4**: no SQL. Service `ezpublish.api.service.tags` is gone (use `eztags.api.service.tags`), tag
    ids are integers, the Varnish header `X-Tag-ID` became `xkey` tags
    ([TagsBundle UPGRADE](https://github.com/netgen/TagsBundle/blob/master/doc/UPGRADE.md)).
@@ -257,7 +257,7 @@ translation dump and `yarn ez` (`webpack.config.ez.js`), which `make ibexa-asset
 ## 11.5 From 1.1.0.x to 1.2.0.x: Platform 3.3 to Ibexa OSS 4.6
 
 Symfony stays at 5.4, but the platform renames almost everything: namespaces, configuration keys, Twig functions,
-service names and the Netgen Layouts integration packages.
+service names and the Exponential Platform Layouts integration packages.
 
 ### Packages
 
@@ -317,7 +317,7 @@ The trusted proxy setting moves with the `framework:` block: on 1.1.0.x (since `
    `ibexa_token`, and 4.6 adds `ibexa_token.revoked`. The statements are on the vendor's update pages per minor
    version (listed in [chapter 16.5.2 of the Exponential book](https://github.com/se7enxweb/exponential/blob/main/doc/install/16-migrating-from-ez-platform-and-ibexa.md#1652-bring-the-source-to-the-last-release-of-its-line));
    the commercial migrations (`ibexa:migrations:*`, taxonomy, product catalog) do not apply.
-3. **Netgen Layouts identifiers.** The Layouts integration was renamed from eZ Platform to Ibexa, and with it the
+3. **Exponential Platform Layouts identifiers.** The Layouts integration was renamed from eZ Platform to Ibexa, and with it the
    identifiers stored in the Layouts tables. Netgen's
    [migration page](https://docs.netgen.io/projects/layouts/en/1.4/getting_started/migrate_ezplatform_ibexa.html)
    gives these statements; run all of them:
@@ -374,7 +374,7 @@ Node.js 18 (`.nvmrc` `v18`, `engines` `^18`). The admin interface build is `yarn
 
 ## 11.6 From 1.2.0.x to 1.3.0.x: Ibexa OSS 4.6 to Platform v5, Symfony 7.4
 
-The last step changes the Symfony major version twice (5.4 to 7.4), renames every core table, moves Netgen Layouts to
+The last step changes the Symfony major version twice (5.4 to 7.4), renames every core table, moves Exponential Platform Layouts to
 2.0, and removes the legacy kernel.
 
 ### Packages
@@ -419,7 +419,7 @@ be switched to attributes ([update to 5.0](https://doc.ibexa.co/en/latest/update
 3. **Field type identifiers.** 5.0 renames the field type identifiers (`ezstring` to `ibexa_string`, `ezrichtext` to
    `ibexa_richtext`, 28 in all). The old ones stay supported; field templates and your migration files should use the
    new names (`{% block ezstring_field %}` becomes `{% block ibexa_string_field %}`).
-4. **Netgen Layouts 1.4 to 2.0**: no schema migration. The last Layouts migration is `Version010300` in both the
+4. **Exponential Platform Layouts 1.4 to 2.0**: no schema migration. The last Layouts migration is `Version010300` in both the
    1.4.13 package and the 2.0 fork (compared file by file); `nglayouts_migration_versions` therefore stays as it is.
    The Layouts identifiers already carry the `ibexa_` names from [11.5](#115-from-110x-to-120x-platform-33-to-ibexa-oss-46).
 5. **Netgen Tags 5 to 6**: no SQL; PHP 8.3 and Ibexa 5.0 are the requirements. The `eztags*` tables keep their names
@@ -463,7 +463,7 @@ other old kernel names are not registered. Commands of packages that were not fo
 grep -rnE "bin/console +(ibexa|ezplatform|ezpublish):" /etc/cron.d deploy deploy.php 2>/dev/null
 ```
 
-### Netgen Layouts 2.0 in custom code
+### Exponential Platform Layouts 2.0 in custom code
 
 Netgen's [1.4 to 2.0 notes](https://docs.netgen.io/projects/layouts/en/latest/upgrades/upgrade_140_200.html): PHP 8.4
 and Symfony 7.3 at least; `Symfony\Component\Uid\Uuid` replaces Ramsey UUID; getters became properties
@@ -487,7 +487,7 @@ Node.js 22 (`.nvmrc` `v22`, `engines` `^22`); the admin interface is built with 
 `@ibexa/frontend-config`, the site theme with `yarn build:prod` (`webpack.config.project.js`). The 1.3.0.x `.env`
 ships `APP_SECRET=` empty: set a value before the first request ([chapter 14](14-security-hardening.md)).
 
-## 11.7 Netgen Layouts across the lines
+## 11.7 Exponential Platform Layouts across the lines
 
 | Line | Layouts | Integration packages | Migrations command |
 |---|---|---|---|
