@@ -60,7 +60,7 @@ The Nexus v3 skeleton targets:
 - **Symfony 5.4 LTS** kernel
 - **PHP 8.0+** (`"php": "^8.0"`): the install tests run on PHP 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6; the constraint also admits PHP 8.7
 - **eZ Platform 3.3 Open Source Edition** (via `se7enxweb/ezplatform-kernel ~1.3`)
-- **Netgen Layouts 1.4.x** with eZ Platform Site API integration
+- **Exponential Platform Layouts 1.4.x** with eZ Platform Site API integration
 - **Netgen Media Site** content model and demo data
 
 Ongoing work focuses on:
@@ -94,7 +94,7 @@ Exponential Platform Nexus v3 is a **Symfony 5.4 LTS application skeleton** comb
   platform providing the content repository, REST API v2, GraphQL, and the eZ Platform
   Admin UI
 - **Netgen Media Site** — a production-grade blueprint skeleton with demo content model,
-  Netgen Layouts, Netgen Content Browser, Netgen Information Collection, and the full
+  Exponential Platform Layouts, Netgen Content Browser, Netgen Information Collection, and the full
   Netgen toolkit for eZ Platform
 - **7x Customisations** — the `se7enxweb/site-bundle` 2.x fork (replacing
   `netgen/site-bundle` via Composer `replace` directive) and the
@@ -116,7 +116,7 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 | ORM / DBAL | Doctrine ORM + DBAL 3.x |
 | Template Engine | Twig 3.x |
 | Frontend Build | Webpack Encore + Yarn 1.x + **Node.js 20** |
-| Page Builder | Netgen Layouts 1.4.x |
+| Page Builder | Exponential Platform Layouts 1.4.x |
 | Search | Legacy search (default) · Solr 8.x (optional) |
 | HTTP Cache | Symfony HttpCache (default) · Varnish 6/7 (optional) |
 | App Cache | Filesystem (default) · Redis 6+ (optional) |
@@ -217,7 +217,7 @@ After install, the following URLs are live:
 | `https://127.0.0.1:8000/legacy_admin/` | Legacy eZ Publish Admin |
 | `https://127.0.0.1:8000/api/ezp/v2/` | REST API v2 |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
-| `https://127.0.0.1:8000/adminui/nglayouts/admin` | Netgen Layouts admin |
+| `https://127.0.0.1:8000/adminui/nglayouts/admin` | Exponential Platform Layouts admin |
 
 Default credentials: **`admin` / `publish`** — change immediately after first login.
 
@@ -229,7 +229,7 @@ installation and operations guide.
 ## Main Features
 
 - Full eZ Platform 3.3 OSS content repository (content classes, versions, translations, locations)
-- Netgen Layouts 1.4.x page builder with eZ Platform and eZ Platform Site API integration
+- Exponential Platform Layouts 1.4.x page builder with eZ Platform and eZ Platform Site API integration
 - Netgen Content Browser for content selection in layouts
 - Netgen Information Collection (contact forms, data collection)
 - Netgen eZ Platform Site API (high-performance content read API, custom `twigGetAttribute`)
@@ -240,7 +240,7 @@ installation and operations guide.
 - eZ Platform v3 Admin UI (at `/adminui/`)
 - Netgen Admin UI (at `/ngadminui/`)
 - Legacy eZ Publish Admin UI (at `/legacy_admin/`)
-- Netgen Layouts Admin UI (at `/adminui/nglayouts/admin`)
+- Exponential Platform Layouts Admin UI (at `/adminui/nglayouts/admin`)
 - Webpack Encore frontend build pipeline (Node.js 20, Yarn 1.x)
 - SQLite zero-config database (default for development)
 - MySQL 8.0+ / MariaDB 10.3+ / PostgreSQL 14+ for production
@@ -380,8 +380,8 @@ selects the siteaccess. The default siteaccess (`fh_eng`) is served at the root 
 | `https://127.0.0.1:8000/legacy_admin/` | Legacy eZ Publish Admin |
 | `https://127.0.0.1:8000/api/ezp/v2/` | REST API v2 |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
-| `https://127.0.0.1:8000/adminui/nglayouts/admin` | Netgen Layouts admin interface |
-| `https://127.0.0.1:8000/adminui/nglayouts/app` | Netgen Layouts iframe editor |
+| `https://127.0.0.1:8000/adminui/nglayouts/admin` | Exponential Platform Layouts admin interface |
+| `https://127.0.0.1:8000/adminui/nglayouts/app` | Exponential Platform Layouts iframe editor |
 
 **Default credentials: `admin` / `publish` — change immediately after first login.**
 
