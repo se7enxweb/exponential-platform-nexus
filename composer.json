@@ -1,7 +1,7 @@
 {
     "name": "se7enxweb/exponential-platform-nexus",
     "type": "project",
-    "description": "Exponential Platform Nexus 6: the media site skeleton on Exponential Platform DXP v3.0 (Ibexa 6 based) with Exponential Layouts and the Exponential 6 kernel through Legacy Bridge 6.x; 7x Synergy 8, PHP 8.4 to 8.7",
+    "description": "Exponential Platform Nexus 6: the media site skeleton on Exponential Platform DXP v3.0 (Ibexa 6 based) with Exponential Platform Layouts and the Exponential 6 kernel through Legacy Bridge 6.x; 7x Synergy 8, PHP 8.4 to 8.7",
     "license": "GPL-2.0-or-later",
     "homepage": "https://platform.exponential.earth",
     "authors": [

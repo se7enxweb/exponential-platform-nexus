@@ -6,7 +6,7 @@
 [![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
 **Exponential Platform Nexus 6** is the media site skeleton of Exponential Platform: a complete website with a
-content model, demo content and page layouts built with **Exponential Layouts**, running two content kernels in one
+content model, demo content and page layouts built with **Exponential Platform Layouts**, running two content kernels in one
 Symfony application on one database:
 
 - **Exponential Platform DXP v3.0**, the Ibexa 6 based platform: content repository, Admin UI, REST API v2,
@@ -19,7 +19,7 @@ Content written by either kernel is read by the other. **7x Synergy 8** provides
 are **8.4 to 8.7**.
 
 The 6.x branch is the Nexus 6 line. Its first release, **6.0.0.0**, is in preparation and is tagged once it is
-approved. Nexus 6 is the release number of this skeleton; Exponential Layouts keeps its own numbering (2.0).
+approved. Nexus 6 is the release number of this skeleton; Exponential Platform Layouts keeps its own numbering (2.0).
 
 ---
 
@@ -61,7 +61,7 @@ Moving a site from one line to the next is described in
 | Platform kernel | `se7enxweb/exponential-platform-dxp-core` 6.x (replaces `ibexa/core`) |
 | Symfony | 8, provided by [7x Synergy 8](https://github.com/se7enxweb/synergy) (`se7enxweb/synergy`) |
 | Legacy kernel | Exponential 6 (`se7enxweb/exponential`) in `ezpublish_legacy/`, through Legacy Bridge 6.x and the database translator |
-| Page builder | Exponential Layouts 2.0 with its Ibexa 6 integration, the Site API integration and the relation list and Tags queries |
+| Page builder | Exponential Platform Layouts 2.0 with its Ibexa 6 integration, the Site API integration and the relation list and Tags queries |
 | Site tools | Site bundle 6.x, Site API, Tags, search extra, enhanced link, information collection, admin UI extra, toolbar, scheduled visibility, site installer, migration bundle |
 | Demo sites | Fit & Healthy (`fh_eng`, default) and Bold Agency (`bold_eng`, `bold_ger`) |
 | Databases | MariaDB / MySQL, PostgreSQL, SQLite |
@@ -99,7 +99,7 @@ cp .env .env.local
 # 3. PHP packages (the branch ships no composer.lock yet, so this resolves the newest 6.x packages)
 composer update --no-scripts
 
-# 4. Install the database: both kernels' tables, Exponential Layouts and the media site demo content
+# 4. Install the database: both kernels' tables, Exponential Platform Layouts and the media site demo content
 php bin/install-legacy-links
 php bin/console exponential:install exponential-media --no-interaction
 
@@ -122,7 +122,7 @@ symfony server:start
 ```
 
 The CI of this branch runs these steps on every push, on PHP 8.4, 8.5 and 8.6 with MariaDB, PostgreSQL and SQLite,
-and checks the front end with its Exponential Layouts blocks, the Admin UI sign-in, both legacy siteaccesses, and
+and checks the front end with its Exponential Platform Layouts blocks, the Admin UI sign-in, both legacy siteaccesses, and
 content written by one kernel and read by the other ([dual-kernel.yml](.github/workflows/dual-kernel.yml)). It keeps
 the `composer.lock` it resolved as an artifact.
 
@@ -136,8 +136,8 @@ The full installation and operations guide is [doc/sevenx/INSTALL.md](doc/sevenx
 |---|---|
 | `/` | Fit & Healthy demo site (`fh_eng`, the default siteaccess); `/bold_eng/` and `/bold_ger/` for Bold Agency |
 | `/adminui/login` | Platform Admin UI sign-in |
-| `/nglayouts/admin` | Exponential Layouts admin |
-| `/nglayouts/app` | Exponential Layouts editor |
+| `/nglayouts/admin` | Exponential Platform Layouts admin |
+| `/nglayouts/app` | Exponential Platform Layouts editor |
 | `/legacy_site/` | Exponential 6 front end (`legacy_site`) |
 | `/legacy_admin/user/login` | Exponential 6 admin interface sign-in (`legacy_admin`) |
 | `/api/ibexa/v2/` | REST API v2 (session authentication; JWT firewalls ship commented out) |
@@ -165,7 +165,7 @@ All on Packagist:
 | Platform | `se7enxweb/exponential-platform-dxp` 6.0, `se7enxweb/exponential-platform-dxp-core`, `se7enxweb/rest`, `se7enxweb/admin-ui` and the other `se7enxweb` 6.x platform packages (`6.x`) |
 | Symfony | `se7enxweb/synergy` 8 |
 | Legacy | `se7enxweb/exponential`, `se7enxweb/legacy-bridge`, `se7enxweb/ezplatform-xmltext-fieldtype` (`6.x`), `se7enxweb/sevenx_exponential_platform_v5_database_translator` |
-| Exponential Layouts | `se7enxweb/layouts-core`; `se7enxweb/layouts-ibexa`, `se7enxweb/layouts-ibexa-site-api`, `se7enxweb/layouts-ibexa-relation-list-query`, `se7enxweb/layouts-ibexa-tags-query`, `se7enxweb/content-browser-ibexa` (`ibexa6`); `netgen/layouts-standard`, `netgen/layouts-ui`, `netgen/content-browser` 2.0 |
+| Exponential Platform Layouts | `se7enxweb/layouts-core`; `se7enxweb/layouts-ibexa`, `se7enxweb/layouts-ibexa-site-api`, `se7enxweb/layouts-ibexa-relation-list-query`, `se7enxweb/layouts-ibexa-tags-query`, `se7enxweb/content-browser-ibexa` (`ibexa6`); `netgen/layouts-standard`, `netgen/layouts-ui`, `netgen/content-browser` 2.0 |
 | Site tools | `se7enxweb/site-bundle` (`6.x`); `se7enxweb/ibexa-site-api`, `se7enxweb/tagsbundle`, `se7enxweb/ibexa-search-extra`, `se7enxweb/ibexa-fieldtype-enhanced-link`, `se7enxweb/information-collection-bundle`, `se7enxweb/ibexa-admin-ui-extra`, `se7enxweb/toolbar`, `se7enxweb/ibexa-scheduled-visibility`, `se7enxweb/site-installer-bundle`, `se7enxweb/ibexa-migration-bundle2`, `se7enxweb/enhanced-selection-bundle`, `se7enxweb/ibexa-forms-bundle`, `se7enxweb/content-type-list-bundle`, `se7enxweb/birthday-bundle`, `se7enxweb/open-graph-bundle`, `se7enxweb/siteaccess-routes-bundle`, `se7enxweb/ez-core-extra-bundle` (`ibexa6`) |
 
 Packages that keep their own version numbers carry their Ibexa 6 work on an `ibexa6` branch; the others use `6.x`.

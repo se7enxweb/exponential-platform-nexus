@@ -152,7 +152,7 @@ The document root is `web/` and the front controller `web/app.php`. Full walk-th
    `exponential-media` type ships its extra schema for SQLite only; on MySQL or PostgreSQL use SQLite for the demo or
    the `netgen-media` type ([chapter 4](book/04-installing.md#45-the-110x-line)).
 2. Install the demo content. On 1.3.0.6 and older, update two packages first. The locked core `v5.0.7` does not
-   create the Netgen Layouts tables (`v5.0.9` does), and its SQLite and PostgreSQL demo data store `\n` instead of
+   create the Exponential Platform Layouts tables (`v5.0.9` does), and its SQLite and PostgreSQL demo data store `\n` instead of
    line breaks, which breaks the images, the rich text, the sign-in of the admin user and the reindex (`v5.0.11`
    fixes it). The locked `se7enxweb/site-bundle` answers every page with an error 500 (fixed on its `5.0.x` branch).
    From 1.3.0.8 the lock file carries the fixed versions (1.3.0.7 was tagged before its lock file was updated and still needs this step) ([chapter 4](book/04-installing.md#47-the-130x-line)).
@@ -175,7 +175,7 @@ The document root is `web/` and the front controller `web/app.php`. Full walk-th
    php bin/console cache:clear
    ```
 
-4. On 1.3.0.x, check that Composer's recipes did not remove the Netgen Layouts bundles. A project made with
+4. On 1.3.0.x, check that Composer's recipes did not remove the Exponential Platform Layouts bundles. A project made with
    `composer create-project` has no `.git`, so check the files themselves:
 
    ```bash
@@ -220,7 +220,7 @@ For a quick look on a development machine, `symfony server:start` serves `public
 | The new project's `composer.json` says `"name": "netgen/media-site"` | `create-project` ran without a version and installed upstream; start again with a version ([chapter 3](book/03-getting-the-code.md#31-branches-tags-and-packagist-versions)) |
 | `no such table: nglayouts_...` during the install (1.3.0.x) | Update `se7enxweb/exponential-platform-dxp-core` to `v5.0.9`; [chapter 4.7](book/04-installing.md#47-the-130x-line) |
 | The site shows an empty database while the console works (SQLite) | Web and console use different `APP_ENV`; [chapter 4.10](book/04-installing.md#410-what-can-go-wrong-across-lines) |
-| `Container extension "netgen_layouts" is not registered` (1.3.0.x) | Restore `config/bundles.php`; [chapter 13.6](book/13-troubleshooting.md#136-netgen-layouts) |
+| `Container extension "netgen_layouts" is not registered` (1.3.0.x) | Restore `config/bundles.php`; [chapter 13.6](book/13-troubleshooting.md#136-exponential-platform-layouts) |
 | Images missing after `composer update` (2.5 generation) | Recreate the storage link of step 4; [chapter 13.2](book/13-troubleshooting.md#132-composer-and-dependencies) |
 | Anything else | The log: `var/logs/prod.log` (2.5 generation) or `var/log/prod.log`; then [chapter 13](book/13-troubleshooting.md) |
 

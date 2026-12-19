@@ -3,7 +3,7 @@
 > **Exponential Platform Nexus 6** is the 7x media site skeleton on Exponential Platform
 > DXP v3.0 (Ibexa 6 based), with the Exponential 6 kernel next to it through Legacy Bridge 6.x.
 > It runs on **Symfony 8 through 7x Synergy 8** with **PHP 8.4 to 8.7** (PHP 8.5 recommended),
-> and takes Exponential Layouts and the site tools from their se7enxweb Ibexa 6 ports.
+> and takes Exponential Platform Layouts and the site tools from their se7enxweb Ibexa 6 ports.
 >
 > This guide covers everything from first-time installation to day-to-day operations,
 > the 7x forks in full technical detail, production deployment, and troubleshooting.
@@ -193,7 +193,7 @@ Browser Request
       ├── URI: /adminui/**           → Platform v6 Admin UI (React)       ← siteaccess: adminui
       ├── URI: /api/ibexa/v2/**      → REST API v2                         ← siteaccess: adminui
       ├── URI: /graphql              → GraphQL API                         ← siteaccess: adminui
-      ├── URI: /nglayouts/**         → Netgen Layouts admin + app          ← siteaccess: adminui
+      ├── URI: /nglayouts/**         → Exponential Platform Layouts admin + app          ← siteaccess: adminui
       ├── URI: /bold_eng/**, /bold_ger/** → Bold Agency front end          ← siteaccess: bold_eng / bold_ger
       └── URI: /**                   → Platform v6 Twig/Symfony Front End  ← siteaccess: fh_eng (default)
                                           Symfony controllers + Twig templates
@@ -248,7 +248,7 @@ without a siteaccess in its path goes to the default, `fh_eng`.
 | `fh_eng` | `/fh_eng/` or `/` (default) | `frontend_group`, `fh_group` | Public front end (Fit & Healthy design, English) |
 | `bold_eng` | `/bold_eng/` | `frontend_group`, `bold_group` | Public front end (Bold Agency design, English) |
 | `bold_ger` | `/bold_ger/` | `frontend_group`, `bold_group` | Public front end (Bold Agency design, German) |
-| `adminui` | `/adminui/` | `admin_group` | Platform v6 Admin UI (React) + REST API + GraphQL + Netgen Layouts |
+| `adminui` | `/adminui/` | `admin_group` | Platform v6 Admin UI (React) + REST API + GraphQL + Exponential Platform Layouts |
 
 The administration siteaccess's name comes from the parameter `ngsite.admin_siteaccess_name` (`adminui`).
 This line has no `ngadminui` or `legacy_admin` siteaccess (there is no legacy kernel).
@@ -387,8 +387,8 @@ RuntimeException: Call to undefined method
 Netgen\Layouts\Parameters\Parameter::isEmpty()
 ```
 
-This error fires on every page that includes a Netgen Layouts zone that has parameters
-(which is essentially any page using Netgen Layouts in a non-trivial way).
+This error fires on every page that includes a Exponential Platform Layouts zone that has parameters
+(which is essentially any page using Exponential Platform Layouts in a non-trivial way).
 
 **The fix — explicit public getter shims in `lib/Parameters/Parameter.php`:**
 
@@ -501,7 +501,7 @@ Ibexa\Bundle\FieldTypeRichText\IbexaFieldTypeRichTextBundle::class => ['all' => 
 // Required — must be present for Twig UX components:
 Symfony\UX\TwigComponent\Bundle\TwigComponentBundle::class => ['all' => true],
 
-// Required — Netgen Layouts core bundles.
+// Required — Exponential Platform Layouts core bundles.
 // These are registered by the netgen/layouts-core Flex recipe.
 // If they disappear (see Section 3e), restore them from git.
 Netgen\Bundle\LayoutsBundle\NetgenLayoutsBundle::class => ['all' => true],
@@ -528,7 +528,7 @@ If this happens, the site returns HTTP 500 with:
 Container extension "netgen_layouts" is not registered.
 ```
 
-and the Netgen Layouts admin/app routes are missing.
+and the Exponential Platform Layouts admin/app routes are missing.
 
 **Recovery (after an accidental recipe unconfigure):**
 
@@ -678,8 +678,8 @@ All access points after install:
 | `https://127.0.0.1:8000/adminui/` | **Platform v6 Admin UI** (React) |
 | `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
-| `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin |
-| `https://127.0.0.1:8000/nglayouts/app` | Netgen Layouts app editor |
+| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Platform Layouts admin |
+| `https://127.0.0.1:8000/nglayouts/app` | Exponential Platform Layouts app editor |
 
 Default credentials: `admin` / `publish` — **change immediately after first login**.
 
