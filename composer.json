@@ -119,10 +119,10 @@
     },
     "scripts": {
         "auto-scripts": {
-            "cache:clear": "symfony-cmd",
-            "assets:install --symlink --relative %PUBLIC_DIR%": "symfony-cmd",
-            "ezpublish:legacy:assets_install --symlink --relative %PUBLIC_DIR%": "symfony-cmd",
-            "ezpublish:legacybundles:install_extensions --relative": "symfony-cmd"
+            "php bin/console cache:clear": "script",
+            "php bin/console assets:install --symlink --relative %PUBLIC_DIR%": "script",
+            "php bin/console ezpublish:legacy:assets_install --symlink --relative %PUBLIC_DIR%": "script",
+            "php bin/console ezpublish:legacybundles:install_extensions --relative": "script"
         },
         "project-scripts": [
             "@php bin/console ngsite:symlink:project",
