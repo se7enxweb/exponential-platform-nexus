@@ -52,7 +52,7 @@
         "se7enxweb/toolbar": "^3.0.0",
         "se7enxweb/ibexa-scheduled-visibility": "^3.0.0",
         "netgen/layouts-standard": "~2.0.0",
-        "se7enxweb/layouts-core": "dev-master",
+        "se7enxweb/layouts-core": "^2.0.0",
         "se7enxweb/layouts-ibexa": "^3.0.0",
         "se7enxweb/layouts-ibexa-site-api": "^3.0.0",
         "se7enxweb/layouts-ibexa-relation-list-query": "^3.0.0",
