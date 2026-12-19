@@ -138,6 +138,13 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 - A web server: Apache 2.4 or Nginx 1.18+ (or Symfony CLI for development)
 - A database: SQLite 3.35+ (dev), MySQL 8.0+, MariaDB 10.3+, or PostgreSQL 14+
 
+> **PHP 8.2 and the OPcache JIT:** on PHP 8.2 leave the JIT off (PHP's default,
+> `opcache.jit_buffer_size=0`) or use the function JIT (`opcache.jit=function`).
+> PHP 8.2's tracing JIT (`opcache.jit=tracing`, `1254` or `1235`) crashes the PHP
+> process with a segmentation fault from the second page request on, under PHP-FPM
+> and the built-in web server alike (verified with PHP 8.2.37; PHP 8.3 to 8.5 are not
+> affected). OPcache itself is fine and recommended.
+
 ### Full Requirements Summary
 
 | Component | Minimum | Recommended |
