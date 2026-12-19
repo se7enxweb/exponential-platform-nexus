@@ -173,7 +173,7 @@ Three products share the Exponential name and, in part, the same code. They diff
 |---|---|---|---|
 | Repository | [se7enxweb/exponential](https://github.com/se7enxweb/exponential) | [se7enxweb/exponential-platform-legacy](https://github.com/se7enxweb/exponential-platform-legacy) | [se7enxweb/exponential-platform-nexus](https://github.com/se7enxweb/exponential-platform-nexus) |
 | What runs the site | the legacy kernel alone: INI settings, TPL templates, legacy modules | the legacy kernel with a Symfony stack beside it, through LegacyBridge | the Symfony platform: YAML configuration, Twig templates, Symfony controllers; the legacy kernel beside it on 2.5 to 4.6 |
-| Page builder | Exponential Layouts (the `explayouts*` extensions) | as Exponential 6 | Netgen Layouts |
+| Page builder | Exponential Layouts (the `explayouts*` extensions) | as Exponential 6 | Exponential Platform Layouts |
 | Demo site | the site packages of the setup wizard | as the Symfony skeleton of its line | Netgen Media Site (Fit & Healthy, Bold Agency) or the CJW demo on the 2.5 line |
 | Lines | 6.0.x | `v2.5.0.x`, `v3.3.44.x`, `v4.6.23.x`, `v5.0.x` | as in section [1.3](#13-the-release-lines) |
 | Its own application server | Exponential Velocity | as Exponential 6 for the legacy part | see [chapter 6](06-serving-the-site.md) |
