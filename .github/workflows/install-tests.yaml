@@ -56,11 +56,12 @@ jobs:
             fail-fast: false
             matrix:
                 # lcobucci/jwt 5.6, which fixes GHSA-g3gx-p6xp-9gxq, declares
-                # PHP 8.5 at most. PHP 8.2 is not in the matrix yet: there the
-                # web server ends with a segmentation fault on the second front
-                # page request (PHP 8.2.37, the same address in every run; it
-                # does not happen under gdb), while PHP 8.3 to 8.5 pass.
-                php: ['8.3', '8.4', '8.5']
+                # PHP 8.5 at most. setup-php turns the tracing JIT on
+                # (opcache.jit=1235, 256M buffer); PHP 8.2's tracing JIT
+                # crashes on the second front page request (built-in server
+                # and PHP-FPM alike), so PHP 8.2 runs with the function JIT.
+                # PHP's own default is no JIT at all; see the README.
+                php: ['8.2', '8.3', '8.4', '8.5']
                 database: [sqlite]
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -80,12 +81,13 @@ jobs:
                   php-version: ${{ matrix.php }}
                   coverage: none
                   extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
-                  ini-values: memory_limit=-1, date.timezone=UTC
+                  ini-values: memory_limit=-1, date.timezone=UTC${{ matrix.php == '8.2' && ', opcache.jit=function' || '' }}
                   tools: composer:v2
 
             - name: PHP version
               run: |
                   php -r 'echo "PHP_VERSION=", PHP_VERSION, PHP_EOL;'
+                  php -i | grep -E '^opcache\.(enable|jit|jit_buffer_size) ' || true
                   composer --version
 
             - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
