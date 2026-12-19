@@ -3,7 +3,7 @@
 [![PHP](https://img.shields.io/badge/PHP-8.4%20to%208.7-8892BF?logo=php&logoColor=white)](https://php.net)
 [![Symfony](https://img.shields.io/badge/Symfony-8%20(7x%20Synergy%208)-000000?logo=symfony&logoColor=white)](https://github.com/se7enxweb/synergy)
 [![Platform](https://img.shields.io/badge/Platform-DXP%20v3.0%20(Ibexa%206)-orange)](https://github.com/se7enxweb/exponential-platform-dxp)
-[![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+[![License: GPL v2 or Ibexa BUL](https://img.shields.io/badge/License-GPL%20v2%20or%20Ibexa%20BUL-blue.svg)](LICENSE)
 
 **Exponential Platform Nexus 6** is the media site skeleton of Exponential Platform: a complete website with a
 content model, demo content and page layouts built with **Exponential Layouts**, running two content kernels in one
@@ -209,15 +209,14 @@ Exponential Platform Nexus is maintained by [7x](https://se7enx.com) and the Exp
   Platform kernel;
 - Symfony by Symfony SAS and its contributors, provided here through 7x Synergy.
 
-Copyright (C) 1998-2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
-
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
+
+Copyright (C) 2025-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
 
 Copyright (C) 2013-2026 Netgen. All rights reserved.
 
-Exponential Platform Nexus is open source software released under the
-[GNU General Public License, version 2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), or any later
-version, with ABSOLUTELY NO WARRANTY. Parts that come from Ibexa are also available under the Ibexa Business Use
-License Agreement to holders of an Ibexa DXP subscription
-([license terms](https://www.ibexa.co/software-information/licenses-and-agreements)). See [LICENSE](LICENSE) and
-[COPYRIGHT](COPYRIGHT).
+This source code is available separately under the Ibexa Business Use License Agreement (Ibexa BUL),
+version 2.4 or later versions, granted by having a valid Ibexa DXP subscription
+([license terms](https://www.ibexa.co/software-information/licenses-and-agreements)), AND under the
+[GNU General Public License, version 2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html), with
+ABSOLUTELY NO WARRANTY. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
