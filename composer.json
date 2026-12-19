@@ -63,7 +63,8 @@
         "se7enxweb/tagsbundle": "dev-ibexa6",
         "se7enxweb/legacy-bridge": "6.x-dev",
         "se7enxweb/exponential-platform-dxp-core": "6.x-dev",
-        "se7enxweb/rest": "6.x-dev"
+        "se7enxweb/rest": "6.x-dev",
+        "symfony/notifier": "^8.1"
     },
     "require-dev": {
         "symfony/debug-bundle": "^8.1",
