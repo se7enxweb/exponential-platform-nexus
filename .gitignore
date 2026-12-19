@@ -72,3 +72,5 @@ studio.json
 /public/share
 /public/lib
 ###< se7enxweb/legacy-bridge ###
+
+/tsconfig.ibexa.json

@@ -65,7 +65,7 @@ Moving a site from one line to the next is described in
 | Site tools | Site bundle 6.x, Site API, Tags, search extra, enhanced link, information collection, admin UI extra, toolbar, scheduled visibility, site installer, migration bundle |
 | Demo sites | Fit & Healthy (`fh_eng`, default) and Bold Agency (`bold_eng`, `bold_ger`) |
 | Databases | MariaDB / MySQL, PostgreSQL, SQLite |
-| Front end build | Webpack Encore, Yarn 1.x, Node.js 22 |
+| Front end build | Webpack Encore, Yarn 1.x, Node.js 24 |
 | PHP | 8.4 to 8.7 |
 
 ---
@@ -76,7 +76,7 @@ Moving a site from one line to the next is described in
   PDO driver of your database (`pdo_mysql`, `pdo_pgsql`, or `pdo_sqlite` and `sqlite3`); `memory_limit` of 512M or
   more for Composer.
 - **Composer 2**.
-- **Node.js 22** and **Yarn 1.22** (through corepack).
+- **Node.js 24** and **Yarn 1.22** (through corepack).
 - A database: **MariaDB 10.6+ / MySQL 8.0+**, **PostgreSQL 14+**, or **SQLite 3.35+**.
 - A web server: Apache 2.4 or nginx with PHP-FPM, Exponential Velocity, or the Symfony CLI for development.
 
@@ -111,7 +111,7 @@ php bin/console ngsite:symlink:project
 php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
 php bin/console cache:clear
 
-# 6. Front end and Admin UI assets (Node.js 22)
+# 6. Front end and Admin UI assets (Node.js 24)
 corepack enable
 yarn install
 composer run-script ibexa-assets

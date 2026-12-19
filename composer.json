@@ -35,13 +35,9 @@
         "se7enxweb/doctrine-migrations": "6.x-dev",
         "se7enxweb/design-system-twig": "6.x-dev",
         "nyholm/psr7": "^1.8",
-        "symfony/console": "^8.1",
-        "symfony/dotenv": "^8.1",
         "symfony/flex": "^2",
-        "symfony/framework-bundle": "^8.1",
         "symfony/monolog-bundle": "^3.0|^4.0",
         "symfony/runtime": "^8.1",
-        "symfony/yaml": "^8.1",
         "sentry/sentry-symfony": "^5.10",
         "twig/intl-extra": "^3.24",
         "se7enxweb/ibexa-migration-bundle2": "dev-ibexa6",
@@ -64,14 +60,10 @@
         "se7enxweb/tagsbundle": "dev-ibexa6",
         "se7enxweb/legacy-bridge": "6.x-dev",
         "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
-        "se7enxweb/rest": "6.x-dev",
-        "symfony/notifier": "^8.1",
+        "se7enxweb/rest": "^6.0.0.1",
         "se7enxweb/post-install": "^6.0.0.3"
     },
     "require-dev": {
-        "symfony/debug-bundle": "^8.1",
-        "symfony/stopwatch": "^8.1",
-        "symfony/web-profiler-bundle": "^8.1",
         "netgen/coding-standard": "^1.0",
         "netgen/git-hooks": "^3.0",
         "deployer/recipes": "^6.2",
@@ -82,8 +74,6 @@
         "phpstan/phpstan-doctrine": "^2.0",
         "php-cs-fixer/shim": "^3.95",
         "phpunit/phpunit": "^13.1",
-        "symfony/browser-kit": "^8.1",
-        "symfony/css-selector": "^8.1",
         "symfony/phpunit-bridge": "^8.1"
     },
     "config": {
@@ -142,9 +132,9 @@
             "@project-scripts"
         ],
         "ibexa-assets": [
+            "@php bin/console ibexa:encore:compile --frontend-configs-name ibexa,internals,libs,richtext",
             "yarn ibexa-generate-tsconfig --use-relative-paths",
             "@php bin/console bazinga:js-translation:dump public/assets --merge-domains",
-            "@php bin/console ibexa:encore:compile --frontend-configs-name ibexa,internals,libs,richtext",
             "@php bin/console ibexa:encore:compile"
         ],
         "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi src tests"
