@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace App\Installer;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Platforms\PostgreSQL94Platform;
 use Doctrine\DBAL\Platforms\SqlitePlatform;
 use Doctrine\DBAL\Schema\Comparator;
 use Doctrine\DBAL\Schema\Schema;
@@ -41,6 +42,9 @@ use Doctrine\DBAL\Schema\Table;
  */
 final class LegacyKernelSchemaCompleter
 {
+    /** @var string[] tables whose primary key completePrimaryKey() replaces */
+    private array $primaryKeyReplaced = [];
+
     public function __construct(
         private Connection $db,
         private string $schemaFile,
@@ -128,7 +132,24 @@ final class LegacyKernelSchemaCompleter
             }
         }
 
-        $queries = (new Comparator())->compare($current, $target)->toSaveSql($this->db->getDatabasePlatform());
+        // On PostgreSQL the comparator drops a changed primary key as DROP INDEX "primary", which
+        // names no object there: the key is the constraint <table>_pkey. Those keys are dropped
+        // here by their real name, and the comparator only adds the new ones.
+        $dropped = [];
+        if ($platform instanceof PostgreSQL94Platform) {
+            foreach ($this->primaryKeyReplaced as $tableName) {
+                $constraint = $this->db->fetchOne(
+                    "SELECT conname FROM pg_constraint WHERE conrelid = CAST(? AS regclass) AND contype = 'p'",
+                    [$tableName]
+                );
+                if (\is_string($constraint)) {
+                    $dropped[] = \sprintf('ALTER TABLE %s DROP CONSTRAINT %s', $platform->quoteIdentifier($tableName), $platform->quoteIdentifier($constraint));
+                }
+                $current->getTable($tableName)->dropPrimaryKey();
+            }
+        }
+
+        $queries = array_merge($dropped, (new Comparator())->compare($current, $target)->toSaveSql($platform));
         foreach ($queries as $query) {
             $this->db->executeStatement($query);
         }
@@ -254,6 +275,7 @@ final class LegacyKernelSchemaCompleter
 
         $table->dropPrimaryKey();
         $table->setPrimaryKey($legacy);
+        $this->primaryKeyReplaced[] = $table->getName();
         $this->keepSerialColumnsOutOfCompositeKey($table);
     }
 
