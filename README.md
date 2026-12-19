@@ -1,4 +1,4 @@
-# Exponential Platform Nexus 1.0.0.x
+# Exponential Platform Nexus 2.5.0.x
 
 # Exponential Platform Nexus Project Notice : 2025.08.12
 
@@ -6,7 +6,23 @@
 
 # Exponential Platform Nexus Project Status
 
-**Exponential Platform has made it beyond it's end of life in 2022 and survived. Current releases are primarily aimed at easing the requirements to support current versions of the PHP language like PHP 8.3, 8.4, 8.5 and beyond php9**
+**This branch is the 2.5 generation of Exponential Platform Nexus (releases v2.5.0.x), maintained.** It combines Exponential Platform Legacy 2.5 (platform kernel 7.5 with the Exponential 6 (Legacy) kernel through Legacy Bridge 2.x), Exponential Layouts, the media site bundles and the Tags Bundle, on 7x Synergy 3.4 (Symfony 3.4) with PHP 8.1 and newer.
+
+The automated install tests of Nexus (every supported PHP version and database, both kernels) run on the `6.x` and `1.3.0.x` branches; this branch carries no GitHub Actions workflow of its own.
+
+Active work on this line:
+
+- Security fixes through the se7enxweb package forks (7x Synergy 3.4, HTTP cache, Guzzle PSR-7 2.x and others)
+- PHP 8.x compatibility of both kernels
+- Dependency updates and documentation (the book in `doc/book`)
+
+Other lines:
+
+- [`1.0.0.x`](https://github.com/se7enxweb/exponential-platform-nexus/tree/1.0.0.x): the 1.0.0.x releases of the same 2.5 generation. Maintained.
+- [`6.x`](https://github.com/se7enxweb/exponential-platform-nexus/tree/6.x): Nexus 6 on Exponential Platform DXP v3.0, 7x Synergy 8 (Symfony 8), PHP 8.4 to 8.7. In preparation.
+- [`1.3.0.x`](https://github.com/se7enxweb/exponential-platform-nexus/tree/1.3.0.x): Nexus on Platform v5, Symfony 7.4 LTS, PHP 8.4 to 8.6. Current released line.
+- [`1.2.0.x`](https://github.com/se7enxweb/exponential-platform-nexus/tree/1.2.0.x): Nexus on Platform 4.6, Symfony 5.4 LTS, PHP 8.2 and newer. Maintained.
+- [`1.1.0.x`](https://github.com/se7enxweb/exponential-platform-nexus/tree/1.1.0.x): Nexus on Platform 3.3, Symfony 5.4 LTS, PHP 8.0 and newer. Maintained.
 
 # Who is 7x
 
