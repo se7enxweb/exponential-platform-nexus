@@ -1,0 +1,199 @@
+name: Install tests
+
+# Creates a project from this branch the way the README does (composer
+# create-project, here from the checkout, with Composer's security blocking
+# on), installs the demo database with the project's own install command,
+# builds the assets, serves it with PHP's built-in server and checks the
+# Platform front page, the Platform admin login and the Exponential 6 (Legacy)
+# admin login. Runs on every PHP version the line installs on; no job is
+# allowed to fail. The demo database is installed on SQLite, the line's
+# zero-configuration default: data/mysql and data/postgresql carry the demo
+# data but no media_schema.sql, so exponential:install stops there.
+
+on:
+    pull_request:
+    push:
+        branches:
+            - '1.2.0.x'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: install-tests-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+
+jobs:
+    audit:
+        name: Composer audit
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+                  tools: composer:v2
+
+            - name: No unignored advisory in the lock file
+              run: |
+                  composer --version
+                  composer audit --locked --abandoned=ignore
+
+    install:
+        name: PHP ${{ matrix.php }}, ${{ matrix.database }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 75
+        strategy:
+            fail-fast: false
+            matrix:
+                # lcobucci/jwt 5.6, which fixes GHSA-g3gx-p6xp-9gxq, declares
+                # PHP 8.5 at most. PHP 8.2 is not in the matrix yet: there the
+                # web server ends with a segmentation fault on the second front
+                # page request (PHP 8.2.37, the same address in every run; it
+                # does not happen under gdb), while PHP 8.3 to 8.5 pass.
+                php: ['8.3', '8.4', '8.5']
+                database: [sqlite]
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  path: package
+
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  repository: se7enxweb/gh-workflows
+                  ref: main
+                  path: .gh-workflows
+                  sparse-checkout: actions/exponential-browser-tests
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  tools: composer:v2
+
+            - name: PHP version
+              run: |
+                  php -r 'echo "PHP_VERSION=", PHP_VERSION, PHP_EOL;'
+                  composer --version
+
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version-file: package/.nvmrc
+
+            - name: Composer authentication
+              run: composer config -g github-oauth.github.com "${{ github.token }}"
+
+            - name: Create the project (composer create-project)
+              run: |
+                  name=$(jq -r .name package/composer.json)
+                  version=1.2.0.x-dev
+                  repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
+                         '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
+                  echo "Creating ${name}:${version} from the checkout"
+                  composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-scripts
+                  cd project
+                  composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|site-legacy-bundle|flysystem|psr-http-message-bridge)|symfony/(framework-bundle|http-kernel|notifier)|twig/twig|netgen/ibexa-site-api|webonyx/graphql-php|lcobucci/jwt) ' || true
+                  test -f ezpublish_legacy/index.php
+
+            - name: Configure the environment
+              working-directory: project
+              run: |
+                  url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db'
+                  {
+                      echo "APP_ENV=dev"
+                      echo "APP_SECRET=$(openssl rand -hex 32)"
+                      echo "DATABASE_URL=\"${url}\""
+                      echo "MESSENGER_TRANSPORT_DSN=sync://"
+                      echo "SEARCH_ENGINE=legacy"
+                  } > .env.local
+
+            - name: Project scripts
+              working-directory: project
+              run: |
+                  php bin/console assets:install --symlink --relative public
+                  php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
+                  php bin/console ezpublish:legacybundles:install_extensions --relative
+                  php bin/console ngsite:symlink:project
+                  php bin/console ngsite:symlink:legacy
+                  php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+
+            - name: Install the demo database (README, step 4)
+              working-directory: project
+              run: php bin/console exponential:install exponential-media --no-interaction
+
+            - name: JWT keys and GraphQL schema (README, steps 10 and 11)
+              working-directory: project
+              run: |
+                  php bin/console lexik:jwt:generate-keypair --skip-if-exists
+                  php bin/console ibexa:graphql:generate-schema
+
+            - name: Build assets (README, steps 7 to 9)
+              working-directory: project
+              run: |
+                  corepack enable || true
+                  yarn install --non-interactive --network-timeout 600000
+                  yarn build:dev
+                  composer run-script ibexa-assets
+                  php bin/console cache:clear
+
+            - name: Start the web server
+              working-directory: project
+              run: |
+                  # The subshell records how the server ended (139: segmentation fault).
+                  nohup bash -c 'php -S 127.0.0.1:8000 -t public "$0" > var/php-server.log 2>&1; echo "php -S ended with exit code $?" >> var/php-server.log' \
+                      "$GITHUB_WORKSPACE/.gh-workflows/actions/exponential-browser-tests/router.php" > /dev/null 2>&1 &
+                  for i in $(seq 1 60); do
+                      curl -s -o /dev/null http://127.0.0.1:8000/ && break
+                      sleep 2
+                  done
+
+            - name: HTTP checks
+              working-directory: project
+              run: |
+                  set -u
+                  base=http://127.0.0.1:8000
+                  fail=0
+                  check() { # name, path, file, pattern
+                      code=$(curl -s -L -o "var/$3" -w '%{http_code}' "$base$2") || true
+                      echo "$1 ($2): HTTP $code"
+                      [ "$code" = 200 ] || { echo "::error::$1 ($2) answered HTTP $code"; fail=1; return; }
+                      if [ -n "$4" ]; then grep -qi "$4" "var/$3" || { echo "::error::$1 ($2) has no $4"; fail=1; }; fi
+                  }
+                  check 'Platform front page' / front.html ''
+                  echo "Exponential Layouts blocks on the front page: $(grep -c 'ngl-' var/front.html || true)"
+                  check 'Platform admin login' /adminui/login admin-login.html 'password'
+                  check 'Legacy admin login' /legacy_admin/user/login legacy-admin-login.html 'password'
+                  if grep -q 'php -S ended' var/php-server.log; then echo "::error::$(grep 'php -S ended' var/php-server.log)"; fail=1; fi
+                  exit $fail
+
+            - name: Install Chromium
+              working-directory: .gh-workflows/actions/exponential-browser-tests
+              run: |
+                  npm init -y >/dev/null
+                  npm install --no-audit --no-fund playwright@1.48.2
+                  npx playwright install --with-deps chromium
+
+            - name: Administrator sign-in (Chromium)
+              working-directory: .gh-workflows/actions/exponential-browser-tests
+              run: node smoke.mjs http://127.0.0.1:8000 /adminui/login admin publish "$GITHUB_WORKSPACE/screenshots"
+
+            - name: Logs on failure
+              if: failure()
+              run: |
+                  sudo dmesg 2>/dev/null | grep -iE 'segfault|php' | tail -n 20 || true
+                  tail -n 100 project/var/php-server.log 2>/dev/null || true
+                  tail -n 200 project/var/log/*.log 2>/dev/null | cut -c1-600 || true
+                  tail -n 80 project/ezpublish_legacy/var/log/*.log project/ezpublish_legacy/var/*/log/*.log 2>/dev/null || true
+                  for f in front admin-login legacy-admin-login; do echo "== $f"; head -c 2000 "project/var/$f.html" 2>/dev/null || true; echo; done
