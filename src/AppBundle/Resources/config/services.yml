@@ -2,10 +2,12 @@ parameters:
 
 services:
     cjw_exponential_installer.media_site:
-        class: Netgen\Bundle\SiteInstallerBundle\Installer\NetgenSiteInstaller
+        # MySQL and MariaDB from the package's dumps, SQLite and PostgreSQL from data/<platform>/
+        class: AppBundle\Installer\CjwExponentialMediaInstaller
         public: false
         calls:
             - [setInstallerDataPath, ["%kernel.project_dir%/vendor/se7enxweb/cjw-exponential-media-site-data/cjw-exponential-media"]]
+            - [setProjectDir, ["%kernel.project_dir%"]]
             - [setStoragePath, [ezpublish_legacy/var/site/storage]]
         parent: ezplatform.installer.db_based_installer
         tags:

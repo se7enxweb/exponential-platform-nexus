@@ -1,0 +1,169 @@
+name: Install tests
+
+# Installs Exponential Platform Nexus 2.5 from this checkout on every PHP version and database,
+# as doc/INSTALL.md describes (composer install, parameters, ezplatform:install
+# cjw-exponential-media, the legacy links, the site theme), serves it with PHP's built-in server
+# and proves both kernels answer: the Platform front end, the Platform admin login and the
+# Exponential 6 (Legacy) admin login. No job is allowed to fail.
+
+on:
+    pull_request:
+    push:
+        branches:
+            - master
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: install-tests-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    install:
+        name: PHP ${{ matrix.php }}, ${{ matrix.database }}
+        runs-on: ubuntu-22.04
+        timeout-minutes: 75
+        strategy:
+            fail-fast: false
+            matrix:
+                # The legacy kernel the 2.5 generation installs (se7enxweb/exponential) needs PHP 8.1.
+                php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+                database: [sqlite, mariadb, postgresql]
+        env:
+            SYMFONY_ENV: prod
+            SYMFONY_DEBUG: '0'
+            COMPOSER_NO_INTERACTION: '1'
+            COMPOSER_MEMORY_LIMIT: '-1'
+            COMPOSER_IGNORE_PLATFORM_REQ: 'php+'
+            DATABASE_NAME: nexus
+            DATABASE_USER: nexus
+            DATABASE_PASSWORD: nexus
+            DATABASE_HOST: 127.0.0.1
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  repository: se7enxweb/gh-workflows
+                  ref: main
+                  path: .gh-workflows
+                  sparse-checkout: actions/exponential-browser-tests
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, fileinfo, sodium, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+                  # setup-php turns the tracing JIT on; on PHP 8.1 and 8.2 it crashes the built-in server on
+                  # the third request (no exit message, every later request answers 000), so they run with
+                  # the function JIT. PHP's own default is no JIT at all.
+                  ini-values: memory_limit=-1, date.timezone=UTC${{ (matrix.php == '8.1' || matrix.php == '8.2') && ', opcache.jit=function' || '' }}
+                  tools: composer:v2
+
+            - name: PHP and Composer versions
+              run: |
+                  php -v | head -1
+                  composer --version
+
+            - name: Start MariaDB
+              if: matrix.database == 'mariadb'
+              run: |
+                  docker run -d --name db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=nexus \
+                      -e MARIADB_USER=nexus -e MARIADB_PASSWORD=nexus \
+                      mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+                  for i in $(seq 1 60); do docker exec db mariadb -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+                  { echo DATABASE_DRIVER=pdo_mysql; echo DATABASE_PORT=3306; echo DATABASE_CHARSET=utf8mb4; echo DATABASE_VERSION=mariadb-10.11.0; } >> "$GITHUB_ENV"
+
+            - name: Start PostgreSQL
+              if: matrix.database == 'postgresql'
+              run: |
+                  docker run -d --name db -p 5432:5432 -e POSTGRES_USER=nexus -e POSTGRES_PASSWORD=nexus -e POSTGRES_DB=nexus postgres:17
+                  for i in $(seq 1 60); do docker exec db pg_isready -U nexus >/dev/null 2>&1 && break; sleep 2; done
+                  docker exec db psql -Unexus -tc 'SELECT version()' nexus
+                  { echo DATABASE_DRIVER=pdo_pgsql; echo DATABASE_PORT=5432; echo DATABASE_CHARSET=utf8; echo DATABASE_VERSION=17; } >> "$GITHUB_ENV"
+
+            - name: Use SQLite
+              if: matrix.database == 'sqlite'
+              run: |
+                  { echo DATABASE_DRIVER=pdo_sqlite; echo DATABASE_CHARSET=utf8; echo DATABASE_VERSION=3.37; } >> "$GITHUB_ENV"
+
+            - name: Composer install
+              run: |
+                  echo "SYMFONY_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  cp app/config/parameters.yml.dist app/config/parameters.yml
+                  composer install --no-progress --no-scripts
+                  for p in se7enxweb/ezpublish-kernel se7enxweb/exponential se7enxweb/legacy-bridge se7enxweb/synergy se7enxweb/cjw-exponential-media-site-data doctrine/dbal; do composer show "$p" 2>/dev/null | grep -E '^versions' | sed "s#^#$p #"; done
+                  test -f ezpublish_legacy/index.php
+
+            - name: The data files are current (data/convert_cjw_media_sql.py)
+              if: hashFiles('data/convert_cjw_media_sql.py') != ''
+              run: python3 data/convert_cjw_media_sql.py --check
+
+            - name: Legacy kernel and links (doc/INSTALL.md, the 2.5 generation, step 4)
+              run: |
+                  php bin/console cache:clear
+                  php bin/console assets:install web --symlink --relative
+                  php bin/console ezpublish:legacy:assets_install --symlink --relative
+                  php bin/console ezpublish:legacybundles:install_extensions --relative
+                  php bin/console ngsite:symlink:project
+                  php bin/console ngsite:symlink:legacy
+                  php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+                  [ -e ezpublish_legacy/extension/app ] || ln -s ../../src/AppBundle/ezpublish_legacy/extension/app ezpublish_legacy/extension/app
+                  if [ ! -L ezpublish_legacy/var/site/storage ]; then
+                      [ -d ezpublish_legacy/var/site/storage ] && mv ezpublish_legacy/var/site/storage ezpublish_legacy/var/site/storage-empty
+                      mkdir -p ezpublish_legacy/var/site
+                      ln -s ../../../src/AppBundle/ezpublish_legacy/var/site/storage ezpublish_legacy/var/site/storage
+                  fi
+                  [ -e web/bundles/app ] || ln -s ../../src/AppBundle/Resources/public web/bundles/app
+
+            - name: Install the demo content (doc/INSTALL.md, step 2)
+              run: php -d memory_limit=-1 bin/console ezplatform:install cjw-exponential-media -vv
+
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version-file: .nvmrc
+
+            - name: Site theme and admin assets (doc/INSTALL.md, step 3)
+              run: |
+                  php bin/console bazinga:js-translation:dump web/assets --merge-domains
+                  corepack enable || npm install -g yarn@1
+                  yarn install --non-interactive --network-timeout 600000
+                  yarn build:prod
+                  yarn ezplatform
+                  php bin/console cache:clear
+                  php bin/console ezpublish:legacy:script bin/php/ezcache.php --clear-all
+
+            - name: Start the web server
+              run: |
+                  nohup bash -c 'php -S 127.0.0.1:8080 -t web web/app.php > var/server.log 2>&1; echo "php -S ended with exit code $?" >> var/server.log' > /dev/null 2>&1 &
+                  for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+
+            - name: HTTP checks
+              run: |
+                  set -u
+                  base=http://127.0.0.1:8080
+                  fail=0
+                  check() { # name, host ('' for none), path, file, pattern
+                      if [ -n "$2" ]; then code=$(curl -s -L -H "Host: $2" -o "var/$4" -w '%{http_code}' "$base$3") || true
+                      else code=$(curl -s -L -o "var/$4" -w '%{http_code}' "$base$3") || true; fi
+                      echo "$1 ($2$3): HTTP $code"
+                      [ "$code" = 200 ] || { echo "::error::$1 ($2$3) answered HTTP $code"; fail=1; return; }
+                      if [ -n "$5" ]; then grep -qi "$5" "var/$4" || { echo "::error::$1 has no $5"; fail=1; }; fi
+                  }
+                  check 'Platform front end (de)' '' / front.html '<html'
+                  check 'Platform front end (en)' '' /en/ front-en.html '<html'
+                  check 'Platform admin login' edit.platform.cjw.demo.se7enx.com /login admin.html 'password'
+                  check 'Legacy admin login' legacy.platform.cjw.demo.se7enx.com /user/login legacy-admin.html 'password'
+                  exit $fail
+
+            - name: Logs on failure
+              if: failure()
+              run: |
+                  tail -n 80 var/server.log 2>/dev/null || true
+                  tail -n 120 var/logs/prod.log 2>/dev/null | cut -c1-800 || true
+                  tail -n 60 ezpublish_legacy/var/log/*.log ezpublish_legacy/var/*/log/*.log 2>/dev/null | cut -c1-600 || true
+                  for f in front front-en admin legacy-admin; do echo "== $f"; head -c 1500 "var/$f.html" 2>/dev/null || true; echo; done
