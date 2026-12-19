@@ -1198,8 +1198,8 @@ php bin/console ibexa:graphql:generate-schema
 php bin/console cache:clear
 ```
 
-The GraphQL endpoint is at `/graphql`. The GraphiQL browser UI is at
-`/graphql/explorer` when `APP_ENV=dev`.
+The GraphQL endpoint is at `/graphql`. Use any GraphQL client against it; the GraphiQL
+bundle (`/graphql/explorer`) has no Symfony 8 release and is not part of Nexus 6.
 
 ---
 
