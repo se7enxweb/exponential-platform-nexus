@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "932d749f82d8653fda8cb6bbbf582ad3",
+    "content-hash": "dafe408e37746cc4732261e1221a46f9",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -14423,7 +14423,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-29T05:04:55+00:00"
+            "time": "2026-10-29T05:04:55+00:00",
+            "published-time": "2026-10-29T05:13:03+00:00"
         },
         {
             "name": "se7enxweb/git_manager",

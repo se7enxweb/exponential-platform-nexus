@@ -113,7 +113,8 @@
                 "ignore-id": {
                     "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Fixed in se7enxweb/jwt 4.3.1, which backports the upstream fix of 5.6.2 to the 4.3 line it replaces lcobucci/jwt with (MultibyteStringConverter::toAsn1()).",
                     "PKSA-q25n-5mw6-kn7b": "CVE-2026-149647 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (a # in the query string no longer bypasses UriSigner or poisons HttpCache).",
-                    "PKSA-ybnc-wbff-gtp5": "CVE-2026-149648 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (header names with an underscore are ignored and cannot stand in for trusted proxy headers)."
+                    "PKSA-ybnc-wbff-gtp5": "CVE-2026-149648 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (header names with an underscore are ignored and cannot stand in for trusted proxy headers).",
+                    "PKSA-w9tt-7782-78jx": "CVE-2026-102601 on league/flysystem: Fixed in se7enxweb/flysystem 2.5.1 (commit 5da43bbc9c4ff033b37c76b15603fd6fa2f64a67), which backports the upstream fix of 3.35.3 to the 2.5 line it replaces league/flysystem with (WhitespacePathNormalizer rejects paths with control characters and malformed UTF-8 as corrupted)."
                 }
             }
         },
@@ -121,7 +122,8 @@
             "ignore": {
                 "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Fixed in se7enxweb/jwt 4.3.1, which backports the upstream fix of 5.6.2 to the 4.3 line it replaces lcobucci/jwt with (MultibyteStringConverter::toAsn1()).",
                 "PKSA-q25n-5mw6-kn7b": "CVE-2026-149647 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (a # in the query string no longer bypasses UriSigner or poisons HttpCache).",
-                "PKSA-ybnc-wbff-gtp5": "CVE-2026-149648 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (header names with an underscore are ignored and cannot stand in for trusted proxy headers)."
+                "PKSA-ybnc-wbff-gtp5": "CVE-2026-149648 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (header names with an underscore are ignored and cannot stand in for trusted proxy headers).",
+                "PKSA-w9tt-7782-78jx": "CVE-2026-102601 on league/flysystem: Fixed in se7enxweb/flysystem 2.5.1 (commit 5da43bbc9c4ff033b37c76b15603fd6fa2f64a67), which backports the upstream fix of 3.35.3 to the 2.5 line it replaces league/flysystem with (WhitespacePathNormalizer rejects paths with control characters and malformed UTF-8 as corrupted)."
             }
         }
     },
@@ -168,7 +170,8 @@
     },
     "conflict": {
         "ibexa/core": "<4.6.10",
-        "lcobucci/jwt": "<4.3.1 || >4.3.1 <5.6.2"
+        "lcobucci/jwt": "<4.3.1 || >4.3.1 <5.6.2",
+        "league/flysystem": "<2.5.1 || >=2.6 <3.36"
     },
     "extra": {
         "ezpublish-legacy-dir": "ezpublish_legacy",
