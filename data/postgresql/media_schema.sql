@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS "nglayouts_layout" (
     "description" TEXT NOT NULL,
     "created" INTEGER NOT NULL,
     "modified" INTEGER NOT NULL,
-    "shared" INTEGER NOT NULL,
+    "shared" BOOLEAN NOT NULL,
     "main_locale" VARCHAR(255) NOT NULL,
     PRIMARY KEY ("id", "status"),
     UNIQUE ("uuid", "status")
@@ -39,9 +39,9 @@ CREATE TABLE IF NOT EXISTS "nglayouts_block" (
     "item_view_type" VARCHAR(255) NOT NULL,
     "name" VARCHAR(255) NOT NULL,
     "config" TEXT NOT NULL,
-    "translatable" INTEGER NOT NULL,
+    "translatable" BOOLEAN NOT NULL,
     "main_locale" VARCHAR(255) NOT NULL,
-    "always_available" INTEGER NOT NULL,
+    "always_available" BOOLEAN NOT NULL,
     PRIMARY KEY ("id", "status"),
     UNIQUE ("uuid", "status"),
     FOREIGN KEY ("layout_id", "status") REFERENCES "nglayouts_layout" ("id", "status")
@@ -74,9 +74,9 @@ CREATE TABLE IF NOT EXISTS "nglayouts_collection" (
     "uuid" VARCHAR(36) NOT NULL,
     "start" INTEGER NOT NULL,
     "length" INTEGER DEFAULT NULL,
-    "translatable" INTEGER NOT NULL,
+    "translatable" BOOLEAN NOT NULL,
     "main_locale" VARCHAR(255) NOT NULL,
-    "always_available" INTEGER NOT NULL,
+    "always_available" BOOLEAN NOT NULL,
     PRIMARY KEY ("id", "status"),
     UNIQUE ("uuid", "status")
 );
@@ -173,7 +173,7 @@ CREATE TABLE IF NOT EXISTS "nglayouts_role_policy" (
 
 CREATE TABLE IF NOT EXISTS "nglayouts_rule_data" (
     "rule_id" INTEGER NOT NULL,
-    "enabled" INTEGER NOT NULL,
+    "enabled" BOOLEAN NOT NULL,
     "priority" INTEGER NOT NULL,
     PRIMARY KEY ("rule_id")
 );
@@ -226,7 +226,7 @@ CREATE TABLE IF NOT EXISTS "nglayouts_rule_group" (
 
 CREATE TABLE IF NOT EXISTS "nglayouts_rule_group_data" (
     "rule_group_id" INTEGER NOT NULL,
-    "enabled" INTEGER NOT NULL,
+    "enabled" BOOLEAN NOT NULL,
     "priority" INTEGER NOT NULL,
     PRIMARY KEY ("rule_group_id")
 );

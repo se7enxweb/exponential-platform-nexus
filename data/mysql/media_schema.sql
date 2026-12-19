@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS `nglayouts_layout` (
     `description` LONGTEXT NOT NULL,
     `created` INT NOT NULL,
     `modified` INT NOT NULL,
-    `shared` INT NOT NULL,
+    `shared` TINYINT(1) NOT NULL,
     `main_locale` VARCHAR(255) NOT NULL,
     PRIMARY KEY (`id`, `status`),
     UNIQUE (`uuid`, `status`)
@@ -39,9 +39,9 @@ CREATE TABLE IF NOT EXISTS `nglayouts_block` (
     `item_view_type` VARCHAR(255) NOT NULL,
     `name` VARCHAR(255) NOT NULL,
     `config` LONGTEXT NOT NULL,
-    `translatable` INT NOT NULL,
+    `translatable` TINYINT(1) NOT NULL,
     `main_locale` VARCHAR(255) NOT NULL,
-    `always_available` INT NOT NULL,
+    `always_available` TINYINT(1) NOT NULL,
     PRIMARY KEY (`id`, `status`),
     UNIQUE (`uuid`, `status`),
     FOREIGN KEY (`layout_id`, `status`) REFERENCES `nglayouts_layout` (`id`, `status`)
@@ -74,9 +74,9 @@ CREATE TABLE IF NOT EXISTS `nglayouts_collection` (
     `uuid` VARCHAR(36) NOT NULL,
     `start` INT NOT NULL,
     `length` INT DEFAULT NULL,
-    `translatable` INT NOT NULL,
+    `translatable` TINYINT(1) NOT NULL,
     `main_locale` VARCHAR(255) NOT NULL,
-    `always_available` INT NOT NULL,
+    `always_available` TINYINT(1) NOT NULL,
     PRIMARY KEY (`id`, `status`),
     UNIQUE (`uuid`, `status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
@@ -173,7 +173,7 @@ CREATE TABLE IF NOT EXISTS `nglayouts_role_policy` (
 
 CREATE TABLE IF NOT EXISTS `nglayouts_rule_data` (
     `rule_id` INT NOT NULL,
-    `enabled` INT NOT NULL,
+    `enabled` TINYINT(1) NOT NULL,
     `priority` INT NOT NULL,
     PRIMARY KEY (`rule_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
@@ -226,7 +226,7 @@ CREATE TABLE IF NOT EXISTS `nglayouts_rule_group` (
 
 CREATE TABLE IF NOT EXISTS `nglayouts_rule_group_data` (
     `rule_group_id` INT NOT NULL,
-    `enabled` INT NOT NULL,
+    `enabled` TINYINT(1) NOT NULL,
     `priority` INT NOT NULL,
     PRIMARY KEY (`rule_group_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;

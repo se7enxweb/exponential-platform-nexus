@@ -54,6 +54,15 @@ SERIAL_COLUMNS = {
     ('ezenumvalue', 'id'),
 }
 
+# Columns the Netgen Layouts schema declares boolean (tests/_fixtures/schema/schema.pgsql.sql of
+# netgen/layouts-core): BOOLEAN on PostgreSQL, where Layouts compares them with booleans,
+# and TINYINT(1) on MySQL. SQLite keeps them as integers.
+BOOLEAN_SCHEMA_COLUMNS = {
+    ('nglayouts_layout', 'shared'), ('nglayouts_rule_data', 'enabled'), ('nglayouts_rule_group_data', 'enabled'),
+    ('nglayouts_block', 'translatable'), ('nglayouts_block', 'always_available'),
+    ('nglayouts_collection', 'translatable'), ('nglayouts_collection', 'always_available'),
+}
+
 # Boolean columns of the Platform schema (ibexa/core 4.6, storage/legacy/schema.yaml) that the
 # data inserts into, with the column's position in the table.
 BOOLEAN_COLUMNS = {
@@ -99,7 +108,8 @@ def load_sqlite_schema(path):
         pk = []
         for cid, cname, ctype, notnull, default, pkpos in db.execute(f'PRAGMA table_info("{name}")'):
             columns.append({'name': cname, 'type': ctype, 'notnull': bool(notnull), 'default': default,
-                            'serial': cname in autoinc or (name, cname) in SERIAL_COLUMNS})
+                            'serial': cname in autoinc or (name, cname) in SERIAL_COLUMNS,
+                            'boolean': (name, cname) in BOOLEAN_SCHEMA_COLUMNS})
             if pkpos:
                 pk.append((pkpos, cname))
         pk = [c for _, c in sorted(pk)]
@@ -174,6 +184,8 @@ def schema_sql(tables, dbms):
         key_columns = set(t['pk']) | set(sum(t['uniques'], []))
         for c in t['columns']:
             ctype = column_type(c['type'], dbms, c['serial'])
+            if c['boolean']:
+                ctype = 'TINYINT(1)' if dbms == 'mysql' else 'BOOLEAN'
             if dbms == 'mysql' and ctype == 'LONGTEXT' and c['name'] in key_columns:
                 # MySQL keys a text column only by a prefix; utf8mb4 keys up to 191 characters.
                 ctype = 'VARCHAR(191)'
@@ -297,23 +309,29 @@ def split_values(parts):
     raise ValueError('no closing parenthesis')
 
 
-def pg_statement(statement):
+def pg_statement(statement, media_columns):
     parts = tokenize(statement)
-    m = re.match(r'INSERT INTO "(\w+)" (\(|VALUES)', parts[0][1]) if parts[0][0] == 'sql' else None
+    m = re.match(r'INSERT INTO "(\w+)" (\([^)]*\) )?VALUES ', parts[0][1]) if parts[0][0] == 'sql' else None
     table = m.group(1) if m else None
     if table in BOOLEAN_COLUMNS:
-        values = split_values(parts)
-        names = PLATFORM_COLUMNS[table]
+        names, booleans = PLATFORM_COLUMNS[table], {BOOLEAN_COLUMNS[table][0]}
+    elif table in media_columns:
+        names = [c['name'] for c in media_columns[table]]
+        booleans = {c['name'] for c in media_columns[table] if c['boolean']}
+    else:
+        booleans = set()
+    if booleans:
+        head = parts[0][1][:m.end()]
+        values = split_values([('sql', parts[0][1][m.end() - 1:])] + parts[1:])
         if len(values) != len(names):
-            raise ValueError(f'{table}: {len(values)} values, the Platform schema has {len(names)} columns')
-        pos = names.index(BOOLEAN_COLUMNS[table][0])
+            raise ValueError(f'{table}: {len(values)} values for {len(names)} columns')
         rendered = []
-        for i, v in enumerate(values):
+        for name, v in zip(names, values):
             text = ''.join(pg_literal(t) if k == 'str' else t for k, t in v).strip()
-            if i == pos and text not in ('NULL',) and not text.startswith("'"):
+            if name in booleans and text != 'NULL' and not text.startswith("'"):
                 text = f"'{text}'"
             rendered.append(text)
-        return table, f'INSERT INTO "{table}" VALUES (' + ','.join(rendered) + ');'
+        return table, head[:-len('VALUES ')] + 'VALUES (' + ','.join(rendered) + ');'
     return table, ''.join(pg_literal(t) if k == 'str' else t for k, t in parts)
 
 
@@ -372,12 +390,13 @@ def mysql_data(source_text, tables):
 
 
 def pg_data(source_text, tables):
+    media_columns = {t['name']: t['columns'] for t in tables}
     rank = {t['name']: i for i, t in enumerate(tables)}
     statements = []
     for statement in mysql_statements(source_text):
         if not statement.startswith('INSERT INTO '):
             continue
-        table, sql = pg_statement(statement)
+        table, sql = pg_statement(statement, media_columns)
         statements.append((rank.get(table, -1), len(statements), sql))
     statements.sort()
     return '\n'.join(s for _, _, s in statements) + '\n' + RESET_SEQUENCES + '\n'
