@@ -20,13 +20,15 @@ use EzSystems\PlatformInstallerBundle\Installer\CoreInstaller;
  *    This preserves composite primary keys (e.g. id+version on
  *    ezcontentobject_attribute) matching MySQL structure, allowing all
  *    content versions to be imported without UNIQUE constraint violations.
- *    On MySQL/MariaDB: falls back to the standard SchemaBuilder DDL.
+ *    On MySQL/MariaDB: from schema/schema.sql, the dump the other files are made from.
  *
  *  importData():
  *    On pdo_sqlite: seeds all tables from
  *       src/AppBundle/Resources/database/sql/sqlite/data.sql
  *       (auto-generated from data/content.sql by mysql_to_sqlite_cjw.py).
- *    On MySQL/MariaDB: falls back to the standard CoreInstaller cleandata.sql.
+ *    On MySQL/MariaDB: seeds from data/content.sql (the dump the other files are made from).
+ *    On PostgreSQL: from postgresql/schema.sql and postgresql/data.sql, which
+ *       convert_postgresql_sql.py generates from schema/schema.sql and data/content.sql.
  *
  * SQL files are located relative to %kernel.project_dir%:
  *   src/AppBundle/Resources/database/sql/sqlite/schema.sql
@@ -62,8 +64,13 @@ class ExponentialCjwInstaller extends CoreInstaller
                 '<info>Creating all tables (eZ Platform + CJW) from <comment>' . $schemaFile . '</comment></info>'
             );
             $this->runQueriesFromFile($schemaFile);
+        } elseif ($platform === 'postgresql') {
+            // Generated from schema/schema.sql by convert_postgresql_sql.py
+            parent::runQueriesFromFile($this->getCjwFile('postgresql/schema.sql'));
+        } elseif ($platform === 'mysql') {
+            // The MySQL/MariaDB dump the SQLite and PostgreSQL files are made from
+            parent::runQueriesFromFile($this->getCjwFile('schema/schema.sql'));
         } else {
-            // MySQL / MariaDB: use the standard SchemaBuilder DDL
             parent::importSchema();
         }
     }
@@ -81,8 +88,11 @@ class ExponentialCjwInstaller extends CoreInstaller
         if ($platform === 'sqlite') {
             $dataFile = $this->getCjwSqliteFile('data.sql');
             $this->runQueriesFromFile($dataFile);
+        } elseif ($platform === 'postgresql') {
+            parent::runQueriesFromFile($this->getCjwFile('postgresql/data.sql'));
+        } elseif ($platform === 'mysql') {
+            parent::runQueriesFromFile($this->getCjwFile('data/content.sql'));
         } else {
-            // MySQL / MariaDB: use the standard eZ Platform clean data
             parent::importData();
         }
     }
@@ -121,6 +131,21 @@ class ExponentialCjwInstaller extends CoreInstaller
             $query = str_replace(['\\n', '\\r'], ["\n", "\r"], $query);
             $this->db->exec($query);
         }
+    }
+
+    /**
+     * Return the absolute path to a file under src/AppBundle/Resources/database/sql/.
+     *
+     * @throws \RuntimeException if the file is not readable
+     */
+    private function getCjwFile(string $relativePath): string
+    {
+        $path = $this->projectDir . '/src/AppBundle/Resources/database/sql/' . $relativePath;
+        if (!is_readable($path)) {
+            throw new \RuntimeException(sprintf('CJW SQL file not found or not readable: %s', $path));
+        }
+
+        return realpath($path);
     }
 
     /**
