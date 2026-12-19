@@ -6,6 +6,7 @@ their sources:
   data/sqlite/media_schema.sql  ->  data/mysql/media_schema.sql
                                     data/postgresql/media_schema.sql
   data/mysql/media_data.sql     ->  data/mysql/media_data.sql (in place, see mysql_data())
+                                    data/sqlite/media_data.sql
                                     data/postgresql/media_data.sql
 
 Schema: data/sqlite/media_schema.sql is loaded into an in-memory SQLite database and
@@ -17,9 +18,10 @@ and SERIAL in PostgreSQL, whose sequence <table>_<column>_seq is the name both t
 Platform kernel and the legacy kernel ask for.
 
 Data: the MySQL dump is the source. Its string literals use MySQL's backslash
-escapes, which PostgreSQL (standard_conforming_strings) does not read, so every
-literal is decoded and written again ('' for a quote, an E'' string when it holds
-a backslash or a control character). Boolean columns of the Platform schema get
+escapes, which neither SQLite nor PostgreSQL (standard_conforming_strings) reads,
+so every literal is decoded and written again: '' for a quote, and a control
+character spliced in with char(N) for SQLite, or an E'' string for PostgreSQL
+when it holds a backslash or a control character. Boolean columns of the Platform schema get
 quoted values ('0', '1'), which PostgreSQL casts on insert. The statements are
 ordered so that a row comes after the rows its foreign keys point at, and the
 file ends with one statement that moves every sequence past the highest id.
@@ -378,7 +380,8 @@ def mysql_data(source_text, tables):
       dump had but no schema creates (nguser_setting), which stops the install."""
     columns = {t['name']: [c['name'] for c in t['columns']] for t in tables}
     out = []
-    for line in source_text.splitlines():
+    # split('\n'), not splitlines(): a literal may hold U+2028, which splitlines() would break.
+    for line in source_text.rstrip('\n').split('\n'):
         if re.match(r'(LOCK TABLES `\w+` WRITE|UNLOCK TABLES|/\*!40000 ALTER TABLE `\w+` (DIS|EN)ABLE KEYS \*/);$', line):
             continue
         m = re.match(r'INSERT INTO `(\w+)` VALUES ', line)
@@ -387,6 +390,32 @@ def mysql_data(source_text, tables):
             line = f'INSERT INTO `{m.group(1)}` ({names}) VALUES ' + line[m.end():]
         out.append(line)
     return '\n'.join(out) + '\n'
+
+
+def sqlite_literal(value):
+    """'' for a quote; a control character is spliced in with char(N), so the statement stays on one line."""
+    pieces, buf = [], []
+    for ch in value:
+        if ord(ch) < 32:
+            if buf or not pieces:
+                pieces.append("'" + ''.join(buf).replace("'", "''") + "'")
+                buf = []
+            pieces.append(f'char({ord(ch)})')
+        else:
+            buf.append(ch)
+    if buf or not pieces:
+        pieces.append("'" + ''.join(buf).replace("'", "''") + "'")
+    return ' || '.join(pieces)
+
+
+def sqlite_data(source_text):
+    """The INSERT statements of the MySQL dump for SQLite: the literals decoded and written again
+    (SQLite reads no backslash escapes), one statement per line, in the dump's order."""
+    statements = []
+    for statement in mysql_statements(source_text):
+        if statement.startswith('INSERT INTO '):
+            statements.append(''.join(sqlite_literal(t) if k == 'str' else t for k, t in tokenize(statement)))
+    return '\n'.join(statements) + '\n'
 
 
 def pg_data(source_text, tables):
@@ -408,6 +437,7 @@ def build():
     mysql = mysql_data((DATA_DIR / 'mysql' / 'media_data.sql').read_text(encoding='utf-8'), tables)
     return {
         DATA_DIR / 'mysql' / 'media_data.sql': mysql,
+        DATA_DIR / 'sqlite' / 'media_data.sql': head('data/mysql/media_data.sql') + sqlite_data(mysql),
         DATA_DIR / 'mysql' / 'media_schema.sql': head('data/sqlite/media_schema.sql') + schema_sql(tables, 'mysql'),
         DATA_DIR / 'postgresql' / 'media_schema.sql': head('data/sqlite/media_schema.sql') + schema_sql(tables, 'postgresql'),
         DATA_DIR / 'postgresql' / 'media_data.sql': head('data/mysql/media_data.sql')
