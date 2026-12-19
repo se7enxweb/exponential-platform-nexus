@@ -57,7 +57,10 @@ jobs:
                   php-version: ${{ matrix.php }}
                   coverage: none
                   extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, fileinfo, sodium, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
-                  ini-values: memory_limit=-1, date.timezone=UTC
+                  # setup-php turns the tracing JIT on; on PHP 8.1 and 8.2 it crashes the built-in server on
+                  # the third request (no exit message, every later request answers 000), so they run with
+                  # the function JIT. PHP's own default is no JIT at all.
+                  ini-values: memory_limit=-1, date.timezone=UTC${{ (matrix.php == '8.1' || matrix.php == '8.2') && ', opcache.jit=function' || '' }}
                   tools: composer:v2
 
             - name: PHP and Composer versions
