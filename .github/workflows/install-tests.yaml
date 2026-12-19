@@ -152,6 +152,12 @@ jobs:
                   # The subshell records how the server ended (139: segmentation fault).
                   if [ "${{ matrix.php }}" = 8.2 ]; then
                       sudo apt-get install -y -qq gdb > /dev/null
+                      codename=$(. /etc/os-release && echo "$VERSION_CODENAME")
+                      echo "deb [trusted=yes] https://ppa.launchpadcontent.net/ondrej/php/ubuntu $codename main/debug" | sudo tee /etc/apt/sources.list.d/ondrej-debug.list
+                      sudo apt-get update -qq || true
+                      v=$(dpkg-query -W -f='${Version}' php8.2-cli)
+                      sudo apt-get install -y -qq "php8.2-cli-dbgsym=$v" || echo "no debug symbols for php8.2-cli $v"
+                      curl -sSL -o var/php-gdbinit "https://raw.githubusercontent.com/php/php-src/PHP-8.2/.gdbinit" || true
                       sudo sysctl -w kernel.core_pattern="$PWD/var/core.%p"
                       ulimit -c unlimited
                   fi
@@ -197,7 +203,7 @@ jobs:
               run: |
                   sudo dmesg 2>/dev/null | grep -iE 'segfault|php' | tail -n 20 || true
                   tail -n 100 project/var/php-server.log 2>/dev/null || true
-                  for c in project/var/core.*; do [ -f "$c" ] && gdb -batch -ex 'bt 60' "$(command -v php)" "$c" 2>&1 | grep -E '^#' | head -n 60; done || true
+                  for c in project/var/core.*; do [ -f "$c" ] && gdb -batch -x project/var/php-gdbinit -ex 'bt 40' -ex 'zbacktrace' "$(readlink -f "$(command -v php)")" "$c" 2>&1 | grep -vE '^\[|^warning' | head -n 120; done || true
                   tail -n 200 project/var/log/*.log 2>/dev/null | cut -c1-600 || true
                   tail -n 80 project/ezpublish_legacy/var/log/*.log project/ezpublish_legacy/var/*/log/*.log 2>/dev/null || true
                   for f in front admin-login legacy-admin-login; do echo "== $f"; head -c 2000 "project/var/$f.html" 2>/dev/null || true; echo; done
