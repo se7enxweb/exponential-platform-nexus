@@ -292,9 +292,9 @@ The command `fos:httpcache:invalidate:path / --all` quoted in the `README.md` an
 With Varnish, a ban by host (`varnishadm "ban req.http.host ~ www.example.com"`, the Deployer task `varnish:ban`) is
 the blunt alternative.
 
-### 10.4.5 Netgen Layouts
+### 10.4.5 Exponential Platform Layouts
 
-Netgen Layouts invalidates the HTTP cache itself when a layout or a block is published: its
+Exponential Platform Layouts invalidates the HTTP cache itself when a layout or a block is published: its
 `netgen_layouts.http_cache.invalidation` setting is enabled by default, and it uses the same FOSHttpCache client.
 No extra step is needed with Varnish. With no proxy, there is nothing to invalidate.
 
@@ -633,7 +633,7 @@ persistence pool (`cache:pool:clear`), run a full reindex ([10.7.2](#1072-reinde
 (`fos:httpcache:invalidate:tag ez-all`), and on the legacy lines clear the legacy caches. Then check the front page,
 an image, a search and a login to the administration interface.
 
-Netgen Layouts lives in the database and comes back with it. To move single layouts between installations, Layouts
+Exponential Platform Layouts lives in the database and comes back with it. To move single layouts between installations, Layouts
 has `nglayouts:export <type> <uuids>` and `nglayouts:import`; see their `--help`.
 
 ## 10.11 Performance

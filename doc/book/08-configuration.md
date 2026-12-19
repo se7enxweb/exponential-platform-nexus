@@ -3,7 +3,7 @@
 An installed Exponential Platform Nexus is a Symfony application, and almost everything that makes it *this* site
 rather than another lives in configuration: which siteaccesses answer which addresses, which languages each one
 shows, where the content tree of each site starts, how images are scaled, which search engine the repository uses,
-how Netgen Layouts and the Site API render pages, and, on the lines that carry it, which settings the Exponential
+how Exponential Platform Layouts and the Site API render pages, and, on the lines that carry it, which settings the Exponential
 Platform Legacy kernel receives through the legacy bridge. This chapter walks through that configuration line by
 line. It starts with where the files are and how an environment is chosen, covers environment variables and secrets,
 then siteaccesses, repositories, languages, the Site API, Layouts, the site bundle parameters, image variations and
@@ -39,7 +39,7 @@ the legacy bridge, and ends with how a change is applied and checked.
 6. [Repositories, search engine and cache pool](#86-repositories-search-engine-and-cache-pool)
 7. [Languages and translations](#87-languages-and-translations)
 8. [Netgen Site API](#88-netgen-site-api)
-9. [Netgen Layouts and the Content Browser](#89-netgen-layouts-and-the-content-browser)
+9. [Exponential Platform Layouts and the Content Browser](#89-exponential-platform-layouts-and-the-content-browser)
 10. [Site bundle parameters (ngsite)](#810-site-bundle-parameters-ngsite)
 11. [Image variations](#811-image-variations)
 12. [Legacy bridge settings](#812-legacy-bridge-settings)
@@ -556,7 +556,7 @@ in that order, under `templates/themes/<theme>/` and in bundles. On 1.3.0.x:
 | `app` | `app`, `common`, `standard` |
 | `ngadmin`, `admin` | `common` |
 
-Netgen Layouts has a design list of its own (`netgen_layouts.design_list`): every line sets `frontend_group` to the
+Exponential Platform Layouts has a design list of its own (`netgen_layouts.design_list`): every line sets `frontend_group` to the
 Layouts design `app` (`cjw_app` on 1.0.0.x). Overriding templates is the subject of
 [chapter 9](09-frontend-and-themes.md).
 
@@ -680,7 +680,7 @@ not yet built.
 
 ---
 
-## 8.9 Netgen Layouts and the Content Browser
+## 8.9 Exponential Platform Layouts and the Content Browser
 
 Layouts' own configuration is mostly data (layouts, zones, blocks and mapping rules live in the `nglayouts_*`
 database tables and are edited in the Layouts administration, see

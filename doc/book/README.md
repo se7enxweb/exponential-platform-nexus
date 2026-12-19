@@ -2,7 +2,7 @@
 
 This book takes you from an empty server to a production Exponential Platform Nexus site, on any of its four lines,
 and keeps it running afterwards. It covers choosing a line, the requirements, getting the code, installing the demo
-site or a clean repository, Netgen Layouts and the media site design, serving the site with Exponential Velocity or a
+site or a clean repository, Exponential Platform Layouts and the media site design, serving the site with Exponential Velocity or a
 classic web server, databases, configuration, the front-end build and day-to-day operations, and then upgrading
 between lines, migrating existing sites into Nexus, troubleshooting and security hardening. Each chapter stands on its
 own and ends with references to the files in this repository and to the official sources outside it.
@@ -37,7 +37,7 @@ compares them package by package.
 | Chapter | What it covers |
 |---|---|
 | [4. Installing](04-installing.md) | Creating the database, then the installation of each line step by step, image variations, the first login, what can go wrong, running the install again |
-| [5. The demo site and Netgen Layouts](05-the-demo-site-and-layouts.md) | The media site demo content and designs, Netgen Layouts and its editor, the site bundle |
+| [5. The demo site and Exponential Platform Layouts](05-the-demo-site-and-layouts.md) | The media site demo content and designs, Exponential Platform Layouts and its editor, the site bundle |
 
 ### Part III: Running the site
 
@@ -53,9 +53,9 @@ compares them package by package.
 
 | Chapter | What it covers |
 |---|---|
-| [11. Upgrading between lines](11-upgrading-between-lines.md) | 1.0.0.x to 1.1.0.x to 1.2.0.x to 1.3.0.x: package swaps, Symfony upgrades, the SQL per step, Netgen Layouts, Site API and Tags, configuration renames, the end of the legacy kernel, patch updates inside a line |
-| [12. Migrating into Nexus](12-migrating-into.md) | From eZ Publish 4.x and 5.x, eZ Platform, Ibexa DXP and OSS, Exponential Platform Legacy and Exponential 6: which line to land on, the site bundle's structure, moving pages into Netgen Layouts, moving layouts between installations |
-| [13. Troubleshooting](13-troubleshooting.md) | Symptom, cause and fix for Composer, the front-end build, the installer, the first requests, Netgen Layouts, caches, permissions, databases, the legacy kernel, signing in, search and images |
+| [11. Upgrading between lines](11-upgrading-between-lines.md) | 1.0.0.x to 1.1.0.x to 1.2.0.x to 1.3.0.x: package swaps, Symfony upgrades, the SQL per step, Exponential Platform Layouts, Site API and Tags, configuration renames, the end of the legacy kernel, patch updates inside a line |
+| [12. Migrating into Nexus](12-migrating-into.md) | From eZ Publish 4.x and 5.x, eZ Platform, Ibexa DXP and OSS, Exponential Platform Legacy and Exponential 6: which line to land on, the site bundle's structure, moving pages into Exponential Platform Layouts, moving layouts between installations |
+| [13. Troubleshooting](13-troubleshooting.md) | Symptom, cause and fix for Composer, the front-end build, the installer, the first requests, Exponential Platform Layouts, caches, permissions, databases, the legacy kernel, signing in, search and images |
 | [14. Security hardening](14-security-hardening.md) | What the web server must never serve, secrets, debug mode, the admin interfaces, trusted proxies in Symfony, the legacy kernel and Velocity, HTTP cache safety, sessions, headers, uploads, a go-live checklist |
 
 ## Which chapters do I need?
@@ -66,7 +66,7 @@ compares them package by package.
 | Choosing a line for a new project | Chapters [1](01-introduction.md), [2](02-requirements.md), then [11.1](11-upgrading-between-lines.md#111-the-four-lines-side-by-side) for the package differences |
 | A production site on one server, served by Exponential Velocity | Chapters [2](02-requirements.md), [3](03-getting-the-code.md), [4](04-installing.md), [6](06-serving-the-site.md), [7](07-databases.md), [8](08-configuration.md), [10](10-operations.md), [14](14-security-hardening.md) |
 | A production site behind Apache or nginx, with Varnish | As above; in chapter [6](06-serving-the-site.md) the Apache, nginx and HTTP cache sections, and [14.6](14-security-hardening.md#146-behind-a-proxy-trusted-proxies) and [14.7](14-security-hardening.md#147-http-cache-safety) |
-| Building pages with Netgen Layouts and the demo designs | Chapters [5](05-the-demo-site-and-layouts.md), [8](08-configuration.md), [9](09-frontend-and-themes.md) |
+| Building pages with Exponential Platform Layouts and the demo designs | Chapters [5](05-the-demo-site-and-layouts.md), [8](08-configuration.md), [9](09-frontend-and-themes.md) |
 | Moving an installed site to a newer line | Chapters [11](11-upgrading-between-lines.md), [13](13-troubleshooting.md) |
 | Moving a site from eZ Publish, eZ Platform, Ibexa or Exponential into Nexus | Chapter [12](12-migrating-into.md) and the Exponential book chapters it names, then [11](11-upgrading-between-lines.md) |
 | Going live | Chapter [14](14-security-hardening.md) and its checklist, then the checklists of chapters [6](06-serving-the-site.md) and [10](10-operations.md) |

@@ -6,7 +6,7 @@ command, the front-end build, permissions, the first login), then gives the comp
 own section, with the commands, the output to expect, and what can go wrong at each step. It ends with image
 variations, re-running an install, and a checklist. Read the overview, then only the section of your line.
 
-[Contents](README.md) · Previous: [3. Getting the code](03-getting-the-code.md) · Next: [5. The demo site and Netgen Layouts](05-the-demo-site-and-layouts.md)
+[Contents](README.md) · Previous: [3. Getting the code](03-getting-the-code.md) · Next: [5. The demo site and Exponential Platform Layouts](05-the-demo-site-and-layouts.md)
 
 ## 4.1 Overview: the same steps on every line
 
@@ -465,7 +465,7 @@ symfony server:start
 | `https://127.0.0.1:8000/adminui/` | the administration interface |
 | `https://127.0.0.1:8000/ngadminui/` | the Netgen admin UI |
 | `https://127.0.0.1:8000/legacy_admin/` | the legacy kernel's administration |
-| `https://127.0.0.1:8000/adminui/nglayouts/admin` | the Netgen Layouts admin |
+| `https://127.0.0.1:8000/adminui/nglayouts/admin` | the Exponential Platform Layouts admin |
 
 ## 4.6 The 1.2.0.x line
 
@@ -539,7 +539,7 @@ which therefore needs `1.3.0.6` or newer.
 ### Step 2: install
 
 **First, update the core package.** The installer lives in `se7enxweb/exponential-platform-dxp-core`. The lock file
-of `1.3.0.6` (as of `1.3.0.5`) and of the branch pins its `v5.0.7`, whose installer looks for the Netgen Layouts schema only in
+of `1.3.0.6` (as of `1.3.0.5`) and of the branch pins its `v5.0.7`, whose installer looks for the Exponential Platform Layouts schema only in
 `vendor/netgen/layouts-core/`. This line installs the fork `se7enxweb/layouts-core` instead (it `replace`s the
 upstream name and lives in `vendor/se7enxweb/layouts-core/`), so `v5.0.7` skips the `nglayouts_*` tables without a
 word, and the demo data, which fills those tables, then fails with `no such table: nglayouts_...` (or the MySQL and
@@ -598,7 +598,7 @@ Differences from the older lines:
 - **The admin password is changed during the install** when the command runs interactively: it asks until
   `ibexa:user:update-user` accepts a password that meets the password rules. With `--no-interaction` the question is
   skipped and the password stays `publish`; change it at the first login.
-- **The installer creates the Netgen Layouts tables itself** from the schema file of the installed layouts-core
+- **The installer creates the Exponential Platform Layouts tables itself** from the schema file of the installed layouts-core
   package (with core `v5.0.9`: the fork `se7enxweb/layouts-core` first, then `netgen/layouts-core`).
 - **The database error names the right file** with core `v5.0.9`: when the database cannot be created, the message
   points to `DATABASE_URL` in `.env.local`. Older cores tell you to check `app/config/parameters.yml`, a file this
@@ -652,7 +652,7 @@ symfony server:start
 | `https://127.0.0.1:8000/` | Fit & Healthy (`fh_eng`) |
 | `https://127.0.0.1:8000/bold_eng/`, `/bold_ger/` | Bold Agency |
 | `https://127.0.0.1:8000/adminui/` | the administration interface |
-| `https://127.0.0.1:8000/adminui/nglayouts/admin` | the Netgen Layouts admin, reached through the admin siteaccess |
+| `https://127.0.0.1:8000/adminui/nglayouts/admin` | the Exponential Platform Layouts admin, reached through the admin siteaccess |
 | `https://127.0.0.1:8000/api/ezp/v2/` | REST API |
 | `https://127.0.0.1:8000/graphql` | GraphQL |
 
@@ -764,4 +764,4 @@ External:
 - [The Exponential 6 book](https://github.com/se7enxweb/exponential/blob/main/doc/install/README.md) for the legacy
   kernel's own settings.
 
-[Contents](README.md) · Previous: [3. Getting the code](03-getting-the-code.md) · Next: [5. The demo site and Netgen Layouts](05-the-demo-site-and-layouts.md)
+[Contents](README.md) · Previous: [3. Getting the code](03-getting-the-code.md) · Next: [5. The demo site and Exponential Platform Layouts](05-the-demo-site-and-layouts.md)

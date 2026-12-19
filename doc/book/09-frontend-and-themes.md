@@ -5,7 +5,7 @@ fonts and images visitors download, compiled from `assets/` (or `src/AppBundle/R
 Webpack Encore; the **administration interface assets**, compiled by the same tool from configuration that the
 installed bundles ship; and the **bundle assets**, prebuilt files that each bundle carries and that the console
 publishes into the document root. On top of those sit the Twig templates: the themes of the design engine, the
-templates of Netgen Layouts and the bundle overrides. This chapter explains each part for all four lines, the Node
+templates of Exponential Platform Layouts and the bundle overrides. This chapter explains each part for all four lines, the Node
 and Yarn versions each line needs, the commands that build and publish the files, and how to change templates without
 touching `vendor/`.
 
@@ -29,7 +29,7 @@ touching `vendor/`.
 6. [Publishing bundle assets and translations](#96-publishing-bundle-assets-and-translations)
 7. [Themes and the design engine](#97-themes-and-the-design-engine)
 8. [Overriding templates](#98-overriding-templates)
-9. [Netgen Layouts templates](#99-netgen-layouts-templates)
+9. [Exponential Platform Layouts templates](#99-exponential-platform-layouts-templates)
 10. [Deploying front-end files](#910-deploying-front-end-files)
 11. [Troubleshooting](#911-troubleshooting)
 12. [Checklist](#912-checklist)
@@ -261,7 +261,7 @@ Two more 1.0.0.x specifics:
 
 ## 9.5 Building the administration interface assets
 
-The back office (the eZ Platform or Ibexa administration interface, the Netgen Layouts editor and the content browser)
+The back office (the eZ Platform or Ibexa administration interface, the Exponential Platform Layouts editor and the content browser)
 has its own JavaScript and CSS. Its webpack configuration is assembled from files that the installed bundles ship in
 `Resources/encore/`. These assets are **not** built by `composer install` on any line except 1.0.0.x; build them
 whenever the bundles change.
@@ -407,7 +407,7 @@ There are four ways to change a template, from the most to the least specific:
    Add a rule to point a content type or a single location at another template. The configuration is chapter
    [8. Configuration](08-configuration.md).
 3. **A bundle override.** Symfony looks in `templates/bundles/<BundleName>/` before the bundle's own templates. The
-   reference installation overrides `TwigBundle/Exception/error.html.twig` and the Netgen Layouts administration page
+   reference installation overrides `TwigBundle/Exception/error.html.twig` and the Exponential Platform Layouts administration page
    layouts in `NetgenLayoutsAdminBundle/admin/` and `NetgenLayoutsAdminBundle/app/`.
 4. **A template parameter.** The site bundle reads many template names from parameters, set in
    `config/app/packages/templates.yaml` (`ngsite.default.template.user.register`, `...errors.404`,
@@ -422,9 +422,9 @@ the reference installation keeps its view rules: `config/app/prepends/ibexa/cont
 `components.yaml`. Prepended configuration is merged before the application's own, so a rule in `config/packages/`
 still wins. The file is tracked as a container resource: editing it triggers a container rebuild in `dev`.
 
-## 9.9 Netgen Layouts templates
+## 9.9 Exponential Platform Layouts templates
 
-Netgen Layouts renders a page in three template layers: the **layout** (which zones exist and where), the **block**
+Exponential Platform Layouts renders a page in three template layers: the **layout** (which zones exist and where), the **block**
 (one block in a zone) and the **item** (one entry in a block's collection). It has its own design list, separate from
 the content design engine:
 
@@ -439,7 +439,7 @@ netgen_layouts:
 
 (1.0.0.x: `app -> [app, cjw_app]`, `cjw_app -> [cjw_app, app]`, with `design: cjw_app`.) Layouts templates are found in
 `templates/nglayouts/themes/<theme>/` and in `Resources/views/nglayouts/themes/<theme>/` (or
-`templates/nglayouts/themes/<theme>/`) of each bundle, and are addressed as `@nglayouts/...`. Netgen Layouts
+`templates/nglayouts/themes/<theme>/`) of each bundle, and are addressed as `@nglayouts/...`. Exponential Platform Layouts
 registers each design as its own namespace, `@nglayouts_<design>`, too. The standard templates are in
 `vendor/netgen/layouts-standard/bundle/Resources/views/nglayouts/themes/standard/`.
 
@@ -451,7 +451,7 @@ On the reference installation:
 | `templates/nglayouts/themes/app/block/` | `block.html.twig` (the wrapper), `title.html.twig`, `title/centered`, `title/section`, `title/section_centered`, `list/numbered`, `list/zigzag`, `list/accordion`, `list/grid_featured`, `list/grid/`, `gallery/` |
 | `templates/nglayouts/themes/app/item/` | `gallery_thumb/` (`ibexa_content.html.twig`, `ibexa_location.html.twig`) |
 
-A layout template extends the page layout that Netgen Layouts chooses and renders its zones:
+A layout template extends the page layout that Exponential Platform Layouts chooses and renders its zones:
 
 ```twig
 {% extends nglayouts.pageLayoutTemplate %}

@@ -1,6 +1,6 @@
 # 7. Databases
 
-Exponential Platform Nexus keeps its content repository, its Netgen Layouts layouts and rules, and a handful of
+Exponential Platform Nexus keeps its content repository, its Exponential Platform Layouts layouts and rules, and a handful of
 bundle tables in one relational database reached through Doctrine DBAL. Three engines are supported on every line:
 MySQL or MariaDB, PostgreSQL, and SQLite. This chapter explains how each line is told which database to use (a set of
 `DATABASE_*` parameters on 1.0.0.x, one `DATABASE_URL` on the Symfony 5.4 and 7.4 lines), what the schema looks like
@@ -24,7 +24,7 @@ installation runs on a single SQLite file, and closes with the notes that matter
    5. [The legacy kernel shares the same database](#725-the-legacy-kernel-shares-the-same-database)
 3. [The schema on each line](#73-the-schema-on-each-line)
    1. [Repository tables: ez* up to 1.2.0.x, ibexa_* on 1.3.0.x](#731-repository-tables-ez-up-to-120x-ibexa_-on-130x)
-   2. [Netgen Layouts tables: nglayouts_*](#732-netgen-layouts-tables-nglayouts_)
+   2. [Exponential Platform Layouts tables: nglayouts_*](#732-exponential-platform-layouts-tables-nglayouts_)
    3. [Other bundle tables](#733-other-bundle-tables)
 4. [Installing the schema](#74-installing-the-schema)
    1. [The install command per line](#741-the-install-command-per-line)
@@ -56,7 +56,7 @@ that matters, and take a backup first ([section 7.9](#79-backups-and-restores)).
 | Where the connection is configured | `app/config/parameters.yml` (`env(DATABASE_*)`) | `.env` / `.env.local` (`DATABASE_URL`) | `.env` / `.env.local` (`DATABASE_URL`) | `.env` / `.env.local` (`DATABASE_URL`) |
 | Default shipped in the repository | `pdo_mysql` (`parameters.yml.dist`) | PostgreSQL URL in `.env` | PostgreSQL URL in `.env` | PostgreSQL URL in `.env` |
 | Repository table prefix | `ez` | `ez` | `ez` (plus a few `ibexa_` tables) | `ibexa_` |
-| Netgen Layouts tables | `nglayouts_*` | `nglayouts_*` | `nglayouts_*` | `nglayouts_*` |
+| Exponential Platform Layouts tables | `nglayouts_*` | `nglayouts_*` | `nglayouts_*` | `nglayouts_*` |
 | Install command | `ezplatform:install` | `exponential:install` (the project's, since `v1.1.0.7`), and the upstream `ibexa:install` (alias `ezplatform:install`) | `exponential:install` (the project's), and the upstream `ibexa:install` (alias `ezplatform:install`) | `exponential:install` (the core package's) |
 
 The table is taken from each branch's committed configuration and from the four reference installations on the
@@ -310,11 +310,11 @@ has to be rewritten for 1.3.0.x. Code that goes through the PHP API or the Site 
 1.2.0.x database to 1.3.0.x is an upgrade, covered in the upgrading chapter; the upstream schema change is described in
 the Ibexa 5.0 update documentation (see [References](#712-references)).
 
-### 7.3.2 Netgen Layouts tables: nglayouts_*
+### 7.3.2 Exponential Platform Layouts tables: nglayouts_*
 
-Netgen Layouts keeps its data in 23 tables named `nglayouts_*` on every line (`nglayouts_layout`, `nglayouts_zone`,
+Exponential Platform Layouts keeps its data in 23 tables named `nglayouts_*` on every line (`nglayouts_layout`, `nglayouts_zone`,
 `nglayouts_block`, `nglayouts_rule`, `nglayouts_collection` and so on), including its own migration table,
-`nglayouts_migration_versions`. These tables have the same names on every line; Netgen Layouts did not follow the
+`nglayouts_migration_versions`. These tables have the same names on every line; Exponential Platform Layouts did not follow the
 `ibexa_` rename.
 
 On the Symfony 5.4 and 7.4 lines, `doctrine.yaml` sets `schema_filter: ~^(?!nglayouts_)~`. That hides the Layouts
@@ -380,7 +380,7 @@ Read in `InstallPlatformCommand` and `CoreInstaller` of the core package on the 
 4. Builds the repository schema from the `schema.yaml` files through the Doctrine schema builder, drops the existing
    tables of that schema and creates them again. On SQLite it substitutes its own platform class so that tables
    with a composite primary key do not get `AUTOINCREMENT` on a non-integer column.
-5. Creates the Netgen Layouts tables from the engine-specific SQL file of `layouts-core` and, on SQLite, loads the
+5. Creates the Exponential Platform Layouts tables from the engine-specific SQL file of `layouts-core` and, on SQLite, loads the
    package's `nglayouts_cleandata.sql`.
 6. If an `ezpublish_legacy/kernel/sql/` directory exists in the project, creates the legacy-only tables from its
    engine-specific schema file, with every `CREATE TABLE` rewritten to `CREATE TABLE IF NOT EXISTS`.
@@ -429,7 +429,7 @@ php bin/console doctrine:migrations:migrate     # apply pending migrations
 On 1.0.0.x `AppKernel` does not load `config/packages/`, so check `php bin/console list doctrine` before relying on
 these commands there.
 
-**Netgen Layouts migrations.** Layouts ships its own migration classes and its own configuration file, with the
+**Exponential Platform Layouts migrations.** Layouts ships its own migration classes and its own configuration file, with the
 table `nglayouts_migration_versions` and `transactional: false`. After an upgrade of the Layouts packages, apply them
 with that configuration:
 
@@ -744,7 +744,7 @@ In this repository (`master`):
 - [app/config/env/generic.php](../../app/config/env/generic.php) (DFS variables),
   [app/config/env/platformsh.php](../../app/config/env/platformsh.php) (Platform.sh relationships)
 - [compose.yaml](../../compose.yaml) and [doc/docker/db-postgresql.yml](../docker/db-postgresql.yml)
-- [doc/cjw/PACKAGE_CHANGELOG.md](../cjw/PACKAGE_CHANGELOG.md): the Netgen Layouts migration command
+- [doc/cjw/PACKAGE_CHANGELOG.md](../cjw/PACKAGE_CHANGELOG.md): the Exponential Platform Layouts migration command
 
 On the other branches (GitHub):
 
@@ -769,7 +769,7 @@ The 1.3.0.x core package: [se7enxweb/exponential-platform-dxp-core](https://pack
 `src/bundle/RepositoryInstaller/Installer/CoreInstaller.php`).
 
 Other chapters: [2. Requirements](02-requirements.md), [4. Installing](04-installing.md),
-[5. The demo site and Netgen Layouts](05-the-demo-site-and-layouts.md), [6. Serving the site](06-serving-the-site.md),
+[5. The demo site and Exponential Platform Layouts](05-the-demo-site-and-layouts.md), [6. Serving the site](06-serving-the-site.md),
 [8. Configuration](08-configuration.md), [10. Operations](10-operations.md).
 
 The Exponential 6 book: [contents](https://github.com/se7enxweb/exponential/blob/main/doc/install/README.md) and
