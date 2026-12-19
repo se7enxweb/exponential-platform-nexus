@@ -58,7 +58,7 @@ jobs:
                   php-version: ${{ matrix.php }}
                   coverage: none
                   extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
-                  ini-values: memory_limit=-1, date.timezone=UTC${{ matrix.php == '8.2' && ', opcache.jit=function' || '' }}
+                  ini-values: memory_limit=-1, date.timezone=UTC${{ (matrix.php == '8.1' || matrix.php == '8.2') && ', opcache.jit=function' || '' }}
                   tools: composer:v2
 
             - name: PHP version
@@ -125,7 +125,7 @@ jobs:
                       *) url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db' ;;
                   esac
                   {
-                      echo "APP_ENV=dev"
+                      echo "APP_ENV=prod"
                       echo "SERVER_ENVIRONMENT=dev"
                       echo "APP_SECRET=$(openssl rand -hex 32)"
                       echo "DATABASE_URL=\"${url}\""
