@@ -54,13 +54,15 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                # lcobucci/jwt 5.6, which fixes GHSA-g3gx-p6xp-9gxq, declares
-                # PHP 8.5 at most. setup-php turns the tracing JIT on
+                # se7enxweb/jwt 4.3.1 (GHSA-g3gx-p6xp-9gxq fixed) and
+                # se7enxweb/htmlpurifier 4.19.2 install on PHP 8.2 to 8.6, where
+                # lcobucci/jwt 5.6 and ezyang/htmlpurifier stop at PHP 8.5.
+                # setup-php turns the tracing JIT on
                 # (opcache.jit=1235, 256M buffer); PHP 8.2's tracing JIT
                 # crashes on the second front page request (built-in server
                 # and PHP-FPM alike), so PHP 8.2 runs with the function JIT.
                 # PHP's own default is no JIT at all; see the README.
-                php: ['8.2', '8.3', '8.4', '8.5']
+                php: ['8.2', '8.3', '8.4', '8.5', '8.6']
                 database: [sqlite, mariadb, postgresql]
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0

@@ -7,7 +7,7 @@
 
 > **Exponential Platform Nexus v4** is the **7x fork and customisation** of the
 > Netgen Media Site blueprint for Ibexa DXP v4 (Open Source edition). It runs on
-> **Symfony 5.4 LTS**, **PHP 8.2+** (tested on PHP 8.5), and includes the 7x
+> **Symfony 5.4 LTS**, **PHP 8.2+** (tested on PHP 8.2 to 8.6), and includes the 7x
 > `se7enxweb/site-bundle` 3.x fork that replaces `netgen/site-bundle` via Composer's
 > `replace` directive, and the `ExponentialSqliteGateway` class for SQLite-compatible
 > ID generation.
@@ -58,7 +58,7 @@ v4 OSS with the Netgen Media Site technology stack.
 
 The Nexus v4 skeleton targets:
 - **Symfony 5.4 LTS** kernel
-- **PHP 8.2+** (PHP 8.5 is the tested and recommended runtime)
+- **PHP 8.2+**: the install tests run on PHP 8.2, 8.3, 8.4, 8.5 and 8.6
 - **Ibexa DXP 4.6 Open Source Edition**
 - **Netgen Layouts 1.4.x** with Ibexa Site API integration
 - **Netgen Media Site** content model and demo data
@@ -109,7 +109,7 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 
 | Component | Value |
 |---|---|
-| Language | PHP 8.2+ (PHP 8.5 recommended) |
+| Language | PHP 8.2+ (tested on 8.2 to 8.6) |
 | Framework | Symfony 5.4 LTS |
 | CMS Core | Ibexa DXP v4 Open Source Edition |
 | ORM / DBAL | Doctrine ORM + DBAL 3.x |
@@ -129,7 +129,7 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 
 ## Requirements
 
-- **PHP 8.2+** (PHP 8.5 recommended, tested on PHP 8.5.5)
+- **PHP 8.2+** (tested on PHP 8.2 to 8.6)
 - PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`,
   `pdo_sqlite` or `pdo_mysql` or `pdo_pgsql`
 - **Composer 2.x**
@@ -149,7 +149,7 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 
 | Component | Minimum | Recommended |
 |---|---|---|
-| PHP | 8.2 | 8.5 |
+| PHP | 8.2 | 8.6 |
 | Composer | 2.x | latest 2.x |
 | Node.js | **18** | **18 LTS** (via nvm) |
 | Yarn | 1.x | 1.22.22 (corepack) |
