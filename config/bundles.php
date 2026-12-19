@@ -81,7 +81,9 @@ return [
     Netgen\Bundle\IbexaAdminUIExtraBundle\NetgenIbexaAdminUIExtraBundle::class => ['all' => true],
     Netgen\Bundle\ToolbarBundle\NetgenToolbarBundle::class => ['all' => true],
     Netgen\Bundle\IbexaScheduledVisibilityBundle\NetgenIbexaScheduledVisibilityBundle::class => ['all' => true],
-    Symfony\UX\TwigComponent\TwigComponentBundle::class => ['all' => true],
     EzSystems\EzPlatformXmlTextFieldTypeBundle\EzSystemsEzPlatformXmlTextFieldTypeBundle::class => ['all' => true],
     eZ\Bundle\EzPublishLegacyBundle\EzPublishLegacyBundle::class => ['all' => true],
+    Ibexa\Bundle\DoctrineMigrations\IbexaDoctrineMigrationsBundle::class => ['all' => true],
+    Ibexa\Bundle\Translations\IbexaTranslationsBundle::class => ['all' => true],
+    Ibexa\Bundle\DesignSystemTwig\IbexaDesignSystemTwigBundle::class => ['all' => true],
 ];

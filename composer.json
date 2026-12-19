@@ -61,7 +61,8 @@
         "se7enxweb/legacy-bridge": "^6.0.0",
         "se7enxweb/exponential-platform-dxp-core": "^6.0.0.4",
         "se7enxweb/rest": "^6.0.0.1",
-        "se7enxweb/post-install": "^6.0.0.3"
+        "se7enxweb/post-install": "^6.0.0.3",
+        "php-http/message-factory": "^1.1"
     },
     "require-dev": {
         "netgen/coding-standard": "^1.0",
@@ -115,7 +116,9 @@
             "php bin/console cache:clear": "script",
             "php bin/console assets:install --symlink --relative %PUBLIC_DIR%": "script",
             "php bin/console ezpublish:legacy:assets_install --symlink --relative %PUBLIC_DIR%": "script",
-            "php bin/console ezpublish:legacybundles:install_extensions --relative": "script"
+            "php bin/console ezpublish:legacybundles:install_extensions --relative": "script",
+            "bin/console cache:clear": "php-script",
+            "bin/console assets:install %PUBLIC_DIR%": "php-script"
         },
         "project-scripts": [
             "@php bin/console ngsite:symlink:project",
