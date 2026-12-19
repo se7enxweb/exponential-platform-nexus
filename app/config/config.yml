@@ -41,6 +41,8 @@ doctrine:
                 # Needs to be set to avoid Doctrine opening connection to database to get version info during situation where
                 # database is not ready yet. See: https://symfony.com/doc/current/reference/configuration/doctrine.html
                 server_version: '%database_version%'
+                # Only used with the pdo_sqlite driver; app/config/env/generic.php empties it for other drivers
+                path: '%database_path%'
 
                 # jac: that php bin/console doctrine:database:create --if-not-exists creates the database with correct charset
                 # https://symfony.com/doc/3.3/doctrine.html#configuring-the-database
