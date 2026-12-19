@@ -20,6 +20,9 @@
     "require": {
         "php": ">=8.2",
         "se7enxweb/synergy": "~5.4.60",
+        "symfony/doctrine-messenger": "5.4.*",
+        "symfony/amqp-messenger": "5.4.*",
+        "symfony/redis-messenger": "5.4.*",
         "ext-gd": "*",
         "ext-curl": "*",
         "ext-json": "*",
