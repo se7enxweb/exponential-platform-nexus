@@ -60,8 +60,17 @@ jobs:
       - name: Composer install
         run: |
           echo "APP_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> .env.local
-          # The 6.x line has no lock file yet: resolve it here and keep the result as an artifact.
-          if [ -f composer.lock ]; then composer install --no-progress --no-scripts; else composer update --no-progress --no-scripts; fi
+          # A branch whose name contains "relock", or a tree without a lock file, resolves the
+          # dependencies afresh; the result and every file the Flex recipes wrote are kept as
+          # artifacts, so they can be committed together.
+          if [ -f composer.lock ] && [[ "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" != *relock* ]]; then
+            composer install --no-progress --no-scripts
+          else
+            composer update --no-progress --no-scripts
+            git status --porcelain --untracked-files=all | cut -c4- | grep -vE '^(ezpublish_legacy|src/ezpublish_legacy|node_modules)/' > "$RUNNER_TEMP/recipe-files.txt" || true
+            cat "$RUNNER_TEMP/recipe-files.txt"
+            tar czf "$RUNNER_TEMP/recipe-changes.tgz" -T "$RUNNER_TEMP/recipe-files.txt"
+          fi
           for p in se7enxweb/exponential-platform-dxp se7enxweb/exponential-platform-dxp-core se7enxweb/synergy se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/sevenx_exponential_platform_v5_database_translator se7enxweb/exponential-php-floor se7enxweb/layouts-ibexa se7enxweb/layouts-core se7enxweb/ibexa-site-api se7enxweb/site-bundle se7enxweb/tagsbundle; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
           ls ezpublish_legacy | head
           test -f ezpublish_legacy/index.php
@@ -75,6 +84,14 @@ jobs:
         with:
           name: composer-lock-6.x
           path: composer.lock
+          if-no-files-found: ignore
+
+      - name: Keep the files the Flex recipes wrote
+        if: always() && matrix.php == '8.5' && matrix.db == 'mariadb'
+        uses: actions/upload-artifact@v4
+        with:
+          name: recipe-changes-6.x
+          path: ${{ runner.temp }}/recipe-changes.tgz
           if-no-files-found: ignore
 
       - name: Install the demo database

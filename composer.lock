@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2d012168dfed411d8c7c35f082a15081",
+    "content-hash": "a352ab1190823c0c3d20a428beac22da",
     "packages": [
         {
             "name": "api-platform/core",
@@ -16711,7 +16711,7 @@
         },
         {
             "name": "se7enxweb/layouts-core",
-            "version": "dev-master",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/layouts-core.git",
@@ -16806,7 +16806,6 @@
                 "symfony/runtime": "^7.4 || ^8.0",
                 "zenstruck/browser": "^1.10"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "extra": {
                 "branch-alias": {
@@ -16834,10 +16833,10 @@
             ],
             "description": "Exponential Platform Layouts core fork with PHP 8.4 private(set) Twig accessor compatibility.",
             "support": {
-                "source": "https://github.com/se7enxweb/layouts-core/tree/master"
+                "source": "https://github.com/se7enxweb/layouts-core/tree/2.0.0"
             },
             "time": "2026-12-19T13:14:06+00:00",
-            "published-time": "2026-12-19T13:14:11+00:00"
+            "published-time": "2026-12-19T17:08:29+00:00"
         },
         {
             "name": "se7enxweb/layouts-ibexa",
@@ -26027,9 +26026,7 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "se7enxweb/layouts-core": 20
-    },
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
