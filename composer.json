@@ -30,7 +30,7 @@
         "ext-ctype": "*",
         "ext-iconv": "*",
         "guzzlehttp/promises": "^2.3",
-        "se7enxweb/exponential-platform-dxp": "dev-6.0-exponential-name",
+        "se7enxweb/exponential-platform-dxp": "~6.0.0.1",
         "se7enxweb/doctrine-migrations": "6.x-dev",
         "se7enxweb/design-system-twig": "6.x-dev",
         "nyholm/psr7": "^1.8",
@@ -65,7 +65,7 @@
         "se7enxweb/exponential-platform-dxp-core": "6.x-dev",
         "se7enxweb/rest": "6.x-dev",
         "symfony/notifier": "^8.1",
-        "se7enxweb/post-install": "^6.0.0.2"
+        "se7enxweb/post-install": "^6.0.0.3"
     },
     "require-dev": {
         "symfony/debug-bundle": "^8.1",
