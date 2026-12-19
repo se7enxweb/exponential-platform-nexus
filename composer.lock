@@ -14649,12 +14649,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ibexa-legacy-bridge.git",
-                "reference": "c6407e9f250782f54c50bb0e54f864d94c6300bb"
+                "reference": "b531b3709034854a10c29ca34136eb05919c109f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ibexa-legacy-bridge/zipball/c6407e9f250782f54c50bb0e54f864d94c6300bb",
-                "reference": "c6407e9f250782f54c50bb0e54f864d94c6300bb",
+                "url": "https://api.github.com/repos/se7enxweb/ibexa-legacy-bridge/zipball/b531b3709034854a10c29ca34136eb05919c109f",
+                "reference": "b531b3709034854a10c29ca34136eb05919c109f",
                 "shasum": ""
             },
             "require": {
@@ -14736,7 +14736,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-10-23T19:16:25+00:00"
+            "time": "2026-12-19T10:41:16+00:00",
+            "published-time": "2026-12-19T10:41:20+00:00"
         },
         {
             "name": "se7enxweb/information-collection-bundle",
