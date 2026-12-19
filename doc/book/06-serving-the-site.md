@@ -10,7 +10,7 @@ no separate HTTPS tool is needed. The chapter then covers the traditional setups
 for (Apache with PHP-FPM, nginx with PHP-FPM, Plesk), the HTTP cache layer (the Symfony proxy, Varnish and
 FOSHttpCache), the Docker files, file permissions, and HTTPS behind a proxy.
 
-[Previous: 5. The demo site and Netgen Layouts](05-the-demo-site-and-layouts.md) · [Next: 7. Databases](07-databases.md) · [Contents](README.md)
+[Previous: 5. The demo site and Exponential Platform Layouts](05-the-demo-site-and-layouts.md) · [Next: 7. Databases](07-databases.md) · [Contents](README.md)
 
 ---
 
@@ -927,4 +927,4 @@ Upstream platform and cache documentation:
 - Netgen Layouts: [documentation](https://docs.netgen.io/projects/layouts/en/latest/)
 - Docker Compose: [documentation](https://docs.docker.com/compose/)
 
-[Previous: 5. The demo site and Netgen Layouts](05-the-demo-site-and-layouts.md) · [Next: 7. Databases](07-databases.md) · [Contents](README.md)
+[Previous: 5. The demo site and Exponential Platform Layouts](05-the-demo-site-and-layouts.md) · [Next: 7. Databases](07-databases.md) · [Contents](README.md)
