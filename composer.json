@@ -68,7 +68,9 @@
         "se7enxweb/ezseobundle": "~3.3",
         "se7enxweb/tagsbundle": "~4.0.20",
         "se7enxweb/graphql-php": "^0.13.12",
-        "se7enxweb/flysystem": "^1.1.11"
+        "se7enxweb/flysystem": "^1.1.11",
+        "se7enxweb/jwt": "~4.3.1",
+        "se7enxweb/htmlpurifier": "~4.19.2"
     },
     "require-dev": {
         "symfony/maker-bundle": "^1.0",
@@ -149,7 +151,8 @@
                     "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of 3.31.0 to the 3.19 line it replaces twig/twig with (the non-selected branch of a guard tag no longer registers its parent, blocks and macros).",
                     "PKSA-szz8-81wy-3x8z": "CVE-2026-133768 on twig/twig: Fixed in se7enxweb/twig 2.16.6, which backports the upstream fix of 3.31.0 and 3.31.1 to the 2.x line it replaces twig/twig with (the join filter wraps a non-iterable value instead of casting it to an array).",
                     "PKSA-tfq6-ydd8-dhbf": "CVE-2026-133764 on twig/twig: Fixed in se7enxweb/twig 2.16.6, which backports the upstream fix of 3.31.0 and 3.31.1 to the 2.x line it replaces twig/twig with (the sandbox checks __toString() on the input of custom tests).",
-                    "PKSA-v6ry-d7gg-9dnc": "CVE-2026-133770 on twig/twig: Fixed in se7enxweb/twig 2.16.6, which backports the upstream fix of 3.31.0 and 3.31.1 to the 2.x line it replaces twig/twig with (the sandbox refuses calls to the constructor of a Markup instance)."
+                    "PKSA-v6ry-d7gg-9dnc": "CVE-2026-133770 on twig/twig: Fixed in se7enxweb/twig 2.16.6, which backports the upstream fix of 3.31.0 and 3.31.1 to the 2.x line it replaces twig/twig with (the sandbox refuses calls to the constructor of a Markup instance).",
+                    "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Fixed in se7enxweb/jwt 4.3.1, which backports the upstream fix of 5.6.2 to the 4.3 line it replaces lcobucci/jwt with (MultibyteStringConverter::toAsn1())."
                 }
             }
         },
@@ -199,7 +202,8 @@
                 "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of 3.31.0 to the 3.19 line it replaces twig/twig with (the non-selected branch of a guard tag no longer registers its parent, blocks and macros).",
                 "PKSA-szz8-81wy-3x8z": "CVE-2026-133768 on twig/twig: Fixed in se7enxweb/twig 2.16.6, which backports the upstream fix of 3.31.0 and 3.31.1 to the 2.x line it replaces twig/twig with (the join filter wraps a non-iterable value instead of casting it to an array).",
                 "PKSA-tfq6-ydd8-dhbf": "CVE-2026-133764 on twig/twig: Fixed in se7enxweb/twig 2.16.6, which backports the upstream fix of 3.31.0 and 3.31.1 to the 2.x line it replaces twig/twig with (the sandbox checks __toString() on the input of custom tests).",
-                "PKSA-v6ry-d7gg-9dnc": "CVE-2026-133770 on twig/twig: Fixed in se7enxweb/twig 2.16.6, which backports the upstream fix of 3.31.0 and 3.31.1 to the 2.x line it replaces twig/twig with (the sandbox refuses calls to the constructor of a Markup instance)."
+                "PKSA-v6ry-d7gg-9dnc": "CVE-2026-133770 on twig/twig: Fixed in se7enxweb/twig 2.16.6, which backports the upstream fix of 3.31.0 and 3.31.1 to the 2.x line it replaces twig/twig with (the sandbox refuses calls to the constructor of a Markup instance).",
+                "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Fixed in se7enxweb/jwt 4.3.1, which backports the upstream fix of 5.6.2 to the 4.3 line it replaces lcobucci/jwt with (MultibyteStringConverter::toAsn1())."
             }
         }
     },
@@ -243,7 +247,8 @@
     },
     "conflict": {
         "twig/intl-extra": "<3.19.3 || >3.19.3 <3.26.0",
-        "twig/twig": "<3.19.3 || >3.19.3 <3.27.0"
+        "twig/twig": "<3.19.3 || >3.19.3 <3.27.0",
+        "lcobucci/jwt": "<4.3.1 || >4.3.1 <5.6.2"
     },
     "extra": {
         "ezpublish-legacy-dir": "ezpublish_legacy",
