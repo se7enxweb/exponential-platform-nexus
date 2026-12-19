@@ -188,7 +188,7 @@ jobs:
                       if [ -n "$4" ]; then grep -qi "$4" "var/$3" || { echo "::error::$1 ($2) has no $4"; fail=1; }; fi
                   }
                   check 'Platform front page' / front.html ''
-                  echo "Exponential Layouts blocks on the front page: $(grep -c 'ngl-' var/front.html || true)"
+                  echo "Exponential Platform Layouts blocks on the front page: $(grep -c 'ngl-' var/front.html || true)"
                   check 'Platform admin login' /adminui/login admin-login.html 'password'
                   check 'Legacy admin login' /legacy_admin/user/login legacy-admin-login.html 'password'
                   if grep -q 'php -S ended' var/php-server.log; then echo "::error::$(grep 'php -S ended' var/php-server.log)"; fail=1; fi

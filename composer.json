@@ -4,7 +4,7 @@
     "license": [
         "(GPL-2.0-or-later or proprietary)"
     ],
-    "description": "Exponential Platform Nexus — Provides Exponential Platform 3.3 + Symfony 5.4 LTS + PHP 8.x + LegacyBridge + Netgen Layouts / Media Site",
+    "description": "Exponential Platform Nexus — Provides Exponential Platform 3.3 + Symfony 5.4 LTS + PHP 8.x + LegacyBridge + Exponential Platform Layouts / Media Site",
     "homepage": "https://platform.exponential.earth",
     "authors": [
         {

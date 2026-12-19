@@ -176,7 +176,7 @@ Browser Request
       ├── URI: /legacy_admin/**      → Legacy eZ Publish Admin                ← siteaccess: legacy_admin
       ├── URI: /api/ezp/v2/**        → REST API v2                            ← siteaccess: adminui
       ├── URI: /graphql              → GraphQL API                            ← siteaccess: adminui
-      ├── URI: /nglayouts/**         → Netgen Layouts admin + app             ← siteaccess: adminui
+      ├── URI: /nglayouts/**         → Exponential Platform Layouts admin + app             ← siteaccess: adminui
       └── URI: /**                   → eZ Platform Twig/Symfony Front End     ← siteaccess: fh_eng / bold_eng / etc.
                                            Symfony controllers + Twig templates
 ```
@@ -231,7 +231,7 @@ project-root/
 | `fh_eng` | `/fh_eng/` or `/` (default) | Public front end (FH design, English) |
 | `bold_eng` | `/bold_eng/` | Public front end (Bold design, English) |
 | `bold_ger` | `/bold_ger/` | Public front end (Bold design, German) |
-| `adminui` | `/adminui/` | eZ Platform v3 Admin UI + REST API + GraphQL + Netgen Layouts |
+| `adminui` | `/adminui/` | eZ Platform v3 Admin UI + REST API + GraphQL + Exponential Platform Layouts |
 | `ngadminui` | `/ngadminui/` | Netgen Admin UI |
 | `legacy_admin` | `/legacy_admin/` | Legacy eZ Publish Admin |
 
@@ -433,8 +433,8 @@ All access points after install:
 | `https://127.0.0.1:8000/legacy_admin/` | Legacy eZ Publish Admin |
 | `https://127.0.0.1:8000/api/ezp/v2/` | REST API v2 |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
-| `https://127.0.0.1:8000/adminui/nglayouts/admin` | Netgen Layouts admin |
-| `https://127.0.0.1:8000/adminui/nglayouts/app` | Netgen Layouts app editor |
+| `https://127.0.0.1:8000/adminui/nglayouts/admin` | Exponential Platform Layouts admin |
+| `https://127.0.0.1:8000/adminui/nglayouts/app` | Exponential Platform Layouts app editor |
 
 Default credentials: `admin` / `publish` — **change immediately after first login**.
 
@@ -1229,7 +1229,7 @@ php bin/console assets:install --symlink --relative public
 yarn ez
 ```
 
-### Netgen Layouts "Invalid Target" or "No layout applied" on frontend
+### Exponential Platform Layouts "Invalid Target" or "No layout applied" on frontend
 
 Check that nglayouts rule targets and conditions use v3 identifiers:
 - Rule targets: `ez_location`, `ez_subtree` (with underscore)
