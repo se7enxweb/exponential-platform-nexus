@@ -60,7 +60,7 @@ The Nexus v4 skeleton targets:
 - **Symfony 5.4 LTS** kernel
 - **PHP 8.2+**: the install tests run on PHP 8.2, 8.3, 8.4, 8.5 and 8.6
 - **Ibexa DXP 4.6 Open Source Edition**
-- **Netgen Layouts 1.4.x** with Ibexa Site API integration
+- **Exponential Platform Layouts 1.4.x** with Ibexa Site API integration
 - **Netgen Media Site** content model and demo data
 
 Ongoing work focuses on:
@@ -93,7 +93,7 @@ Exponential Platform Nexus v4 is a **Symfony 5.4 LTS application skeleton** comb
   platform providing the content repository, REST API v2, GraphQL, and the Platform v4
   Admin UI
 - **Netgen Media Site** — a production-grade blueprint skeleton with demo content model,
-  Netgen Layouts, Netgen Content Browser, Netgen Information Collection, and the full
+  Exponential Platform Layouts, Netgen Content Browser, Netgen Information Collection, and the full
   Netgen toolkit for Ibexa
 - **7x Customisations** — the `se7enxweb/site-bundle` 3.x fork (replacing
   `netgen/site-bundle` via Composer `replace` directive) and the
@@ -115,7 +115,7 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 | ORM / DBAL | Doctrine ORM + DBAL 3.x |
 | Template Engine | Twig 3.x |
 | Frontend Build | Webpack Encore + Yarn 1.x + **Node.js 18** |
-| Page Builder | Netgen Layouts 1.4.x |
+| Page Builder | Exponential Platform Layouts 1.4.x |
 | Search | Legacy search (default) · Solr 8.x (optional) |
 | HTTP Cache | Symfony HttpCache (default) · Varnish 6/7 (optional) |
 | App Cache | Filesystem (default) · Redis 6+ (optional) |
@@ -225,8 +225,8 @@ After install, the following URLs are live:
 | `https://127.0.0.1:8000/api/ezp/v2/` | REST API v2 (JWT-authenticated) |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
 | `https://127.0.0.1:8000/graphql/explorer` | GraphiQL browser (dev mode only) |
-| `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin |
-| `https://127.0.0.1:8000/nglayouts/app` | Netgen Layouts app (iframe editor) |
+| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Platform Layouts admin |
+| `https://127.0.0.1:8000/nglayouts/app` | Exponential Platform Layouts app (iframe editor) |
 
 Default credentials: **`admin` / `publish`** — change immediately after first login.
 
@@ -238,7 +238,7 @@ installation and operations guide.
 ## Main Features
 
 - Full Ibexa DXP v4 OSS content repository (content classes, versions, translations, locations)
-- Netgen Layouts 1.4.x page builder with Ibexa and Ibexa Site API integration
+- Exponential Platform Layouts 1.4.x page builder with Ibexa and Ibexa Site API integration
 - Netgen Content Browser for content selection in layouts
 - Netgen Information Collection (contact forms, data collection)
 - Netgen Ibexa Site API (high-performance content read API, custom `twigGetAttribute`)
@@ -247,7 +247,7 @@ installation and operations guide.
 - REST API v2 (JWT-authenticated)
 - GraphQL API (auto-generated from content model)
 - Platform v4 Admin UI (React, at `/adminui/`)
-- Netgen Layouts Admin UI (at `/nglayouts/admin`)
+- Exponential Platform Layouts Admin UI (at `/nglayouts/admin`)
 - Webpack Encore frontend build pipeline (Node.js 18, Yarn 1.x)
 - SQLite zero-config database (default for development)
 - MySQL 8.0+ / MariaDB 10.3+ / PostgreSQL 14+ for production
@@ -391,8 +391,8 @@ in production.
 | `https://127.0.0.1:8000/api/ezp/v2/` | REST API v2 (requires JWT) |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
 | `https://127.0.0.1:8000/graphql/explorer` | GraphiQL browser (APP_ENV=dev only) |
-| `https://127.0.0.1:8000/nglayouts/admin` | Netgen Layouts admin interface |
-| `https://127.0.0.1:8000/nglayouts/app` | Netgen Layouts iframe editor |
+| `https://127.0.0.1:8000/nglayouts/admin` | Exponential Platform Layouts admin interface |
+| `https://127.0.0.1:8000/nglayouts/app` | Exponential Platform Layouts iframe editor |
 
 **Default credentials: `admin` / `publish` — change immediately after first login.**
 

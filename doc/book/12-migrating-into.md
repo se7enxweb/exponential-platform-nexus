@@ -5,7 +5,7 @@ This chapter brings an existing site into Exponential Platform Nexus: from eZ Pu
 the platform work is the same as on any Exponential Platform distribution and is described in depth in the
 Exponential book; this chapter tells you which of its chapters applies to your source, which Nexus line is the
 target, and then covers what is specific to Nexus: the demo site you do not want, the site bundle's location
-parameters, the siteaccess names, moving page structure into Netgen Layouts, and moving layouts between
+parameters, the siteaccess names, moving page structure into Exponential Platform Layouts, and moving layouts between
 installations.
 
 [Previous: 11. Upgrading between lines](11-upgrading-between-lines.md) · [Next: 13. Troubleshooting](13-troubleshooting.md) ·
@@ -24,7 +24,7 @@ installations.
 7. [From Exponential Platform Legacy](#127-from-exponential-platform-legacy)
 8. [Starting from Nexus without its demo content](#128-starting-from-nexus-without-its-demo-content)
 9. [The site bundle and the media site structure](#129-the-site-bundle-and-the-media-site-structure)
-10. [Moving page structure into Netgen Layouts](#1210-moving-page-structure-into-netgen-layouts)
+10. [Moving page structure into Exponential Platform Layouts](#1210-moving-page-structure-into-exponential-platform-layouts)
 11. [Moving layouts between installations](#1211-moving-layouts-between-installations)
 12. [Verify, roll back, checklist](#1212-verify-roll-back-checklist)
 13. [References](#1213-references)
@@ -43,7 +43,7 @@ repeat it.
 |---|---|---|
 | eZ Publish 3.10, 4.0 to 4.7 | [14. Migrating from the 4.x line](https://github.com/se7enxweb/exponential/blob/main/doc/install/14-migrating-from-4x.md) | The database step by step to the Exponential 6 schema, files and cluster, settings, porting extensions to PHP 8, passwords, search |
 | eZ Publish 5.x (Symfony stack plus legacy) | [15. Migrating from the 5.x legacy stack](https://github.com/se7enxweb/exponential/blob/main/doc/install/15-migrating-from-5x-legacy.md) | Which variant you run, the shared database, field types against datatypes, image aliases, REST, caches |
-| eZ Platform 1.x to 3.x, Ibexa DXP or OSS 3.3 to 5.0 | [16. Migrating from eZ Platform and Ibexa](https://github.com/se7enxweb/exponential/blob/main/doc/install/16-migrating-from-ez-platform-and-ibexa.md), path A | The package swap to the se7enxweb forks, command names, namespaces, the database per generation with the SQL, Page Builder against Netgen Layouts, porting custom bundles |
+| eZ Platform 1.x to 3.x, Ibexa DXP or OSS 3.3 to 5.0 | [16. Migrating from eZ Platform and Ibexa](https://github.com/se7enxweb/exponential/blob/main/doc/install/16-migrating-from-ez-platform-and-ibexa.md), path A | The package swap to the se7enxweb forks, command names, namespaces, the database per generation with the SQL, Page Builder against Exponential Platform Layouts, porting custom bundles |
 | Any of them | [17. Migration reference](https://github.com/se7enxweb/exponential/blob/main/doc/install/17-migration-reference.md) | Tables, datatypes and field types, INI and YAML, TPL and Twig, PHP API, password hashes, tooling |
 | Exponential 6.0.x itself | [11. Upgrading](https://github.com/se7enxweb/exponential/blob/main/doc/install/11-upgrading.md) | The update files from any 6.0.x to today |
 
@@ -78,7 +78,7 @@ legacy admin, or your site depends on legacy extensions, the legacy-capable line
 4. **Create the Nexus project** from the target line's newest tag ([12.8](#128-starting-from-nexus-without-its-demo-content)),
    without running its installer against your database.
 5. **Carry over** your code, templates, configuration and storage; point the project at a copy of your database.
-6. **Add what Nexus needs on top of your schema**: the Netgen Layouts tables, the site bundle's location parameters
+6. **Add what Nexus needs on top of your schema**: the Exponential Platform Layouts tables, the site bundle's location parameters
    and siteaccess structure ([12.9](#129-the-site-bundle-and-the-media-site-structure)).
 7. **Build** caches, assets and the search index; **verify**; repeat on a fresh copy for the cut-over.
 
@@ -115,7 +115,7 @@ A legacy-only site has no Symfony stack yet. The path is:
    `ezpublish:legacybundles:install_extensions` scripts), and copy the storage to `ezpublish_legacy/var/<site>/storage`
    or the directory your `VarDir` names. Point `app/config/parameters.yml` at the database.
 4. **Keep the legacy siteaccesses running** through the bridge (`legacy_mode: true`) while you build the Twig side:
-   editors keep the legacy admin, and the public siteaccess moves to Twig templates and Netgen Layouts one content
+   editors keep the legacy admin, and the public siteaccess moves to Twig templates and Exponential Platform Layouts one content
    type at a time.
 5. **Field types**: XmlText stays XmlText on 1.0.0.x (`se7enxweb/ezplatform-xmltext-fieldtype v1.8.11` is in the
    project). Converting it to RichText is needed before 1.1.0.x only if you want to edit it in the Symfony admin;
@@ -139,14 +139,14 @@ to the last release of its line (16.5.2), swap the upstream packages for the se7
 (16.5.3), fix console command names (16.5.4), and keep the database as it is, since the generation does not change.
 What Nexus adds:
 
-- **Netgen packages of the line.** Your project gains Netgen Layouts, the Site API, Tags and the site bundle at the
+- **Netgen packages of the line.** Your project gains Exponential Platform Layouts, the Site API, Tags and the site bundle at the
   versions of the target line ([chapter 11.1](11-upgrading-between-lines.md#111-the-four-lines-side-by-side)). If your
   source already used Netgen packages, keep their data: the `nglayouts_*`, `eztags*` and information collection
   tables move with the database. If your source used the eZ Platform names of the Layouts integration and you land
   on 1.2.0.x or 1.3.0.x, run the identifier SQL of [chapter 11.5](11-upgrading-between-lines.md#115-from-110x-to-120x-platform-33-to-ibexa-oss-46).
 - **No Page Builder.** Nexus is built on the open source edition. Landing pages (`ezlandingpage`, `ezpage_*` tables),
   Form Builder content and the editorial workflow have no counterpart; rebuild landing pages as layouts
-  ([12.10](#1210-moving-page-structure-into-netgen-layouts)) and export form submissions before the move.
+  ([12.10](#1210-moving-page-structure-into-exponential-platform-layouts)) and export form submissions before the move.
 - **Twig templates.** Your templates keep working on the same generation. Nexus adds its own themes and design
   engine configuration; decide per siteaccess whether it uses your templates, the Nexus themes, or a mix
   ([chapter 9](09-frontend-and-themes.md)).
@@ -185,7 +185,7 @@ Exponential Platform Legacy and Nexus share the platform generations and the leg
 media site, Layouts and the Netgen bundles. From `v2.5.0.x`, `v3.3.44.x` and `v4.6.23.x` go to 1.0.0.x, 1.1.0.x and
 1.2.0.x respectively, keep the legacy part as it is, and add the Netgen packages, the Layouts tables and the site
 bundle's configuration. From `v5.0.x` (legacy bridge 5.x) the same-generation target is 1.3.0.x, which has no legacy
-kernel: port what the legacy half did to Symfony first, or stay on Exponential Platform Legacy and add Netgen Layouts
+kernel: port what the legacy half did to Symfony first, or stay on Exponential Platform Legacy and add Exponential Platform Layouts
 there yourself.
 
 ## 12.8 Starting from Nexus without its demo content
@@ -210,8 +210,8 @@ Then, before the first request against your database:
 - **Demo host maps.** The 1.0.0.x `app/config/ezplatform_siteaccess.yml` maps the demo host names of the project's
   own servers to siteaccesses. Replace that map with your hosts; leaving another site's host names in your
   configuration is harmless only until someone points DNS at your server.
-- **The Netgen Layouts tables.** A database that never had Layouts gets them from the Layouts migrations
-  (MySQL; [chapter 11.7](11-upgrading-between-lines.md#117-netgen-layouts-across-the-lines)) or, on PostgreSQL and
+- **The Exponential Platform Layouts tables.** A database that never had Layouts gets them from the Layouts migrations
+  (MySQL; [chapter 11.7](11-upgrading-between-lines.md#117-exponential-platform-layouts-across-the-lines)) or, on PostgreSQL and
   SQLite, from the schema file the Layouts package ships (`vendor/netgen/layouts-core/resources/data/schema.mysql.sql`
   is the MySQL form; translate it for your engine). Run the migrations once on an empty set of tables and they create
   everything from `Version000700` on.
@@ -248,9 +248,9 @@ on an installation that has them, then `kaliop:migration:migrate` on yours). The
 both by the 5.9 bundle of the 2.5 generation and by the bundle of 1.3.0.x; the longer names differ between them
 (`contenttype_identifier` and `content_type_identifier`).
 
-## 12.10 Moving page structure into Netgen Layouts
+## 12.10 Moving page structure into Exponential Platform Layouts
 
-No tool converts Page Builder landing pages, ezflow pages or hand-built template structures into Netgen Layouts.
+No tool converts Page Builder landing pages, ezflow pages or hand-built template structures into Exponential Platform Layouts.
 Plan it as a content task:
 
 1. **List the page types** you have: per content type, which zones the page shows (header, main, sidebar, footer),
@@ -267,14 +267,14 @@ Plan it as a content task:
 5. **Keep the old fields** until the layouts are live: a landing page field can stay on the content type and be ignored
    by the template, then be removed with a migration.
 
-The Exponential book's [chapter 16.5.9](https://github.com/se7enxweb/exponential/blob/main/doc/install/16-migrating-from-ez-platform-and-ibexa.md#1659-page-building-page-builder-against-netgen-layouts)
+The Exponential book's [chapter 16.5.9](https://github.com/se7enxweb/exponential/blob/main/doc/install/16-migrating-from-ez-platform-and-ibexa.md#1659-page-building-page-builder-against-exponential-platform-layouts)
 covers the vendor's commercial page tools and why they do not apply. The same layouts have been ported to the legacy
-kernel as Exponential Layouts ([chapter 16.6.7](https://github.com/se7enxweb/exponential/blob/main/doc/install/16-migrating-from-ez-platform-and-ibexa.md#1667-a-worked-port-netgen-layouts-and-the-media-site)),
+kernel as Exponential Platform Layouts ([chapter 16.6.7](https://github.com/se7enxweb/exponential/blob/main/doc/install/16-migrating-from-ez-platform-and-ibexa.md#1667-a-worked-port-exponential-platform-layouts-and-the-media-site)),
 which is the way back if you ever need it.
 
 ## 12.11 Moving layouts between installations
 
-Netgen Layouts exports and imports layouts and rules as JSON:
+Exponential Platform Layouts exports and imports layouts and rules as JSON:
 
 ```bash
 php bin/console nglayouts:export layout <uuid>[,<uuid>...] > layouts.json

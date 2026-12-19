@@ -2,7 +2,7 @@
 
 This chapter explains what Exponential Platform Nexus is before you install it: a complete website project made of a
 Symfony content platform, the Exponential legacy kernel on the lines that carry it, the Netgen Media Site design and
-demo content, Netgen Layouts, Netgen Tags and the Netgen Site API. It sets out the release lines side by side (the
+demo content, Exponential Platform Layouts, Netgen Tags and the Netgen Site API. It sets out the release lines side by side (the
 platform generation, Symfony, PHP and the legacy kernel of each) together with the fixes that are on the branches but
 not yet in a release, explains how Nexus relates to Exponential 6 and to Exponential Platform Legacy, helps you choose
 a line and avoid the two commands that install the wrong one, tours the directories of an installation, explains how
@@ -61,7 +61,7 @@ it comes from.
 | **Administration interface** | the editors' and administrators' interface: content tree, editing, users, roles, system information | `se7enxweb/ezplatform-admin-ui` (2.5), the admin UI of the metapackage (3.3, 4.6), `se7enxweb/admin-ui` (5); on 2.5 to 4.6 also the Netgen admin UI (`ngadminui`) from `se7enxweb/admin-ui-bundle` |
 | **Exponential legacy kernel** | the Exponential 6 kernel with its own administration (`legacy_admin`), templates and modules, sharing the database with the Symfony stack | `se7enxweb/exponential`, installed into `ezpublish_legacy/` and connected through a LegacyBridge (`se7enxweb/legacy-bridge`, on 4.6 `se7enxweb/ibexa-legacy-bridge`); on the 2.5, 3.3 and 4.6 generations only |
 | **Netgen Media Site** | the site bundle (controllers, menus, view configuration, the `ngsite:*` console commands), the designs and the demo content | `se7enxweb/site-bundle` (a fork that replaces `netgen/site-bundle`), the project's own `templates/` and `assets/`, and the demo data package |
-| **Netgen Layouts** | the page builder: layouts, zones, blocks, collections and the rules that map layouts to pages | `netgen/layouts-core` (on 5 the fork `se7enxweb/layouts-core`), `netgen/layouts-ui`, `netgen/layouts-standard` and the platform integration (`layouts-ezplatform` or `layouts-ibexa`) |
+| **Exponential Platform Layouts** | the page builder: layouts, zones, blocks, collections and the rules that map layouts to pages | `netgen/layouts-core` (on 5 the fork `se7enxweb/layouts-core`), `netgen/layouts-ui`, `netgen/layouts-standard` and the platform integration (`layouts-ezplatform` or `layouts-ibexa`) |
 | **Netgen Content Browser** | the item picker Layouts uses to select content | `netgen/content-browser` and its platform integration |
 | **Netgen Tags** | a hierarchical taxonomy with its own field type and administration | `se7enxweb/tagsbundle` (2.5) or `netgen/tagsbundle` |
 | **Netgen Site API** | a read-oriented layer over the repository for front-end code and templates: content and locations with their fields already in the current language | `netgen/ezplatform-site-api` (2.5), `se7enxweb/ezplatform-site-api` (3.3), `netgen/ibexa-site-api` (4.6, 5) |
@@ -69,7 +69,7 @@ it comes from.
 | **Installers** | the console commands that create the schema and load the demo content | `ezplatform:install` on 2.5, `exponential:install` on 3.3, 4.6 and 5 ([chapter 4](04-installing.md)) |
 
 What Nexus does **not** contain is equally important. It is built on the open source edition of the upstream
-platform: there is no Page Builder, Form Builder, editorial workflow, personalisation or commerce. Netgen Layouts takes
+platform: there is no Page Builder, Form Builder, editorial workflow, personalisation or commerce. Exponential Platform Layouts takes
 the place of the page builder.
 
 ## 1.3 The release lines
@@ -161,7 +161,7 @@ the same, and "the releases" means the older tags. The ones that change what you
 | `.gitignore` ignores `.env.local`, `.env.*.local` and `.env.php` | 2.5, 1.0.0.x, 1.1.0.x | [chapter 14](14-security-hardening.md) |
 
 One fix lives in a dependency rather than in this repository: `se7enxweb/exponential-platform-dxp-core` `v5.0.9`
-(released 2026-10-05) makes the 1.3.0.x installer find the Netgen Layouts schema of the `se7enxweb/layouts-core`
+(released 2026-10-05) makes the 1.3.0.x installer find the Exponential Platform Layouts schema of the `se7enxweb/layouts-core`
 fork. The lock file of `1.3.0.5` and of the branch still pins `v5.0.7`;
 [chapter 4](04-installing.md#47-the-130x-line) says what to do about it.
 
@@ -173,7 +173,7 @@ Three products share the Exponential name and, in part, the same code. They diff
 |---|---|---|---|
 | Repository | [se7enxweb/exponential](https://github.com/se7enxweb/exponential) | [se7enxweb/exponential-platform-legacy](https://github.com/se7enxweb/exponential-platform-legacy) | [se7enxweb/exponential-platform-nexus](https://github.com/se7enxweb/exponential-platform-nexus) |
 | What runs the site | the legacy kernel alone: INI settings, TPL templates, legacy modules | the legacy kernel with a Symfony stack beside it, through LegacyBridge | the Symfony platform: YAML configuration, Twig templates, Symfony controllers; the legacy kernel beside it on 2.5 to 4.6 |
-| Page builder | Exponential Layouts (the `explayouts*` extensions) | as Exponential 6 | Netgen Layouts |
+| Page builder | Exponential Layouts (the `explayouts*` extensions) | as Exponential 6 | Exponential Platform Layouts |
 | Demo site | the site packages of the setup wizard | as the Symfony skeleton of its line | Netgen Media Site (Fit & Healthy, Bold Agency) or the CJW demo on the 2.5 line |
 | Lines | 6.0.x | `v2.5.0.x`, `v3.3.44.x`, `v4.6.23.x`, `v5.0.x` | as in section [1.3](#13-the-release-lines) |
 | Its own application server | Exponential Velocity | as Exponential 6 for the legacy part | see [chapter 6](06-serving-the-site.md) |
@@ -299,7 +299,7 @@ explains the demo's siteaccesses, and [chapter 8](08-configuration.md) how to ch
 | Part | Chapters |
 |---|---|
 | Before you install | [1. Introduction](01-introduction.md), [2. Requirements](02-requirements.md), [3. Getting the code](03-getting-the-code.md) |
-| Installing | [4. Installing](04-installing.md), [5. The demo site and Netgen Layouts](05-the-demo-site-and-layouts.md) |
+| Installing | [4. Installing](04-installing.md), [5. The demo site and Exponential Platform Layouts](05-the-demo-site-and-layouts.md) |
 | Running the site | [6. Serving the site](06-serving-the-site.md), [7. Databases](07-databases.md), [8. Configuration](08-configuration.md), [9. Front end and themes](09-frontend-and-themes.md), [10. Operations](10-operations.md) |
 | Keeping it running | [11. Upgrading between lines](11-upgrading-between-lines.md), [12. Migrating into Nexus](12-migrating-into.md), [13. Troubleshooting](13-troubleshooting.md), [14. Security hardening](14-security-hardening.md) |
 
@@ -341,7 +341,7 @@ The short version of the install is [doc/INSTALL.md](../INSTALL.md).
 | content item, location | A piece of content, and its place in the content tree (one item can have several locations). |
 | installer type | The argument of the install command that selects which schema and data to load (`exponential-media`, `cjw-exponential-media`, `netgen-media`). |
 | demo data | The content, layouts, tags and images an installer type loads. |
-| layout | In Netgen Layouts, the arrangement of a page: a layout type with zones, filled with blocks. |
+| layout | In Exponential Platform Layouts, the arrangement of a page: a layout type with zones, filled with blocks. |
 | zone | A named area of a layout (`header`, `main`, `footer`) that holds blocks. |
 | block | One unit on a page (title, list, gallery, component), made from a block type and configured by parameters. |
 | collection | The items a block shows: picked by hand (manual) or fetched by a query (dynamic). |

@@ -283,7 +283,7 @@ Steps:
    Behind a proxy, `allow` sees the proxy's address unless nginx's `real_ip` module is configured with the same
    trusted list as the application ([14.6](#146-behind-a-proxy-trusted-proxies)); otherwise the rule lets everyone
    in or nobody.
-4. **Netgen Layouts** lives under `/nglayouts` (`netgen_layouts.route_prefix`). Access is decided by repository
+4. **Exponential Platform Layouts** lives under `/nglayouts` (`netgen_layouts.route_prefix`). Access is decided by repository
    policies of the module `nglayouts`: `nglayouts/admin`, `nglayouts/editor` and `nglayouts/api` stand for
    `ROLE_NGLAYOUTS_ADMIN`, `ROLE_NGLAYOUTS_EDITOR` and `ROLE_NGLAYOUTS_API`. Give editors only `editor` and `api`;
    keep `admin` (layout types, rules, shared layouts) for a few people.

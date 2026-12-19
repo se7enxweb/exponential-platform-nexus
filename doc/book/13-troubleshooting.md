@@ -18,7 +18,7 @@ from the code of a line rather than reproduced, the entry says so.
 3. [Front-end build](#133-front-end-build)
 4. [Installing the database](#134-installing-the-database)
 5. [The first requests](#135-the-first-requests)
-6. [Netgen Layouts](#136-netgen-layouts)
+6. [Exponential Platform Layouts](#136-exponential-platform-layouts)
 7. [Caches](#137-caches)
 8. [Files and permissions](#138-files-and-permissions)
 9. [Databases](#139-databases)
@@ -228,7 +228,7 @@ ls -dt var/cache/*/ | head -3                                # the environments 
   or a page with a layout rule fails with a "table not found" error for `nglayouts_layout` or another `nglayouts_*`
   table.
 - **Cause:** the 1.3.0.x lock file pins `se7enxweb/exponential-platform-dxp-core v5.0.7`. Its `CoreInstaller` looks
-  for the Netgen Layouts schema only under `vendor/netgen/layouts-core`, but this line installs the fork
+  for the Exponential Platform Layouts schema only under `vendor/netgen/layouts-core`, but this line installs the fork
   `se7enxweb/layouts-core` (in `vendor/se7enxweb/layouts-core`), so the schema step is skipped without a message
   (read from the code). `v5.0.9`, released on 5 October 2026, checks the fork first and prints which file it
   imported. The demo installer type `exponential-media` also imports its own schema file and is not known to be
@@ -248,10 +248,10 @@ ls -dt var/cache/*/ | head -3                                # the environments 
 
 ### `Migration can only be executed safely on MySQL.`
 
-- **Cause:** the Netgen Layouts schema migrations abort on every platform but MySQL (checked at the top of each
+- **Cause:** the Exponential Platform Layouts schema migrations abort on every platform but MySQL (checked at the top of each
   migration class).
 - **Fix:** on PostgreSQL and SQLite, the Layouts tables come from the installer of the line; schema changes have to be
-  applied by hand. See [chapter 11.7](11-upgrading-between-lines.md#117-netgen-layouts-across-the-lines).
+  applied by hand. See [chapter 11.7](11-upgrading-between-lines.md#117-exponential-platform-layouts-across-the-lines).
 
 ## 13.5 The first requests
 
@@ -300,7 +300,7 @@ ls -dt var/cache/*/ | head -3                                # the environments 
   ([14.11](14-security-hardening.md#1411-exponential-velocity)). `find public web -maxdepth 3 -type l` lists the
   links.
 
-## 13.6 Netgen Layouts
+## 13.6 Exponential Platform Layouts
 
 ### `Container extension "netgen_layouts" is not registered` (1.3.0.x)
 
