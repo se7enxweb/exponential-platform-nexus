@@ -5,7 +5,8 @@ their sources:
 
   data/sqlite/media_schema.sql  ->  data/mysql/media_schema.sql
                                     data/postgresql/media_schema.sql
-  data/mysql/media_data.sql     ->  data/postgresql/media_data.sql
+  data/mysql/media_data.sql     ->  data/mysql/media_data.sql (in place, see mysql_data())
+                                    data/postgresql/media_data.sql
 
 Schema: data/sqlite/media_schema.sql is loaded into an in-memory SQLite database and
 every table is written again, column for column in the same order (the data files
@@ -27,7 +28,7 @@ Each statement stays on one line: the installer splits the files on a semicolon
 at the end of a line (DbBasedInstaller::runQueriesFromFile()).
 
 Usage:
-  python3 data/convert_media_sql.py           # rewrite the three files
+  python3 data/convert_media_sql.py           # rewrite the generated files
   python3 data/convert_media_sql.py --check   # exit 1 if one of them is stale
 """
 
@@ -298,7 +299,7 @@ def split_values(parts):
 
 def pg_statement(statement):
     parts = tokenize(statement)
-    m = re.match(r'INSERT INTO "(\w+)" VALUES', parts[0][1]) if parts[0][0] == 'sql' else None
+    m = re.match(r'INSERT INTO "(\w+)" (\(|VALUES)', parts[0][1]) if parts[0][0] == 'sql' else None
     table = m.group(1) if m else None
     if table in BOOLEAN_COLUMNS:
         values = split_values(parts)
@@ -349,6 +350,27 @@ def mysql_statements(text):
         i += 1
 
 
+def mysql_data(source_text, tables):
+    """The MySQL dump as the installer runs it, rewritten in place (idempotent):
+
+    - an INSERT into a table of media_schema.sql names its columns, because a table the
+      Platform's schema builder makes first (eztags_keyword of Netgen Tags) can have
+      them in another order, and CREATE TABLE IF NOT EXISTS then keeps that order;
+    - LOCK TABLES, UNLOCK TABLES and ALTER TABLE ... KEYS go: they name tables the
+      dump had but no schema creates (nguser_setting), which stops the install."""
+    columns = {t['name']: [c['name'] for c in t['columns']] for t in tables}
+    out = []
+    for line in source_text.splitlines():
+        if re.match(r'(LOCK TABLES `\w+` WRITE|UNLOCK TABLES|/\*!40000 ALTER TABLE `\w+` (DIS|EN)ABLE KEYS \*/);$', line):
+            continue
+        m = re.match(r'INSERT INTO `(\w+)` VALUES ', line)
+        if m and m.group(1) in columns:
+            names = ','.join(f'`{c}`' for c in columns[m.group(1)])
+            line = f'INSERT INTO `{m.group(1)}` ({names}) VALUES ' + line[m.end():]
+        out.append(line)
+    return '\n'.join(out) + '\n'
+
+
 def pg_data(source_text, tables):
     rank = {t['name']: i for i, t in enumerate(tables)}
     statements = []
@@ -364,11 +386,13 @@ def pg_data(source_text, tables):
 def build():
     tables = load_sqlite_schema(DATA_DIR / 'sqlite' / 'media_schema.sql')
     head = lambda src: '\n'.join(HEADER).format(source=src) + '\n'
+    mysql = mysql_data((DATA_DIR / 'mysql' / 'media_data.sql').read_text(encoding='utf-8'), tables)
     return {
+        DATA_DIR / 'mysql' / 'media_data.sql': mysql,
         DATA_DIR / 'mysql' / 'media_schema.sql': head('data/sqlite/media_schema.sql') + schema_sql(tables, 'mysql'),
         DATA_DIR / 'postgresql' / 'media_schema.sql': head('data/sqlite/media_schema.sql') + schema_sql(tables, 'postgresql'),
         DATA_DIR / 'postgresql' / 'media_data.sql': head('data/mysql/media_data.sql')
-            + pg_data((DATA_DIR / 'mysql' / 'media_data.sql').read_text(encoding='utf-8'), tables),
+            + pg_data(mysql, tables),
     }
 
 
