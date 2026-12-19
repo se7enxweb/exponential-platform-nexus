@@ -440,9 +440,11 @@ committed to the fork repository first, then the updated `composer.lock` committ
 
 ## Copyright
 
+Copyright (C) 1998–2026 7x (formerly Brookins Consulting). All rights reserved.
+
 Copyright (C) 1999–2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
-Copyright (C) 2025-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
+Copyright (C) 1998-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
 
 Copyright (C) 2013–2026 Netgen. All rights reserved.
 
@@ -461,6 +463,8 @@ See: https://www.ibexa.co/software-information/licenses-and-agreements
 **B — GNU General Public License, version 2**
 Copyleft open source license with ABSOLUTELY NO WARRANTY.
 See: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+Copyright © 1998–2026 7x (se7enx.com). All rights reserved unless otherwise noted.
 
 ---
 
