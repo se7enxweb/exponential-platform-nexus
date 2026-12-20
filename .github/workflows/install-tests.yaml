@@ -131,10 +131,39 @@ jobs:
                   repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
                          '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
                   echo "Creating ${name}:${version} from the checkout"
-                  composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-scripts
+                  # A branch whose name contains "relock", or a checkout without a lock file, resolves
+                  # the dependencies afresh; the lock and every file the Flex recipes wrote are kept
+                  # as artifacts, so they can be committed together (an install from a lock applies
+                  # no recipes).
+                  if [ -f package/composer.lock ] && [[ "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" != *relock* ]]; then
+                      composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-scripts
+                  else
+                      rm -f package/composer.lock
+                      composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-scripts
+                      (cd project && find . -type f -not -path './vendor/*' -not -path './var/*' -not -path './ezpublish_legacy/*' -not -path './node_modules/*' -not -path './public/bundles/*' | sed 's#^\./##' | sort) > "$RUNNER_TEMP/project-files.txt"
+                      while read -r f; do cmp -s "package/$f" "project/$f" || echo "$f"; done < "$RUNNER_TEMP/project-files.txt" > "$RUNNER_TEMP/recipe-files.txt"
+                      cat "$RUNNER_TEMP/recipe-files.txt"
+                      tar czf "$RUNNER_TEMP/recipe-changes.tgz" -C project --ignore-failed-read -T "$RUNNER_TEMP/recipe-files.txt"
+                  fi
                   cd project
                   composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|site-legacy-bundle|flysystem|psr-http-message-bridge)|symfony/(framework-bundle|http-kernel|notifier)|twig/twig|netgen/ibexa-site-api|webonyx/graphql-php|lcobucci/jwt) ' || true
                   test -f ezpublish_legacy/index.php
+
+            - name: Keep the resolved lock file
+              if: always() && matrix.php == '8.5' && matrix.database == 'mariadb'
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              with:
+                  name: composer-lock-1.2.0.x
+                  path: project/composer.lock
+                  if-no-files-found: ignore
+
+            - name: Keep the files the Flex recipes wrote
+              if: always() && matrix.php == '8.5' && matrix.database == 'mariadb'
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              with:
+                  name: recipe-changes-1.2.0.x
+                  path: ${{ runner.temp }}/recipe-changes.tgz
+                  if-no-files-found: ignore
 
             - name: Configure the environment
               working-directory: project
