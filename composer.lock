@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a352ab1190823c0c3d20a428beac22da",
+    "content-hash": "ab608b9d958b571d13b6735a81f6b160",
     "packages": [
         {
             "name": "api-platform/core",
@@ -17081,16 +17081,16 @@
         },
         {
             "name": "se7enxweb/legacy-bridge",
-            "version": "v6.0.0",
+            "version": "v6.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/LegacyBridge.git",
-                "reference": "a75e36f7e920e22fb916abe09500b49d3143a607"
+                "reference": "7598f8db830382ddc9c4a993099acecdfeff5205"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/a75e36f7e920e22fb916abe09500b49d3143a607",
-                "reference": "a75e36f7e920e22fb916abe09500b49d3143a607",
+                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/7598f8db830382ddc9c4a993099acecdfeff5205",
+                "reference": "7598f8db830382ddc9c4a993099acecdfeff5205",
                 "shasum": ""
             },
             "require": {
@@ -17100,7 +17100,7 @@
                 "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
                 "se7enxweb/ezplatform-xmltext-fieldtype": "^6.0",
                 "se7enxweb/ngsymfonytools": "v5.0.x-dev",
-                "se7enxweb/sevenx_exponential_platform_v5_database_translator": "dev-main",
+                "se7enxweb/sevenx_exponential_platform_v5_database_translator": "^1.0.2",
                 "se7enxweb/synergy": "~8.2.5",
                 "symfony/templating": "^6.4"
             },
@@ -17139,7 +17139,7 @@
             ],
             "description": "Exponential legacy kernel bridge for the Exponential Platform 6.x line (Ibexa 6, Symfony 8 / 7x Synergy 8), PHP 8.4+",
             "support": {
-                "source": "https://github.com/se7enxweb/LegacyBridge/tree/v6.0.0"
+                "source": "https://github.com/se7enxweb/LegacyBridge/tree/v6.0.1"
             },
             "funding": [
                 {
@@ -17167,8 +17167,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-19T12:07:09+00:00",
-            "published-time": "2026-12-19T15:25:48+00:00"
+            "time": "2026-12-20T01:06:57+00:00",
+            "published-time": "2026-12-20T01:56:24+00:00"
         },
         {
             "name": "se7enxweb/messenger",
@@ -18346,7 +18346,7 @@
         },
         {
             "name": "se7enxweb/sevenx_exponential_platform_v5_database_translator",
-            "version": "dev-main",
+            "version": "v1.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator.git",
@@ -18362,7 +18362,6 @@
                 "php": ">=8.0.0",
                 "se7enxweb/exponential-legacy-installer": "^2.2.6"
             },
-            "default-branch": true,
             "type": "exponential-extension",
             "extra": {
                 "exponential": {
@@ -18400,10 +18399,10 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/issues",
-                "source": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/tree/main"
+                "source": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/tree/v1.0.2"
             },
             "time": "2026-12-18T10:01:53+00:00",
-            "published-time": "2026-12-18T10:01:58+00:00"
+            "published-time": "2026-12-18T10:12:19+00:00"
         },
         {
             "name": "se7enxweb/sevenx_smarty",
@@ -26026,7 +26025,7 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": [],
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
@@ -26041,6 +26040,6 @@
         "ext-ctype": "*",
         "ext-iconv": "*"
     },
-    "platform-dev": [],
+    "platform-dev": {},
     "plugin-api-version": "2.11.0"
 }
