@@ -109,8 +109,14 @@ jobs:
                   echo "Creating ${name}:${version} from the checkout"
                   composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-scripts --no-install
                   cd project
-                  # se7enxweb/synergy ~5.4.60 resolves to the Synergy 5.4 branch (5.4.x-dev) until that release is tagged.
-                  composer update --no-progress --no-scripts
+                  # The committed lock is what a project created from the release installs; a branch
+                  # whose name contains "relock", or a checkout without a lock, resolves afresh.
+                  if [ -f composer.lock ] && [[ "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" != *relock* ]]; then
+                      composer install --no-progress --no-scripts
+                  else
+                      rm -f composer.lock
+                      composer update --no-progress --no-scripts
+                  fi
                   composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|site-legacy-bundle|flysystem|psr-http-message-bridge)|se7enxweb/synergy|symfony/(framework-bundle|http-kernel|notifier|runtime)|twig/twig|netgen/ibexa-site-api|webonyx/graphql-php|lcobucci/jwt) ' || true
                   test -f ezpublish_legacy/index.php
 
