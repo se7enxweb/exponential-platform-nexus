@@ -56,13 +56,42 @@ jobs:
       - name: Composer install
         run: |
           echo "APP_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> .env.local
-          composer install --no-progress --no-scripts
+          # A branch whose name contains "relock", or a tree without a lock file, resolves the
+          # dependencies afresh; the result and every file the Flex recipes wrote are kept as
+          # artifacts, so they can be committed together (an install from a lock applies no
+          # recipes).
+          if [ -f composer.lock ] && [[ "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" != *relock* ]]; then
+            composer install --no-progress --no-scripts
+          else
+            composer update --no-progress --no-scripts
+            git status --porcelain --untracked-files=all | cut -c4- | grep -vE '^(ezpublish_legacy|src/ezpublish_legacy|node_modules)/' > "$RUNNER_TEMP/recipe-files.txt" || true
+            cat "$RUNNER_TEMP/recipe-files.txt"
+            tar czf "$RUNNER_TEMP/recipe-changes.tgz" -T "$RUNNER_TEMP/recipe-files.txt"
+          fi
           for p in se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/sevenx_exponential_platform_v5_database_translator se7enxweb/exponential-php-floor mcp/sdk netgen/layouts-ibexa; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
           ls ezpublish_legacy | head
           test -f ezpublish_legacy/index.php
           # user notifications work out of the box: symfony/notifier is installed with the project
           php -r 'require "vendor/autoload.php"; exit(interface_exists("Symfony\\Component\\Notifier\\Channel\\ChannelInterface") ? 0 : 1);'
           test -d ezpublish_legacy/extension/sevenx_exponential_platform_v5_database_translator
+
+      # The line installs on PHP 8.4 and later, and composer.json pins no platform: the
+      # lowest PHP of the matrix resolves the lock every leg can install.
+      - name: Keep the resolved lock file
+        if: always() && matrix.php == '8.4' && matrix.db == 'mariadb'
+        uses: actions/upload-artifact@v4
+        with:
+          name: composer-lock-1.3.0.x
+          path: composer.lock
+          if-no-files-found: ignore
+
+      - name: Keep the files the Flex recipes wrote
+        if: always() && matrix.php == '8.4' && matrix.db == 'mariadb'
+        uses: actions/upload-artifact@v4
+        with:
+          name: recipe-changes-1.3.0.x
+          path: ${{ runner.temp }}/recipe-changes.tgz
+          if-no-files-found: ignore
 
       - name: Install the demo database
         run: |
