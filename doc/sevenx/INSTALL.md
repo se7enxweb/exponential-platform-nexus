@@ -115,25 +115,26 @@ The SQLite database file (`var/data_dev.db`) must be owned `alpha:psacln` with m
 
 ### Node.js & Yarn
 
-> **⚠ This project requires Node.js 22. Do NOT use Node.js 20 or earlier.**
+> **⚠ This project requires Node.js 24. Do NOT use Node.js 22 or earlier.**
 >
-> The `package.json` declares `"engines": {"node": "^22"}`. The `@ibexa/frontend-config`
-> package and its webpack configurations are not compatible with Node.js 20. All `yarn`
-> commands will fail or produce incorrect output unless Node.js 22 is active.
+> The `package.json` declares `"engines": {"node": "^24"}`. The `@ibexa/frontend-config`
+> package needs Node.js 22 or later, and the CKEditor 5 build tools (`@ckeditor/ckeditor5-dev-utils` 61)
+> need Node.js 24.11 or later. All `yarn`
+> commands will fail or produce incorrect output unless Node.js 24 is active.
 
-- [Node.js](https://nodejs.org/en/download/) **22** — managed via
+- [Node.js](https://nodejs.org/en/download/) **24** (24.11 or later) — managed via
   [nvm](https://github.com/nvm-sh/nvm) (strongly recommended)
 - [Yarn](https://classic.yarnpkg.com/en/docs/install) **1.22.x** — activated via
-  [corepack](https://github.com/nodejs/corepack) `enable` after `nvm use 22`
+  [corepack](https://github.com/nodejs/corepack) `enable` after `nvm use 24`
 
-Installing nvm + Node.js 22:
+Installing nvm + Node.js 24:
 
 ```bash
 # Universal installer — Linux, macOS, BSD, WSL
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash
 source ~/.nvm/nvm.sh       # or restart your shell
-nvm install 22
-nvm use 22
+nvm install 24
+nvm use 24
 corepack enable            # activates Yarn 1.22.x
 ```
 
@@ -164,7 +165,7 @@ sudo mv composer.phar /usr/local/bin/composer
 |---|---|---|
 | PHP | 8.4 | 8.5 |
 | Composer | 2.x | latest 2.x |
-| Node.js | **22** | **22** (via nvm) |
+| Node.js | **24** (24.11 or later) | **24** (via nvm) |
 | Yarn | 1.x | 1.22.22 (corepack) |
 | MySQL | 8.0 | 8.0+ (utf8mb4) |
 | MariaDB | 10.3 | 10.6+ |
@@ -234,7 +235,7 @@ project-root/
 │   ├── se7enxweb/site-bundle/          7x fork with setContainer fix
 │   └── ...
 ├── composer.json                   Declares se7enxweb/exponential-platform-dxp
-├── package.json                    Declares Node.js 22 engine requirement
+├── package.json                    Declares Node.js 24 engine requirement
 └── webpack.config.js               Webpack Encore config (ibexa + project builds)
 ```
 
@@ -620,10 +621,10 @@ See [Section 6](#6-database-setup).
 
 See [Section 8](#8-file--directory-permissions).
 
-#### Step 5 — Build frontend assets (Node.js 22 required)
+#### Step 5 — Build frontend assets (Node.js 24 required)
 
 ```bash
-source ~/.nvm/nvm.sh && nvm use 22    # REQUIRED — do not skip this
+source ~/.nvm/nvm.sh && nvm use 24    # REQUIRED — do not skip this
 corepack enable
 yarn install
 yarn build:prod
@@ -1060,10 +1061,10 @@ chmod -R 775 var/ public/var/
 
 ## 9. Frontend Assets (Site CSS/JS)
 
-The project uses Webpack Encore + Yarn. **Node.js 22 is required — do not use Node 20.**
+The project uses Webpack Encore + Yarn. **Node.js 24 is required — do not use Node 22 or earlier.**
 
 ```bash
-source ~/.nvm/nvm.sh && nvm use 22    # REQUIRED
+source ~/.nvm/nvm.sh && nvm use 24    # REQUIRED
 corepack enable                        # activates Yarn 1.22.x
 ```
 
@@ -1123,19 +1124,19 @@ points are.
 ### Build Admin UI assets — production
 
 ```bash
-nvm use 22 && yarn ibexa:build
+nvm use 24 && yarn ibexa:build
 ```
 
 ### Build Admin UI assets — development (with source maps)
 
 ```bash
-nvm use 22 && yarn ibexa:dev
+nvm use 24 && yarn ibexa:dev
 ```
 
 ### Watch mode
 
 ```bash
-nvm use 22 && yarn ibexa:watch
+nvm use 24 && yarn ibexa:watch
 ```
 
 > **All `ibexa:*` scripts** route through the project's `webpack.config.js` via
@@ -1338,7 +1339,7 @@ php bin/console doctrine:migration:migrate --allow-no-migration --env=prod
 php bin/console assets:install --symlink --relative public --env=prod
 
 # 6. Rebuild Platform v5 Admin UI assets (if admin-ui bundle updated)
-source ~/.nvm/nvm.sh && nvm use 22 && yarn ibexa:build
+source ~/.nvm/nvm.sh && nvm use 24 && yarn ibexa:build
 
 # 7. Rebuild frontend site assets (if theme/JS/CSS changed)
 yarn build:prod
@@ -1559,16 +1560,16 @@ php bin/console cache:clear
 ### `yarn ibexa:build` fails with "Module not found" or SASS errors
 
 Most commonly caused by:
-1. Wrong Node.js version — must be 22
+1. Wrong Node.js version — must be 24 (24.11 or later)
 2. `var/encore/` not populated (run `assets:install` first)
 3. Stale `node_modules/`
 
 ```bash
 # Check Node.js version:
-node --version    # must be v22.x.x
+node --version    # must be v24.x.x
 
-# Activate Node 22 if needed:
-nvm use 22
+# Activate Node 24 if needed:
+nvm use 24
 
 # Ensure var/encore/ is populated:
 php bin/console assets:install --symlink --relative public
@@ -2164,7 +2165,7 @@ php bin/console debug:config ibexa                                 # dump Ibexa 
 
 ```bash
 # Node version management — REQUIRED FIRST
-source ~/.nvm/nvm.sh && nvm use 22     # activate Node.js 22
+source ~/.nvm/nvm.sh && nvm use 24     # activate Node.js 24
 corepack enable                         # activates Yarn 1.22.x
 
 # Dependencies
