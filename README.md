@@ -102,7 +102,7 @@ Exponential Platform Nexus v3 is a **Symfony 5.4 LTS application skeleton** comb
   correct content versioning support
 
 The skeleton is distributed via the `se7enxweb/exponential-platform-nexus` GitHub
-repository and is composed using the `se7enxweb/oss` Composer metapackage.
+repository and is composed using the `se7enxweb/exponential-platform-dxp` Composer metapackage (3.3 line).
 
 ---
 
@@ -124,7 +124,7 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 | API | REST API v2 · GraphQL (schema auto-generated) |
 | Admin UI | eZ Platform v3 Admin UI (`/adminui/`) · ngAdmin (`/ngadminui/`) · Legacy Admin (`/legacy_admin/`) |
 | Dependency Mgmt | Composer 2.x · Yarn 1.x |
-| Metapackage | `se7enxweb/oss ~3.3.0` |
+| Metapackage | `se7enxweb/exponential-platform-dxp ^3.3.44.1` |
 
 ---
 
@@ -406,7 +406,7 @@ Security issues: please report responsibly via email to
 | Community Forums | share.exponential.earth |
 | GitHub Organisation | github.com/se7enxweb |
 | This Repository | github.com/se7enxweb/exponential-platform-nexus |
-| DXP Metapackage | github.com/se7enxweb/oss |
+| DXP Metapackage | github.com/se7enxweb/exponential-platform-dxp (branch 3.3) |
 | Issue Tracker | [Issues](https://github.com/se7enxweb/exponential-platform-nexus/issues) |
 | Telegram Chat | t.me/exponentialcms |
 | 7x Corporate | se7enx.com |

@@ -40,7 +40,7 @@ the branch named, on 5 October 2026. Old product names appear only where they na
 | | 1.0.0.x (the 2.5 generation) | 1.1.0.x | 1.2.0.x | 1.3.0.x |
 |---|---|---|---|---|
 | Branches and release tags | `master`: `v2.5.0.0` to `v2.5.0.7`, `1.0.0.8` and `1.0.0.10`; branch `1.0.0.x`: `v1.0.0.0.1` to `v1.0.0.0.3`, `1.0.0.4` to `1.0.0.7`, `1.0.0.9` and `1.0.0.11` | `1.1.0.x`: `v1.1.0.0` to `v1.1.0.8` | `1.2.0.x`: `v1.2.0.0`, `v1.2.0.1` | `1.3.0.x`: `1.3.0.0.0`, `1.3.0.1` to `1.3.0.6` |
-| Platform | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5.40`) | Platform 3.3 (`se7enxweb/oss ~3.3.0`, `se7enxweb/ezplatform-kernel ~1.3`) | Ibexa OSS 4.6 (`se7enxweb/oss ~4.6.0`) | Platform v5 (`se7enxweb/exponential-platform-dxp`, locked kernel `se7enxweb/exponential-platform-dxp-core v5.0.7`) |
+| Platform | eZ Platform 2.5 (`se7enxweb/ezpublish-kernel ~7.5.40`) | Platform 3.3 (`se7enxweb/exponential-platform-dxp ^3.3.44.1`, `se7enxweb/ezplatform-kernel ~1.3`) | Ibexa OSS 4.6 (`se7enxweb/oss ~4.6.0`) | Platform v5 (`se7enxweb/exponential-platform-dxp`, locked kernel `se7enxweb/exponential-platform-dxp-core v5.0.7`) |
 | Symfony | 3.4 (`se7enxweb/symfony v3.4.55`) | 5.4 | 5.4 | 7.4 |
 | PHP (`composer.json`) | `^7.1.3 \|\| ... \|\| ^8.6`; in practice 8.1 or newer, because the legacy kernel requires `^8.1` | `^8.0` | `>=8.2` | `>=8.4` |
 | Node.js | `.nvmrc` (added 2026-10-05): `v22` on `master`, `v20` on the branch `1.0.0.x`; no `engines`; Webpack 4 with `NODE_OPTIONS=--openssl-legacy-provider` in every script | `.nvmrc` `v20`, `engines` `^20` | `.nvmrc` `v18`, `engines` `^18` | `.nvmrc` `v22`, `engines` `^22` |
@@ -146,7 +146,7 @@ change at once.
 
 | 1.0.0.x | 1.1.0.x |
 |---|---|
-| `se7enxweb/ezpublish-kernel ~7.5.40` and about twenty separate `se7enxweb/ezplatform-*` packages | `se7enxweb/oss ~3.3.0` (the metapackage) with `se7enxweb/ezplatform-kernel ~1.3`, `se7enxweb/ezplatform-rest ~1.3.27`, `se7enxweb/ezplatform-content-forms ~1.3.19`, `se7enxweb/ezplatform-http-cache ~2.3.19`, `se7enxweb/ezplatform-richtext ~2.3.28` |
+| `se7enxweb/ezpublish-kernel ~7.5.40` and about twenty separate `se7enxweb/ezplatform-*` packages | `se7enxweb/exponential-platform-dxp ^3.3.44.1` (the metapackage) with `se7enxweb/ezplatform-kernel ~1.3`, `se7enxweb/ezplatform-rest ~1.3.27`, `se7enxweb/ezplatform-content-forms ~1.3.19`, `se7enxweb/ezplatform-http-cache ~2.3.19`, `se7enxweb/ezplatform-richtext ~2.3.28` |
 | `se7enxweb/symfony v3.4.55` | `se7enxweb/symfony 5.4.x-dev`, `symfony/framework-bundle 5.4.*`, `symfony/runtime`, `symfony/dotenv`, Flex (`se7enxweb/symfony-flex ^1.22`) |
 | `se7enxweb/legacy-bridge ^2.1`, `se7enxweb/exponential ^6.0.12` | `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` |
 | `se7enxweb/layouts-ezplatform ^1.4.11` and the `se7enxweb/layouts-ezplatform-*` integrations | `netgen/layouts-ezplatform ~1.4.0` and the `netgen/layouts-ezplatform-*` integrations |
@@ -263,7 +263,7 @@ service names and the Exponential Platform Layouts integration packages.
 
 | 1.1.0.x | 1.2.0.x |
 |---|---|
-| `se7enxweb/oss ~3.3.0` | `se7enxweb/oss ~4.6.0`; `conflict` with `ibexa/core <4.6.10` |
+| `se7enxweb/exponential-platform-dxp ^3.3.44.1` | `se7enxweb/oss ~4.6.0`; `conflict` with `ibexa/core <4.6.10` |
 | PHP `^8.0` | PHP `>=8.2` |
 | `netgen/layouts-ezplatform`, `-site-api`, `-relation-list-query`, `-tags-query` `~1.4.0` | `netgen/layouts-ibexa`, `netgen/layouts-ibexa-site-api`, `netgen/layouts-ibexa-relation-list-query`, `netgen/layouts-ibexa-tags-query` `~1.4.0` |
 | `se7enxweb/ezplatform-site-api ~4.3`, `se7enxweb/ezplatform-search-extra ~2.6` | `netgen/ibexa-site-api ^6.1.2`, `netgen/ibexa-search-extra ^3.2.1` |

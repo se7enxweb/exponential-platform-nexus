@@ -33,7 +33,7 @@
 3. [7x Customisations — What They Fix and Why](#3-7x-customisations--what-they-fix-and-why)
    - [3a. `se7enxweb/site-bundle` 2.x fork](#3a-se7enxwebsite-bundle-2x-fork)
    - [3b. SQLite — v3-specific workarounds](#3b-sqlite--v3-specific-workarounds)
-   - [3c. `se7enxweb/oss` metapackage](#3c-se7enxweboss-metapackage)
+   - [3c. `se7enxweb/exponential-platform-dxp` metapackage](#3c-se7enxwebexponential-platform-dxp-metapackage)
 4. [First-Time Installation](#4-first-time-installation)
    - [4a. GitHub git clone (developers)](#4a-github-git-clone-developers)
 5. [Environment Configuration (.env.local)](#5-environment-configuration-envlocal)
@@ -219,7 +219,7 @@ project-root/
 │   ├── sqlite/media_data.sql       Demo seed data (SQLite-compatible INSERT statements)
 │   ├── mysql/media_data.sql        Demo seed data (MySQL)
 │   └── postgresql/media_data.sql   Demo seed data (PostgreSQL)
-├── composer.json                   Declares se7enxweb/oss ~3.3.0
+├── composer.json                   Declares se7enxweb/exponential-platform-dxp ^3.3.44.1
 ├── package.json                    Declares Node.js 20 engine requirement
 └── webpack.config.js               Webpack Encore config (ez + project builds)
 ```
@@ -271,7 +271,7 @@ This is important because `netgen/media-site-data` and other Netgen packages req
 #### Why the fork exists
 
 The `se7enxweb/site-bundle` 2.x fork provides the v3-compatible version of the Netgen
-site bundle maintained by 7x. It ensures compatibility with `se7enxweb/oss ~3.3.0`
+site bundle maintained by 7x. It ensures compatibility with `se7enxweb/exponential-platform-dxp ^3.3.44.1`
 (the eZ Platform 3.3 metapackage) and receives security and compatibility updates from 7x.
 
 ---
@@ -319,24 +319,24 @@ subsequent content edits work correctly.
 
 ---
 
-### 3c. `se7enxweb/oss` metapackage
+### 3c. `se7enxweb/exponential-platform-dxp` metapackage
 
-- **GitHub**: https://github.com/se7enxweb/oss
-- **Packagist**: https://packagist.org/packages/se7enxweb/oss
-- **Branch**: version `~3.3.0`
+- **GitHub**: https://github.com/se7enxweb/exponential-platform-dxp (branch 3.3)
+- **Packagist**: https://packagist.org/packages/se7enxweb/exponential-platform-dxp
+- **Version**: `^3.3.44.1` (7x packages only; `se7enxweb/oss` 3.3 is kept as the reference copy and is not required)
 
 This is the **central metapackage** that wires the entire Exponential Platform v3
 dependency graph together. It:
 
 - Requires all eZ Platform 3.3 OSS packages (via `se7enxweb/ezplatform-kernel ~1.3`)
-- Requires all Symfony 5.4 LTS packages
+- Requires 7x Synergy 5.4 (the Symfony 5.4 LTS components)
 - Requires all supporting Doctrine, Twig, and Symfony ecosystem packages
 
 **You should not require eZ Platform core packages directly in this project's `composer.json`.**
 The metapackage handles all of that. To update the core:
 
 ```bash
-COMPOSER_ALLOW_SUPERUSER=1 composer update se7enxweb/oss
+COMPOSER_ALLOW_SUPERUSER=1 composer update se7enxweb/exponential-platform-dxp
 php bin/console cache:clear
 ```
 
@@ -1755,7 +1755,7 @@ git push se7enxweb se7enxweb-2.0.x:master
 | Fork | Remote URL | Replaces | Active branch |
 |---|---|---|---|
 | `se7enxweb/site-bundle` | `git@github-as-7x:se7enxweb/site-bundle.git` | `netgen/site-bundle` | `2.x` |
-| `se7enxweb/oss` | `git@github-as-7x:se7enxweb/oss.git` | — (metapackage) | `master` |
+| `se7enxweb/exponential-platform-dxp` | `git@github-as-7x:se7enxweb/exponential-platform-dxp.git` | — (metapackage) | `3.3` |
 | `se7enxweb/exponential-platform-nexus` | `git@github.com:se7enxweb/exponential-platform-nexus.git` | — (this project) | `1.1.0.x` |
 
 ---

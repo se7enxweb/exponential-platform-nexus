@@ -32,7 +32,7 @@
         "ext-mbstring": "*",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "se7enxweb/oss": "~3.3.0.7",
+        "se7enxweb/exponential-platform-dxp": "^3.3.44.1",
         "se7enxweb/legacy-bridge": "^3.0.0.38",
         "se7enxweb/exponential-legacy-installer": "^2.2.5",
         "se7enxweb/symfony-flex": "^1.22.1",
@@ -43,9 +43,9 @@
         "twig/intl-extra": "^3.0",
         "se7enxweb/twig": "~3.19.3",
         "se7enxweb/media-site-data": "~2.2.5.2",
-        "se7enxweb/site-bundle": "~2.1.5.3",
+        "se7enxweb/site-bundle": "~2.1.5.5",
         "se7enxweb/site-legacy-bundle": "^2.1.4",
-        "netgen/site-installer-bundle": "^2.0",
+        "se7enxweb/site-installer-bundle": "^2.1.2.1",
         "se7enxweb/admin-ui-bundle": "^3.0.1",
         "se7enxweb/ezplatform-kernel": "~1.3.47@stable",
         "se7enxweb/ezplatform-rest": "~1.3.27",
@@ -63,6 +63,7 @@
         "netgen/layouts-ezplatform-site-api": "~1.4.0",
         "netgen/layouts-ezplatform-relation-list-query": "^1.4",
         "netgen/layouts-ezplatform-tags-query": "^1.4",
+        "se7enxweb/query-translator": "^1.1.0.1",
         "se7enxweb/ezmigrationbundle": "^6.0",
         "se7enxweb/information-collection-bundle": "^2.0.4",
         "se7enxweb/ezseobundle": "~3.3",
@@ -205,6 +206,9 @@
                 "PKSA-v6ry-d7gg-9dnc": "CVE-2026-133770 on twig/twig: Fixed in se7enxweb/twig 2.16.6, which backports the upstream fix of 3.31.0 and 3.31.1 to the 2.x line it replaces twig/twig with (the sandbox refuses calls to the constructor of a Markup instance).",
                 "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Fixed in se7enxweb/jwt 4.3.1, which backports the upstream fix of 5.6.2 to the 4.3 line it replaces lcobucci/jwt with (MultibyteStringConverter::toAsn1())."
             }
+        },
+        "platform": {
+            "php": "8.0.30"
         }
     },
     "autoload": {
