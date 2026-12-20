@@ -1,38 +1,38 @@
 {
     "extends": "@ibexa/ts-config",
     "include": [
-        "vendor/ibexa/**/*"
+        "vendor/se7enxweb/**/*"
     ],
     "exclude": [
-        "vendor/ibexa/**/node_modules/**/*",
-        "vendor/ibexa/**/vendors/**/*",
-        "vendor/ibexa/**/vendor/**/*"
+        "vendor/se7enxweb/**/node_modules/**/*",
+        "vendor/se7enxweb/**/vendors/**/*",
+        "vendor/se7enxweb/**/vendor/**/*"
     ],
     "compilerOptions": {
         "paths": {
             "@ibexa-admin-ui-assets/*": [
-                "./vendor/ibexa/admin-ui-assets/*"
+                "./vendor/se7enxweb/admin-ui-assets/*"
             ],
             "@ibexa-admin-ui-helpers/*": [
-                "./vendor/ibexa/admin-ui/src/bundle/Resources/public/js/scripts/helpers/*"
+                "./vendor/se7enxweb/admin-ui/src/bundle/Resources/public/js/scripts/helpers/*"
             ],
             "@ibexa-admin-ui-modules/*": [
-                "./vendor/ibexa/admin-ui/src/bundle/ui-dev/src/modules/*"
+                "./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/*"
             ],
             "@ibexa-admin-ui/*": [
-                "./vendor/ibexa/admin-ui/*"
+                "./vendor/se7enxweb/admin-ui/*"
             ],
             "@ids-assets/*": [
-                "./vendor/ibexa/admin-ui-assets/src/bundle/Resources/public/vendors/ids-assets/dist/*"
+                "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-assets/dist/*"
             ],
             "@ids-components/*": [
-                "./vendor/ibexa/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/*"
+                "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-components/dist/*"
             ],
             "@ids-core/*": [
-                "./vendor/ibexa/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/*"
+                "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/ids-core/dist/*"
             ],
             "@popperjs/core/*": [
-                "./vendor/ibexa/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/*"
+                "./vendor/se7enxweb/admin-ui-assets/src/bundle/Resources/public/vendors/@popperjs/core/lib/*"
             ]
         }
     }
