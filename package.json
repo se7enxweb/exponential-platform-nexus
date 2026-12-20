@@ -67,7 +67,8 @@
         "sass-lint": "^1.12.1",
         "sass-loader": "^13.0.0",
         "style-loader": "^2.0.0",
-        "webpack-notifier": "^1.6.0"
+        "webpack-notifier": "^1.6.0",
+        "webpack-sources": "^3.6.0"
     },
     "dependencies": {
         "@netgen/javascript-cookie-control": "^0.0.8",
