@@ -89,8 +89,8 @@ A legacy-only site has no Symfony stack yet. The path is:
 1. **Bring the database to the Exponential 6 schema** with chapter
    [14](https://github.com/se7enxweb/exponential/blob/main/doc/install/14-migrating-from-4x.md) of the Exponential book
    (from 4.x) or chapter [11](https://github.com/se7enxweb/exponential/blob/main/doc/install/11-upgrading.md) (from an
-   older 6.0.x). Port your extensions to PHP 8 there; Nexus 1.0.0.x installs `se7enxweb/exponential ^6.0.12`, which
-   resolves to the newest tag, `v6.0.14`, whose `composer.json` requires PHP `^8.1`.
+   older 6.0.x). Port your extensions to PHP 8 there; Nexus 1.0.0.x installs `se7enxweb/exponential dev-main`: the legacy kernel always comes
+   from its main branch, never a kernel release.
 
    That chapter checks the result against the kernel's reference schema with `bin/php/ezsqldiff.php`. Mind the
    argument order, which the Exponential book now spells out: the tool prints the SQL that turns the **second**

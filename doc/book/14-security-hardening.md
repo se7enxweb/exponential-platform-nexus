@@ -369,7 +369,8 @@ in `site.ini [HTTPHeaderSettings] TrustedProxies[]` (default: `127.0.0.1` and `:
 the right. On 5 October 2026 this is on the `main` branch of `se7enxweb/exponential` (commit `490e602301`); the newest
 release tag is `v6.0.14`, which does not have it. Which one a Nexus line installs depends on its constraint:
 1.2.0.x locks `se7enxweb/exponential dev-main` and gets the change with the next `composer update` of that package;
-1.0.0.x and 1.1.0.x require `^6.0.12` and, with `prefer-stable`, stay on `v6.0.14` until 6.0.15 is tagged. Check what
+1.0.0.x and the 2.5 line require `dev-main` (the legacy kernel always comes from its main branch) and get it
+the same way; 1.1.0.x locks `dev-main` too. Check what
 is installed:
 
 ```bash
