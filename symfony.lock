@@ -639,6 +639,52 @@
     "se7enxweb/site-legacy-bundle": {
         "version": "v2.0.0"
     },
+    "se7enxweb/synergy": {
+        "version": "5.4",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.4",
+            "ref": "1811d379df9524c94d9e1d22cfcb339f7024a752"
+        },
+        "files": [
+            "bin/console",
+            "config/packages/cache.yaml",
+            "config/packages/debug.yaml",
+            "config/packages/framework.yaml",
+            "config/packages/mailer.yaml",
+            "config/packages/messenger.yaml",
+            "config/packages/routing.yaml",
+            "config/packages/security.yaml",
+            "config/packages/synergy.yaml",
+            "config/packages/translation.yaml",
+            "config/packages/twig.yaml",
+            "config/packages/validator.yaml",
+            "config/packages/web_profiler.yaml",
+            "config/preload.php",
+            "config/routes.yaml",
+            "config/routes/framework.yaml",
+            "config/routes/web_profiler.yaml",
+            "config/services.yaml",
+            "public/index.php",
+            "src/Kernel.php",
+            "src/Controller/.gitignore",
+            "templates/base.html.twig",
+            "translations/.gitignore"
+        ]
+    },
+    "se7enxweb/tagsbundle": {
+        "version": "5.3",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "6bdb4570eecf0db4c8ebe8201c106212e953f95c"
+        },
+        "files": [
+            "config/routes/netgen_tags.yaml"
+        ]
+    },
     "sensio/framework-extra-bundle": {
         "version": "6.2",
         "recipe": {
