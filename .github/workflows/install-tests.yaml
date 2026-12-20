@@ -146,7 +146,7 @@ jobs:
                       tar czf "$RUNNER_TEMP/recipe-changes.tgz" -C project --ignore-failed-read -T "$RUNNER_TEMP/recipe-files.txt"
                   fi
                   cd project
-                  composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|site-legacy-bundle|flysystem|psr-http-message-bridge)|symfony/(framework-bundle|http-kernel|notifier)|twig/twig|netgen/ibexa-site-api|webonyx/graphql-php|lcobucci/jwt) ' || true
+                  composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|site-legacy-bundle|flysystem|psr-http-message-bridge)|symfony/(framework-bundle|http-kernel|notifier)|twig/twig|se7enxweb/ibexa-site-api|webonyx/graphql-php|lcobucci/jwt) ' || true
                   test -f ezpublish_legacy/index.php
 
             - name: Keep the resolved lock file

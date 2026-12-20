@@ -67,7 +67,41 @@ class ExponentialMediaInstaller extends CoreInstaller
      */
     public function importData(): void
     {
-        $this->runQueriesFromFile($this->getKernelSQLFileForDBMS('media_data.sql'));
+        // The core installer imports the Layouts schema with its seed rows (the migration versions
+        // and the root rule group). The media data carries the same rows, so the seed makes way.
+        foreach (['nglayouts_rule_group_data', 'nglayouts_rule_group', 'nglayouts_migration_versions'] as $table) {
+            $this->db->exec('DELETE FROM ' . $this->db->quoteIdentifier($table));
+        }
+
+        // The SQLite connection enforces foreign keys (PRAGMA foreign_keys = ON on every session),
+        // and the dump inserts rows in table order, not in key order (nglayouts_block before
+        // nglayouts_layout). The keys are switched off for the import and the finished data is
+        // checked against them instead, so a real inconsistency still stops the install.
+        $sqlite = $this->db->getDatabasePlatform()->getName() === 'sqlite';
+
+        if ($sqlite) {
+            $this->db->exec('PRAGMA foreign_keys = OFF');
+        }
+
+        try {
+            $this->runQueriesFromFile($this->getKernelSQLFileForDBMS('media_data.sql'));
+        } finally {
+            if ($sqlite) {
+                $this->db->exec('PRAGMA foreign_keys = ON');
+            }
+        }
+
+        if ($sqlite) {
+            $violations = $this->db->executeQuery('PRAGMA foreign_key_check')->fetchAllAssociative();
+            if (\count($violations) > 0) {
+                throw new \RuntimeException(\sprintf(
+                    'The media data breaks %d foreign key(s), first in table %s.',
+                    \count($violations),
+                    $violations[0]['table'] ?? '?',
+                ));
+            }
+        }
+
         $this->completeLegacyKernelSchema();
     }
 
@@ -97,7 +131,7 @@ class ExponentialMediaInstaller extends CoreInstaller
      */
     public function importBinaries(): void
     {
-        $source = $this->projectDir . '/vendor/netgen/media-site-data/netgen-media/storage';
+        $source = $this->projectDir . '/vendor/se7enxweb/media-site-data/netgen-media/storage';
 
         if (!\is_dir($source)) {
             return;
