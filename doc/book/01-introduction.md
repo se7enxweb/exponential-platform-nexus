@@ -79,7 +79,7 @@ release tag; [chapter 3](03-getting-the-code.md#31-branches-tags-and-packagist-v
 
 | Line | Branch | Release tags | Platform generation (upstream) | Symfony | PHP (`composer.json`) | Exponential legacy kernel |
 |---|---|---|---|---|---|---|
-| **2.5** | `master` (default branch) | `v2.5.0.0` to `v2.5.0.7`, also `1.0.0.8` and `1.0.0.10` | 2.5 (eZ Platform 2.5 LTS): `se7enxweb/ezpublish-kernel ~7.5.40` | 3.4: `se7enxweb/symfony v3.4.55` | `^7.1.3 \|\| ^7.2 \|\| ^7.4 \|\| ^8.0 \|\| ... \|\| ^8.6` (`v2.5.0.0` and `v2.5.0.1`: `^7.1.3 \|\| ^8.1 \|\| ^8.2`); in practice 8.1 or newer, see below | yes: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` |
+| **2.5** | `master` (default branch) | `v2.5.0.0` to `v2.5.0.7`, also `1.0.0.8` and `1.0.0.10` | 2.5 (eZ Platform 2.5 LTS): `se7enxweb/ezpublish-kernel ~7.5.40` | 3.4: `se7enxweb/symfony v3.4.55` | `^7.1.3 \|\| ^7.2 \|\| ^7.4 \|\| ^8.0 \|\| ... \|\| ^8.6` (`v2.5.0.0` and `v2.5.0.1`: `^7.1.3 \|\| ^8.1 \|\| ^8.2`); in practice 8.1 or newer, see below | yes: `se7enxweb/exponential dev-main`, `se7enxweb/legacy-bridge ^2.1` |
 | **1.0.0.x** | `1.0.0.x` | `v1.0.0.0.1` to `v1.0.0.0.3`, `1.0.0.4` to `1.0.0.7`, `1.0.0.9`, `1.0.0.11` | as 2.5 | 3.4 | as 2.5 | yes, as 2.5 |
 | **1.1.0.x** | `1.1.0.x` | `v1.1.0.0` to `v1.1.0.8` | 3.3 (eZ Platform 3.3): `se7enxweb/oss ~3.3.0`, `se7enxweb/ezplatform-kernel ~1.3` | 5.4 (`symfony/framework-bundle 5.4.*`) | `^8.0` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` |
 | **1.2.0.x** | `1.2.0.x` | `v1.2.0.0`, `v1.2.0.1` | 4.6 (Ibexa OSS 4.6): `se7enxweb/oss ~4.6.0` | 5.4 | `>=8.2` | yes: `se7enxweb/site-legacy-bundle v2.0.0` pulls `se7enxweb/ibexa-legacy-bridge 4.x` and `se7enxweb/exponential` |
