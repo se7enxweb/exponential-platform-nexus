@@ -45,7 +45,7 @@ the branch named, on 5 October 2026. Old product names appear only where they na
 | PHP (`composer.json`) | `^7.1.3 \|\| ... \|\| ^8.6`; in practice 8.1 or newer, because the legacy kernel requires `^8.1` | `^8.0` | `>=8.2` | `>=8.4` |
 | Node.js | `.nvmrc` (added 2026-10-05): `v22` on `master`, `v20` on the branch `1.0.0.x`; no `engines`; Webpack 4 with `NODE_OPTIONS=--openssl-legacy-provider` in every script | `.nvmrc` `v18`, `engines` `^18 \|\| ^20` | `.nvmrc` `v18`, `engines` `^18` | `.nvmrc` `v22`, `engines` `^22` |
 | Project layout | `app/`, `src/AppBundle/`, `web/` | `config/`, `src/` (`App\`), `templates/`, `public/` | as 1.1 | as 1.1 |
-| Legacy kernel | yes: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` | yes: `se7enxweb/site-legacy-bundle v2.0.0`, which locks `se7enxweb/ibexa-legacy-bridge 4.x-dev` and `se7enxweb/exponential dev-main`; the legacy bundle is registered in `config/bundles.php` | **no** |
+| Legacy kernel | yes: `se7enxweb/exponential dev-main`, `se7enxweb/legacy-bridge ^2.1` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` | yes: `se7enxweb/site-legacy-bundle v2.0.0`, which locks `se7enxweb/ibexa-legacy-bridge 4.x-dev` and `se7enxweb/exponential dev-main`; the legacy bundle is registered in `config/bundles.php` | **no** |
 | Exponential Platform Layouts | 1.4 (`se7enxweb/layouts-ezplatform ^1.4.11`) | 1.4 (`netgen/layouts-ezplatform ~1.4.0`) | 1.4 (`netgen/layouts-ibexa ~1.4.0`, locked `layouts-core 1.4.13`) | 2.0 (`netgen/layouts-ibexa ~2.0.0`, locked fork `se7enxweb/layouts-core`) |
 | Netgen Site API | `netgen/ezplatform-site-api ^3.7` | `se7enxweb/ezplatform-site-api ~4.3` | `netgen/ibexa-site-api ^6.1.2` (locked 6.3.1) | `netgen/ibexa-site-api ^7.0` (locked 7.0.0) |
 | Netgen Tags | `se7enxweb/tagsbundle ^3.4` | 4.x, through the site bundle (not required directly) | `netgen/tagsbundle` (locked 5.3.1) | `netgen/tagsbundle` (locked 6.0.2) |
@@ -148,7 +148,7 @@ change at once.
 |---|---|
 | `se7enxweb/ezpublish-kernel ~7.5.40` and about twenty separate `se7enxweb/ezplatform-*` packages | `se7enxweb/oss ~3.3.0` (the metapackage) with `se7enxweb/ezplatform-kernel ~1.3`, `se7enxweb/ezplatform-rest ~1.3.27`, `se7enxweb/ezplatform-content-forms ~1.3.19`, `se7enxweb/ezplatform-http-cache ~2.3.19`, `se7enxweb/ezplatform-richtext ~2.3.28` |
 | `se7enxweb/symfony v3.4.55` | `se7enxweb/symfony 5.4.x-dev`, `symfony/framework-bundle 5.4.*`, `symfony/runtime`, `symfony/dotenv`, Flex (`se7enxweb/symfony-flex ^1.22`) |
-| `se7enxweb/legacy-bridge ^2.1`, `se7enxweb/exponential ^6.0.12` | `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` |
+| `se7enxweb/legacy-bridge ^2.1`, `se7enxweb/exponential dev-main` | `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` |
 | `se7enxweb/layouts-ezplatform ^1.4.11` and the `se7enxweb/layouts-ezplatform-*` integrations | `netgen/layouts-ezplatform ~1.4.0` and the `netgen/layouts-ezplatform-*` integrations |
 | `netgen/ezplatform-site-api ^3.7` | `se7enxweb/ezplatform-site-api ~4.3` |
 | `se7enxweb/site-bundle ^1.7.4`, `se7enxweb/admin-ui-bundle ^2.9.15` | `se7enxweb/site-bundle ~2.1.5.1`, `se7enxweb/admin-ui-bundle ^3.0` |
