@@ -92,7 +92,7 @@ netgen_site_legacy:
                         - birthday
                         - hideuntildate
                         - ezclasslists
-                        - ezchangeclass
+                        - expchangeclass
                         - enhancedselection2
                         - ezmultiupload
                         - eztags
