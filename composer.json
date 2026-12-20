@@ -53,6 +53,7 @@
         "netgen/layouts-ibexa-site-api": "~2.0.0",
         "netgen/layouts-ibexa-relation-list-query": "^2.0",
         "netgen/layouts-ibexa-tags-query": "^2.0",
+        "se7enxweb/query-translator": "^1.1.0.1",
         "se7enxweb/tagsbundle": "~6.0.3",
         "se7enxweb/legacy-bridge": "^5.0.15",
         "se7enxweb/exponential-platform-dxp-core": "^5.1.2",

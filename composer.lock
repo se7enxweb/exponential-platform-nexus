@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ab048d19d1336bf732772b07d124bd50",
+    "content-hash": "48a713cce42dab4f165fbff5eb49c71c",
     "packages": [
         {
             "name": "api-platform/core",
@@ -6295,70 +6295,6 @@
             },
             "time": "2026-02-13T11:12:06+00:00",
             "published-time": "2026-02-26T12:47:43+00:00"
-        },
-        {
-            "name": "netgen/query-translator",
-            "version": "1.1.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/netgen/query-translator.git",
-                "reference": "d38e4e4d947aa205ff81594d302b1080e96b79f6"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/netgen/query-translator/zipball/d38e4e4d947aa205ff81594d302b1080e96b79f6",
-                "reference": "d38e4e4d947aa205ff81594d302b1080e96b79f6",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.0||^8.0"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "^2.11",
-                "phpunit/phpunit": "*",
-                "symfony/phpunit-bridge": "*"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "QueryTranslator\\": "lib"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Petar Španja",
-                    "email": "petar@spanja.info"
-                }
-            ],
-            "description": "Query Translator is a search query translator with AST representation",
-            "homepage": "https://github.com/netgen/query-translator",
-            "keywords": [
-                "ast",
-                "edismax",
-                "elasticsearch",
-                "generator",
-                "parser",
-                "query",
-                "search",
-                "solr",
-                "tokenizer",
-                "translator"
-            ],
-            "support": {
-                "issues": "https://github.com/netgen/query-translator/issues",
-                "source": "https://github.com/netgen/query-translator/tree/1.1.0"
-            },
-            "time": "2022-01-13T09:24:37+00:00",
-            "published-time": "2022-01-13T09:52:49+00:00"
         },
         {
             "name": "nette/schema",
@@ -18029,6 +17965,99 @@
             ],
             "time": "2026-12-03T18:59:22+00:00",
             "published-time": "2026-12-03T18:59:27+00:00"
+        },
+        {
+            "name": "se7enxweb/query-translator",
+            "version": "1.1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/query-translator.git",
+                "reference": "1dfd7eb12ca3660ef7608bae4c4b33af227c7147"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/query-translator/zipball/1dfd7eb12ca3660ef7608bae4c4b33af227c7147",
+                "reference": "1dfd7eb12ca3660ef7608bae4c4b33af227c7147",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.0||^8.0"
+            },
+            "replace": {
+                "netgen/query-translator": "self.version"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^2.11",
+                "phpunit/phpunit": "<10",
+                "symfony/phpunit-bridge": "*"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-1.1": "1.1.x-dev",
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "QueryTranslator\\": "lib"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Petar Španja",
+                    "email": "petar@spanja.info"
+                }
+            ],
+            "description": "Query Translator is a search query translator with AST representation (7x fork, replaces netgen/query-translator)",
+            "homepage": "https://github.com/netgen/query-translator",
+            "keywords": [
+                "ast",
+                "edismax",
+                "elasticsearch",
+                "generator",
+                "parser",
+                "query",
+                "search",
+                "solr",
+                "tokenizer",
+                "translator"
+            ],
+            "support": {
+                "source": "https://github.com/se7enxweb/query-translator/tree/1.1.0.1"
+            },
+            "funding": [
+                {
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://se7enx.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-12-20T09:35:25+00:00",
+            "published-time": "2026-12-20T09:39:29+00:00"
         },
         {
             "name": "se7enxweb/recaptcha",
