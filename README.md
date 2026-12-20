@@ -6,7 +6,7 @@
 
 # Exponential Platform Nexus Project Status
 
-**This branch carries the 1.0.0.x releases of the 2.5 generation of Exponential Platform Nexus, maintained.** It combines Exponential Platform Legacy 2.5 (platform kernel 7.5 with the Exponential 6 (Legacy) kernel through Legacy Bridge 2.x), Exponential Platform Layouts, the media site bundles and the Tags Bundle, on Symfony 3.4 with PHP 8.1 and newer.
+**This branch carries the 1.0.0.x releases of the 2.5 generation of Exponential Platform Nexus, maintained.** It combines Exponential Platform Legacy 2.5 (platform kernel 7.5 with the Exponential 6 (Legacy) kernel through Legacy Bridge 2.x), Exponential Platform Layouts, the media site bundles and the Tags Bundle, on Symfony 3.4 with PHP 8.1 and newer. The Exponential 6 (Legacy) kernel always comes from its main branch: the project requires `se7enxweb/exponential` as `dev-main` (aliased `6.0.x-dev`), never a kernel release.
 
 The automated install tests of Nexus (every supported PHP version and database, both kernels) run on the `6.x` and `1.3.0.x` branches; this branch carries no GitHub Actions workflow of its own.
 
