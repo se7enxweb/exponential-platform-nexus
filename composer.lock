@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dafe408e37746cc4732261e1221a46f9",
+    "content-hash": "8f78b90a40f6de77642cc11549824e9f",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -6548,121 +6548,6 @@
             "time": "2025-01-22T16:16:20+00:00"
         },
         {
-            "name": "netgen/ezchangeclass",
-            "version": "2.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/netgen/ezchangeclass.git",
-                "reference": "c9b2175d3122ba6f38ef912deab208b6f6f4e95e"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/netgen/ezchangeclass/zipball/c9b2175d3122ba6f38ef912deab208b6f6f4e95e",
-                "reference": "c9b2175d3122ba6f38ef912deab208b6f6f4e95e",
-                "shasum": ""
-            },
-            "require": {
-                "ezsystems/ezpublish-legacy-installer": "^2.0.4"
-            },
-            "type": "ezpublish-legacy-extension",
-            "extra": {
-                "ezpublish-legacy-extension-name": "ezchangeclass"
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-only"
-            ],
-            "authors": [
-                {
-                    "name": "Bartek Modzelewski"
-                }
-            ],
-            "description": "This extension allows to change a content object's content class.",
-            "support": {
-                "issues": "https://github.com/netgen/ezchangeclass/issues",
-                "source": "https://github.com/netgen/ezchangeclass/tree/2.0.0"
-            },
-            "abandoned": true,
-            "time": "2018-08-12T15:06:09+00:00"
-        },
-        {
-            "name": "netgen/ezplatformsearch",
-            "version": "2.x-dev",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/netgen/ezplatformsearch.git",
-                "reference": "d420bbc723466fe8efc5465e7ad489f1a310f3b2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/netgen/ezplatformsearch/zipball/d420bbc723466fe8efc5465e7ad489f1a310f3b2",
-                "reference": "d420bbc723466fe8efc5465e7ad489f1a310f3b2",
-                "shasum": ""
-            },
-            "require": {
-                "ezsystems/ezpublish-legacy-installer": "*"
-            },
-            "type": "ezpublish-legacy-extension",
-            "extra": {
-                "ezpublish-legacy-extension-name": "ezplatformsearch"
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-only"
-            ],
-            "authors": [
-                {
-                    "name": "Netgen",
-                    "email": "info@netgen.hr"
-                }
-            ],
-            "description": "eZ Platform Search is an eZ Publish legacy extension that integrates Ibexa OSS search capabilities into eZ Publish legacy",
-            "support": {
-                "issues": "https://github.com/netgen/ezplatformsearch/issues",
-                "source": "https://github.com/netgen/ezplatformsearch/tree/2.x"
-            },
-            "time": "2022-06-29T12:05:40+00:00"
-        },
-        {
-            "name": "netgen/hideuntildate",
-            "version": "2.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/netgen/hideuntildate.git",
-                "reference": "4dbf3893add9ccb45fdd9ec3154d777e7e8a6532"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/netgen/hideuntildate/zipball/4dbf3893add9ccb45fdd9ec3154d777e7e8a6532",
-                "reference": "4dbf3893add9ccb45fdd9ec3154d777e7e8a6532",
-                "shasum": ""
-            },
-            "require": {
-                "ezsystems/ezpublish-legacy-installer": "^2.0.4"
-            },
-            "type": "ezpublish-legacy-extension",
-            "extra": {
-                "ezpublish-legacy-extension-name": "hideuntildate"
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-only"
-            ],
-            "authors": [
-                {
-                    "name": "Mugo Web",
-                    "homepage": "https://www.mugo.ca"
-                }
-            ],
-            "description": "Simple workflow for scheduling content to be revealed in eZ Publish",
-            "support": {
-                "issues": "https://github.com/netgen/hideuntildate/issues",
-                "source": "https://github.com/netgen/hideuntildate/tree/2.0.0"
-            },
-            "abandoned": true,
-            "time": "2018-08-12T15:06:44+00:00"
-        },
-        {
             "name": "netgen/ibexa-admin-ui-extra",
             "version": "1.6.0",
             "source": {
@@ -7599,93 +7484,6 @@
                 "source": "https://github.com/netgen/media-site-data/tree/3.3.0"
             },
             "time": "2025-04-11T11:48:41+00:00"
-        },
-        {
-            "name": "netgen/metadata-bundle",
-            "version": "4.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/netgen/metadata-bundle.git",
-                "reference": "003854a7255761bfb6b3439add4289e587e610d7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/netgen/metadata-bundle/zipball/003854a7255761bfb6b3439add4289e587e610d7",
-                "reference": "003854a7255761bfb6b3439add4289e587e610d7",
-                "shasum": ""
-            },
-            "require": {
-                "ibexa/core": "^4.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "4.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Netgen\\Bundle\\MetadataBundle\\": "bundle/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-only"
-            ],
-            "authors": [
-                {
-                    "name": "Netgen",
-                    "homepage": "https://netgen.io"
-                },
-                {
-                    "name": "xrow GmbH",
-                    "homepage": "http://www.xrow.de"
-                }
-            ],
-            "description": "Metadata bundle for Ibexa OSS. Based on xrowmetadata extension for eZ Publish Legacy.",
-            "support": {
-                "issues": "https://github.com/netgen/metadata-bundle/issues",
-                "source": "https://github.com/netgen/metadata-bundle/tree/4.0.0"
-            },
-            "time": "2022-07-01T12:11:48+00:00"
-        },
-        {
-            "name": "netgen/ngsymfonytools",
-            "version": "2.x-dev",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/netgen/ngsymfonytools.git",
-                "reference": "7dbd363f9b42a0323de70b14796606b4b0bd3cae"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/netgen/ngsymfonytools/zipball/7dbd363f9b42a0323de70b14796606b4b0bd3cae",
-                "reference": "7dbd363f9b42a0323de70b14796606b4b0bd3cae",
-                "shasum": ""
-            },
-            "require": {
-                "ezsystems/ezpublish-legacy-installer": "*"
-            },
-            "type": "ezpublish-legacy-extension",
-            "extra": {
-                "ezpublish-legacy-extension-name": "ngsymfonytools"
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-only"
-            ],
-            "authors": [
-                {
-                    "name": "Netgen",
-                    "email": "info@netgen.hr"
-                }
-            ],
-            "description": "Netgen Symfony Tools is an eZ Publish 4 extension that provides a way to include Twig templates, as well as running Symfony sub-requests, directly from the eZ Publish legacy templates.",
-            "support": {
-                "issues": "https://github.com/netgen/ngsymfonytools/issues",
-                "source": "https://github.com/netgen/ngsymfonytools/tree/2.x"
-            },
-            "time": "2023-02-03T12:58:39+00:00"
         },
         {
             "name": "netgen/open-graph-bundle",
@@ -11193,20 +10991,23 @@
         },
         {
             "name": "se7enxweb/expchangeclass",
-            "version": "v1.0.11",
+            "version": "v1.0.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/expchangeclass.git",
-                "reference": "447df079ddf6b6aaff2e98b0f1c8c7cc6ce86358"
+                "reference": "7867ad84e8b6acc30eba040a2c09b5d9db5ce2ef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/expchangeclass/zipball/447df079ddf6b6aaff2e98b0f1c8c7cc6ce86358",
-                "reference": "447df079ddf6b6aaff2e98b0f1c8c7cc6ce86358",
+                "url": "https://api.github.com/repos/se7enxweb/expchangeclass/zipball/7867ad84e8b6acc30eba040a2c09b5d9db5ce2ef",
+                "reference": "7867ad84e8b6acc30eba040a2c09b5d9db5ce2ef",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4"
+            },
+            "replace": {
+                "netgen/ezchangeclass": "self.version"
             },
             "type": "ezpublish-legacy-extension",
             "extra": {
@@ -11266,7 +11067,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-10-23T22:13:36+00:00"
+            "time": "2026-12-20T06:01:48+00:00",
+            "published-time": "2026-12-20T06:01:52+00:00"
         },
         {
             "name": "se7enxweb/explayouts",
@@ -13771,6 +13573,76 @@
             "time": "2026-10-02T17:20:25+00:00"
         },
         {
+            "name": "se7enxweb/ezplatformsearch",
+            "version": "2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/ezplatformsearch.git",
+                "reference": "5b018d5e03502956180237710d695f27a62e6d74"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/ezplatformsearch/zipball/5b018d5e03502956180237710d695f27a62e6d74",
+                "reference": "5b018d5e03502956180237710d695f27a62e6d74",
+                "shasum": ""
+            },
+            "require": {
+                "se7enxweb/exponential-legacy-installer": "^2.2"
+            },
+            "replace": {
+                "netgen/ezplatformsearch": "self.version"
+            },
+            "type": "exponential-extension",
+            "extra": {
+                "exponential": {
+                    "status": "community"
+                },
+                "ezpublish-legacy-extension-name": "ezplatformsearch"
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-only"
+            ],
+            "authors": [
+                {
+                    "name": "Netgen",
+                    "email": "info@netgen.hr"
+                }
+            ],
+            "description": "Platform search for the Exponential legacy kernel: integrates the Ibexa OSS and Exponential Platform search engines into Exponential 6. Official Community Project: usable with Exponential 6 after review; not yet in the App Store.",
+            "support": {
+                "source": "https://github.com/se7enxweb/ezplatformsearch/tree/2.0.0"
+            },
+            "funding": [
+                {
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://se7enx.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-12-20T01:58:05+00:00",
+            "published-time": "2026-12-20T01:58:41+00:00"
+        },
+        {
             "name": "se7enxweb/ezprestapi",
             "version": "v1.2.7",
             "source": {
@@ -14602,6 +14474,81 @@
             "time": "2026-10-21T03:47:06+00:00"
         },
         {
+            "name": "se7enxweb/hideuntildate",
+            "version": "v1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/hideuntildate.git",
+                "reference": "916b9b6d1cd883cf91f61a3003f947a382c9a874"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/hideuntildate/zipball/916b9b6d1cd883cf91f61a3003f947a382c9a874",
+                "reference": "916b9b6d1cd883cf91f61a3003f947a382c9a874",
+                "shasum": ""
+            },
+            "require": {
+                "se7enxweb/exponential-legacy-installer": "*"
+            },
+            "replace": {
+                "mugoweb/hideuntildate": "self.version",
+                "netgen/hideuntildate": "self.version"
+            },
+            "type": "exponential-extension",
+            "extra": {
+                "exponential": {
+                    "status": "deprecated"
+                },
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                },
+                "ezpublish-legacy-extension-name": "hideuntildate"
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Mugo Web",
+                    "homepage": "http://www.mugo.ca/"
+                }
+            ],
+            "description": "Simple workflow for scheduling content to be revealed in Exponential",
+            "support": {
+                "issues": "https://github.com/se7enxweb/hideuntildate/issues",
+                "source": "https://github.com/se7enxweb/hideuntildate/tree/v1.0.1"
+            },
+            "funding": [
+                {
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://se7enx.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-12-19T06:42:42+00:00",
+            "published-time": "2026-12-19T15:24:57+00:00"
+        },
+        {
             "name": "se7enxweb/htmlpurifier",
             "version": "v4.19.2",
             "source": {
@@ -15024,6 +14971,85 @@
             "time": "2026-03-26T07:52:22+00:00"
         },
         {
+            "name": "se7enxweb/metadata-bundle",
+            "version": "v4.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/metadata-bundle.git",
+                "reference": "6411239e6b4c85b7ca489f6be1fa6287509dcf3e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/metadata-bundle/zipball/6411239e6b4c85b7ca489f6be1fa6287509dcf3e",
+                "reference": "6411239e6b4c85b7ca489f6be1fa6287509dcf3e",
+                "shasum": ""
+            },
+            "require": {
+                "ibexa/core": "^4.0",
+                "php": "^7.4 || ^8.0"
+            },
+            "replace": {
+                "netgen/metadata-bundle": "self.version"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-4.0.x": "4.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Netgen\\Bundle\\MetadataBundle\\": "bundle/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-only"
+            ],
+            "authors": [
+                {
+                    "name": "Netgen",
+                    "homepage": "https://netgen.io"
+                },
+                {
+                    "name": "xrow GmbH",
+                    "homepage": "http://www.xrow.de"
+                }
+            ],
+            "description": "Metadata bundle for Ibexa 4.x / Exponential Platform. Based on xrowmetadata extension for eZ Publish Legacy.",
+            "support": {
+                "source": "https://github.com/se7enxweb/metadata-bundle/tree/v4.0.1"
+            },
+            "funding": [
+                {
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://se7enx.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-12-20T05:54:14+00:00",
+            "published-time": "2026-12-20T05:54:19+00:00"
+        },
+        {
             "name": "se7enxweb/netgen-ezclasslists",
             "version": "2.1.2",
             "source": {
@@ -15189,6 +15215,77 @@
                 }
             ],
             "time": "2026-10-24T22:04:33+00:00"
+        },
+        {
+            "name": "se7enxweb/ngsymfonytools",
+            "version": "4.0.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/ngsymfonytools.git",
+                "reference": "7c5411e1a04e843f766827a2e3a2b34c85dbb3f1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/ngsymfonytools/zipball/7c5411e1a04e843f766827a2e3a2b34c85dbb3f1",
+                "reference": "7c5411e1a04e843f766827a2e3a2b34c85dbb3f1",
+                "shasum": ""
+            },
+            "require": {
+                "ezsystems/ezpublish-legacy-installer": "*"
+            },
+            "replace": {
+                "netgen/ngsymfonytools": "*"
+            },
+            "type": "ezpublish-legacy-extension",
+            "extra": {
+                "ezpublish-legacy-extension-name": "ngsymfonytools"
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "7x",
+                    "email": "info@se7enx.com"
+                },
+                {
+                    "name": "Netgen",
+                    "email": "info@netgen.hr"
+                }
+            ],
+            "description": "7x Netgen Symfony Tools is an eZ Publish 4 extension that provides a way to include Twig templates, as well as running Symfony sub-requests, directly from the eZ Publish legacy templates.",
+            "support": {
+                "source": "https://github.com/se7enxweb/ngsymfonytools/tree/4.0.0.1"
+            },
+            "funding": [
+                {
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://se7enx.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-11-26T01:35:56+00:00",
+            "published-time": "2026-11-26T03:52:39+00:00"
         },
         {
             "name": "se7enxweb/nxc_powercontent",
@@ -16267,33 +16364,33 @@
         },
         {
             "name": "se7enxweb/site-legacy-bundle",
-            "version": "v2.0.0-p1",
+            "version": "v2.0.0-p3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-legacy-bundle.git",
-                "reference": "13396e175884b299b6aa91e43b1e4a68e782e8b7"
+                "reference": "63bdc33dbad55afa2ff33817e55caad97bb3fbc7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/site-legacy-bundle/zipball/13396e175884b299b6aa91e43b1e4a68e782e8b7",
-                "reference": "13396e175884b299b6aa91e43b1e4a68e782e8b7",
+                "url": "https://api.github.com/repos/se7enxweb/site-legacy-bundle/zipball/63bdc33dbad55afa2ff33817e55caad97bb3fbc7",
+                "reference": "63bdc33dbad55afa2ff33817e55caad97bb3fbc7",
                 "shasum": ""
             },
             "require": {
                 "ezsystems/eztags-ls": "^2.2.2",
-                "netgen/birthday": "^1.2",
-                "netgen/enhancedselection2": "^2.1",
-                "netgen/ezchangeclass": "^2.0",
-                "netgen/ezclasslists": "^2.1",
-                "netgen/ezplatformsearch": "^2.0",
-                "netgen/hideuntildate": "^2.0",
-                "netgen/metadata-bundle": "^4.0",
-                "netgen/ngclasslist": "^1.1",
-                "netgen/ngsymfonytools": "^2.0",
-                "netgen/site-bundle": "^3.0",
-                "netgen/xrowmetadata": "^3.0",
                 "php": "^7.4 || ^8.1",
-                "se7enxweb/ibexa-legacy-bridge": "^4.0.0"
+                "se7enxweb/birthday": "^1.3.8",
+                "se7enxweb/enhancedselection2": "^2.1.12",
+                "se7enxweb/expchangeclass": "^1.0.13 || ^1.1.3",
+                "se7enxweb/ezplatformsearch": "^2.0.0",
+                "se7enxweb/hideuntildate": "^1.0.1",
+                "se7enxweb/ibexa-legacy-bridge": "^4.0.0",
+                "se7enxweb/metadata-bundle": "^4.0.1",
+                "se7enxweb/netgen-ezclasslists": "^2.1.2",
+                "se7enxweb/ngclasslist": "^1.1.7",
+                "se7enxweb/ngsymfonytools": "^4.0",
+                "se7enxweb/site-bundle": "^3.0",
+                "se7enxweb/xrowmetadata": "^1.4.18"
             },
             "type": "library",
             "extra": {
@@ -16322,7 +16419,7 @@
             ],
             "description": "7x Netgen Site Legacy Bundle is an Exponential Platform / Ibexa OSS bundle that implements common features that are used by Netgen to implement websites. This bundle acts as a glue between new and legacy kernels.",
             "support": {
-                "source": "https://github.com/se7enxweb/site-legacy-bundle/tree/v2.0.0-p1"
+                "source": "https://github.com/se7enxweb/site-legacy-bundle/tree/v2.0.0-p3"
             },
             "funding": [
                 {
@@ -16350,7 +16447,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-10-25T05:25:28+00:00"
+            "time": "2026-12-20T06:18:55+00:00",
+            "published-time": "2026-12-20T06:19:00+00:00"
         },
         {
             "name": "se7enxweb/sqliimport",
