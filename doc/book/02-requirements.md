@@ -13,7 +13,7 @@ repository's own guides say something different, the chapter follows the code an
 
 | Requirement | 2.5 (`master`) and 1.0.0.x | 1.1.0.x | 1.2.0.x | 1.3.0.x |
 |---|---|---|---|---|
-| PHP | 8.1 or later (the legacy kernel's minimum; `composer.json` alone accepts 7.1.3 to 8.6); Composer run with `--ignore-platform-req=php+` (the 1.0.0.x guides: `--ignore-platform-reqs`) | 8.0 or later; 8.5 recommended | 8.2 or later; 8.5 recommended | 8.4 or later; 8.5 recommended |
+| PHP | 8.1 to 8.5 (8.1 is the legacy kernel's minimum); since `v2.5.0.12` and `1.0.0.14` Composer runs without ignoring platform requirements (older releases: see below) | 8.0 or later; 8.5 recommended | 8.2 or later; 8.5 recommended | 8.4 or later; 8.5 recommended |
 | PHP extensions | see [2.3](#23-php-extensions); APCu is used when it is loaded | `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv` and a PDO driver | as 1.1.0.x | as 1.1.0.x |
 | Database | MySQL 5.7+ or MariaDB 10.2+ (utf8mb4); PostgreSQL per the guide; SQLite 3 on 1.0.0.x only | MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+ or SQLite 3.35+ | as 1.1.0.x | as 1.1.0.x |
 | Composer | 2.x | 2.x | 2.x | 2.x |
@@ -41,12 +41,12 @@ The sections below explain each row.
 
 Three things follow from the table:
 
-1. **The 2.5 generation needs `--ignore-platform-req=php+`.** Its `composer.json` accepts current PHP, but some
-   dependencies of the Symfony 3.4 stack declare older upper PHP limits than the versions 7x has made them work on.
-   `--ignore-platform-req=php+` ignores only those upper limits: a package release that needs a newer PHP than the
-   one running Composer is still refused. The guides of the releases up to `v2.5.0.7` (and of 1.0.0.x) used
-   `--ignore-platform-reqs`, which skips every PHP and extension check, so Composer could install, for example,
-   PhpSpreadsheet 5.10 (PHP 8.2) on PHP 8.1. Check the extensions yourself ([2.3](#23-php-extensions)) either way.
+1. **The 2.5 generation installs on PHP 8.1 to 8.5 without ignoring platform requirements** since `v2.5.0.12`
+   (and `1.0.0.14`). The dependencies of the Symfony 3.4 stack that declared PHP 7 ranges only are replaced by 7x
+   forks that allow PHP 8, or moved to their PHP 8 releases. Older releases needed `--ignore-platform-req=php+`,
+   which ignores only those upper limits; the guides of the releases up to `v2.5.0.7` (and of 1.0.0.x up to
+   `1.0.0.13`) used `--ignore-platform-reqs`, which skips every PHP and extension check, so Composer could install,
+   for example, PhpSpreadsheet 5.10 (PHP 8.2) on PHP 8.1. Check the extensions yourself ([2.3](#23-php-extensions)).
 2. **Use the newest PHP the line accepts.** 7x tests the 1.1.0.x, 1.2.0.x and 1.3.0.x lines on PHP 8.5 and runs the
    reference installation of 1.3.0.x on PHP 8.5. On the 2.5 generation the floor is PHP 8.1, set by the legacy
    kernel. Prefer 8.3 to 8.5, the versions the 7x READMEs name.
