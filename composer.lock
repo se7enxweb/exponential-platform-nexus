@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7a955ad45898b88a3ca91964f8e013f9",
+    "content-hash": "b15c7940046ff129b51874237420e31e",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -5210,16 +5210,16 @@
         },
         {
             "name": "novactive/ezseobundle",
-            "version": "v7.1.2",
+            "version": "v7.2.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/netgen/NovaeZSEOBundle.git",
-                "reference": "6d6947e7c609e22e2f4ceee660efe5ab80e3dbb4"
+                "url": "https://github.com/Novactive/NovaeZSEOBundle.git",
+                "reference": "605702d9ccf9222d0eaa3f1d7dc5cdcca9c269e9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/netgen/NovaeZSEOBundle/zipball/6d6947e7c609e22e2f4ceee660efe5ab80e3dbb4",
-                "reference": "6d6947e7c609e22e2f4ceee660efe5ab80e3dbb4",
+                "url": "https://api.github.com/repos/Novactive/NovaeZSEOBundle/zipball/605702d9ccf9222d0eaa3f1d7dc5cdcca9c269e9",
+                "reference": "605702d9ccf9222d0eaa3f1d7dc5cdcca9c269e9",
                 "shasum": ""
             },
             "require": {
@@ -5232,8 +5232,8 @@
             "type": "ibexa-bundle",
             "extra": {
                 "thanks": {
-                    "name": "ibexa/core",
-                    "url": "https://github.com/ibexa/core"
+                    "url": "https://github.com/ibexa/core",
+                    "name": "ibexa/core"
                 }
             },
             "autoload": {
@@ -5241,41 +5241,44 @@
                     "Novactive\\Bundle\\eZSEOBundle\\": "bundle"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "authors": [
                 {
                     "name": "AlmaviaCX",
-                    "homepage": "https://almaviacx.com/expertises/web-mobile/",
-                    "email": "dirtech.web@almaviacx.com"
+                    "email": "dirtech.web@almaviacx.com",
+                    "homepage": "https://almaviacx.com/expertises/web-mobile/"
                 },
                 {
                     "name": "Sebastien Morel",
-                    "homepage": "https://github.com/Plopix",
-                    "email": "morel.seb@gmail.com"
+                    "email": "morel.seb@gmail.com",
+                    "homepage": "https://github.com/Plopix"
                 }
             ],
             "description": "Novactive eZ SEO Bundle is an Ibexa Platform bundle for SEO simplications. metas, sitemaps, robots.txt, etc.",
             "homepage": "https://github.com/Novactive/NovaeZSEOBundle",
             "keywords": [
+                "Sitemap",
                 "ibexa",
                 "metas",
                 "novactive",
                 "robots.txt",
-                "seo",
-                "sitemap"
+                "seo"
             ],
             "support": {
-                "source": "https://github.com/netgen/NovaeZSEOBundle/tree/v7.1.2"
+                "issues": "https://github.com/Novactive/NovaeZSEOBundle/issues",
+                "source": "https://github.com/Novactive/NovaeZSEOBundle/tree/v7.2.1"
             },
             "funding": [
                 {
-                    "type": "github",
-                    "url": "https://github.com/plopix"
+                    "url": "https://github.com/plopix",
+                    "type": "github"
                 }
             ],
-            "time": "2024-06-24T13:45:48+00:00"
+            "time": "2025-02-17T09:35:39+00:00",
+            "published-time": "2025-02-17T13:40:11+00:00"
         },
         {
             "name": "nyholm/psr7",

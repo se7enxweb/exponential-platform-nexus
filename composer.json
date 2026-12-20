@@ -36,7 +36,7 @@
         "se7enxweb/exponential-platform-dxp": "^4.6.33.1",
         "symfony/flex": "^1.17|^2",
         "symfony/runtime": "5.4.*",
-        "novactive/ezseobundle": "^7.0.4",
+        "novactive/ezseobundle": "~7.2.1",
         "sentry/sentry-symfony": "^4.13",
         "twig/twig": "^3.31.1",
         "twig/intl-extra": "^3.31",
@@ -84,12 +84,6 @@
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/netgen/NovaeZSEOBundle.git"
-        }
-    ],
     "config": {
         "platform": {
             "php": "8.2.0"
