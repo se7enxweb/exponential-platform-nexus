@@ -52,6 +52,15 @@ class ExponentialMediaInstaller extends CoreInstaller
     public function importSchema(): void
     {
         parent::importSchema();
+
+        // The core installer creates the Layouts tables from Layouts' own schema, where
+        // nglayouts_migration_versions has no execution_time column on MySQL. The media schema and
+        // data use the Doctrine Migrations layout of that table (version, executed_at,
+        // execution_time), so the core's table is dropped and the media schema creates it. (Plain
+        // SQL: the schema manager does not see nglayouts_* tables, which the Layouts bundle keeps
+        // out of the DBAL schema filter.)
+        $this->db->exec('DROP TABLE IF EXISTS ' . $this->db->quoteIdentifier('nglayouts_migration_versions'));
+
         $this->runQueriesFromFile($this->getKernelSQLFileForDBMS('media_schema.sql'));
     }
 
@@ -67,7 +76,42 @@ class ExponentialMediaInstaller extends CoreInstaller
      */
     public function importData(): void
     {
-        $this->runQueriesFromFile($this->getKernelSQLFileForDBMS('media_data.sql'));
+        // The core installer seeds the root rule group of the Layouts schema. The media data carries
+        // the same rows, so the seed makes way. (The migration versions table is recreated empty by
+        // importSchema().)
+        foreach (['nglayouts_rule_group_data', 'nglayouts_rule_group'] as $table) {
+            $this->db->exec('DELETE FROM ' . $this->db->quoteIdentifier($table));
+        }
+
+        // The SQLite connection enforces foreign keys (PRAGMA foreign_keys = ON on every session),
+        // and the dump inserts rows in table order, not in key order (nglayouts_block before
+        // nglayouts_layout). The keys are switched off for the import and the finished data is
+        // checked against them instead, so a real inconsistency still stops the install.
+        $sqlite = $this->db->getDatabasePlatform()->getName() === 'sqlite';
+
+        if ($sqlite) {
+            $this->db->exec('PRAGMA foreign_keys = OFF');
+        }
+
+        try {
+            $this->runQueriesFromFile($this->getKernelSQLFileForDBMS('media_data.sql'));
+        } finally {
+            if ($sqlite) {
+                $this->db->exec('PRAGMA foreign_keys = ON');
+            }
+        }
+
+        if ($sqlite) {
+            $violations = $this->db->executeQuery('PRAGMA foreign_key_check')->fetchAllAssociative();
+            if (\count($violations) > 0) {
+                throw new \RuntimeException(\sprintf(
+                    'The media data breaks %d foreign key(s), first in table %s.',
+                    \count($violations),
+                    $violations[0]['table'] ?? '?',
+                ));
+            }
+        }
+
         $this->completeLegacyKernelSchema();
     }
 
@@ -97,7 +141,7 @@ class ExponentialMediaInstaller extends CoreInstaller
      */
     public function importBinaries(): void
     {
-        $source = $this->projectDir . '/vendor/netgen/media-site-data/netgen-media/storage';
+        $source = $this->projectDir . '/vendor/se7enxweb/media-site-data/netgen-media/storage';
 
         if (!\is_dir($source)) {
             return;
