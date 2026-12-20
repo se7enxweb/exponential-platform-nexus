@@ -35,6 +35,7 @@ final class Kernel extends BaseKernel
     {
         $container->addCompilerPass(new CompilerPass\XslRegisterPass());
         $container->addCompilerPass(new CompilerPass\ExponentialInstallerTagPass());
+        $container->addCompilerPass(new CompilerPass\ExponentialMediaInstallerArgumentsPass());
     }
 
     public function boot()
