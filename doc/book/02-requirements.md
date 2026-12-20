@@ -195,7 +195,7 @@ the production server ([chapter 9](09-frontend-and-themes.md)).
 | 1.0.0.x | 20 (`nvm install 20` in the guide released with `1.0.0.9`) | `.nvmrc`: `v20` (added 2026-10-05, released in `1.0.0.11`); no `engines`. The scripts set the OpenSSL option, as on `master` | 1.x | as 2.5 |
 | 1.1.0.x | 18 or 20 | `"engines": {"node": "^18 \|\| ^20"}`, `.nvmrc`: `v18` | 1.22 via corepack | Webpack Encore |
 | 1.2.0.x | 18 | `"engines": {"node": "^18"}`, `.nvmrc`: `v18` | 1.22 via corepack | Webpack Encore |
-| 1.3.0.x | 22 | `"engines": {"node": "^22"}`, `.nvmrc`: `v22` | 1.22 via corepack | Webpack Encore with `@ibexa/frontend-config` |
+| 1.3.0.x | 24 (24.11 or later) | `"engines": {"node": "^24"}`, `.nvmrc`: `v24` | 1.22 via corepack | Webpack Encore with `@ibexa/frontend-config` |
 
 Notes:
 
@@ -212,8 +212,9 @@ Notes:
   NODE_OPTIONS=--openssl-legacy-provider yarn build:prod
   ```
 
-- **On 1.3.0.x, Node.js 22 is not optional.** The 7x guide: "The `@ibexa/frontend-config` package and its webpack
-  configurations are not compatible with Node.js 20."
+- **On 1.3.0.x, Node.js 24 (24.11 or later) is not optional.** The CKEditor 5 build tools of the line
+  (`@ckeditor/ckeditor5-dev-utils` 61) refuse older versions, and the 7x guide adds: "The `@ibexa/frontend-config`
+  package and its webpack configurations are not compatible with Node.js 20."
 - **Use nvm.** The `.nvmrc` file lets `nvm use` (without a version) pick the right Node.js in the project root, and
   `corepack enable` activates the Yarn 1.22 that Node.js ships. The `make assets`, `make assets-prod` and
   `make ibexa-assets` targets run `nvm use || nvm install $(cat .nvmrc)` themselves; before 2026-10-05 the Makefile
