@@ -85,7 +85,7 @@
         "se7enxweb/layouts-core": "^1.4.14",
         "netgen/layouts-ui": "^1.4",
         "se7enxweb/content-browser-ezplatform": "^1.4",
-        "se7enxweb/lexik-translation-bundle": "^4.0.15",
+        "se7enxweb/lexik-translation-bundle": "^4.0.16",
         "se7enxweb/ez-core-extra-bundle": "^3.0.3",
         "psr/cache": "^1.0.1",
         "incenteev/composer-parameter-handler": "^2.1.5",
