@@ -136,7 +136,7 @@ this project's initial deployment. The 7x forks are the permanent fix:
 | CMS Core | Ibexa DXP v5 Open Source Edition + Exponential 6 kernel (dual kernel) |
 | ORM / DBAL | Doctrine ORM + DBAL 3.x |
 | Template Engine | Twig 3.x |
-| Frontend Build | Webpack Encore 5.x + Yarn 1.x + **Node.js 22** |
+| Frontend Build | Webpack Encore 5.x + Yarn 1.x + **Node.js 24** |
 | Page Builder | Exponential Platform Layouts 2.0.x |
 | Search | Legacy search (default) · Solr 8.x (optional) |
 | HTTP Cache | Symfony HttpCache (default) · Varnish 6/7 (optional) |
@@ -147,9 +147,9 @@ this project's initial deployment. The 7x forks are the permanent fix:
 | Dependency Mgmt | Composer 2.x · Yarn 1.x |
 | Metapackage | `se7enxweb/exponential-platform-dxp` |
 
-> **⚠ Node.js 22 is required.** This project requires Node.js **v22** for all Yarn
-> and Webpack Encore builds. Node.js 20 and earlier are not compatible with the
-> dependencies in this project's `package.json`. Always run `nvm use 22` before any
+> **⚠ Node.js 24 is required.** This project requires Node.js **v24** for all Yarn
+> and Webpack Encore builds. Node.js 22 and earlier are not compatible with the
+> dependencies in this project's `package.json`. Always run `nvm use 24` before any
 > `yarn` command.
 
 ---
@@ -159,8 +159,8 @@ this project's initial deployment. The 7x forks are the permanent fix:
 - **PHP 8.4 to 8.6** (tested in CI on 8.4, 8.5 and 8.6 with MariaDB, PostgreSQL and SQLite)
 - PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`, `pdo_sqlite` or `pdo_mysql` or `pdo_pgsql`
 - **Composer 2.x**
-- **Node.js 22** (via [nvm](https://github.com/nvm-sh/nvm) recommended)
-- **Yarn 1.22.x** (via corepack after `nvm use 22`)
+- **Node.js 24** (via [nvm](https://github.com/nvm-sh/nvm) recommended)
+- **Yarn 1.22.x** (via corepack after `nvm use 24`)
 - A web server: Apache 2.4 or Nginx 1.18+ (or Symfony CLI for development)
 - A database: SQLite 3.35+ (dev), MySQL 8.0+, MariaDB 10.3+, or PostgreSQL 14+
 
@@ -170,7 +170,7 @@ this project's initial deployment. The 7x forks are the permanent fix:
 |---|---|---|
 | PHP | 8.4 | 8.5 |
 | Composer | 2.x | latest 2.x |
-| Node.js | **22** | **22 LTS** (via nvm) |
+| Node.js | **24** (24.11 or later) | **24 LTS** (via nvm) |
 | Yarn | 1.x | 1.22.22 (corepack) |
 | MySQL | 8.0 | 8.0+ (utf8mb4) |
 | MariaDB | 10.3 | 10.6+ |
@@ -205,8 +205,8 @@ php bin/console exponential:install exponential-media --no-interaction
 chmod 660 var/data_dev.db
 chown $USER:www-data var/data_dev.db   # replace www-data with your FPM user
 
-# 6. Activate Node.js 22 (REQUIRED — do not use Node 20 or earlier)
-source ~/.nvm/nvm.sh && nvm use 22
+# 6. Activate Node.js 24 (REQUIRED — do not use Node 22 or earlier)
+source ~/.nvm/nvm.sh && nvm use 24
 corepack enable
 
 # 7. Install Node dependencies
@@ -264,7 +264,7 @@ installation and operations guide, including all 7x fork details.
 - GraphQL API (auto-generated from content model)
 - Platform v5 Admin UI (React, at `/adminui/`)
 - Exponential Platform Layouts Admin UI (at `/nglayouts/admin`)
-- Webpack Encore 5.x frontend build pipeline (Node.js 22, Yarn 1.x)
+- Webpack Encore 5.x frontend build pipeline (Node.js 24, Yarn 1.x)
 - SQLite zero-config database (default for development)
 - MySQL 8.0+ / MariaDB 10.3+ / PostgreSQL 14+ for production
 - Multi-siteaccess support
@@ -288,13 +288,13 @@ cd exponential-platform-nexus
 See [doc/sevenx/INSTALL.md](doc/sevenx/INSTALL.md) for the complete installation and
 operations guide covering:
 
-- Requirements (PHP 8.4+, Node.js 22, etc.)
+- Requirements (PHP 8.4+, Node.js 24, etc.)
 - Environment configuration (`.env.local` reference)
 - Database setup (SQLite, MySQL/MariaDB, PostgreSQL)
 - All 7x forks — what they fix, how to install, how to update
 - Web server setup (Apache 2.4, Nginx, Symfony CLI)
 - File & directory permissions
-- Frontend asset build (Webpack Encore / Yarn — **Node.js 22 required**)
+- Frontend asset build (Webpack Encore / Yarn — **Node.js 24 required**)
 - Admin UI asset build
 - JWT keypair generation
 - GraphQL schema generation
@@ -346,11 +346,11 @@ php bin/console doctrine:migration:status                         # migration st
 php bin/console doctrine:schema:validate                          # validate schema
 ```
 
-### Frontend / Asset Build (Node.js 22 required)
+### Frontend / Asset Build (Node.js 24 required)
 
 ```bash
-# Always activate Node.js 22 first
-source ~/.nvm/nvm.sh && nvm use 22
+# Always activate Node.js 24 first
+source ~/.nvm/nvm.sh && nvm use 24
 corepack enable
 
 # Site frontend
