@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9650844ded7e923fb86a59b20a098280",
+    "content-hash": "8e72c083b78c485a01c31e6372155c0c",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -19476,16 +19476,16 @@
         },
         {
             "name": "se7enxweb/twig",
-            "version": "v3.19.3",
+            "version": "v3.19.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/Twig.git",
-                "reference": "de34bd8043b8f5e7079996f388cb75368d5e2472"
+                "reference": "ff29c0eb4f9ed84dedca121cfb8eb718357622bd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/Twig/zipball/de34bd8043b8f5e7079996f388cb75368d5e2472",
-                "reference": "de34bd8043b8f5e7079996f388cb75368d5e2472",
+                "url": "https://api.github.com/repos/se7enxweb/Twig/zipball/ff29c0eb4f9ed84dedca121cfb8eb718357622bd",
+                "reference": "ff29c0eb4f9ed84dedca121cfb8eb718357622bd",
                 "shasum": ""
             },
             "require": {
@@ -19549,7 +19549,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/Twig/issues",
-                "source": "https://github.com/se7enxweb/Twig/tree/v3.19.3"
+                "source": "https://github.com/se7enxweb/Twig/tree/v3.19.4"
             },
             "funding": [
                 {
@@ -19577,8 +19577,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-18T13:49:03+00:00",
-            "published-time": "2026-12-18T13:54:49+00:00"
+            "time": "2026-12-21T09:24:35+00:00",
+            "published-time": "2026-12-21T09:24:59+00:00"
         },
         {
             "name": "se7enxweb/xrowextract",
