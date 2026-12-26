@@ -85,4 +85,5 @@ return [
     Netgen\Bundle\IbexaAdminUIExtraBundle\NetgenIbexaAdminUIExtraBundle::class => ['all' => true],
     Netgen\Bundle\ToolbarBundle\NetgenToolbarBundle::class => ['all' => true],
     Netgen\Bundle\IbexaScheduledVisibilityBundle\NetgenIbexaScheduledVisibilityBundle::class => ['all' => true],
+    Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle::class => ['all' => true],
 ];
