@@ -86,4 +86,5 @@ return [
     Ibexa\Bundle\DoctrineMigrations\IbexaDoctrineMigrationsBundle::class => ['all' => true],
     Ibexa\Bundle\Translations\IbexaTranslationsBundle::class => ['all' => true],
     Ibexa\Bundle\DesignSystemTwig\IbexaDesignSystemTwigBundle::class => ['all' => true],
+    Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle::class => ['all' => true],
 ];
