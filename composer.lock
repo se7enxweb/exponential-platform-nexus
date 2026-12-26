@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ec4993e5fdb3f03bd4780c902a8fd1b8",
+    "content-hash": "9dd4a621ad3b2a7863f810b0f9c5378e",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -12400,6 +12400,70 @@
             },
             "time": "2026-12-16T03:53:05+00:00",
             "published-time": "2026-12-16T03:53:34+00:00"
+        },
+        {
+            "name": "se7enxweb/exponential-platform-custom-tags-bundle",
+            "version": "4.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/exponential-platform-custom-tags-bundle.git",
+                "reference": "297a4c7531191b406976f083464cf0990eafbbf4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-platform-custom-tags-bundle/zipball/297a4c7531191b406976f083464cf0990eafbbf4",
+                "reference": "297a4c7531191b406976f083464cf0990eafbbf4",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "ext-json": "*",
+                "php": "^7.4 || ^8.0",
+                "se7enxweb/fieldtype-richtext": "^4.6.33.1",
+                "symfony/config": "^5.4",
+                "symfony/console": "^5.4",
+                "symfony/dependency-injection": "^5.4",
+                "symfony/http-kernel": "^5.4",
+                "symfony/yaml": "^5.4",
+                "twig/twig": "^2.12 || ^3.0"
+            },
+            "type": "symfony-bundle",
+            "extra": {
+                "branch-alias": {
+                    "dev-4.x": "4.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Exponential\\Platform\\CustomTags\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "7x",
+                    "homepage": "https://se7enx.com"
+                }
+            ],
+            "description": "The Exponential Platform custom tag library: ready-made rich text custom tags with typed attributes, nesting rules, aliases, translated labels and generated Online Editor configuration, kept in step with the Exponential kernel library by a manifest, a draft generator and a parity check.",
+            "homepage": "https://github.com/se7enxweb/exponential-platform-custom-tags-bundle",
+            "keywords": [
+                "CKEditor",
+                "custom-tags",
+                "exponential",
+                "exponential-platform",
+                "richtext",
+                "symfony-bundle"
+            ],
+            "support": {
+                "issues": "https://github.com/se7enxweb/exponential-platform-custom-tags-bundle/issues",
+                "source": "https://github.com/se7enxweb/exponential-platform-custom-tags-bundle/tree/4.x"
+            },
+            "time": "2026-12-26T15:45:03+00:00",
+            "published-time": "2026-12-26T15:46:52+00:00"
         },
         {
             "name": "se7enxweb/exponential-platform-dxp",
@@ -25687,7 +25751,9 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {},
+    "stability-flags": {
+        "se7enxweb/exponential-platform-custom-tags-bundle": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
