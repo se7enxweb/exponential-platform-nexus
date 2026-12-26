@@ -470,3 +470,10 @@ Copyright © 1998–2026 7x (se7enx.com). All rights reserved unless otherwise n
 * [Search Suggestions](doc/netgen/SEARCH_SUGGESTIONS.md) — search configuration
 * [Apache vhost example](doc/apache2/media-site-vhost.conf)
 * [Nginx vhost example](doc/nginx/media-site.conf)
+
+## Custom tags
+
+Rich text custom tags come from the Exponential Platform custom tag library
+([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 3.x): ready-made tags with typed
+attributes, nesting rules, English and German labels and accessible templates. See
+[doc/custom-tags.md](doc/custom-tags.md) (Deutsch: [doc/ger-de/custom-tags.md](doc/ger-de/custom-tags.md)).

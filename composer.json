@@ -71,7 +71,8 @@
         "se7enxweb/graphql-php": "^0.13.12",
         "se7enxweb/flysystem": "^1.1.11",
         "se7enxweb/jwt": "~4.3.1",
-        "se7enxweb/htmlpurifier": "~4.19.2"
+        "se7enxweb/htmlpurifier": "~4.19.2",
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^3.0@dev"
     },
     "require-dev": {
         "symfony/maker-bundle": "^1.0",
