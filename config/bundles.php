@@ -92,4 +92,5 @@ return [
     Netgen\Bundle\SiteLegacyBundle\NetgenSiteLegacyBundle::class => ['all' => true],
     Netgen\Bundle\RichTextDataTypeBundle\NetgenRichTextDataTypeBundle::class => ['all' => true],
     Netgen\Bundle\MetadataBundle\NetgenMetadataBundle::class => ['all' => true],
+    Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle::class => ['all' => true],
 ];
