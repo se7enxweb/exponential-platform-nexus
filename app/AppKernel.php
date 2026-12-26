@@ -71,6 +71,7 @@ class AppKernel extends Kernel
             new Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle(),
             new Lolautruche\EzCoreExtraBundle\EzCoreExtraBundle(),
             new Http\HttplugBundle\HttplugBundle(),
+            new Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle(),
         ];
 
         // Sentry Bundle entfernt, da nicht installiert
