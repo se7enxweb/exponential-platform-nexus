@@ -94,7 +94,8 @@
         "se7enxweb/behatbundle": "^7.0.13.1",
         "predis/predis": "^3.8.2",
         "doctrine/cache": "^1.13.0",
-        "se7enxweb/symfony-mime": "^5.4.59"
+        "se7enxweb/symfony-mime": "^5.4.59",
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^2.0@dev"
     },
     "require-dev": {
         "behat/behat": "^3.7.0",
