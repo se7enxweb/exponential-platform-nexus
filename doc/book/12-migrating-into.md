@@ -205,6 +205,8 @@ Then, before the first request against your database:
   the migrated database. The installer types (`cjw-exponential-media` on `master`, `exponential-cjw` and the
   `netgen-media` types on the `1.0.0.x` branch, `exponential-media` on 1.1.0.x and later, `exponential-oss` and the
   upstream `clean` / `ibexa-oss`) create a repository from scratch.
+  On 1.2.0.x the installer refuses the database of an Exponential 6 installation and names
+  `exponential:database:adopt`, which prepares that database for the platform without changing its content.
 - **The demo data package** (`se7enxweb/cjw-exponential-media-site-data` on `master`, `netgen/media-site-data` on the
   `1.0.0.x` branch, `media-site-data` on the later lines) can stay installed; it is only read by the installer.
 - **Demo host maps.** The 1.0.0.x `app/config/ezplatform_siteaccess.yml` maps the demo host names of the project's

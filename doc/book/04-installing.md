@@ -473,7 +473,7 @@ The 4.6 generation with Symfony 5.4. The procedure is that of 1.1.0.x with these
 | | 1.2.0.x |
 |---|---|
 | Node.js | 18 (`.nvmrc`: `v18`) |
-| Install command | `exponential:install` from `src/RepositoryInstaller/`; it knows every type tagged `ibexa.installer`: `exponential-media`, `netgen-media` (from `netgen/site-installer-bundle 3.1`), and the platform's clean type. Its default type is `ibexa-oss`, so always name the type. |
+| Install command | `exponential:install` from `src/RepositoryInstaller/`; it knows every type tagged `ibexa.installer`: `exponential-media`, `netgen-media` (from `netgen/site-installer-bundle 3.1`), and the platform's clean type. Its default type is `ibexa-oss`, so always name the type. It refuses a database with the content of an Exponential 6 installation (needs a core package with `exponential:database:adopt`): run that command to use the database together with Exponential, or add `--delete-existing-content` to lose the content. |
 | Admin assets | `composer ibexa-assets` (dumps JavaScript translations, runs `yarn ibexa`) |
 | `SERVER_ENVIRONMENT` | `dev`, and since `v1.2.0.1` also `prod` (`config/app/server/prod.yaml`, which reads `SITE_DOMAIN`, `COLLECTED_INFO_SENDER`, `COLLECTED_INFO_RECIPIENT` and `GOOGLE_TAG_MANAGER_CODE`, with defaults); `v1.2.0.0` ships only `dev` ([4.10](#410-what-can-go-wrong-across-lines)) |
 | Legacy kernel | installed through `se7enxweb/site-legacy-bundle` and `se7enxweb/ibexa-legacy-bridge` |

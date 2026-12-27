@@ -27,5 +27,7 @@ services:
             $cachePool: '@ibexa.cache_pool'
             $environment: "%kernel.environment%"
             $repositoryConfigurationProvider: '@Ibexa\Bundle\Core\ApiLoader\RepositoryConfigurationProvider'
+            # Missing in releases of the core package without exponential:database:adopt
+            $databaseContentInspector: '@?Ibexa\Bundle\RepositoryInstaller\Adoption\DatabaseContentInspector'
         tags:
             - { name: console.command }

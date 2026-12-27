@@ -47,6 +47,34 @@ jobs:
                   composer --version
                   composer audit --locked --abandoned=ignore
 
+    install-command:
+        name: Install command keeps the content of Exponential
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+                  extensions: gd, intl, xsl, pdo_sqlite, sqlite3
+                  ini-values: memory_limit=-1
+                  tools: composer:v2
+
+            # The check of the database is in the core package; its 4.6 branch has it before the locked release does
+            - name: Install with the core package of the 4.6 branch
+              run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  composer require --no-update se7enxweb/exponential-platform-dxp-core:4.6.x-dev
+                  composer update se7enxweb/exponential-platform-dxp-core --no-scripts --no-plugins --no-progress
+
+            - name: Test
+              run: |
+                  mkdir -p public
+                  vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/RepositoryInstaller
+
     install:
         name: PHP ${{ matrix.php }}, ${{ matrix.database }}
         runs-on: ubuntu-latest
