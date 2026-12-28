@@ -44,13 +44,12 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
               run: bash walk/resolve.sh
     walk:
-        if: false
         name: ${{ matrix.name }}
         runs-on: ubuntu-latest
         timeout-minutes: 120
         strategy:
             fail-fast: false
-            max-parallel: 6
+            max-parallel: 2
             matrix:
                 include:
                     # - { name: 'Package references, MariaDB', kind: exponential, db: mysql, package: sevenx_multisite, branch: package-references-of-every-object }
@@ -67,14 +66,14 @@ jobs:
                     # - { name: 'Update of the core, Platform Legacy, PHP 8.4', kind: line, script: update, db: mysql, own: '1' }
                     # - { name: 'Update of the core, Platform Legacy, PHP 8.0', kind: line, script: update, db: mysql, own: '1', php: '8.0', entries: '1' }
                     # - { name: 'Update of the core, Platform Legacy, PHP 7.4', kind: line, script: update, db: mysql, own: '1', php: '7.4', entries: '1' }
-                    - { name: 'New project, Platform Legacy 5', kind: line, script: line, line: 'legacy-5', db: mysql, own: '1', node: '24', start: 'new', release: 'release-5.0.3.14', previous: 'v5.0.3.13', command: 'api-platform/core masterminds/html5 php-http/client-common php-http/message se7enxweb/eztags' }
-                    - { name: 'New project, Platform Legacy 6', kind: line, script: line, line: 'legacy-6', db: mysql, own: '1', node: '24', start: 'new', release: 'release-6.0.0.2', previous: 'v6.0.0.1', command: 'api-platform/core egulias/email-validator league/commonmark nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
-                    - { name: 'New project, Nexus 1.3', kind: line, script: line, line: 'nexus-1.3', db: mysql, own: '1', node: '24', start: 'new', release: 'release-1.3.0.18', previous: '1.3.0.17', command: 'api-platform/core egulias/email-validator league/commonmark masterminds/html5 nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
-                    - { name: 'New project, Nexus 6', kind: line, script: line, line: 'nexus-6', db: mysql, own: '1', node: '24', start: 'new', release: 'release-6.0.0.3', previous: 'v6.0.0.2', command: 'api-platform/core egulias/email-validator league/commonmark nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
-                    - { name: 'Update of the previous release, Platform Legacy 5', kind: line, script: line, line: 'legacy-5', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-5.0.3.14', previous: 'v5.0.3.13', command: 'api-platform/core masterminds/html5 php-http/client-common php-http/message se7enxweb/eztags' }
-                    - { name: 'Update of the previous release, Platform Legacy 6', kind: line, script: line, line: 'legacy-6', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-6.0.0.2', previous: 'v6.0.0.1', command: 'api-platform/core egulias/email-validator league/commonmark nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
-                    - { name: 'Update of the previous release, Nexus 1.3', kind: line, script: line, line: 'nexus-1.3', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-1.3.0.18', previous: '1.3.0.17', command: 'api-platform/core egulias/email-validator league/commonmark masterminds/html5 nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
-                    - { name: 'Update of the previous release, Nexus 6', kind: line, script: line, line: 'nexus-6', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-6.0.0.3', previous: 'v6.0.0.2', command: 'api-platform/core egulias/email-validator league/commonmark nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
+                    # - { name: 'New project, Platform Legacy 5', kind: line, script: line, line: 'legacy-5', db: mysql, own: '1', node: '24', start: 'new', release: 'release-5.0.3.14', previous: 'v5.0.3.13', command: 'api-platform/core masterminds/html5 php-http/client-common php-http/message se7enxweb/eztags' }
+                    # - { name: 'New project, Platform Legacy 6', kind: line, script: line, line: 'legacy-6', db: mysql, own: '1', node: '24', start: 'new', release: 'release-6.0.0.2', previous: 'v6.0.0.1', command: 'api-platform/core egulias/email-validator league/commonmark nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
+                    - { name: 'New project, Nexus 1.3', kind: line, script: line, line: 'nexus-1.3', db: mysql, own: '1', node: '24', start: 'new', release: '1.3.0.18', previous: '1.3.0.17', command: 'api-platform/core egulias/email-validator league/commonmark masterminds/html5 nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
+                    - { name: 'New project, Nexus 6', kind: line, script: line, line: 'nexus-6', db: mysql, own: '1', node: '24', start: 'new', release: 'v6.0.0.3', previous: 'v6.0.0.2', command: 'api-platform/core egulias/email-validator league/commonmark nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
+                    # - { name: 'Update of the previous release, Platform Legacy 5', kind: line, script: line, line: 'legacy-5', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-5.0.3.14', previous: 'v5.0.3.13', command: 'api-platform/core masterminds/html5 php-http/client-common php-http/message se7enxweb/eztags' }
+                    # - { name: 'Update of the previous release, Platform Legacy 6', kind: line, script: line, line: 'legacy-6', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-6.0.0.2', previous: 'v6.0.0.1', command: 'api-platform/core egulias/email-validator league/commonmark nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
+                    - { name: 'Update of the previous release, Nexus 1.3', kind: line, script: line, line: 'nexus-1.3', db: mysql, own: '1', node: '24', start: 'previous', release: '1.3.0.18', previous: '1.3.0.17', command: 'api-platform/core egulias/email-validator league/commonmark masterminds/html5 nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
+                    - { name: 'Update of the previous release, Nexus 6', kind: line, script: line, line: 'nexus-6', db: mysql, own: '1', node: '24', start: 'previous', release: 'v6.0.0.3', previous: 'v6.0.0.2', command: 'api-platform/core egulias/email-validator league/commonmark nette/utils php-http/client-common php-http/message se7enxweb/eztags' }
         env:
             KIND: ${{ matrix.kind }}
             DB: ${{ matrix.db }}

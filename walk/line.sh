@@ -29,14 +29,14 @@ legacy-6)
     r $C lexik:jwt:generate-keypair --skip-if-exists
     r yarn install --silent; r composer run-script ibexa-assets; r yarn build; r yarn ibexa:build; r $C cache:clear;;
 nexus-1.3)
-    r git clone -q --depth 1 -b "$REF" https://github.com/se7enxweb/exponential-platform-nexus.git platform || exit 1; cd "$P"
+    r composer create-project --no-install --no-scripts --no-progress "se7enxweb/exponential-platform-nexus:$REF" platform || exit 1; cd "$P"
     r composer install --no-progress; environment
     r $C exponential:install exponential-media --no-interaction
     r yarn install --silent; r yarn build:dev
     r $C assets:install --symlink --relative public; r yarn ibexa:build
     r $C lexik:jwt:generate-keypair; r $C ibexa:graphql:generate-schema; r $C cache:clear;;
 nexus-6)
-    r git clone -q --depth 1 -b "$REF" https://github.com/se7enxweb/exponential-platform-nexus.git platform || exit 1; cd "$P"; environment
+    r composer create-project --no-install --no-scripts --no-progress "se7enxweb/exponential-platform-nexus:$REF" platform || exit 1; cd "$P"; environment
     r composer install --no-scripts --no-progress; r php bin/install-legacy-links
     r $C exponential:install exponential-media --no-interaction
     r $C assets:install --symlink --relative public; r $C ezpublish:legacy:assets_install --symlink --relative --force public
