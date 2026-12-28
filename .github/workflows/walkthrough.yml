@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-proof25
+    group: walkthrough-notes
     cancel-in-progress: true
 
 env:
@@ -143,18 +143,15 @@ jobs:
                   retention-days: 3
                   if-no-files-found: ignore
     real:
-        name: Platform Legacy ${{ matrix.line }}, ${{ matrix.run }}, PHP ${{ matrix.php }}
+        name: Nexus ${{ matrix.line }}, ${{ matrix.run }}, PHP ${{ matrix.php }}
         runs-on: ubuntu-22.04
         timeout-minutes: 60
         strategy:
             fail-fast: false
             matrix:
                 include:
-                    - { line: '2.5', php: '7.4', node: '14', run: 'proof25' }
-                    - { line: '2.5', php: '8.0', node: '14', run: 'proof25' }
-                    - { line: '2.5', php: '8.4', node: '14', run: 'proof25' }
-                    - { line: '3.3', php: '8.0', node: '20', run: 'check33', what: 'existing' }
-                    - { line: '3.3', php: '8.4', node: '20', run: 'check33', what: 'existing' }
+                    - { line: '1.1', php: '8.0', node: '20', run: 'notes', release: 'v1.1.0.18' }
+                    - { line: '1.2', php: '8.4', node: '20', run: 'notes', release: 'v1.2.0.13' }
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
