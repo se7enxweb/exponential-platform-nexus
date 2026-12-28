@@ -3,7 +3,7 @@
 composer config -g github-oauth.github.com "$GH_TOKEN" 2>/dev/null; C="php bin/console"; S=$(openssl rand -hex 16); echo "::add-mask::$S"
 [ "$KIND_" = new ] && REF=$BRANCH || REF=$RELEASE
 if [ "$LINE" = 1.1 ]; then ENVIRONMENT=prod; SCHEMA=ezplatform:graphql:generate-schema; ADMIN=ez; else ENVIRONMENT=dev; SCHEMA=ibexa:graphql:generate-schema; ADMIN=ibexa; fi
-r git clone -q --depth 1 -b "$REF" https://github.com/se7enxweb/exponential-platform-nexus.git platform || exit 1; cd "$P"; git log -1 --format='project %H'
+r composer create-project --no-install --no-scripts --no-progress "se7enxweb/exponential-platform-nexus:$REF" platform || exit 1; cd "$P"
 r composer install --no-progress --no-scripts || exit 1
 { echo "APP_ENV=$ENVIRONMENT"; echo SERVER_ENVIRONMENT=dev; echo "APP_SECRET=$S"; echo 'DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"'; echo MESSENGER_TRANSPORT_DSN=sync://; echo SEARCH_ENGINE=legacy; } > .env.local
 r $C assets:install --symlink --relative public; r $C ezpublish:legacy:assets_install --symlink --relative --force public; r $C ezpublish:legacybundles:install_extensions --relative; r $C ngsite:symlink:project; r $C ngsite:symlink:legacy

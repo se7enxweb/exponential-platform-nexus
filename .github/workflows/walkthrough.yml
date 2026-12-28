@@ -158,10 +158,10 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - { line: '1.1', php: '8.0', node: '20', run: 'tags', what: 'new', release: 'v1.1.0.19', branch: 'release-1.1.0.20' }
-                    - { line: '1.1', php: '8.0', node: '20', run: 'tags', what: 'update', release: 'v1.1.0.19', branch: 'release-1.1.0.20' }
-                    - { line: '1.2', php: '8.4', node: '18', run: 'tags', what: 'new', release: 'v1.2.0.14', branch: 'eztags-2.4.38-1.2.0.x' }
-                    - { line: '1.2', php: '8.4', node: '18', run: 'tags', what: 'update', release: 'v1.2.0.14', branch: 'eztags-2.4.38-1.2.0.x' }
+                    - { line: '1.1', php: '8.0', node: '20', run: 'tags', what: 'new', release: 'v1.1.0.19', branch: 'v1.1.0.20' }
+                    - { line: '1.1', php: '8.0', node: '20', run: 'tags', what: 'update', release: 'v1.1.0.19', branch: 'v1.1.0.20' }
+                    - { line: '1.2', php: '8.4', node: '18', run: 'tags', what: 'new', release: 'v1.2.0.14', branch: 'v1.2.0.15' }
+                    - { line: '1.2', php: '8.4', node: '18', run: 'tags', what: 'update', release: 'v1.2.0.14', branch: 'v1.2.0.15' }
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
