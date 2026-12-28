@@ -1963,73 +1963,6 @@
             "time": "2026-02-08T16:21:46+00:00"
         },
         {
-            "name": "egulias/email-validator",
-            "version": "3.2.6",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "e5997fa97e8790cdae03a9cbd5e78e45e3c7bda7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5997fa97e8790cdae03a9cbd5e78e45e3c7bda7",
-                "reference": "e5997fa97e8790cdae03a9cbd5e78e45e3c7bda7",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/lexer": "^1.2|^2",
-                "php": ">=7.2",
-                "symfony/polyfill-intl-idn": "^1.15"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^8.5.8|^9.3.3",
-                "vimeo/psalm": "^4"
-            },
-            "suggest": {
-                "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "3.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Egulias\\EmailValidator\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Eduardo Gulias Davis"
-                }
-            ],
-            "description": "A library for validating emails against several RFCs",
-            "homepage": "https://github.com/egulias/EmailValidator",
-            "keywords": [
-                "email",
-                "emailvalidation",
-                "emailvalidator",
-                "validation",
-                "validator"
-            ],
-            "support": {
-                "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/3.2.6"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/egulias",
-                    "type": "github"
-                }
-            ],
-            "time": "2023-06-01T07:04:22+00:00"
-        },
-        {
             "name": "emodric/twig-package-versions",
             "version": "1.1.0",
             "source": {
@@ -8513,6 +8446,83 @@
                 "source": "https://github.com/se7enxweb/doctrine-schema/tree/v4.6.33.1"
             },
             "time": "2026-12-19T14:38:38+00:00"
+        },
+        {
+            "name": "se7enxweb/email-validator",
+            "version": "3.2.7",
+            "source": {
+                "url": "https://github.com/se7enxweb/email-validator.git",
+                "type": "git",
+                "reference": "7692a216a1c1fff99d7d3e3b5ea527432c13f6d5"
+            },
+            "dist": {
+                "url": "https://api.github.com/repos/se7enxweb/email-validator/zipball/7692a216a1c1fff99d7d3e3b5ea527432c13f6d5",
+                "type": "zip",
+                "shasum": "",
+                "reference": "7692a216a1c1fff99d7d3e3b5ea527432c13f6d5"
+            },
+            "require": {
+                "php": ">=7.2",
+                "doctrine/lexer": "^1.2|^2",
+                "symfony/polyfill-intl-idn": "^1.15"
+            },
+            "conflict": {
+                "egulias/email-validator": "*"
+            },
+            "provide": {
+                "egulias/email-validator": "self.version"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^8.5.8|^9.3.3",
+                "vimeo/psalm": "^4"
+            },
+            "suggest": {
+                "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-3.x": "3.2.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Egulias\\EmailValidator\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Eduardo Gulias Davis"
+                },
+                {
+                    "name": "7x",
+                    "homepage": "https://se7enx.com",
+                    "role": "Fork maintainer"
+                }
+            ],
+            "description": "A library for validating emails against several RFCs (se7enxweb fork of egulias/email-validator 3.2 with security fixes backported, for PHP 7.2 to 8.6)",
+            "homepage": "https://github.com/se7enxweb/email-validator",
+            "keywords": [
+                "email",
+                "validator",
+                "validation",
+                "emailvalidation",
+                "emailvalidator"
+            ],
+            "support": {
+                "source": "https://github.com/se7enxweb/email-validator/tree/3.2.7"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/egulias",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-28T15:44:49+00:00"
         },
         {
             "name": "se7enxweb/enhanced-selection-bundle",
@@ -16036,39 +16046,24 @@
         },
         {
             "name": "se7enxweb/layouts-core",
-            "version": "1.4.16",
+            "version": "1.4.17",
             "source": {
-                "type": "git",
                 "url": "https://github.com/se7enxweb/layouts-core.git",
-                "reference": "478c81871d5903f471c7d9ea47ad714e599ebe14"
+                "type": "git",
+                "reference": "412619bbacd8f44f618c89f30ec4c97c2ddb20d5"
             },
             "dist": {
+                "url": "https://api.github.com/repos/se7enxweb/layouts-core/zipball/412619bbacd8f44f618c89f30ec4c97c2ddb20d5",
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/layouts-core/zipball/478c81871d5903f471c7d9ea47ad714e599ebe14",
-                "reference": "478c81871d5903f471c7d9ea47ad714e599ebe14",
-                "shasum": ""
+                "shasum": "",
+                "reference": "412619bbacd8f44f618c89f30ec4c97c2ddb20d5"
             },
             "require": {
-                "doctrine/collections": "^1.8 || ^2.1",
-                "doctrine/dbal": "^2.13 || ^3.5",
-                "doctrine/doctrine-bundle": "^1.12 || ^2.7",
-                "doctrine/doctrine-migrations-bundle": "^2.2 || ^3.2",
-                "egulias/email-validator": "^2.1.25 || ^3.2",
-                "emodric/twig-package-versions": "^1.1",
+                "php": "^7.4 || ^8.0",
                 "ext-intl": "*",
                 "ext-mbstring": "*",
-                "friendsofsymfony/http-cache-bundle": "^1.3.16 || ^2.11",
-                "jean85/pretty-package-versions": "^1.6 || ^2.0",
-                "knplabs/knp-menu-bundle": "^2.3 || ^3.2",
-                "netgen/content-browser": "^1.4",
                 "netgen/layouts-ui": "~1.4.0",
-                "nikolaposa/version": "^4.1",
-                "pagerfanta/pagerfanta": "^2.7 || ^3.6",
-                "php": "^7.4 || ^8.0",
-                "ramsey/uuid": "^3.9 || ^4.2",
-                "se7enxweb/htmlpurifier": "~4.19.2",
-                "sensio/framework-extra-bundle": "^5.4 || ^6.2",
-                "swaggest/json-schema": "^0.12.41",
+                "netgen/content-browser": "^1.4",
                 "symfony/asset": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/config": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/console": "^3.4.47 || ^5.4 || ^6.4",
@@ -16088,9 +16083,9 @@
                 "symfony/polyfill-php80": "^1.27",
                 "symfony/property-access": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/routing": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/security-bundle": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/security-core": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/security-csrf": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/security-bundle": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/serializer": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/string": "^5.4 || ^6.4",
                 "symfony/translation": "^3.4.47 || ^5.4 || ^6.4",
@@ -16099,42 +16094,57 @@
                 "symfony/validator": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/yaml": "^3.4.47 || ^5.4 || ^6.4",
                 "twig/twig": "^2.15 || ^3.9",
-                "xemlock/htmlpurifier-html5": ">=0.1.11, <1.0"
+                "sensio/framework-extra-bundle": "^5.4 || ^6.2",
+                "doctrine/dbal": "^2.13 || ^3.5",
+                "doctrine/doctrine-bundle": "^1.12 || ^2.7",
+                "doctrine/doctrine-migrations-bundle": "^2.2 || ^3.2",
+                "doctrine/collections": "^1.8 || ^2.1",
+                "ramsey/uuid": "^3.9 || ^4.2",
+                "se7enxweb/email-validator": "~3.2.7",
+                "se7enxweb/htmlpurifier": "~4.19.2",
+                "xemlock/htmlpurifier-html5": ">=0.1.11, <1.0",
+                "knplabs/knp-menu-bundle": "^2.3 || ^3.2",
+                "swaggest/json-schema": "^0.12.41",
+                "friendsofsymfony/http-cache-bundle": "^1.3.16 || ^2.11",
+                "pagerfanta/pagerfanta": "^2.7 || ^3.6",
+                "jean85/pretty-package-versions": "^1.6 || ^2.0",
+                "emodric/twig-package-versions": "^1.1",
+                "nikolaposa/version": "^4.1"
             },
             "conflict": {
-                "composer/package-versions-deprecated": "<1.11.99",
                 "ocramius/proxy-manager": "<2.1",
-                "symfony/proxy-manager-bridge": "<3.4.47"
+                "symfony/proxy-manager-bridge": "<3.4.47",
+                "composer/package-versions-deprecated": "<1.11.99"
             },
             "replace": {
                 "netgen/layouts-core": "self.version"
             },
             "require-dev": {
-                "behat/behat": "^3.7",
-                "behat/mink": "^1.9",
-                "behat/mink-selenium2-driver": "^1.6",
-                "coduo/php-matcher": "^3.2 || ^6.0",
-                "friends-of-behat/mink-browserkit-driver": "^1.3",
-                "friends-of-behat/mink-extension": "^2.5",
-                "friends-of-behat/page-object-extension": "^0.3",
-                "friends-of-behat/suite-settings-extension": "^1.0",
-                "friends-of-behat/symfony-extension": "^2.1@beta",
-                "friends-of-behat/variadic-extension": "^1.3",
-                "lchrusciel/api-test-case": "^4.1 || ^5.2",
-                "matthiasnoback/symfony-config-test": "^4.2 || ^5.0",
-                "matthiasnoback/symfony-dependency-injection-test": "^4.2 || ^5.0",
                 "netgen/layouts-coding-standard": "^2.0",
                 "netgen/layouts-standard": "~1.4.0",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-strict-rules": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
                 "phpunit/phpunit": "^8.5 || ^9.6 || ^10.1",
-                "sebastian/diff": "^3.0 || ^4.0 || ^5.0",
                 "symfony/phpunit-bridge": "^6.4",
                 "symfony/runtime": "^5.4 || ^6.4",
                 "symfony/var-dumper": "^3.4.47 || ^5.4 || ^6.4",
-                "webmozart/assert": "^1.11"
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpstan/phpstan-symfony": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "coduo/php-matcher": "^3.2 || ^6.0",
+                "sebastian/diff": "^3.0 || ^4.0 || ^5.0",
+                "matthiasnoback/symfony-dependency-injection-test": "^4.2 || ^5.0",
+                "matthiasnoback/symfony-config-test": "^4.2 || ^5.0",
+                "lchrusciel/api-test-case": "^4.1 || ^5.2",
+                "webmozart/assert": "^1.11",
+                "behat/behat": "^3.7",
+                "behat/mink": "^1.9",
+                "behat/mink-selenium2-driver": "^1.6",
+                "friends-of-behat/mink-extension": "^2.5",
+                "friends-of-behat/mink-browserkit-driver": "^1.3",
+                "friends-of-behat/symfony-extension": "^2.1@beta",
+                "friends-of-behat/variadic-extension": "^1.3",
+                "friends-of-behat/suite-settings-extension": "^1.0",
+                "friends-of-behat/page-object-extension": "^0.3"
             },
             "type": "symfony-bundle",
             "extra": {
@@ -16162,10 +16172,13 @@
                 }
             ],
             "description": "Exponential Platform Layouts enables you to build and manage complex web pages in a simpler way and with less coding. This is the core of Exponential Platform Layouts, its heart and soul.",
+            "homepage": "",
+            "keywords": [],
             "support": {
-                "source": "https://github.com/se7enxweb/layouts-core/tree/1.4.16"
+                "source": "https://github.com/se7enxweb/layouts-core/tree/1.4.17"
             },
-            "time": "2026-12-28T10:03:34+00:00"
+            "funding": [],
+            "time": "2026-12-28T16:56:35+00:00"
         },
         {
             "name": "se7enxweb/layouts-ibexa",
@@ -19570,26 +19583,27 @@
         },
         {
             "name": "se7enxweb/user",
-            "version": "v4.6.33.1",
+            "version": "v4.6.33.2",
             "source": {
-                "type": "git",
                 "url": "https://github.com/se7enxweb/user.git",
-                "reference": "6e6a8be0a5679a57ab8f53212ddb918e7b3bfea1"
+                "type": "git",
+                "reference": "3f199a52ac86b58b145f232cd1e9b13793279c6d"
             },
             "dist": {
+                "url": "https://api.github.com/repos/se7enxweb/user/zipball/3f199a52ac86b58b145f232cd1e9b13793279c6d",
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/user/zipball/6e6a8be0a5679a57ab8f53212ddb918e7b3bfea1",
-                "reference": "6e6a8be0a5679a57ab8f53212ddb918e7b3bfea1",
-                "shasum": ""
+                "shasum": "",
+                "reference": "3f199a52ac86b58b145f232cd1e9b13793279c6d"
             },
             "require": {
-                "jms/translation-bundle": "^1.5",
                 "php": ">=7.4 <8.8",
+                "jms/translation-bundle": "^1.5",
                 "se7enxweb/content-forms": "^4.6.33.1",
                 "se7enxweb/doctrine-migrations": "^4.6.33.1",
                 "se7enxweb/exponential-platform-dxp-core": "^4.6.33.1",
                 "se7enxweb/notifications": "^4.6.33.1",
                 "se7enxweb/synergy": "~5.4.61",
+                "se7enxweb/email-validator": "~3.2.7",
                 "symfony/swiftmailer-bundle": "^3.4",
                 "twig/twig": "^3.0"
             },
@@ -19635,11 +19649,15 @@
             "license": [
                 "(GPL-2.0-only or proprietary)"
             ],
+            "authors": [],
             "description": "Ibexa User bundle",
+            "homepage": "",
+            "keywords": [],
             "support": {
-                "source": "https://github.com/se7enxweb/user/tree/v4.6.33.1"
+                "source": "https://github.com/se7enxweb/user/tree/v4.6.33.2"
             },
-            "time": "2026-12-19T14:39:51+00:00"
+            "funding": [],
+            "time": "2026-12-28T16:34:34+00:00"
         },
         {
             "name": "se7enxweb/xrowextract",
