@@ -14,6 +14,7 @@ on:
     push:
         branches:
             - '1.1.0.x'
+            - 'release-*'
     workflow_dispatch:
 
 permissions:
