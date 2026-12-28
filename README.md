@@ -18,8 +18,7 @@ Symfony application on one database:
 Content written by either kernel is read by the other. **7x Synergy 8** provides Symfony 8. Supported PHP versions
 are **8.4 to 8.7**.
 
-The 6.x branch is the Nexus 6 line. Its first release, **6.0.0.0**, is in preparation and is tagged once it is
-approved. Nexus 6 is the release number of this skeleton; Exponential Platform Layouts keeps its own numbering (2.0).
+The 6.x branch is the Nexus 6 line; its releases are tagged `v6.0.0.x`. Nexus 6 is the release number of this skeleton; Exponential Platform Layouts keeps its own numbering (2.0).
 
 ---
 
@@ -42,7 +41,7 @@ approved. Nexus 6 is the release number of this skeleton; Exponential Platform L
 
 | Line | Branch | Platform | Symfony | PHP | Legacy kernel | Current version |
 |---|---|---|---|---|---|---|
-| Nexus 6 | `6.x` | DXP v3.0 (Ibexa 6) | 8 (7x Synergy 8) | 8.4 to 8.7 | yes | 6.0.0.0 in preparation |
+| Nexus 6 | `6.x` | DXP v3.0 (Ibexa 6) | 8 (7x Synergy 8) | 8.4 to 8.7 | yes | `v6.0.0.x` |
 | 1.3.0.x | `1.3.0.x` | Platform v5 (Ibexa 5) | 7.4 | 8.4 to 8.6 | yes (since 1.3.0.12) | [1.3.0.13](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/1.3.0.13) |
 | 1.2.0.x | `1.2.0.x` | Ibexa OSS 4.6 | 5.4 | 8.2 or newer | yes | [v1.2.0.5](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/v1.2.0.5) |
 | 1.1.0.x | `1.1.0.x` | Platform 3.3 | 5.4 | 8.0 or newer | yes | [v1.1.0.14](https://github.com/se7enxweb/exponential-platform-nexus/releases/tag/v1.1.0.14) |
@@ -96,8 +95,8 @@ cp .env .env.local
 #   PostgreSQL: DATABASE_URL="postgresql://user:password@127.0.0.1:5432/nexus?serverVersion=16&charset=utf8"
 #   SQLite:     DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_dev.db"
 
-# 3. PHP packages (the branch ships no composer.lock yet, so this resolves the newest 6.x packages)
-composer update --no-scripts
+# 3. PHP packages, in the tested versions of composer.lock
+composer install --no-scripts
 
 # 4. Install the database: both kernels' tables, Exponential Platform Layouts and the media site demo content
 php bin/install-legacy-links
@@ -115,7 +114,8 @@ php bin/console cache:clear
 corepack enable
 yarn install
 composer run-script ibexa-assets
-yarn build:dev        # or yarn build:prod
+# development (APP_ENV=dev, the value in .env) reads public/assets/app/build_dev, production public/assets/app/build
+yarn build:dev        # with APP_ENV=prod: yarn build:prod
 
 # 7. Start
 symfony server:start
