@@ -214,7 +214,8 @@ Then, before the first request against your database:
   configuration is harmless only until someone points DNS at your server.
 - **The Exponential Platform Layouts tables.** A database that never had Layouts gets them from the Layouts migrations
   (MySQL; [chapter 11.7](11-upgrading-between-lines.md#117-exponential-platform-layouts-across-the-lines)) or, on PostgreSQL and
-  SQLite, from the schema file the Layouts package ships (`vendor/netgen/layouts-core/resources/data/schema.mysql.sql`
+  SQLite, from the schema file the Layouts package ships (`vendor/se7enxweb/layouts-core/resources/data/schema.mysql.sql`,
+  up to 1.2.0.11 below `vendor/netgen/`,
   is the MySQL form; translate it for your engine). Run the migrations once on an empty set of tables and they create
   everything from `Version000700` on.
 - **Other bundle tables** (information collection, migration bundle, Tags if your source had no eztags extension):

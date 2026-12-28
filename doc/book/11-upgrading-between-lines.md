@@ -46,7 +46,7 @@ the branch named, on 5 October 2026. Old product names appear only where they na
 | Node.js | `.nvmrc` (added 2026-10-05): `v22` on `master`, `v20` on the branch `1.0.0.x`; no `engines`; Webpack 4 with `NODE_OPTIONS=--openssl-legacy-provider` in every script | `.nvmrc` `v18`, `engines` `^18 \|\| ^20` | `.nvmrc` `v18`, `engines` `^18` | `.nvmrc` `v22`, `engines` `^22` |
 | Project layout | `app/`, `src/AppBundle/`, `web/` | `config/`, `src/` (`App\`), `templates/`, `public/` | as 1.1 | as 1.1 |
 | Legacy kernel | yes: `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` | yes: `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` | yes: `se7enxweb/site-legacy-bundle v2.0.0`, which locks `se7enxweb/ibexa-legacy-bridge 4.x-dev` and `se7enxweb/exponential dev-main`; the legacy bundle is registered in `config/bundles.php` | **no** |
-| Exponential Platform Layouts | 1.4 (`se7enxweb/layouts-ezplatform ^1.4.11`) | 1.4 (`netgen/layouts-ezplatform ~1.4.0`) | 1.4 (`netgen/layouts-ibexa ~1.4.0`, locked `layouts-core 1.4.13`) | 2.0 (`netgen/layouts-ibexa ~2.0.0`, locked fork `se7enxweb/layouts-core`) |
+| Exponential Platform Layouts | 1.4 (`se7enxweb/layouts-ezplatform ^1.4.11`) | 1.4 (`netgen/layouts-ezplatform ~1.4.0`) | 1.4 (`se7enxweb/layouts-ibexa ~1.4.11`, `se7enxweb/layouts-core ~1.4.16`) | 2.0 (`netgen/layouts-ibexa ~2.0.0`, locked fork `se7enxweb/layouts-core`) |
 | Netgen Site API | `netgen/ezplatform-site-api ^3.7` | `se7enxweb/ezplatform-site-api ~4.3` | `netgen/ibexa-site-api ^6.1.2` (locked 6.3.1) | `netgen/ibexa-site-api ^7.0` (locked 7.0.0) |
 | Netgen Tags | `se7enxweb/tagsbundle ^3.4` | 4.x, through the site bundle (not required directly) | `netgen/tagsbundle` (locked 5.3.1) | `netgen/tagsbundle` (locked 6.0.2) |
 | Site bundle | `se7enxweb/site-bundle ^1.7.4` | `se7enxweb/site-bundle ~2.1.5.1` | `se7enxweb/site-bundle ~3.0.6` | `se7enxweb/site-bundle 5.0.x-dev` |
@@ -265,7 +265,7 @@ service names and the Exponential Platform Layouts integration packages.
 |---|---|
 | `se7enxweb/oss ~3.3.0` | `se7enxweb/oss ~4.6.0`; `conflict` with `ibexa/core <4.6.10` |
 | PHP `^8.0` | PHP `>=8.2` |
-| `netgen/layouts-ezplatform`, `-site-api`, `-relation-list-query`, `-tags-query` `~1.4.0` | `netgen/layouts-ibexa`, `netgen/layouts-ibexa-site-api`, `netgen/layouts-ibexa-relation-list-query`, `netgen/layouts-ibexa-tags-query` `~1.4.0` |
+| `netgen/layouts-ezplatform`, `-site-api`, `-relation-list-query`, `-tags-query` `~1.4.0` | `se7enxweb/layouts-core ~1.4.16`, `se7enxweb/layouts-ibexa ~1.4.11`, `netgen/layouts-ibexa-site-api`, `netgen/layouts-ibexa-relation-list-query`, `netgen/layouts-ibexa-tags-query` `~1.4.0` |
 | `se7enxweb/ezplatform-site-api ~4.3`, `se7enxweb/ezplatform-search-extra ~2.6` | `netgen/ibexa-site-api ^6.1.2`, `netgen/ibexa-search-extra ^3.2.1` |
 | `se7enxweb/site-bundle ~2.1.5.1`, `se7enxweb/admin-ui-bundle ^3.0` | `se7enxweb/site-bundle ~3.0.6`, `se7enxweb/admin-ui-bundle ^4.0` |
 | `se7enxweb/legacy-bridge ^3.0`, `se7enxweb/site-legacy-bundle ^2.0` | `se7enxweb/site-legacy-bundle v2.0.0` (locks `se7enxweb/ibexa-legacy-bridge 4.x-dev`) |
@@ -493,7 +493,7 @@ ships `APP_SECRET=` empty: set a value before the first request ([chapter 14](14
 |---|---|---|---|
 | 1.0.0.x | 1.4 | `se7enxweb/layouts-ezplatform*` | Doctrine Migrations 2 (`doctrine/migrations ^2.3.1`): `--configuration=vendor/netgen/layouts-core/migrations/doctrine2.yaml` |
 | 1.1.0.x | 1.4 | `netgen/layouts-ezplatform*` | the branch has no lock file: check `composer show doctrine/migrations`; with 3.x use `--configuration=vendor/netgen/layouts-core/migrations/doctrine.yaml` |
-| 1.2.0.x | 1.4 | `netgen/layouts-ibexa*` (identifier SQL in [11.5](#115-from-110x-to-120x-platform-33-to-ibexa-oss-46)) | Doctrine Migrations 3 (locked 3.4.3): `doctrine.yaml` as above |
+| 1.2.0.x | 1.4 | `se7enxweb/layouts-core`, `se7enxweb/layouts-ibexa`, `netgen/layouts-ibexa-*` (identifier SQL in [11.5](#115-from-110x-to-120x-platform-33-to-ibexa-oss-46)) | Doctrine Migrations 3 (locked 3.4.3): `--configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml` |
 | 1.3.0.x | 2.0 | `netgen/layouts-ibexa* ~2.0.0`, fork `se7enxweb/layouts-core` | `--configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml` |
 
 ```bash
