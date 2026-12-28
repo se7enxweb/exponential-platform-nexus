@@ -7,30 +7,36 @@ environment() {
     sed -i -E "/^(APP_SECRET|DATABASE_URL|DATABASE_VERSION|MESSENGER_TRANSPORT_DSN)=/d" .env.local
     { echo "APP_SECRET=$secret"; echo "DATABASE_URL=\"mysql://root:$DB_PW@127.0.0.1:3306/site?serverVersion=$v&charset=utf8mb4\""; echo "DATABASE_VERSION=$v"; echo "MESSENGER_TRANSPORT_DSN=sync://"; } >> .env.local
 }
+case $LINE in legacy*) REPO=exponential-platform-legacy;; *) REPO=exponential-platform-nexus;; esac
+[ "$START" = previous ] && REF=$PREVIOUS || REF=$RELEASE
+git ls-remote "https://github.com/se7enxweb/$REPO.git" "refs/heads/$REF" "refs/tags/$REF"
+# the project as a release: the files of $REF under the number of the README's command
+created() { r composer create-project --no-progress --repository="{\"type\":\"package\",\"package\":{\"name\":\"se7enxweb/$REPO\",\"version\":\"$2\",\"type\":\"project\",\"source\":{\"type\":\"git\",\"url\":\"https://github.com/se7enxweb/$REPO.git\",\"reference\":\"$REF\"}}}" "se7enxweb/$REPO:$1" platform; }
+VERSION=${REF#release-}; VERSION=${VERSION#v}
 case $LINE in
 legacy-5)
-    r composer create-project --no-progress "se7enxweb/exponential-platform-legacy:~5.0.3.2" platform || exit 1; cd "$P"; environment
+    created "~5.0.3.2" "$VERSION" || exit 1; cd "$P"; environment
     r $C exponential:install --no-interaction exponential-oss
     r yarn install --silent; r yarn build
     r $C assets:install --symlink --relative public; r $C ezpublish:legacy:assets_install --symlink --relative public
     r $C ezpublish:legacybundles:install_extensions --relative; $C ezpublish:legacy:script bin/php/ezpgenerateautoloads.php >/dev/null 2>&1; echo "exit $?"
     r yarn ibexa:build; r $C lexik:jwt:generate-keypair; r $C cache:clear;;
 legacy-6)
-    r composer create-project --no-progress "se7enxweb/exponential-platform-legacy:~6.0.0.0" platform || exit 1; cd "$P"; environment
+    created "~6.0.0.0" "$VERSION" || exit 1; cd "$P"; environment
     r $C exponential:install --no-interaction exponential-oss
     r $C assets:install --symlink --relative public; r $C ezpublish:legacy:assets_install --symlink --relative --force public
     r $C ezpublish:legacybundles:install_extensions --relative; $C ezpublish:legacy:script bin/php/ezpgenerateautoloads.php >/dev/null 2>&1; echo "exit $?"
     r $C lexik:jwt:generate-keypair --skip-if-exists
     r yarn install --silent; r composer run-script ibexa-assets; r yarn build; r yarn ibexa:build; r $C cache:clear;;
 nexus-1.3)
-    r git clone -q --depth 1 -b 1.3.0.x https://github.com/se7enxweb/exponential-platform-nexus.git platform || exit 1; cd "$P"
+    r git clone -q --depth 1 -b "$REF" https://github.com/se7enxweb/exponential-platform-nexus.git platform || exit 1; cd "$P"
     r composer install --no-progress; environment
     r $C exponential:install exponential-media --no-interaction
     r yarn install --silent; r yarn build:dev
     r $C assets:install --symlink --relative public; r yarn ibexa:build
     r $C lexik:jwt:generate-keypair; r $C ibexa:graphql:generate-schema; r $C cache:clear;;
 nexus-6)
-    r git clone -q --depth 1 -b 6.x https://github.com/se7enxweb/exponential-platform-nexus.git platform || exit 1; cd "$P"; environment
+    r git clone -q --depth 1 -b "$REF" https://github.com/se7enxweb/exponential-platform-nexus.git platform || exit 1; cd "$P"; environment
     r composer install --no-scripts --no-progress; r php bin/install-legacy-links
     r $C exponential:install exponential-media --no-interaction
     r $C assets:install --symlink --relative public; r $C ezpublish:legacy:assets_install --symlink --relative --force public
@@ -47,6 +53,16 @@ pages() {
 }
 pages "as in the README"
 sed -i 's/^APP_ENV=.*/APP_ENV=prod/' .env.local; case $LINE in nexus*) r yarn build:prod;; esac; r $C cache:clear; pages "in prod"
+audit() { composer audit --locked --no-dev --abandoned=ignore >"$RUNNER_TEMP/a" 2>&1; local s=$?; result "$1, audit" "exit $s"; [ $s = 0 ] || { FAILED=1; grep -E 'Package |Advisory ID|Reason|ignored' "$RUNNER_TEMP/a" | cut -c1-200; }; }
+have() { php -r '$n=[]; foreach (json_decode(file_get_contents("composer.lock"),true)["packages"] as $p) if (in_array($p["name"],["egulias/email-validator","masterminds/html5","league/commonmark","api-platform/core","php-http/client-common","php-http/message","se7enxweb/exponential","se7enxweb/exponential-platform-dxp-core"])) $n[]=$p["name"]." ".$p["version"].($p["name"]=="se7enxweb/exponential"?"#".substr($p["source"]["reference"],0,10):""); echo implode(", ",$n);'; }
+result "packages at the start" "$(have)"
+if [ "$START" = previous ]; then
+    # the update command of the release notes, with the project's own scripts
+    r composer update --no-progress $COMMAND; result "packages after the command of the notes" "$(have)"
+    r $C cache:clear; audit "after the update"; php ../walk/addresses.php || FAILED=1
+    pages "after the update"; exit $FAILED
+fi
+audit "new project"; php ../walk/addresses.php || FAILED=1
 F=$FAILED; echo "failed so far: $F"
 again() { # a bundle with templates comes and goes
     composer config repositories.walk path ../walk/bundle; export COMPOSER_MIRROR_PATH_REPOS=1; r composer require --no-progress "walk/moved-bundle:1.0.0"; result "$1, bundle registered" "$(grep -c MovedBundle config/bundles.php)"
@@ -55,8 +71,8 @@ again() { # a bundle with templates comes and goes
     ls -d vendor/walk/moved-bundle 2>/dev/null
     $C about >"$RUNNER_TEMP/about.log" 2>&1; result "$1, a command afterwards" "exit $?"
 }
-cp ../walk/install-legacy-links bin/install-legacy-links; r php -l bin/install-legacy-links
-again "script with the change"; [ $s = 0 ] || F=1
+cmp ../walk/install-legacy-links bin/install-legacy-links && echo "the script is part of the release"; r php -l bin/install-legacy-links
+again "first time"; [ $s = 0 ] || F=1
 again "a second time"; [ $s = 0 ] || F=1
 pages "at the end"; [ $FAILED = 0 ] || F=1
 exit $F

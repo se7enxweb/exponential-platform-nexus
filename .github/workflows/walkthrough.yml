@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-notes
+    group: walkthrough-lines
     cancel-in-progress: true
 
 env:
@@ -44,7 +44,6 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
               run: bash walk/resolve.sh
     walk:
-        if: false
         name: ${{ matrix.name }}
         runs-on: ubuntu-latest
         timeout-minutes: 120
@@ -67,10 +66,14 @@ jobs:
                     # - { name: 'Update of the core, Platform Legacy, PHP 8.4', kind: line, script: update, db: mysql, own: '1' }
                     # - { name: 'Update of the core, Platform Legacy, PHP 8.0', kind: line, script: update, db: mysql, own: '1', php: '8.0', entries: '1' }
                     # - { name: 'Update of the core, Platform Legacy, PHP 7.4', kind: line, script: update, db: mysql, own: '1', php: '7.4', entries: '1' }
-                    - { name: 'README and a removed package, Platform Legacy 5', kind: line, script: line, line: 'legacy-5', db: mysql, own: '1', node: '24' }
-                    - { name: 'README and a removed package, Platform Legacy 6', kind: line, script: line, line: 'legacy-6', db: mysql, own: '1', node: '24' }
-                    - { name: 'README and a removed package, Nexus 1.3', kind: line, script: line, line: 'nexus-1.3', db: mysql, own: '1', node: '24' }
-                    - { name: 'README and a removed package, Nexus 6', kind: line, script: line, line: 'nexus-6', db: mysql, own: '1', node: '24' }
+                    - { name: 'New project, Platform Legacy 5', kind: line, script: line, line: 'legacy-5', db: mysql, own: '1', node: '24', start: 'new', release: 'release-5.0.3.14', previous: 'v5.0.3.13', command: 'api-platform/core masterminds/html5 php-http/client-common php-http/message' }
+                    - { name: 'New project, Platform Legacy 6', kind: line, script: line, line: 'legacy-6', db: mysql, own: '1', node: '24', start: 'new', release: 'release-6.0.0.2', previous: 'v6.0.0.1', command: 'api-platform/core egulias/email-validator league/commonmark php-http/client-common php-http/message' }
+                    - { name: 'New project, Nexus 1.3', kind: line, script: line, line: 'nexus-1.3', db: mysql, own: '1', node: '24', start: 'new', release: 'release-1.3.0.18', previous: '1.3.0.17', command: 'api-platform/core egulias/email-validator league/commonmark masterminds/html5 php-http/client-common php-http/message' }
+                    - { name: 'New project, Nexus 6', kind: line, script: line, line: 'nexus-6', db: mysql, own: '1', node: '24', start: 'new', release: 'release-6.0.0.3', previous: 'v6.0.0.2', command: 'api-platform/core egulias/email-validator league/commonmark php-http/client-common php-http/message' }
+                    - { name: 'Update of the previous release, Platform Legacy 5', kind: line, script: line, line: 'legacy-5', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-5.0.3.14', previous: 'v5.0.3.13', command: 'api-platform/core masterminds/html5 php-http/client-common php-http/message' }
+                    - { name: 'Update of the previous release, Platform Legacy 6', kind: line, script: line, line: 'legacy-6', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-6.0.0.2', previous: 'v6.0.0.1', command: 'api-platform/core egulias/email-validator league/commonmark php-http/client-common php-http/message' }
+                    - { name: 'Update of the previous release, Nexus 1.3', kind: line, script: line, line: 'nexus-1.3', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-1.3.0.18', previous: '1.3.0.17', command: 'api-platform/core egulias/email-validator league/commonmark masterminds/html5 php-http/client-common php-http/message' }
+                    - { name: 'Update of the previous release, Nexus 6', kind: line, script: line, line: 'nexus-6', db: mysql, own: '1', node: '24', start: 'previous', release: 'release-6.0.0.3', previous: 'v6.0.0.2', command: 'api-platform/core egulias/email-validator league/commonmark php-http/client-common php-http/message' }
         env:
             KIND: ${{ matrix.kind }}
             DB: ${{ matrix.db }}
@@ -81,6 +84,10 @@ jobs:
             CORE_PR: ${{ matrix.core }}
             OWN: ${{ matrix.own }}
             LINE: ${{ matrix.line }}
+            START: ${{ matrix.start }}
+            RELEASE: ${{ matrix.release }}
+            PREVIOUS: ${{ matrix.previous }}
+            COMMAND: ${{ matrix.command }}
             UPDATE: ${{ matrix.update }}
             ENTRIES: ${{ matrix.entries }}
             EXISTING: ${{ matrix.existing }}
@@ -143,6 +150,7 @@ jobs:
                   retention-days: 3
                   if-no-files-found: ignore
     real:
+        if: false
         name: Nexus ${{ matrix.line }}, ${{ matrix.run }}, PHP ${{ matrix.php }}
         runs-on: ubuntu-22.04
         timeout-minutes: 60
