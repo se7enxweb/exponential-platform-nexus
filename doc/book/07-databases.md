@@ -434,9 +434,9 @@ table `nglayouts_migration_versions` and `transactional: false`. After an upgrad
 with that configuration:
 
 ```bash
-# up to 1.2.0.x, where the package is installed as netgen/layouts-core
+# up to 1.1.0.x and up to 1.2.0.11, where the package is installed as netgen/layouts-core
 php bin/console doctrine:migrations:migrate --configuration=vendor/netgen/layouts-core/migrations/doctrine.yaml
-# 1.3.0.x, where the package is installed as se7enxweb/layouts-core
+# later releases of 1.2.0.x, and 1.3.0.x, where the package is installed as se7enxweb/layouts-core
 php bin/console doctrine:migrations:migrate --configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml
 ```
 
