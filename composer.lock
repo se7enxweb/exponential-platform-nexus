@@ -13367,16 +13367,16 @@
         },
         {
             "name": "se7enxweb/ezflow",
-            "version": "v6.1.20",
+            "version": "v6.1.21",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ezflow.git",
-                "reference": "9d557242631163c303459483297ddee91ace671b"
+                "reference": "ef681dcbc45b6209e3510036df999f51eeaf10c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ezflow/zipball/9d557242631163c303459483297ddee91ace671b",
-                "reference": "9d557242631163c303459483297ddee91ace671b",
+                "url": "https://api.github.com/repos/se7enxweb/ezflow/zipball/ef681dcbc45b6209e3510036df999f51eeaf10c5",
+                "reference": "ef681dcbc45b6209e3510036df999f51eeaf10c5",
                 "shasum": ""
             },
             "require": {
@@ -13412,7 +13412,7 @@
             "description": "eZ Publish Legacy Flow extension",
             "support": {
                 "issues": "https://github.com/se7enxweb/ezflow/issues",
-                "source": "https://github.com/se7enxweb/ezflow/tree/v6.1.20"
+                "source": "https://github.com/se7enxweb/ezflow/tree/v6.1.21"
             },
             "funding": [
                 {
@@ -13440,8 +13440,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-03T18:55:58+00:00",
-            "published-time": "2026-12-03T18:56:04+00:00"
+            "time": "2026-12-23T22:07:05+00:00",
+            "published-time": "2026-12-23T22:07:28+00:00"
         },
         {
             "name": "se7enxweb/ezgmaplocation",
@@ -18164,21 +18164,22 @@
         },
         {
             "name": "se7enxweb/sevenx_smarty",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_smarty.git",
-                "reference": "1cda8850e60b2821aba4f280abd3a2c1889cd0d0"
+                "reference": "0867777cf454820bc950e8a7e4663c347dd07f10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/sevenx_smarty/zipball/1cda8850e60b2821aba4f280abd3a2c1889cd0d0",
-                "reference": "1cda8850e60b2821aba4f280abd3a2c1889cd0d0",
+                "url": "https://api.github.com/repos/se7enxweb/sevenx_smarty/zipball/0867777cf454820bc950e8a7e4663c347dd07f10",
+                "reference": "0867777cf454820bc950e8a7e4663c347dd07f10",
                 "shasum": ""
             },
             "require": {
                 "php": ">=5.0.0",
-                "se7enxweb/exponential-legacy-installer": "^2.2.6"
+                "se7enxweb/exponential-legacy-installer": "^2.2.6",
+                "smarty/smarty": "^5.9.5"
             },
             "type": "exponential-extension",
             "extra": {
@@ -18215,7 +18216,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/sevenx_smarty/issues",
-                "source": "https://github.com/se7enxweb/sevenx_smarty/tree/v1.0.0"
+                "source": "https://github.com/se7enxweb/sevenx_smarty/tree/v1.0.1"
             },
             "funding": [
                 {
@@ -18243,8 +18244,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-03T18:10:02+00:00",
-            "published-time": "2026-12-03T18:10:33+00:00"
+            "time": "2026-12-21T04:58:25+00:00",
+            "published-time": "2026-12-21T04:59:39+00:00"
         },
         {
             "name": "se7enxweb/sevenx_themes_simple",
