@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\OpenGraph;
 
 use App\OpenGraph\RichTextHandler;
+use DOMDocument;
 use eZ\Publish\Core\FieldType\XmlText\Value as XmlTextValue;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
@@ -48,7 +49,9 @@ final class RichTextHandlerTest extends TestCase
      */
     public static function provideTagIsMadeOfBothKindsOfTextCases(): iterable
     {
-        $richText = new RichTextValue('<?xml version="1.0" encoding="UTF-8"?><section xmlns="http://docbook.org/ns/docbook" version="5.0-variant ezpublish-1.0"><para>The intro</para></section>');
+        $document = new DOMDocument();
+        $document->loadXML('<?xml version="1.0" encoding="UTF-8"?><section xmlns="http://docbook.org/ns/docbook" version="5.0-variant ezpublish-1.0"><para>The intro</para></section>');
+        $richText = new RichTextValue($document);
         $xmlText = new XmlTextValue('<?xml version="1.0" encoding="utf-8"?><section><paragraph>The intro</paragraph></section>');
 
         yield 'rich text' => [$richText, 'full_intro'];
