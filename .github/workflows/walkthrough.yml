@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-real
+    group: walkthrough-real-25
     cancel-in-progress: true
 
 env:
@@ -153,8 +153,6 @@ jobs:
                     - { line: '2.5', php: '7.4', node: '14', release: 'v2.5.0.15', version: 'v1.0.15', commit: '5ce8e362ca6ad491b1eaaaa5d7d2c6910b83c23e' }
                     - { line: '2.5', php: '8.0', node: '14', release: 'v2.5.0.15', version: 'v1.0.15', commit: '5ce8e362ca6ad491b1eaaaa5d7d2c6910b83c23e' }
                     - { line: '2.5', php: '8.4', node: '14', release: 'v2.5.0.15', version: 'v1.0.15', commit: '5ce8e362ca6ad491b1eaaaa5d7d2c6910b83c23e' }
-                    - { line: '3.3', php: '8.0', node: '20', release: 'v3.3.44.22', version: 'v2.3.16', commit: '5e8580b81d8d69c0224729c1005ecccdbdd01961' }
-                    - { line: '3.3', php: '8.4', node: '20', release: 'v3.3.44.22', version: 'v2.3.16', commit: '5e8580b81d8d69c0224729c1005ecccdbdd01961' }
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
