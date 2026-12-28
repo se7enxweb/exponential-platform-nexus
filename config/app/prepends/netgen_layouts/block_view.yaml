@@ -39,6 +39,12 @@ system:
                             block\definition: list
                             block\view_type: list_accordion
 
+                    list\product_highlight:
+                        template: "@nglayouts/block/list/product_highlight.html.twig"
+                        match:
+                            block\definition: list
+                            block\view_type: product_highlight
+
                     list\grid_featured:
                         template: "@nglayouts/block/list/grid_featured.html.twig"
                         match:
@@ -71,6 +77,12 @@ view:
                 match:
                     block\definition: list
                     block\view_type: list_accordion
+
+            list\product_highlight:
+                template: "@NetgenLayoutsStandard/app/block/list/list.html.twig"
+                match:
+                    block\definition: list
+                    block\view_type: product_highlight
 
             list\grid_featured:
                 template: "@NetgenLayoutsStandard/app/block/list/grid.html.twig"

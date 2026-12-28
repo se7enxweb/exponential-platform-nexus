@@ -1,0 +1,39 @@
+{# content \Netgen\IbexaSiteApi\API\Values\Content #}
+{# location \Netgen\IbexaSiteApi\API\Values\Location #}
+
+{% extends nglayouts.layoutTemplate %}
+
+{% block content %}
+    <div class="view-type view-type-{{ view_type }} ng-banner">
+        <header class="full-page-header{% if not show_path or path_array|length <= 2 %} no-breadcrumbs{% endif %}">
+            <div class="container">
+                {% if not content.fields.eyebrow_title.empty %}
+                    <div class="full-page-eyebrow">
+                        <span class="important-notice">{{ content.fields.eyebrow_title.value.text }}</span>
+                    </div>
+                {% endif %}
+                <h1 class="full-page-title">{{ content.name }}</h1>
+            </div>
+        </header>
+
+        {% if not content.fields.image.empty %}
+            <div class="full-page-image">
+                <div class="container container-wide">
+                    {% include '@ibexadesign/content/parts/related_multimedia/image.html.twig' with {'is_slider': false} %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="container container-narrow">
+            <div class="full-page-body">
+                {% if not content.fields.description.empty %}
+                    {{ ng_render_field(content.fields.description) }}
+                {% endif %}
+
+                {% if not content.fields.link.empty %}
+                    {{ ng_render_field(content.fields.link, {'parameters': {'css_class': 'btn btn-primary'}}) }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

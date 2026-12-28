@@ -1,0 +1,73 @@
+{# content \Netgen\IbexaSiteApi\API\Values\Content #}
+{# location \Netgen\IbexaSiteApi\API\Values\Location #}
+
+{#
+
+The tour of the demo content of Exponential (/exponential-live), the page with the remote ID showcase-s1-tour. Its
+children (ng_shortcut) are the stops, in the order of the page: title, where it is (teaser_title), why it matters and
+the links (teaser_intro), and a screenshot (image).
+
+#}
+
+{% extends nglayouts.layoutTemplate %}
+
+{% block content %}
+    {% set stops = location is not empty ? location.filterChildren(['ng_shortcut'], 100).currentPageResults : [] %}
+    {% set stops = stops|sort((a, b) => a.priority <=> b.priority) %}
+
+    <div class="view-type view-type-{{ view_type }} exp-tour">
+        <header class="exp-tour-hero">
+            <div class="container">
+                <p class="exp-tour-eyebrow">{{ 'ngsite.tour.eyebrow'|trans }}</p>
+                <h1 class="full-page-title">{{ 'ngsite.tour.title'|trans }}</h1>
+                {% if not content.fields.teaser_intro.empty %}
+                    <div class="exp-tour-lead">{{ ng_render_field(content.fields.teaser_intro) }}</div>
+                {% endif %}
+                {% if stops|length > 0 %}
+                    <div class="exp-tour-actions">
+                        <a class="exp-tour-btn is-primary" href="#stop-1">{{ 'ngsite.tour.start'|trans }}</a>
+                    </div>
+                {% endif %}
+            </div>
+        </header>
+
+        {% if stops|length > 0 %}
+            <nav class="exp-tour-index" aria-label="{{ 'ngsite.tour.stops'|trans }}">
+                <div class="container">
+                    <ol>
+                        {% for stop in stops %}
+                            <li><a href="#stop-{{ loop.index }}">{{ stop.content.fields.title.value.text }}</a></li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </nav>
+        {% endif %}
+
+        <div class="container exp-tour-stops">
+            {% for stop in stops %}
+                {% set fields = stop.content.fields %}
+                <section class="exp-tour-stop" id="stop-{{ loop.index }}" aria-labelledby="stop-{{ loop.index }}-title">
+                    {% set image_alias = fields.image.empty ? null : ng_image_alias(fields.image, 'i1320') %}
+                    {% if image_alias %}
+                        <figure class="exp-tour-shot">
+                            <img src="{{ asset(image_alias.uri) }}" width="{{ image_alias.width }}" height="{{ image_alias.height }}"
+                                loading="lazy" alt="{{ fields.image.value.alternativeText|default(stop.content.name) }}" />
+                        </figure>
+                    {% else %}
+                        <div class="exp-tour-shot is-empty" aria-hidden="true"></div>
+                    {% endif %}
+                    <div class="exp-tour-body">
+                        <span class="exp-tour-no" aria-hidden="true">{{ loop.index }}</span>
+                        {% if not fields.teaser_title.empty %}
+                            <span class="exp-tour-where">{{ fields.teaser_title.value.text }}</span>
+                        {% endif %}
+                        <h2 id="stop-{{ loop.index }}-title">{{ fields.title.value.text }}</h2>
+                        {% if not fields.teaser_intro.empty %}
+                            <div class="exp-tour-text">{{ ng_render_field(fields.teaser_intro) }}</div>
+                        {% endif %}
+                    </div>
+                </section>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

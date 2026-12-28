@@ -12,6 +12,10 @@ system:
                     - admin_group
         ng_content_view:
             full:
+                tour:
+                    template: "@ibexadesign/content/views/full/tour.html.twig"
+                    match:
+                        Id\Remote: showcase-s1-tour
                 ng_category:
                     template: "@ibexadesign/content/views/full/ng_category.html.twig"
                     controller: ngsite.controller.check_redirect
@@ -37,6 +41,7 @@ system:
                         Identifier\ContentType:
                             - ng_article
                             - ng_audio
+                            - ng_banner
                             - ng_blog_post
                             - ng_contact_form
                             - ng_frontpage
@@ -47,14 +52,23 @@ system:
                             - ng_recipe
                             - ng_topic
                             - ng_video
+                            - product
                 flow_page:
                     template: "@MediataEzpageFieldtype/flow_page.html.twig"
                     match:
                         Identifier\ContentType: flow_page
-                match_all:
+                # Items which are never a page of their own: the page they are part of is shown
+                part_of_page:
                     redirect:
-                        target: '@=namedLocation("homepage")'
+                        target: "@=location.parent"
                         permanent: "@=!parameter('kernel.debug')"
+                    match:
+                        Identifier\ContentType:
+                            - ng_container
+                            - ng_person
+                # Every other class shows its fields, as in Exponential
+                match_all:
+                    template: "@ibexadesign/content/views/full.html.twig"
                     match: ~
             payload:
                 common:
@@ -78,6 +92,7 @@ system:
                     template: "@ibexadesign/content/views/line/{content_type}.html.twig"
                     match:
                         Identifier\ContentType:
+                            - comment
                             - file
                             - ng_article
                             - ng_audio
@@ -90,6 +105,7 @@ system:
                             - ng_news
                             - ng_recipe
                             - ng_video
+                            - review
                 match_all:
                     template: "@ibexadesign/content/views/line.html.twig"
                     match: ~
@@ -221,6 +237,17 @@ system:
                     template: "@ibexadesign/content/views/card.html.twig"
                     params:
                         with_intro: true
+                    match: ~
+            product_card:
+                common:
+                    template: "@ibexadesign/content/views/product_card/{content_type}.html.twig"
+                    match:
+                        Identifier\ContentType:
+                            - product
+                match_all:
+                    template: "@ibexadesign/content/views/card.html.twig"
+                    params:
+                        with_intro: false
                     match: ~
             zigzag:
                 common:

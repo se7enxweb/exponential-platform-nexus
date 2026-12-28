@@ -42,6 +42,7 @@
 {% include "@NetgenToolbar/ngtoolbar.html.twig" %}
 
 <div id="page"{% if page_css_class|default is not empty %} class="{{ page_css_class }}"{% endif %}{% if location is defined and location is not empty %} data-path='["{{ location.pathArray|join('","') }}"]'{% endif %}>
+    {% set page_content %}
     {% block layout %}
         {% block header %}
             {% include '@ibexadesign/pagelayout/header.html.twig' %}
@@ -59,6 +60,8 @@
             {% include '@ibexadesign/pagelayout/footer.html.twig' %}
         {% endblock %}
     {% endblock %}
+    {% endset %}
+    {{ page_content|app_main_heading(content.name|default(null)) }}
 
     {{ nglayouts_template_plugin('preview.body') }}
 </div>

@@ -1,0 +1,64 @@
+{# content \Netgen\IbexaSiteApi\API\Values\Content #}
+{# location \Netgen\IbexaSiteApi\API\Values\Location #}
+
+{#
+
+A product of the Exponential shop. The platform has no price, options and basket of Exponential: the page shows the
+product, it does not sell it.
+
+#}
+
+{% extends nglayouts.layoutTemplate %}
+
+{% block content %}
+    <article class="view-type view-type-{{ view_type }} product">
+        <header class="full-page-header{% if not show_path or path_array|length <= 2 %} no-breadcrumbs{% endif %}">
+            <div class="container">
+                <h1 class="full-page-title">{{ content.name }}</h1>
+
+                {% if not content.fields.product_number.empty %}
+                    <div class="full-page-info">
+                        <span>{{ 'ngsite.product.number'|trans({'%number%': content.fields.product_number.value.text}) }}</span>
+                    </div>
+                {% endif %}
+            </div>
+        </header>
+
+        {% set images = content.fieldRelationLocations('image') %}
+        {% if images is not empty %}
+            <div class="full-page-image">
+                <div class="container container-wide">
+                    {% include '@ibexadesign/content/parts/related_multimedia.html.twig' with {'multimedia_items': images} %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="container container-narrow">
+            <div class="full-page-body">
+                {% if not content.fields.short_description.empty %}
+                    <div class="full-page-intro">
+                        {{ ng_render_field(content.fields.short_description) }}
+                    </div>
+                {% endif %}
+
+                {% if not content.fields.description.empty %}
+                    {{ ng_render_field(content.fields.description) }}
+                {% endif %}
+            </div>
+
+            {% if location is not empty %}
+                {% for type in ['review', 'comment'] %}
+                    {% set entries = location.filterChildren([type], 50) %}
+                    {% if entries|length > 0 %}
+                        <section class="full-page-children">
+                            <h2>{{ ('ngsite.product.' ~ type ~ 's')|trans }}</h2>
+                            {% for entry in entries %}
+                                {{ ng_view_content(entry, 'line') }}
+                            {% endfor %}
+                        </section>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}

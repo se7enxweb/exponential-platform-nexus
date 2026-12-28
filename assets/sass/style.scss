@@ -80,12 +80,15 @@
 @import 'content/item_view_types/line';
 @import 'content/item_view_types/search';
 @import 'content/item_view_types/card';
+@import 'content/item_view_types/product_card';
 @import 'content/item_view_types/zigzag';
 @import 'content/item_view_types/accordion';
 @import 'content/item_view_types/slide';
 
 // Full views
 @import 'content/full/full_page_elements';
+@import 'content/full/generic';
+@import 'content/full/tour';
 @import 'content/full/recipe';
 @import 'content/full/video';
 @import 'content/full/gallery';

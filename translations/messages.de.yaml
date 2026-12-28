@@ -63,3 +63,14 @@ ngsite.share_on_facebook: 'Auf Facebook teilen'
 ngsite.change_language: 'Sprache ändern'
 
 ngsite.main_navigation: 'Hauptnavigation'
+
+ngsite.product.number: 'Artikel %number%'
+ngsite.product.details: 'Produktdetails ansehen'
+ngsite.product.rating: '%rating% von 5'
+ngsite.product.reviews: 'Kundenbewertungen'
+ngsite.product.comments: 'Kundenkommentare'
+
+ngsite.tour.eyebrow: 'Exponential, live'
+ngsite.tour.title: 'Exponential von seiner besten Seite, live auf diesem Server'
+ngsite.tour.start: 'Tour starten'
+ngsite.tour.stops: 'Stationen der Tour'

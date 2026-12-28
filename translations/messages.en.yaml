@@ -63,3 +63,14 @@ ngsite.share_on_facebook: 'Share on Facebook'
 ngsite.change_language: 'Change language'
 
 ngsite.main_navigation: 'Main navigation'
+
+ngsite.product.number: 'Item %number%'
+ngsite.product.details: 'View product details'
+ngsite.product.rating: '%rating% out of 5'
+ngsite.product.reviews: 'Customer reviews'
+ngsite.product.comments: 'Customer comments'
+
+ngsite.tour.eyebrow: 'Exponential, live'
+ngsite.tour.title: 'See Exponential at its best, live on this server'
+ngsite.tour.start: 'Start the tour'
+ngsite.tour.stops: 'Stops of the tour'

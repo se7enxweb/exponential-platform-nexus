@@ -74,6 +74,7 @@ jobs:
               run: |
                   mkdir -p public
                   vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/RepositoryInstaller
+                  vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Templating
 
     install:
         name: PHP ${{ matrix.php }}, ${{ matrix.database }}

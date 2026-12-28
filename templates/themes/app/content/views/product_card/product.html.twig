@@ -1,0 +1,40 @@
+{# content \Netgen\IbexaSiteApi\API\Values\Content #}
+{# location \Netgen\IbexaSiteApi\API\Values\Location #}
+
+{% import '@NetgenToolbar/macros.html.twig' as toolbar_macros %}
+
+{% set image = content.fieldRelations('image')|filter(item => item.hasField('image') and not item.fields.image.empty)|first %}
+
+<article {{ toolbar_macros.item_params(content, location) }} class="view-type view-type-{{ view_type }} product product-card">
+    <div class="product-card-media">
+        {% if image %}
+            {{ ng_render_field(
+                image.fields.image, {
+                    parameters: {
+                        alias: 'i770',
+                        alt_text: content.name,
+                        link_href: ibexa_path(location)
+                    }
+                }
+            ) }}
+        {% endif %}
+    </div>
+
+    <div class="product-card-body">
+        <h2 class="product-card-title"><a href="{{ ibexa_path(location) }}">{{ content.name }}</a></h2>
+
+        {% if not content.fields.product_number.empty %}
+            <p class="product-card-number">{{ 'ngsite.product.number'|trans({'%number%': content.fields.product_number.value.text}) }}</p>
+        {% endif %}
+
+        {% if not content.fields.short_description.empty %}
+            <div class="product-card-intro">
+                {{ ng_render_field(content.fields.short_description) }}
+            </div>
+        {% endif %}
+
+        <p class="product-card-more">
+            <a class="btn btn-primary" href="{{ ibexa_path(location) }}">{{ 'ngsite.product.details'|trans }}</a>
+        </p>
+    </div>
+</article>
