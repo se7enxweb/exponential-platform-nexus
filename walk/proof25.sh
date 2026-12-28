@@ -16,7 +16,7 @@ command_() { # name, wanted exit code, composer command with its scripts
 }
 pages() { php -S 127.0.0.1:$2 -t web web/app.php >"$RUNNER_TEMP/server" 2>&1 & sleep 4; local u c; for u in / /admin/login /legacy_admin/user/login; do c=$(curl -s -L -m 280 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$2$u"); [ "$c" = 200 ] && result "$1, page $u" 200 || bad "$1, page $u" "$c"; done; grep -hE 'CRITICAL' var/logs/*.log 2>/dev/null | cut -c1-300 | sort -u | head -3; }
 token; composer create-project --no-install --no-scripts "se7enxweb/exponential-platform-legacy:v2.5.0.15" a >/dev/null 2>&1; cd a || exit 1
-cp app/config/parameters.yml.dist app/config/parameters.yml; COMPOSER_NO_SECURITY_BLOCKING=1 composer install --no-progress --no-scripts >"$RUNNER_TEMP/i" 2>&1; result "existing project v2.5.0.15" "exit $? | thanks $(version symfony/thanks)"
+cp app/config/parameters.yml.dist app/config/parameters.yml; COMPOSER_NO_SECURITY_BLOCKING=1 composer update --no-progress --no-scripts --with se7enxweb/ezplatform-user:1.0.14 --with egulias/email-validator:3.2.6 >"$RUNNER_TEMP/i" 2>&1; result "existing project v2.5.0.15" "exit $? | user $(version se7enxweb/ezplatform-user), original validator $(version egulias/email-validator), thanks $(version symfony/thanks)"
 r php bin/console cache:clear; r php bin/console ezplatform:install exponential-oss; offer; cd ..; cp -a a b
 notoken; ( cd a; F=0; command_ "existing, unchanged, composer update" 100 update; exit $F ) || F=1
 ( cd b; F=0; command_ "existing, composer remove symfony/thanks" 0 remove symfony/thanks; command_ "existing, then composer update" 0 update; command_ "existing, composer update once more" 0 update
