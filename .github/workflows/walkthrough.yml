@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-resolve
+    group: walkthrough-real
     cancel-in-progress: true
 
 env:
@@ -44,6 +44,7 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
               run: bash walk/resolve.sh
     walk:
+        if: false
         name: ${{ matrix.name }}
         runs-on: ubuntu-latest
         timeout-minutes: 120
@@ -141,3 +142,39 @@ jobs:
                   path: out/*.json
                   retention-days: 3
                   if-no-files-found: ignore
+    real:
+        name: Platform Legacy ${{ matrix.line }} with the next user package, PHP ${{ matrix.php }}
+        runs-on: ubuntu-22.04
+        timeout-minutes: 60
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - { line: '2.5', php: '7.4', node: '14', release: 'v2.5.0.15', version: 'v1.0.15', commit: '5ce8e362ca6ad491b1eaaaa5d7d2c6910b83c23e' }
+                    - { line: '2.5', php: '8.0', node: '14', release: 'v2.5.0.15', version: 'v1.0.15', commit: '5ce8e362ca6ad491b1eaaaa5d7d2c6910b83c23e' }
+                    - { line: '2.5', php: '8.4', node: '14', release: 'v2.5.0.15', version: 'v1.0.15', commit: '5ce8e362ca6ad491b1eaaaa5d7d2c6910b83c23e' }
+                    - { line: '3.3', php: '8.0', node: '20', release: 'v3.3.44.22', version: 'v2.3.16', commit: '5e8580b81d8d69c0224729c1005ecccdbdd01961' }
+                    - { line: '3.3', php: '8.4', node: '20', release: 'v3.3.44.22', version: 'v2.3.16', commit: '5e8580b81d8d69c0224729c1005ecccdbdd01961' }
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  persist-credentials: false
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: ${{ matrix.php }}
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, fileinfo, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  coverage: none
+                  tools: composer:v2
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version: ${{ matrix.node }}
+            - name: Existing and new project
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  LINE: ${{ matrix.line }}
+                  RELEASE: ${{ matrix.release }}
+                  VERSION: ${{ matrix.version }}
+                  COMMIT: ${{ matrix.commit }}
+              run: bash walk/real.sh
