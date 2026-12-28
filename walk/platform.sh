@@ -23,6 +23,7 @@ if [ "$KIND" = nexus ]; then
 else
     printf '%s\n' "$S" > config/packages/shared_database.yaml
     r $C cache:clear; echo "--- before the two changes"; r $C exponential:settings:show; grep -nE 'var_dir|languages' config/packages/ibexa.yaml
+    [ "$ADMIN_LANGUAGES" = keep ] || sed -i -E '/^ *languages: \[eng-GB\] *$/d' config/packages/ibexa_admin_ui.yaml
     sed -i -E '/^ *(var_dir: var\/site|languages: \[eng-GB\]) *$/d' config/packages/ibexa.yaml; echo "--- after"; grep -nE 'var_dir|languages' config/packages/ibexa.yaml
 fi
 r $C cache:clear; r $C exponential:settings:show
@@ -30,12 +31,16 @@ r $C exponential:database:adopt; r $C exponential:database:adopt --apply --backu
 r $C cache:clear
 if [ "$LAYOUTS" = 1 ]; then
     cp -r config "$RUNNER_TEMP/config-before"
-    # The command changes config/bundles.php: the layouts bundle is taken out, although the new package has the same one
-    r composer require --no-scripts -W "se7enxweb/layouts-core:~1.4.16" "se7enxweb/layouts-ibexa:~1.4.11" "netgen/layouts-ibexa-site-api:~1.4.0"
-    echo "--- git diff config"; git diff --stat config; echo "--- real changes in config"; diff -r "$RUNNER_TEMP/config-before" config
-    L='    Netgen\\Bundle\\LayoutsIbexaBundle\\NetgenLayoutsIbexaBundle::class => ['"'all' => true],"
-    grep -q 'NetgenLayoutsIbexaBundle::class' config/bundles.php || sed -i "/NetgenLayoutsIbexaSiteApiBundle::class/i $L" config/bundles.php
-    echo "--- after the line is back"; diff -r "$RUNNER_TEMP/config-before" config; php -l config/bundles.php
+    # the recipes of the branch under test, instead of the published ones
+    python3 - <<'Y'
+import json
+c = json.load(open('composer.json')); e = c['extra']['symfony']['endpoint']
+c['extra']['symfony']['endpoint'] = [x.replace('/sevenx-recipes/master/', '/sevenx-recipes/layouts-ibexa-keeps-its-bundle/') for x in e]
+json.dump(c, open('composer.json', 'w'), indent=4)
+Y
+    # what composer runs after the command, with the compiled container of the old packages
+    r composer require -W "se7enxweb/layouts-core:~1.4.16" "se7enxweb/layouts-ibexa:~1.4.11" "netgen/layouts-ibexa-site-api:~1.4.0"
+    echo "--- real changes in config"; diff -r "$RUNNER_TEMP/config-before" config
     r mv var/cache/prod "$RUNNER_TEMP/cache-before"
     r $C cache:clear; r composer run-script post-update-cmd
     cp ../walk/legacy/layouts.yaml config/packages/layouts.yaml; mkdir -p templates/themes/standard/content
