@@ -28,6 +28,35 @@ env:
     COMPOSER_MEMORY_LIMIT: -1
 
 jobs:
+    audit:
+        name: Composer audit
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+                  tools: composer:v2
+
+            - name: No unignored advisory in the lock file
+              run: |
+                  composer --version
+                  composer audit --locked --abandoned=ignore
+
+            # se7enxweb/email-validator stands for egulias/email-validator; Composer does not compare it with the
+            # advisories of the original name
+            - name: Every advisory of egulias/email-validator is fixed in our package
+              run: |
+                  curl -sSf --retry 3 'https://packagist.org/api/security-advisories/?packages[]=egulias/email-validator' | jq -r '.advisories["egulias/email-validator"][].advisoryId' | sort > "$RUNNER_TEMP/published"
+                  curl -sSf --retry 3 https://raw.githubusercontent.com/se7enxweb/email-validator/3.x/.github/advisories-fixed.json | jq -r 'keys[]' | sort > "$RUNNER_TEMP/fixed"
+                  test -s "$RUNNER_TEMP/published"
+                  comm -23 "$RUNNER_TEMP/published" "$RUNNER_TEMP/fixed" | tee "$RUNNER_TEMP/open"
+                  test ! -s "$RUNNER_TEMP/open"
+
     install:
         name: PHP ${{ matrix.php }}, ${{ matrix.database }}
         runs-on: ubuntu-latest
