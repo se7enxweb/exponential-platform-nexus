@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-proof25
+    group: walkthrough-check46
     cancel-in-progress: true
 
 env:
@@ -143,16 +143,21 @@ jobs:
                   retention-days: 3
                   if-no-files-found: ignore
     real:
-        name: Platform Legacy ${{ matrix.line }} ${{ matrix.branch }}, PHP ${{ matrix.php }}
+        name: Platform Legacy 4.6, ${{ matrix.what }} project ${{ matrix.layouts }} layouts, PHP ${{ matrix.php }}
         runs-on: ubuntu-22.04
         timeout-minutes: 60
         strategy:
             fail-fast: false
             matrix:
                 include:
-                    - { line: '2.5', php: '7.4', node: '14' }
-                    - { line: '2.5', php: '8.0', node: '14' }
-                    - { line: '2.5', php: '8.4', node: '14' }
+                    - { line: '4.6', php: '7.4', node: '20', what: 'existing', layouts: 'with' }
+                    - { line: '4.6', php: '8.0', node: '20', what: 'existing', layouts: 'with' }
+                    - { line: '4.6', php: '8.4', node: '20', what: 'existing', layouts: 'with' }
+                    - { line: '4.6', php: '7.4', node: '20', what: 'existing', layouts: 'without' }
+                    - { line: '4.6', php: '8.0', node: '20', what: 'existing', layouts: 'without' }
+                    - { line: '4.6', php: '8.4', node: '20', what: 'existing', layouts: 'without' }
+                    - { line: '4.6', php: '8.4', node: '20', what: 'new', layouts: 'with' }
+                    - { line: '4.6', php: '8.4', node: '20', what: 'new', layouts: 'without' }
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
@@ -172,8 +177,10 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
                   LINE: ${{ matrix.line }}
+                  KIND_: ${{ matrix.what }}
+                  LAYOUTS: ${{ matrix.layouts }}
                   RELEASE: ${{ matrix.release }}
                   VERSION: ${{ matrix.version }}
                   COMMIT: ${{ matrix.commit }}
                   BRANCH: ${{ matrix.branch }}
-              run: bash walk/proof25.sh
+              run: bash walk/check46.sh
