@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9dd4a621ad3b2a7863f810b0f9c5378e",
+    "content-hash": "b91ab0ab1a596fb55b6a5439e39709df",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -4606,207 +4606,6 @@
             },
             "time": "2023-02-15T13:23:25+00:00",
             "published-time": "2023-02-17T10:08:05+00:00"
-        },
-        {
-            "name": "netgen/layouts-core",
-            "version": "1.4.13",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/netgen-layouts/layouts-core.git",
-                "reference": "fbcfc3c04f5871e205ab68d436c2e222796141e5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/netgen-layouts/layouts-core/zipball/fbcfc3c04f5871e205ab68d436c2e222796141e5",
-                "reference": "fbcfc3c04f5871e205ab68d436c2e222796141e5",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/collections": "^1.8 || ^2.1",
-                "doctrine/dbal": "^2.13 || ^3.5",
-                "doctrine/doctrine-bundle": "^1.12 || ^2.7",
-                "doctrine/doctrine-migrations-bundle": "^2.2 || ^3.2",
-                "egulias/email-validator": "^2.1.25 || ^3.2",
-                "emodric/twig-package-versions": "^1.1",
-                "ext-intl": "*",
-                "ext-mbstring": "*",
-                "ezyang/htmlpurifier": "^4.16",
-                "friendsofsymfony/http-cache-bundle": "^1.3.16 || ^2.11",
-                "jean85/pretty-package-versions": "^1.6 || ^2.0",
-                "knplabs/knp-menu-bundle": "^2.3 || ^3.2",
-                "netgen/content-browser": "^1.4",
-                "netgen/layouts-ui": "~1.4.0",
-                "nikolaposa/version": "^4.1",
-                "pagerfanta/pagerfanta": "^2.7 || ^3.6",
-                "php": "^7.4 || ^8.1",
-                "ramsey/uuid": "^3.9 || ^4.2",
-                "sensio/framework-extra-bundle": "^5.4 || ^6.2",
-                "swaggest/json-schema": "^0.12.41",
-                "symfony/asset": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/config": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/console": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/dependency-injection": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/deprecation-contracts": "^2.5 || ^3.2",
-                "symfony/doctrine-bridge": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/event-dispatcher": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/expression-language": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/form": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/framework-bundle": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/http-client": "^5.4 || ^6.4",
-                "symfony/http-foundation": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/http-kernel": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/intl": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/monolog-bundle": "^3.6",
-                "symfony/options-resolver": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/polyfill-php80": "^1.27",
-                "symfony/property-access": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/routing": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/security-bundle": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/security-core": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/security-csrf": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/serializer": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/string": "^5.4 || ^6.4",
-                "symfony/translation": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/twig-bridge": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/twig-bundle": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/validator": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/yaml": "^3.4.47 || ^5.4 || ^6.4",
-                "twig/twig": "^2.15 || ^3.9",
-                "xemlock/htmlpurifier-html5": ">=0.1.11, <1.0"
-            },
-            "conflict": {
-                "composer/package-versions-deprecated": "<1.11.99",
-                "ocramius/proxy-manager": "<2.1",
-                "symfony/proxy-manager-bridge": "<3.4.47"
-            },
-            "require-dev": {
-                "behat/behat": "^3.7",
-                "behat/mink": "^1.9",
-                "behat/mink-selenium2-driver": "^1.6",
-                "coduo/php-matcher": "^3.2 || ^6.0",
-                "friends-of-behat/mink-browserkit-driver": "^1.3",
-                "friends-of-behat/mink-extension": "^2.5",
-                "friends-of-behat/page-object-extension": "^0.3",
-                "friends-of-behat/suite-settings-extension": "^1.0",
-                "friends-of-behat/symfony-extension": "^2.1@beta",
-                "friends-of-behat/variadic-extension": "^1.3",
-                "lchrusciel/api-test-case": "^4.1 || ^5.2",
-                "matthiasnoback/symfony-config-test": "^4.2 || ^5.0",
-                "matthiasnoback/symfony-dependency-injection-test": "^4.2 || ^5.0",
-                "netgen/layouts-coding-standard": "^2.0",
-                "netgen/layouts-standard": "~1.4.0",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-strict-rules": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
-                "phpunit/phpunit": "^8.5 || ^9.6 || ^10.1",
-                "sebastian/diff": "^3.0 || ^4.0 || ^5.0",
-                "symfony/phpunit-bridge": "^6.4",
-                "symfony/runtime": "^5.4 || ^6.4",
-                "symfony/var-dumper": "^3.4.47 || ^5.4 || ^6.4",
-                "webmozart/assert": "^1.11"
-            },
-            "type": "symfony-bundle",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.4.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Netgen\\Layouts\\": "lib/",
-                    "Netgen\\Layouts\\Migrations\\": "migrations/",
-                    "Netgen\\Bundle\\LayoutsBundle\\": "bundles/LayoutsBundle/",
-                    "Netgen\\Bundle\\LayoutsAdminBundle\\": "bundles/LayoutsAdminBundle/",
-                    "Netgen\\Bundle\\LayoutsDebugBundle\\": "bundles/LayoutsDebugBundle/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Netgen",
-                    "homepage": "https://netgen.io"
-                }
-            ],
-            "description": "Netgen Layouts enables you to build and manage complex web pages in a simpler way and with less coding. This is the core of Netgen Layouts, its heart and soul.",
-            "support": {
-                "issues": "https://github.com/netgen-layouts/layouts-core/issues",
-                "source": "https://github.com/netgen-layouts/layouts-core/tree/1.4.13"
-            },
-            "time": "2025-12-17T08:49:11+00:00",
-            "published-time": "2025-12-17T08:49:49+00:00"
-        },
-        {
-            "name": "netgen/layouts-ibexa",
-            "version": "1.4.16",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/netgen-layouts/layouts-ibexa.git",
-                "reference": "d4370a9af38595e75360dab4f51fd152d9194e84"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/netgen-layouts/layouts-ibexa/zipball/d4370a9af38595e75360dab4f51fd152d9194e84",
-                "reference": "d4370a9af38595e75360dab4f51fd152d9194e84",
-                "shasum": ""
-            },
-            "require": {
-                "ibexa/admin-ui": "^4.4",
-                "ibexa/core": "^4.4",
-                "ibexa/http-cache": "^4.4",
-                "jean85/pretty-package-versions": "^1.6 || ^2.0",
-                "netgen/content-browser-ibexa": "^1.4",
-                "netgen/layouts-core": "~1.4.9",
-                "php": "^8.1"
-            },
-            "require-dev": {
-                "matthiasnoback/symfony-config-test": "^5.0",
-                "matthiasnoback/symfony-dependency-injection-test": "^5.0",
-                "netgen/layouts-coding-standard": "^2.0",
-                "netgen/tagsbundle": "^5.0",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-strict-rules": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
-                "phpunit/phpunit": "^10.1",
-                "symfony/phpunit-bridge": "^5.4",
-                "symfony/var-dumper": "^5.4"
-            },
-            "suggest": {
-                "netgen/layouts-ibexa-site-api": "Integrate Netgen Layouts with Ibexa CMS Site API to boost your site-building productivity with Ibexa CMS"
-            },
-            "type": "symfony-bundle",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.4.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Netgen\\Layouts\\Ibexa\\": "lib/",
-                    "Netgen\\Bundle\\LayoutsIbexaBundle\\": "bundle/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-only"
-            ],
-            "authors": [
-                {
-                    "name": "Netgen",
-                    "homepage": "https://netgen.io"
-                }
-            ],
-            "description": "Netgen Layouts & Ibexa CMS integration",
-            "support": {
-                "issues": "https://github.com/netgen-layouts/layouts-ibexa/issues",
-                "source": "https://github.com/netgen-layouts/layouts-ibexa/tree/1.4.16"
-            },
-            "time": "2026-03-25T14:49:35+00:00",
-            "published-time": "2026-03-25T14:49:57+00:00"
         },
         {
             "name": "netgen/layouts-ibexa-relation-list-query",
@@ -16450,6 +16249,209 @@
             ],
             "time": "2026-12-18T11:05:50+00:00",
             "published-time": "2026-12-18T11:08:54+00:00"
+        },
+        {
+            "name": "se7enxweb/layouts-core",
+            "version": "1.4.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/layouts-core.git",
+                "reference": "edb1471f720221becb7a6009cf9cfbe69c02c9ed"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/layouts-core/zipball/edb1471f720221becb7a6009cf9cfbe69c02c9ed",
+                "reference": "edb1471f720221becb7a6009cf9cfbe69c02c9ed",
+                "shasum": ""
+            },
+            "require": {
+                "doctrine/collections": "^1.8 || ^2.1",
+                "doctrine/dbal": "^2.13 || ^3.5",
+                "doctrine/doctrine-bundle": "^1.12 || ^2.7",
+                "doctrine/doctrine-migrations-bundle": "^2.2 || ^3.2",
+                "egulias/email-validator": "^2.1.25 || ^3.2",
+                "emodric/twig-package-versions": "^1.1",
+                "ext-intl": "*",
+                "ext-mbstring": "*",
+                "friendsofsymfony/http-cache-bundle": "^1.3.16 || ^2.11",
+                "jean85/pretty-package-versions": "^1.6 || ^2.0",
+                "knplabs/knp-menu-bundle": "^2.3 || ^3.2",
+                "netgen/content-browser": "^1.4",
+                "netgen/layouts-ui": "~1.4.0",
+                "nikolaposa/version": "^4.1",
+                "pagerfanta/pagerfanta": "^2.7 || ^3.6",
+                "php": "^7.4 || ^8.0",
+                "ramsey/uuid": "^3.9 || ^4.2",
+                "se7enxweb/htmlpurifier": "~4.19.2",
+                "sensio/framework-extra-bundle": "^5.4 || ^6.2",
+                "swaggest/json-schema": "^0.12.41",
+                "symfony/asset": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/config": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/console": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/dependency-injection": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/deprecation-contracts": "^2.5 || ^3.2",
+                "symfony/doctrine-bridge": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/event-dispatcher": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/expression-language": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/form": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/framework-bundle": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/http-client": "^5.4 || ^6.4",
+                "symfony/http-foundation": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/http-kernel": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/intl": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/monolog-bundle": "^3.6",
+                "symfony/options-resolver": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/polyfill-php80": "^1.27",
+                "symfony/property-access": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/routing": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/security-bundle": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/security-core": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/security-csrf": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/serializer": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/string": "^5.4 || ^6.4",
+                "symfony/translation": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/twig-bridge": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/twig-bundle": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/validator": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/yaml": "^3.4.47 || ^5.4 || ^6.4",
+                "twig/twig": "^2.15 || ^3.9",
+                "xemlock/htmlpurifier-html5": ">=0.1.11, <1.0"
+            },
+            "conflict": {
+                "composer/package-versions-deprecated": "<1.11.99",
+                "ocramius/proxy-manager": "<2.1",
+                "symfony/proxy-manager-bridge": "<3.4.47"
+            },
+            "replace": {
+                "netgen/layouts-core": "self.version"
+            },
+            "require-dev": {
+                "behat/behat": "^3.7",
+                "behat/mink": "^1.9",
+                "behat/mink-selenium2-driver": "^1.6",
+                "coduo/php-matcher": "^3.2 || ^6.0",
+                "friends-of-behat/mink-browserkit-driver": "^1.3",
+                "friends-of-behat/mink-extension": "^2.5",
+                "friends-of-behat/page-object-extension": "^0.3",
+                "friends-of-behat/suite-settings-extension": "^1.0",
+                "friends-of-behat/symfony-extension": "^2.1@beta",
+                "friends-of-behat/variadic-extension": "^1.3",
+                "lchrusciel/api-test-case": "^4.1 || ^5.2",
+                "matthiasnoback/symfony-config-test": "^4.2 || ^5.0",
+                "matthiasnoback/symfony-dependency-injection-test": "^4.2 || ^5.0",
+                "netgen/layouts-coding-standard": "^2.0",
+                "netgen/layouts-standard": "~1.4.0",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpstan/phpstan-symfony": "^2.0",
+                "phpunit/phpunit": "^8.5 || ^9.6 || ^10.1",
+                "sebastian/diff": "^3.0 || ^4.0 || ^5.0",
+                "symfony/phpunit-bridge": "^6.4",
+                "symfony/runtime": "^5.4 || ^6.4",
+                "symfony/var-dumper": "^3.4.47 || ^5.4 || ^6.4",
+                "webmozart/assert": "^1.11"
+            },
+            "type": "symfony-bundle",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Netgen\\Layouts\\": "lib/",
+                    "Netgen\\Layouts\\Migrations\\": "migrations/",
+                    "Netgen\\Bundle\\LayoutsBundle\\": "bundles/LayoutsBundle/",
+                    "Netgen\\Bundle\\LayoutsAdminBundle\\": "bundles/LayoutsAdminBundle/",
+                    "Netgen\\Bundle\\LayoutsDebugBundle\\": "bundles/LayoutsDebugBundle/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Netgen",
+                    "homepage": "https://netgen.io"
+                }
+            ],
+            "description": "Exponential Platform Layouts enables you to build and manage complex web pages in a simpler way and with less coding. This is the core of Exponential Platform Layouts, its heart and soul.",
+            "support": {
+                "source": "https://github.com/se7enxweb/layouts-core/tree/1.4"
+            },
+            "time": "2026-12-28T06:23:05+00:00"
+        },
+        {
+            "name": "se7enxweb/layouts-ibexa",
+            "version": "1.4.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/layouts-ibexa.git",
+                "reference": "ed6195b0994840042afadb02e56f33d523af160e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/layouts-ibexa/zipball/ed6195b0994840042afadb02e56f33d523af160e",
+                "reference": "ed6195b0994840042afadb02e56f33d523af160e",
+                "shasum": ""
+            },
+            "require": {
+                "ibexa/admin-ui": "^4.4",
+                "ibexa/core": "^4.4",
+                "ibexa/http-cache": "^4.4",
+                "jean85/pretty-package-versions": "^1.6 || ^2.0",
+                "netgen/content-browser-ibexa": "^1.4",
+                "php": "^8.1",
+                "se7enxweb/layouts-core": "~1.4.16"
+            },
+            "replace": {
+                "netgen/layouts-ibexa": "self.version"
+            },
+            "require-dev": {
+                "matthiasnoback/symfony-config-test": "^5.0",
+                "matthiasnoback/symfony-dependency-injection-test": "^5.0",
+                "netgen/layouts-coding-standard": "^2.0",
+                "netgen/tagsbundle": "^5.0",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpstan/phpstan-symfony": "^2.0",
+                "phpunit/phpunit": "^10.1",
+                "symfony/phpunit-bridge": "^5.4",
+                "symfony/var-dumper": "^5.4"
+            },
+            "suggest": {
+                "netgen/layouts-ibexa-site-api": "Integrate Exponential Platform Layouts with Ibexa CMS Site API to boost your site-building productivity with Ibexa CMS"
+            },
+            "type": "symfony-bundle",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Netgen\\Layouts\\Ibexa\\": "lib/",
+                    "Netgen\\Bundle\\LayoutsIbexaBundle\\": "bundle/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-only"
+            ],
+            "authors": [
+                {
+                    "name": "Netgen",
+                    "homepage": "https://netgen.io"
+                }
+            ],
+            "description": "Exponential Platform Layouts & Ibexa CMS integration",
+            "support": {
+                "source": "https://github.com/se7enxweb/layouts-ibexa/tree/1.4"
+            },
+            "time": "2026-12-27T21:05:37+00:00"
         },
         {
             "name": "se7enxweb/media-site-data",
