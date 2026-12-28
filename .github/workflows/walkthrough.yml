@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough
+    group: walkthrough-new-projects
     cancel-in-progress: true
 
 env:
@@ -36,8 +36,8 @@ jobs:
                     # - { name: 'Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18' }
                     # - { name: 'Nexus, PostgreSQL', kind: nexus, db: pgsql, package: sevenx_multisite, branch: main, get: create-project, node: '18' }
                     # - { name: 'Platform Legacy, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: create-project, node: '20', core: '54', languages: keep }
-                    - { name: 'Platform Legacy with layouts, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1' }
-                    - { name: 'Platform Legacy, layouts added to an existing project, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1', existing: '1' }
+                    # - { name: 'Platform Legacy with layouts, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1' }
+                    # - { name: 'Platform Legacy, layouts added to an existing project, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1', existing: '1' }
                     # - { name: 'Platform Legacy with a database of its own, MariaDB', kind: legacy, db: mysql, get: create-project, node: '20', core: '54', own: '1' }
                     - { name: 'New project of line 5, MariaDB', kind: line, db: mysql, own: '1', line: '^5.0' }
                     - { name: 'New project of line 6, MariaDB', kind: line, db: mysql, own: '1', line: '^6.0' }

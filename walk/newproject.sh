@@ -1,11 +1,11 @@
 . walk/lib.sh
 # a new project of a line with the published recipes: install, database, the commands Composer runs, two pages
-export APP_ENV=prod
 r composer create-project --no-progress se7enxweb/exponential-platform-legacy platform "$LINE" || exit 1
-cd "$P"; S=bin/install-legacy-links; result "recipe has the new script" "$(grep -c 'App_Kernel\*Container' $S)"
+cd "$P"; S=bin/install-legacy-links; grep -hE "^APP_ENV=" .env .env.dev 2>/dev/null; echo "files with a secret: $(grep -lE "^APP_SECRET=.+" .env .env.* 2>/dev/null | tr "\n" " ")"; result "recipe has the new script" "$(grep -c 'App_Kernel\*Container' $S)"
 composer show 2>/dev/null | grep -E "^(se7enxweb/(exponential-platform|layouts)|netgen/layouts|symfony/framework|se7enxweb/synergy)" | awk '{print "package", $1, $2}'
 secret=$(openssl rand -hex 16); echo "::add-mask::$secret"; v=mariadb-$(sql 'select version()' | cut -d- -f1)
 { echo "APP_ENV=prod"; echo "APP_SECRET=$secret"; echo "DATABASE_URL=\"mysql://root:$DB_PW@127.0.0.1:3306/site?serverVersion=$v&charset=utf8mb4\""; echo "DATABASE_VERSION=$v"; } > .env.local
+export APP_ENV=prod
 C="php bin/console"
 r $C cache:clear; r $C exponential:install --no-interaction exponential-oss; r $C cache:clear
 ls var/cache/prod | grep -E 'Container\.php$'
