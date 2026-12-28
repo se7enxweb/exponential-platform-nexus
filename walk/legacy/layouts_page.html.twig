@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="{{ app.request.locale|replace({'_': '-'}) }}">
+<head>
+    <meta charset="utf-8">
+    <title>{{ content is defined ? content.name : '' }}</title>
+    {{ encore_entry_link_tags('app') }}
+</head>
+<body>
+{% block layout %}
+    {% block content %}{% endblock %}
+{% endblock %}
+</body>
+</html>

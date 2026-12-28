@@ -1,0 +1,9 @@
+ibexa:
+    system:
+        default:
+            page_layout: '@ibexadesign/layouts_page.html.twig'
+            ng_content_view:
+                full:
+                    page:
+                        template: '@ibexadesign/content/page.html.twig'
+                        match: []

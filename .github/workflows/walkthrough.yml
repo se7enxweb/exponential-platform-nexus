@@ -1,0 +1,97 @@
+name: Walk-through with released packages
+
+on:
+    push:
+        branches: [walkthrough-released-packages]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: walkthrough
+    cancel-in-progress: true
+
+env:
+    # The versions under test
+    NEXUS_VERSION: 1.2.0.13
+    LEGACY_VERSION: 4.6.23.17
+    THEME_VERSION: 1.5.108
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+    EXP_SETUP_TELEMETRY: 0
+    EXP_TELEMETRY_CHANNEL_INTERNAL: 1
+
+jobs:
+    walk:
+        name: ${{ matrix.name }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 120
+        strategy:
+            fail-fast: false
+            max-parallel: 6
+            matrix:
+                include:
+                    - { name: 'Package references, MariaDB', kind: exponential, db: mysql, package: sevenx_multisite, branch: package-references-of-every-object }
+                    - { name: 'Clean demo, MariaDB', kind: exponential, db: mysql, package: sevenx_multisite_clean, branch: main }
+                    - { name: 'Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18' }
+                    - { name: 'Nexus, PostgreSQL', kind: nexus, db: pgsql, package: sevenx_multisite, branch: main, get: create-project, node: '18' }
+                    - { name: 'Platform Legacy, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: create-project, node: '20' }
+                    - { name: 'Platform Legacy with layouts, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1' }
+        env:
+            KIND: ${{ matrix.kind }}
+            DB: ${{ matrix.db }}
+            PACKAGE: ${{ matrix.package }}
+            BRANCH: ${{ matrix.branch }}
+            GET: ${{ matrix.get }}
+            LAYOUTS: ${{ matrix.layouts }}
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  persist-credentials: false
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+                  extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
+                  ini-values: memory_limit=2G, date.timezone=UTC, opcache.jit=disable, opcache.jit_buffer_size=0
+                  tools: composer:v2
+
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              if: matrix.node
+              with:
+                  node-version: ${{ matrix.node }}
+
+            - name: Passwords for this run
+              run: |
+                  for name in DB_PW ADMIN_PW TEST_PW; do
+                      value="Aa1-$(openssl rand -hex 12)"
+                      echo "::add-mask::$value"
+                      echo "$name=$value" >> "$GITHUB_ENV"
+                  done
+
+            - name: Database
+              run: bash walk/database.sh
+
+            - name: Exponential
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bash walk/exponential.sh
+
+            - name: Platform
+              if: ${{ !cancelled() && matrix.kind != 'exponential' }}
+              run: bash walk/platform.sh
+
+            - name: Pages
+              if: ${{ !cancelled() }}
+              run: bash walk/pages.sh
+
+            - name: Keep the page comparison
+              if: always()
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              with:
+                  name: pages-${{ strategy.job-index }}
+                  path: out/*.json
+                  retention-days: 3
+                  if-no-files-found: ignore
