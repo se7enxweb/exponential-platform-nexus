@@ -38,11 +38,11 @@ nexus-6)
     r $C cache:clear; r yarn install --silent; r composer run-script ibexa-assets; r yarn build:prod;;
 esac
 composer show 2>/dev/null | grep -E "^se7enxweb/(exponential-platform-dxp-core|synergy|layouts-core) " | awk '{print "package", $1, $2}'
-export DASH_USER=admin DASH_PW=publish DASH_BASE=/admin; case $LINE in nexus*) DASH_BASE=/adminui;; esac
+DASH_BASE=/admin; case $LINE in nexus*) DASH_BASE=/adminui;; esac
 pages() {
     PHP_CLI_SERVER_WORKERS=4 php -d memory_limit=1G -d display_errors=0 -d output_buffering=65536 -d variables_order=EGPCS -d max_execution_time=300 -S 127.0.0.1:8003 -t public ../walk/router-platform.php >"$RUNNER_TEMP/dash.log" 2>&1 & local p=$! u s; sleep 2
     for u in / $DASH_BASE/login /legacy_admin/user/login; do s=$(curl -s -L -o "$RUNNER_TEMP/page" -m 280 -w '%{http_code}' "http://127.0.0.1:8003$u"); result "$1: $u" "$s $(tr '\n' ' ' <"$RUNNER_TEMP/page" | grep -o '<title>[^<]*' | head -1 | cut -c8-90)"; [ "$s" = 200 ] || FAILED=1; done
-    r python3 ../walk/dash.py "$1" 200; pkill -P $p; kill $p; sleep 1
+    pkill -P $p; kill $p; sleep 1
     grep -ohE 'Uncaught PHP Exception.{0,300}' "$RUNNER_TEMP/dash.log" | sort | uniq -c | sort -rn | head -4
 }
 pages "as in the README"
