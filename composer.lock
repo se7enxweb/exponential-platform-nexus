@@ -12497,16 +12497,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v4.6.33.1",
+            "version": "v4.6.33.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "e3e2dd90e0146f406fff17e2c7a1de58e10d2948"
+                "reference": "4c8e02669a95fde870a41473dd6c30d7bd887cd8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/e3e2dd90e0146f406fff17e2c7a1de58e10d2948",
-                "reference": "e3e2dd90e0146f406fff17e2c7a1de58e10d2948",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/4c8e02669a95fde870a41473dd6c30d7bd887cd8",
+                "reference": "4c8e02669a95fde870a41473dd6c30d7bd887cd8",
                 "shasum": ""
             },
             "require": {
@@ -12558,7 +12558,7 @@
                 "phpunit/phpunit": "8.4.0",
                 "symfony/dependency-injection": "5.3.7",
                 "symfony/security-core": "5.3.0",
-                "twig/twig": "<3.11.5 || >=3.12 <3.19.2 || >=3.20 <3.31.1"
+                "twig/twig": "<3.11.7 || >=3.12 <3.19.4 || >=3.20 <3.32.1"
             },
             "replace": {
                 "ezsystems/ezplatform-kernel": "*",
@@ -12580,7 +12580,7 @@
                 "phpunit/phpunit": "^9.6",
                 "se7enxweb/code-style": "^2.3.1.1",
                 "se7enxweb/test-core": "^4.6.33.1",
-                "se7enxweb/twig": "~3.11.5 || ~3.19.2",
+                "se7enxweb/twig": "~3.11.7 || ~3.19.4",
                 "symfony/phpunit-bridge": "^5.4",
                 "symfony/runtime": "^5.3.0"
             },
@@ -12627,10 +12627,10 @@
             "description": "Ibexa DXP and Open Source core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://ibexa.co",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v4.6.33.1"
+                "source": "https://github.com/se7enxweb/core/tree/v4.6.33.4"
             },
-            "time": "2026-12-19T16:02:51+00:00",
-            "published-time": "2026-12-19T16:39:42+00:00"
+            "time": "2026-12-28T01:57:14+00:00",
+            "published-time": "2026-12-28T03:28:27+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
@@ -22773,16 +22773,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.32.0",
+            "version": "v3.32.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65"
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/2b7fbfe19db684d368a8543aa6c36cca915a1c65",
-                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                 "shasum": ""
             },
             "require": {
@@ -22837,7 +22837,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.32.0"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {
@@ -22849,8 +22849,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-19T18:43:43+00:00",
-            "published-time": "2026-12-19T18:43:57+00:00"
+            "time": "2026-12-21T07:59:46+00:00",
+            "published-time": "2026-12-21T08:00:16+00:00"
         },
         {
             "name": "webmozart/assert",
