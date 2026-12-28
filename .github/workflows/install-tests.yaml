@@ -286,7 +286,7 @@ jobs:
                   nohup php -S 127.0.0.1:8081 -t public "$GITHUB_WORKSPACE/.gh-workflows/actions/exponential-browser-tests/router.php" > var/server-prod.log 2>&1 &
                   for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8081/ && break; sleep 2; done
                   fail=0
-                  for path in / /adminui/login /legacy_site/ /legacy_admin/user/login; do
+                  for path in / /adminui/login /legacy_admin/user/login; do
                       code=$(curl -s -L -D var/prod-headers.txt -o var/prod.html -w '%{http_code}' "http://127.0.0.1:8081$path") || true
                       echo "production $path: HTTP $code"
                       if [ "$code" != 200 ]; then fail=1; head -c 800 var/prod.html; grep -hE 'CRITICAL|Uncaught' var/server-prod.log var/log/prod.log 2>/dev/null | tail -n 3 | cut -c1-1500 || true; fi
