@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-release
+    group: walkthrough-update25
     cancel-in-progress: true
 
 env:
@@ -150,8 +150,9 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - { line: '3.3', php: '8.0', node: '20', release: 'v3.3.44.22', version: 'v2.3.16', commit: 'f0b3dbf1a52d84e2af925424b47f080afc794729', branch: 'release-3.3.44.23' }
-                    - { line: '3.3', php: '8.4', node: '20', release: 'v3.3.44.22', version: 'v2.3.16', commit: 'f0b3dbf1a52d84e2af925424b47f080afc794729', branch: 'release-3.3.44.23' }
+                    - { line: '2.5', php: '7.4', node: '14' }
+                    - { line: '2.5', php: '8.0', node: '14' }
+                    - { line: '2.5', php: '8.4', node: '14' }
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
@@ -175,4 +176,4 @@ jobs:
                   VERSION: ${{ matrix.version }}
                   COMMIT: ${{ matrix.commit }}
                   BRANCH: ${{ matrix.branch }}
-              run: bash walk/real.sh
+              run: bash walk/update25.sh
