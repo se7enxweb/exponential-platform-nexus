@@ -7,7 +7,8 @@ Full view of every class without a template of its own, with the page structure 
 the header, the first image, the intro, every other field with content and the children of a container.
 
 A field type which the platform cannot show (e.g. a price of Exponential) renders nothing, so it is left out, as are
-the fields which are not meant for visitors.
+the fields which are not meant for visitors. Exponential writes e-mail addresses in a form that robots cannot read, the
+platform has no such form: an address field (e.g. the recipient of a form) is left out, authors are shown by name.
 
 #}
 
@@ -16,7 +17,12 @@ the fields which are not meant for visitors.
 {% set title_fields = ['title', 'name', 'short_title', 'short_name'] %}
 {% set intro_fields = ['full_intro', 'intro', 'short_description', 'summary', 'lead', 'teaser_intro'] %}
 {% set text_types = ['ezxmltext', 'ezrichtext', 'eztext'] %}
-{% set hidden_types = ['ezuser', 'xrowmetadata', 'novaseometas', 'eztags', 'ezpage'] %}
+{# Accounts, sign-in data, newsletter configuration, page metadata and layouts: the field types Exponential leaves out #}
+{% set hidden_types = [
+    'ezuser', 'ezpassword', 'ezsubtreesubscription', 'sevenxauthentication2fa',
+    'eznewsletter', 'cjwnewsletterlist', 'cjwnewsletterlistvirtual', 'cjwnewsletteredition', 'cjwnewslettersubscription',
+    'xrowmetadata', 'novaseometas', 'ezpage', 'eztags', 'ezemail'
+] %}
 
 {% block content %}
     {% set image_field = null %}
@@ -86,7 +92,13 @@ the fields which are not meant for visitors.
                             and (image_field is null or field.fieldDefIdentifier != image_field.fieldDefIdentifier)
                         %}
                             {# The captured form stays markup, an assigned string would be escaped #}
-                            {% set field_content %}{{ ng_render_field(field) }}{% endset %}
+                            {% set field_content %}
+                                {% if field.fieldTypeIdentifier == 'ezauthor' %}
+                                    {{ field.value.authors|map(author => author.name)|join(', ') }}
+                                {% else %}
+                                    {{ ng_render_field(field) }}
+                                {% endif %}
+                            {% endset %}
                             {% if field_content|trim is empty %}
                                 {# The platform cannot show it #}
                             {% elseif field.fieldTypeIdentifier in text_types %}

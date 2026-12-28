@@ -74,6 +74,35 @@ final class ContentViewTest extends TestCase
     }
 
     /**
+     * The generic view prints every other field: these are not for visitors, Exponential leaves them out as well.
+     */
+    public function testGenericViewLeavesOutPrivateFields(): void
+    {
+        $template = (string) file_get_contents(self::PROJECT_DIR . '/templates/themes/app/content/views/full.html.twig');
+
+        self::assertSame(1, preg_match('/{% set hidden_types = \\[(.*?)\\] %}/s', $template, $matches));
+        preg_match_all("/'(\\w+)'/", $matches[1], $hiddenTypes);
+
+        foreach ([
+            'ezuser',
+            'ezpassword',
+            'ezemail',
+            'ezsubtreesubscription',
+            'sevenxauthentication2fa',
+            'cjwnewsletterlist',
+            'cjwnewsletterlistvirtual',
+            'cjwnewsletteredition',
+            'cjwnewslettersubscription',
+            'eznewsletter',
+            'xrowmetadata',
+        ] as $fieldType) {
+            self::assertContains($fieldType, $hiddenTypes[1]);
+        }
+
+        self::assertStringContainsString("field.fieldTypeIdentifier == 'ezauthor'", $template, 'The field template of the platform links the e-mail address of an author');
+    }
+
+    /**
      * The markup of a field is escaped when it is assigned to a variable, and shown as text then.
      */
     public function testMarkupOfFieldsIsNotAssigned(): void
