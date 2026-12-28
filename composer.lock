@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "33e71bfe6090a80c42abee220a05f0df",
+    "content-hash": "024f77787f41bb6cdfdbacb163e33e7c",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -12188,16 +12188,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v4.6.33.5",
+            "version": "v4.6.33.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "da4d278e3892b029b53bc5571642740ec93ead0a"
+                "reference": "fb0604b7582527a688d5a6464dd204c4f7f679ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/da4d278e3892b029b53bc5571642740ec93ead0a",
-                "reference": "da4d278e3892b029b53bc5571642740ec93ead0a",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/fb0604b7582527a688d5a6464dd204c4f7f679ad",
+                "reference": "fb0604b7582527a688d5a6464dd204c4f7f679ad",
                 "shasum": ""
             },
             "require": {
@@ -12246,6 +12246,7 @@
                 "ezsystems/ezpublish-legacy": "*",
                 "friendsofphp/php-cs-fixer": "3.5.0",
                 "league/flysystem": "<2.5.1 || >=2.6 <3.36",
+                "php-http/client-common": "<2.7.5 || 2.8.0",
                 "phpunit/phpunit": "8.4.0",
                 "symfony/dependency-injection": "5.3.7",
                 "symfony/security-core": "5.3.0",
@@ -12318,9 +12319,10 @@
             "description": "Ibexa DXP and Open Source core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://ibexa.co",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v4.6.33.5"
+                "source": "https://github.com/se7enxweb/core/tree/v4.6.33.6"
             },
-            "time": "2026-12-28T10:36:55+00:00"
+            "time": "2026-12-28T13:45:58+00:00",
+            "published-time": "2026-12-28T14:25:02+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
@@ -17611,16 +17613,16 @@
         },
         {
             "name": "se7enxweb/sevenx-themes-media",
-            "version": "v1.5.107",
+            "version": "v1.5.108",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_themes_media.git",
-                "reference": "9c587ad0540666a6a13fa58ad0d61addd96f66de"
+                "reference": "49132c4e70bed5397fe056f6d2a8cb21b21c1ba4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/sevenx_themes_media/zipball/9c587ad0540666a6a13fa58ad0d61addd96f66de",
-                "reference": "9c587ad0540666a6a13fa58ad0d61addd96f66de",
+                "url": "https://api.github.com/repos/se7enxweb/sevenx_themes_media/zipball/49132c4e70bed5397fe056f6d2a8cb21b21c1ba4",
+                "reference": "49132c4e70bed5397fe056f6d2a8cb21b21c1ba4",
                 "shasum": ""
             },
             "require": {
@@ -17663,7 +17665,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/sevenx_themes_media/issues",
-                "source": "https://github.com/se7enxweb/sevenx_themes_media/tree/v1.5.107"
+                "source": "https://github.com/se7enxweb/sevenx_themes_media/tree/v1.5.108"
             },
             "funding": [
                 {
@@ -17691,7 +17693,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-28T10:08:24+00:00"
+            "time": "2026-12-28T12:51:30+00:00",
+            "published-time": "2026-12-28T12:53:32+00:00"
         },
         {
             "name": "se7enxweb/sevenx-themes-react",
@@ -25468,5 +25471,5 @@
     "platform-overrides": {
         "php": "8.2.0"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
