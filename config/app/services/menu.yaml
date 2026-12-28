@@ -1,0 +1,15 @@
+services:
+    App\Menu\FooterLinksMenuBuilder:
+        arguments:
+            $factory: '@ngsite.menu.factory.location'
+            $loadService: '@netgen.ibexa_site_api.load_service'
+            $urlMatcher: '@router.default'
+            $urlAliasService: '@ibexa.api.service.url_alias'
+            # The folder [SiteInfo] FooterLinksRemoteID names in the menu.ini of Exponential
+            $folderRemoteId: 'media-o-footer-links'
+
+    app.menu.footer_links:
+        class: Knp\Menu\MenuItem
+        factory: ['@App\Menu\FooterLinksMenuBuilder', createMenu]
+        tags:
+            - { name: knp_menu.menu, alias: app_footer_links }

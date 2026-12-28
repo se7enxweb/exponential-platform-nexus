@@ -56,6 +56,12 @@
             </ul>
         </nav>
 
+        <div class="footer-menu footer-links">
+            {% block page_footer_links %}
+                {{ render_esi(controller('ngsite.controller.menu', {menuName: 'app_footer_links'})) }}
+            {% endblock %}
+        </div>
+
         <div class="footer-info">
             {% if not ngsite.siteInfoContent.fields.related_cookie_policy.empty %}
                 <a href="#" class="js-open-ng-cc d-block my-2">{{ 'ngsite.layout.cookie_settings'|trans }}</a>

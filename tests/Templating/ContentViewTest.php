@@ -103,6 +103,20 @@ final class ContentViewTest extends TestCase
     }
 
     /**
+     * The platform shows the shop fields of Exponential, it does not sell.
+     */
+    public function testProductShowsShopFieldsWithoutBasket(): void
+    {
+        $template = (string) \file_get_contents(
+            self::PROJECT_DIR . '/templates/themes/app/content/views/full/product.html.twig',
+        );
+
+        self::assertStringContainsString("['price', 'additional_options', 'rating', 'specifications']", $template);
+        self::assertStringNotContainsString('<form', $template);
+        self::assertStringNotContainsString('<button', $template);
+    }
+
+    /**
      * The markup of a field is escaped when it is assigned to a variable, and shown as text then.
      */
     public function testMarkupOfFieldsIsNotAssigned(): void

@@ -33,6 +33,10 @@
             </div>
         {% endif %}
 
+        {% if content.hasField('price') %}
+            {{ ng_render_field(content.fields.price) }}
+        {% endif %}
+
         <p class="product-card-more">
             <a class="btn btn-primary" href="{{ ibexa_path(location) }}">{{ 'ngsite.product.details'|trans }}</a>
         </p>
