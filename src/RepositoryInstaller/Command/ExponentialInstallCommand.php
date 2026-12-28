@@ -11,6 +11,7 @@ namespace App\RepositoryInstaller\Command;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\SqlitePlatform;
 use Ibexa\Bundle\Core\ApiLoader\RepositoryConfigurationProvider;
+use Ibexa\Bundle\RepositoryInstaller\Adoption\DatabaseContentInspector;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -40,6 +41,7 @@ final class ExponentialInstallCommand extends Command
     public const EXIT_PARAMETERS_NOT_FOUND = 5;
     public const EXIT_UNKNOWN_INSTALL_TYPE = 6;
     public const EXIT_MISSING_PERMISSIONS = 7;
+    public const EXIT_DATABASE_HAS_CONTENT = 8;
 
     private Connection $connection;
 
@@ -54,18 +56,22 @@ final class ExponentialInstallCommand extends Command
 
     private RepositoryConfigurationProvider $repositoryConfigurationProvider;
 
+    private ?DatabaseContentInspector $databaseContentInspector;
+
     public function __construct(
         Connection $connection,
         array $installers,
         CacheItemPoolInterface $cachePool,
         string $environment,
-        RepositoryConfigurationProvider $repositoryConfigurationProvider
+        RepositoryConfigurationProvider $repositoryConfigurationProvider,
+        ?DatabaseContentInspector $databaseContentInspector = null
     ) {
         $this->connection = $connection;
         $this->installers = $installers;
         $this->cachePool = $cachePool;
         $this->environment = $environment;
         $this->repositoryConfigurationProvider = $repositoryConfigurationProvider;
+        $this->databaseContentInspector = $databaseContentInspector;
         parent::__construct();
     }
 
@@ -84,6 +90,12 @@ final class ExponentialInstallCommand extends Command
             InputOption::VALUE_NONE,
             'Skip indexing (exponential:reindex)',
         );
+        $this->addOption(
+            'delete-existing-content',
+            null,
+            InputOption::VALUE_NONE,
+            'Install even if the database belongs to an Exponential installation. Its content is lost.',
+        );
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -92,8 +104,23 @@ final class ExponentialInstallCommand extends Command
         $this->checkPermissions();
         $this->checkCreateDatabase($output);
 
+        if (
+            !$input->getOption('delete-existing-content')
+            && $this->databaseContentInspector !== null
+            && $this->databaseContentInspector->hasExponentialContent()
+        ) {
+            (new SymfonyStyle($input, $output))->error([
+                'The database belongs to an Exponential installation, whose content an installation would delete. Nothing was changed.',
+                'To use the database together with Exponential, run exponential:database:adopt.',
+                'To delete its content and install again, add --delete-existing-content.',
+            ]);
+
+            return self::EXIT_DATABASE_HAS_CONTENT;
+        }
+
         $schemaManager = $this->connection->getSchemaManager();
-        if (!empty($schemaManager->listTables())) {
+        // By name only: Doctrine cannot read a column without a type, which Exponential databases on SQLite have
+        if (!empty($schemaManager->listTableNames())) {
             $io = new SymfonyStyle($input, $output);
             if (!$io->confirm('Running this command will delete data in all Ibexa generated tables. Continue?')) {
                 return 0;
