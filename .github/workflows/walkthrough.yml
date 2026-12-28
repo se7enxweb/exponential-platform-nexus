@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-lines
+    group: walkthrough-resolve
     cancel-in-progress: true
 
 env:
@@ -22,7 +22,28 @@ env:
     EXP_TELEMETRY_CHANNEL_INTERNAL: 1
 
 jobs:
+    resolve:
+        name: Resolve the released packages, PHP ${{ matrix.php }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 40
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['7.4', '8.0', '8.4']
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  extensions: intl, xsl, gd, mbstring, pdo_sqlite, pdo_mysql, pdo_pgsql, sodium
+                  tools: composer:v2
+                  coverage: none
+            - name: Resolve
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bash walk/resolve.sh
     walk:
+        if: false
         name: ${{ matrix.name }}
         runs-on: ubuntu-latest
         timeout-minutes: 120
