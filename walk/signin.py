@@ -29,7 +29,7 @@ def setup(c, t):
     d = {'Method': 'totp', 'Secret': sec[1], 'Code': code(sec[1]), 'SetupButton': '1'}
     for x in re.findall(r'<input\b[^>]*type="hidden"[^>]*>', form):
         a = dict(re.findall(r'([\w-]+)="([^"]*)"', x)); d.setdefault(a.get('name', ''), a.get('value', ''))
-    s, t, l = c.req(re.sub('^https?://[^/]+', '', act[1]), d); print('   setup answered', s, l); return s, t, l
+    s, t, l = c.req(re.sub('^https?://[^/]+', '', act[1]), d); print('   form answered', s); return s, t, l
 # the account of the installer, and one made for this test; the form is sent with every field it has
 for who, w in (('admin', os.environ['ADMIN_PW']), ('testadmin', pw)):
     c = C(8001); s, t, l = c.req('/admin/user/login')
@@ -39,12 +39,12 @@ for who, w in (('admin', os.environ['ADMIN_PW']), ('testadmin', pw)):
         if a.get('type') == 'hidden' and 'name' in a: d[a['name']] = html.unescape(a.get('value', ''))
     print('login page', s, 'hidden fields', sorted(d), 'cookies', cookies(c))
     d.update(Login=who, Password=w, LoginButton='Login'); act = re.search(r'<form[^>]*action="([^"]*user/login[^"]*)"', t)
-    s, t, l = c.req(re.sub('^https?://[^/]+', '', act[1]) if act else '/admin/user/login', d); print('form', act and act[1], 'answer', s, 'goes to', l, 'cookies', cookies(c))
+    s, t, l = c.req(re.sub('^https?://[^/]+', '', act[1]) if act else '/admin/user/login', d); print('form answer', s)
     n = 0
-    while l and n < 5: s, t, l = c.req(re.sub('^https?://[^/]+', '', l) or '/'); n += 1; print('   then', s, title(t), l)
+    while l and n < 5: s, t, l = c.req(re.sub('^https?://[^/]+', '', l) or '/'); n += 1; print('   then', s)
     if 'tfa-setup-form' in t:
         s, t, l = setup(c, t); n = 0
-        while l and n < 5: s, t, l = c.req(re.sub('^https?://[^/]+', '', l) or '/'); n += 1; print('   then', s, title(t), l)
+        while l and n < 5: s, t, l = c.req(re.sub('^https?://[^/]+', '', l) or '/'); n += 1; print('   then', s)
     for u in ('/admin/content/dashboard', '/admin/setup/cache'):
         s2, t2, l2 = c.req(u); print('  ', u, s2, title(t2), l2, 'logout link', 'user/logout' in t2)
     say('Exponential administration, signed in as ' + who, s2 == 200 and 'user/logout' in t2, f'{s2} "{title(t2)}"')
@@ -55,13 +55,13 @@ if kind != 'exponential':
     # every test account at every address: the answer of the form, then the page behind it
     import json
     for n, who in enumerate(('testadmin', 'testadmin2', 'testmember'), 1):
-        for letter, form, page in (('a', base + '/login', base + '/dashboard'), ('b', '/login', base + '/dashboard'), ('c', '', base + '/dashboard')):
+        for letter, form, page in (('a', base + '/login', base + '/dashboard'), ('b', '/login', base + '/dashboard'), ('c', '', base + '/dashboard'), ('d', '', base + '/dashboard')):
             c = C(8002)
             if form:
                 s, t, l = c.req(form); tok = re.search(r'name="_csrf_token" value="([^"]+)"', t); act = re.search(r'action="([^"]*login_check[^"]*)"', t)
                 s, t, l = c.req(re.sub('^https?://[^/]+', '', act[1]) if act else form + '_check', {'_username': who, '_password': pw, '_csrf_token': tok[1] if tok else ''})
             else:
-                q = urllib.request.Request(c.b + '/api/ibexa/v2/user/sessions', json.dumps({'SessionInput': {'login': who, 'password': pw}}).encode(), {'Content-Type': 'application/vnd.ibexa.api.SessionInput+json', 'Accept': 'application/vnd.ibexa.api.Session+json'})
+                q = urllib.request.Request(c.b + (base if letter == 'd' else '') + '/api/ibexa/v2/user/sessions', json.dumps({'SessionInput': {'login': who, 'password': pw}}).encode(), {'Content-Type': 'application/vnd.ibexa.api.SessionInput+json', 'Accept': 'application/vnd.ibexa.api.Session+json'})
                 try: s = c.op.open(q, timeout=280).status
                 except urllib.error.HTTPError as x: s = x.code
                 l = ''

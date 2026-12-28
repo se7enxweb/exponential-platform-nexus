@@ -35,8 +35,10 @@ jobs:
                     # - { name: 'Clean demo, MariaDB', kind: exponential, db: mysql, package: sevenx_multisite_clean, branch: main }
                     - { name: 'Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18' }
                     # - { name: 'Nexus, PostgreSQL', kind: nexus, db: pgsql, package: sevenx_multisite, branch: main, get: create-project, node: '18' }
-                    - { name: 'Platform Legacy, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: create-project, node: '20' }
+                    - { name: 'Platform Legacy, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: create-project, node: '20', core: '54', languages: keep }
                     - { name: 'Platform Legacy with layouts, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1' }
+                    - { name: 'Platform Legacy, layouts added to an existing project, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1', existing: '1' }
+                    - { name: 'Platform Legacy with a database of its own, MariaDB', kind: legacy, db: mysql, get: create-project, node: '20', core: '54', own: '1' }
         env:
             KIND: ${{ matrix.kind }}
             DB: ${{ matrix.db }}
@@ -44,6 +46,10 @@ jobs:
             BRANCH: ${{ matrix.branch }}
             GET: ${{ matrix.get }}
             LAYOUTS: ${{ matrix.layouts }}
+            CORE_PR: ${{ matrix.core }}
+            OWN: ${{ matrix.own }}
+            EXISTING: ${{ matrix.existing }}
+            ADMIN_LANGUAGES: ${{ matrix.languages }}
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
@@ -63,6 +69,9 @@ jobs:
               with:
                   node-version: ${{ matrix.node }}
 
+            - if: matrix.core
+              run: sudo apt-get install -y -q patchutils >/dev/null
+
             - name: Passwords for this run
               run: |
                   for name in DB_PW ADMIN_PW TEST_PW; do
@@ -75,6 +84,7 @@ jobs:
               run: bash walk/database.sh
 
             - name: Exponential
+              if: ${{ !matrix.own }}
               env:
                   GH_TOKEN: ${{ github.token }}
               run: bash walk/exponential.sh
@@ -84,7 +94,7 @@ jobs:
               run: bash walk/platform.sh
 
             - name: Pages
-              if: ${{ !cancelled() }}
+              if: ${{ !cancelled() && !matrix.own }}
               run: bash walk/pages.sh
 
             - name: Keep the page comparison
