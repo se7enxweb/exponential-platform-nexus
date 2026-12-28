@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-new-projects
+    group: walkthrough-update
     cancel-in-progress: true
 
 env:
@@ -39,8 +39,12 @@ jobs:
                     # - { name: 'Platform Legacy with layouts, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1' }
                     # - { name: 'Platform Legacy, layouts added to an existing project, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1', existing: '1' }
                     # - { name: 'Platform Legacy with a database of its own, MariaDB', kind: legacy, db: mysql, get: create-project, node: '20', core: '54', own: '1' }
-                    - { name: 'New project of line 5, MariaDB', kind: line, db: mysql, own: '1', line: '^5.0' }
-                    - { name: 'New project of line 6, MariaDB', kind: line, db: mysql, own: '1', line: '^6.0' }
+                    # - { name: 'New project of line 5, MariaDB', kind: line, db: mysql, own: '1', line: '^5.0' }
+                    # - { name: 'New project of line 6, MariaDB', kind: line, db: mysql, own: '1', line: '^6.0' }
+                    - { name: 'Update of the core, Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18', update: '1' }
+                    - { name: 'Update of the core, Platform Legacy, PHP 8.4', kind: line, script: update, db: mysql, own: '1' }
+                    - { name: 'Update of the core, Platform Legacy, PHP 8.0', kind: line, script: update, db: mysql, own: '1', php: '8.0', entries: '1' }
+                    - { name: 'Update of the core, Platform Legacy, PHP 7.4', kind: line, script: update, db: mysql, own: '1', php: '7.4', entries: '1' }
         env:
             KIND: ${{ matrix.kind }}
             DB: ${{ matrix.db }}
@@ -51,6 +55,8 @@ jobs:
             CORE_PR: ${{ matrix.core }}
             OWN: ${{ matrix.own }}
             LINE: ${{ matrix.line }}
+            UPDATE: ${{ matrix.update }}
+            ENTRIES: ${{ matrix.entries }}
             EXISTING: ${{ matrix.existing }}
             ADMIN_LANGUAGES: ${{ matrix.languages }}
         steps:
@@ -61,7 +67,7 @@ jobs:
             - name: Setup PHP
               uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
               with:
-                  php-version: '8.4'
+                  php-version: ${{ matrix.php || '8.4' }}
                   coverage: none
                   extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
                   ini-values: memory_limit=2G, date.timezone=UTC, opcache.jit=disable, opcache.jit_buffer_size=0
@@ -94,7 +100,7 @@ jobs:
 
             - name: Platform
               if: ${{ !cancelled() && matrix.kind != 'exponential' }}
-              run: bash walk/${{ matrix.line && 'newproject' || 'platform' }}.sh
+              run: bash walk/${{ matrix.script || (matrix.line && 'newproject') || 'platform' }}.sh
 
             - name: Pages
               if: ${{ !cancelled() && !matrix.own }}

@@ -34,6 +34,12 @@ r $C cache:clear; r $C exponential:settings:show
 r $C exponential:database:adopt; r $C exponential:database:adopt --apply --backup-exists --no-interaction; r $C exponential:database:adopt
 r $C cache:clear
 fi
+if [ "$UPDATE" = 1 ]; then # the documented update of an existing project
+    V() { composer show --locked "$1" 2>/dev/null | awk '/^versions/{print $NF}'; }
+    result "core before" "$(V se7enxweb/exponential-platform-dxp-core)"
+    r composer update se7enxweb/exponential-platform-dxp-core php-http/client-common php-http/message
+    result "core after (expected v4.6.33.6)" "$(V se7enxweb/exponential-platform-dxp-core)"; r $C cache:clear
+fi
 if [ "$LAYOUTS" = 1 ]; then
     cp -r config "$RUNNER_TEMP/config-before"
     L='se7enxweb/layouts-core:~1.4.16 se7enxweb/layouts-ibexa:~1.4.11 netgen/layouts-ibexa-site-api:~1.4.0'
