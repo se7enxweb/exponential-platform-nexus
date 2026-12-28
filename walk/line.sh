@@ -26,16 +26,16 @@ nexus-1.3)
     r git clone -q --depth 1 -b 1.3.0.x https://github.com/se7enxweb/exponential-platform-nexus.git platform || exit 1; cd "$P"
     r composer install --no-progress; environment
     r $C exponential:install exponential-media --no-interaction
-    r yarn install --silent; r yarn build:prod
+    r yarn install --silent; r yarn build:dev
     r $C assets:install --symlink --relative public; r yarn ibexa:build
     r $C lexik:jwt:generate-keypair; r $C ibexa:graphql:generate-schema; r $C cache:clear;;
 nexus-6)
     r git clone -q --depth 1 -b 6.x https://github.com/se7enxweb/exponential-platform-nexus.git platform || exit 1; cd "$P"; environment
-    r composer update --no-scripts --no-progress; r php bin/install-legacy-links
+    r composer install --no-scripts --no-progress; r php bin/install-legacy-links
     r $C exponential:install exponential-media --no-interaction
     r $C assets:install --symlink --relative public; r $C ezpublish:legacy:assets_install --symlink --relative --force public
     r $C ezpublish:legacybundles:install_extensions --relative; r $C ngsite:symlink:project; $C ezpublish:legacy:script bin/php/ezpgenerateautoloads.php >/dev/null 2>&1; echo "exit $?"
-    r $C cache:clear; r yarn install --silent; r composer run-script ibexa-assets; r yarn build:prod;;
+    r $C cache:clear; r yarn install --silent; r composer run-script ibexa-assets; r yarn build:dev;;
 esac
 composer show 2>/dev/null | grep -E "^se7enxweb/(exponential-platform-dxp-core|synergy|layouts-core) " | awk '{print "package", $1, $2}'
 DASH_BASE=/admin; case $LINE in nexus*) DASH_BASE=/adminui;; esac
@@ -46,7 +46,7 @@ pages() {
     grep -hE 'CRITICAL|Uncaught' "$RUNNER_TEMP/dash.log" var/log/*.log 2>/dev/null | grep -oE '(Uncaught PHP|CRITICAL).{0,420}' | sort | uniq -c | sort -rn | head -4
 }
 pages "as in the README"
-sed -i 's/^APP_ENV=.*/APP_ENV=prod/' .env.local; r $C cache:clear; pages "in prod"
+sed -i 's/^APP_ENV=.*/APP_ENV=prod/' .env.local; case $LINE in nexus*) r yarn build:prod;; esac; r $C cache:clear; pages "in prod"
 F=$FAILED; echo "failed so far: $F"
 again() { # a bundle with templates comes and goes
     composer config repositories.walk path ../walk/bundle; export COMPOSER_MIRROR_PATH_REPOS=1; r composer require --no-progress "walk/moved-bundle:1.0.0"; result "$1, bundle registered" "$(grep -c MovedBundle config/bundles.php)"
@@ -55,15 +55,8 @@ again() { # a bundle with templates comes and goes
     ls -d vendor/walk/moved-bundle 2>/dev/null
     $C about >"$RUNNER_TEMP/about.log" 2>&1; result "$1, a command afterwards" "exit $?"
 }
-again "script of the project"
-if [ $s != 0 ]; then mv -f var/cache/prod/App_KernelProdContainer.php var/container-before.php; r composer run-script post-update-cmd; fi
-python3 - <<'Y'
-import urllib.request
-n = urllib.request.urlopen('https://raw.githubusercontent.com/se7enxweb/sevenx-recipes/master/se7enxweb/exponential-platform-dxp/1.4/bin/install-legacy-links').read().decode()
-i = n.index('// Outside debug mode'); j = n.index('$links = ['); f = 'bin/install-legacy-links'; s = open(f).read(); a = '$root = dirname(__DIR__);\n'
-open(f, 'w').write(s.replace(a, a + '\n' + n[i:j].rstrip() + '\n', 1))
-Y
-r php -l bin/install-legacy-links
+cp ../walk/install-legacy-links bin/install-legacy-links; r php -l bin/install-legacy-links
 again "script with the change"; [ $s = 0 ] || F=1
-pages "at the end"
+again "a second time"; [ $s = 0 ] || F=1
+pages "at the end"; [ $FAILED = 0 ] || F=1
 exit $F

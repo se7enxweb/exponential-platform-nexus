@@ -23,6 +23,7 @@ env:
 
 jobs:
     resolve:
+        if: false
         name: Resolve the released packages, PHP ${{ matrix.php }}
         runs-on: ubuntu-latest
         timeout-minutes: 40
@@ -43,7 +44,6 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
               run: bash walk/resolve.sh
     walk:
-        if: false
         name: ${{ matrix.name }}
         runs-on: ubuntu-latest
         timeout-minutes: 120
