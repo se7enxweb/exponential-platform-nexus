@@ -1,0 +1,13 @@
+{
+    "name": "walk/validator-replace",
+    "description": "Stand-in without code, for resolving only",
+    "version": "3.2.7",
+    "license": "MIT",
+    "require": {
+        "php": ">=7.2",
+        "doctrine/lexer": "^1.2|^2"
+    },
+    "replace": {
+        "egulias/email-validator": "self.version"
+    }
+}
