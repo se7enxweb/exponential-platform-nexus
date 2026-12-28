@@ -141,6 +141,9 @@ jobs:
           code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)
           echo "legacy front end: $code"; test "$code" = 200
           head -c 600 var/legacy_site.html
+          # redirects of the legacy kernel must not name index.php, which the platform rejects
+          code=$(curl -s -L -o var/legacy_logout.html -w '%{http_code} %{url_effective}' http://127.0.0.1:8080/legacy_site/user/logout)
+          echo "legacy redirect after logout: $code"; test "$code" = '200 http://127.0.0.1:8080/legacy_site/'
 
       - name: Exponential 6 (Legacy) admin
         run: |
