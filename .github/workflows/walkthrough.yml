@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-legacy
+    group: walkthrough-moved
     cancel-in-progress: true
 
 env:
@@ -44,6 +44,7 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
               run: bash walk/resolve.sh
     walk:
+        if: false
         name: ${{ matrix.name }}
         runs-on: ubuntu-latest
         timeout-minutes: 120
@@ -150,18 +151,16 @@ jobs:
                   retention-days: 3
                   if-no-files-found: ignore
     real:
-        if: false
-        name: Nexus ${{ matrix.line }}, ${{ matrix.what }}, PHP ${{ matrix.php }}
+        name: Line ${{ matrix.line }}, ${{ matrix.what }}, PHP ${{ matrix.php }}
         runs-on: ubuntu-22.04
         timeout-minutes: 60
         strategy:
             fail-fast: false
             matrix:
                 include:
-                    - { line: '1.1', php: '8.0', node: '20', run: 'tags', what: 'new', release: 'v1.1.0.19', branch: 'v1.1.0.20' }
-                    - { line: '1.1', php: '8.0', node: '20', run: 'tags', what: 'update', release: 'v1.1.0.19', branch: 'v1.1.0.20' }
-                    - { line: '1.2', php: '8.4', node: '18', run: 'tags', what: 'new', release: 'v1.2.0.14', branch: 'v1.2.0.15' }
-                    - { line: '1.2', php: '8.4', node: '18', run: 'tags', what: 'update', release: 'v1.2.0.14', branch: 'v1.2.0.15' }
+                    - { line: '5', php: '8.4', node: '24', run: 'moved', what: 'packages that move', release: 'v5.0.3.14', branch: 'v5.0.3.14' }
+                    - { line: '5', php: '8.5', node: '24', run: 'moved', what: 'packages that move', release: 'v5.0.3.14', branch: 'v5.0.3.14' }
+                    - { line: '5', php: '8.6', node: '24', run: 'moved', what: 'packages that move', release: 'v5.0.3.14', branch: 'v5.0.3.14' }
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
