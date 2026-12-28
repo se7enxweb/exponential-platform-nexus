@@ -69,7 +69,7 @@
         "se7enxweb/psr-http-message-bridge": "^2.3.2",
         "se7enxweb/htmlpurifier": "~4.19.2",
         "se7enxweb/jwt": "~4.3.1",
-        "se7enxweb/exponential-platform-custom-tags-bundle": "^4.0@dev"
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^4.0"
     },
     "require-dev": {
         "symfony/maker-bundle": "^1.48",
