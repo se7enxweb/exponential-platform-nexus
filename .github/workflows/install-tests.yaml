@@ -47,6 +47,16 @@ jobs:
                   composer --version
                   composer audit --locked --abandoned=ignore
 
+            # se7enxweb/email-validator stands for egulias/email-validator; Composer does not compare it with the
+            # advisories of the original name
+            - name: Every advisory of egulias/email-validator is fixed in our package
+              run: |
+                  curl -sSf --retry 3 'https://packagist.org/api/security-advisories/?packages[]=egulias/email-validator' | jq -r '.advisories["egulias/email-validator"][].advisoryId' | sort > "$RUNNER_TEMP/published"
+                  curl -sSf --retry 3 https://raw.githubusercontent.com/se7enxweb/email-validator/3.x/.github/advisories-fixed.json | jq -r 'keys[]' | sort > "$RUNNER_TEMP/fixed"
+                  test -s "$RUNNER_TEMP/published"
+                  comm -23 "$RUNNER_TEMP/published" "$RUNNER_TEMP/fixed" | tee "$RUNNER_TEMP/open"
+                  test ! -s "$RUNNER_TEMP/open"
+
     install-command:
         name: Install command keeps the content of Exponential
         runs-on: ubuntu-latest
