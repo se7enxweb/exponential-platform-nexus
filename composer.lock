@@ -13894,16 +13894,16 @@
         },
         {
             "name": "se7enxweb/ezplatform-kernel",
-            "version": "v1.3.48",
+            "version": "v1.3.49",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ezplatform-kernel.git",
-                "reference": "842749c093b16b23b42c1f4988cfe54d5c020fef"
+                "reference": "ad699368eead71a2f95e08ca7dff006c48dfd108"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ezplatform-kernel/zipball/842749c093b16b23b42c1f4988cfe54d5c020fef",
-                "reference": "842749c093b16b23b42c1f4988cfe54d5c020fef",
+                "url": "https://api.github.com/repos/se7enxweb/ezplatform-kernel/zipball/ad699368eead71a2f95e08ca7dff006c48dfd108",
+                "reference": "ad699368eead71a2f95e08ca7dff006c48dfd108",
                 "shasum": ""
             },
             "require": {
@@ -14023,7 +14023,7 @@
             "homepage": "https://platform.exponential.earth",
             "support": {
                 "issues": "https://github.com/se7enxweb/ezplatform-kernel/issues",
-                "source": "https://github.com/se7enxweb/ezplatform-kernel/tree/v1.3.48"
+                "source": "https://github.com/se7enxweb/ezplatform-kernel/tree/v1.3.49"
             },
             "funding": [
                 {
@@ -14051,8 +14051,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-18T12:25:53+00:00",
-            "published-time": "2026-12-18T17:49:57+00:00"
+            "time": "2026-12-28T01:57:32+00:00",
+            "published-time": "2026-12-28T02:41:52+00:00"
         },
         {
             "name": "se7enxweb/ezplatform-matrix-fieldtype",
