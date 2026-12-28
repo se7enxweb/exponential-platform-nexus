@@ -43,15 +43,16 @@ pages() {
     PHP_CLI_SERVER_WORKERS=4 php -d memory_limit=1G -d display_errors=0 -d output_buffering=65536 -d variables_order=EGPCS -d max_execution_time=300 -S 127.0.0.1:8003 -t public ../walk/router-platform.php >"$RUNNER_TEMP/dash.log" 2>&1 & local p=$! u s; sleep 2
     for u in / $DASH_BASE/login /legacy_admin/user/login; do s=$(curl -s -L -o "$RUNNER_TEMP/page" -m 280 -w '%{http_code}' "http://127.0.0.1:8003$u"); result "$1: $u" "$s $(tr '\n' ' ' <"$RUNNER_TEMP/page" | grep -o '<title>[^<]*' | head -1 | cut -c8-90)"; [ "$s" = 200 ] || FAILED=1; done
     pkill -P $p; kill $p; sleep 1
-    grep -ohE 'Uncaught PHP Exception.{0,300}' "$RUNNER_TEMP/dash.log" | sort | uniq -c | sort -rn | head -4
+    grep -hE 'CRITICAL|Uncaught' "$RUNNER_TEMP/dash.log" var/log/*.log 2>/dev/null | grep -oE '(Uncaught PHP|CRITICAL).{0,420}' | sort | uniq -c | sort -rn | head -4
 }
 pages "as in the README"
 sed -i 's/^APP_ENV=.*/APP_ENV=prod/' .env.local; r $C cache:clear; pages "in prod"
 F=$FAILED; echo "failed so far: $F"
 again() { # a bundle with templates comes and goes
-    composer config repositories.walk path ../walk/bundle; r composer require --no-progress "walk/moved-bundle:1.0.0"; result "$1, bundle registered" "$(grep -c MovedBundle config/bundles.php)"
-    r $C cache:clear; ls var/cache/prod | grep -E 'Container\.php$'
+    composer config repositories.walk path ../walk/bundle; export COMPOSER_MIRROR_PATH_REPOS=1; r composer require --no-progress "walk/moved-bundle:1.0.0"; result "$1, bundle registered" "$(grep -c MovedBundle config/bundles.php)"
+    ls -ld vendor/walk/moved-bundle; r $C cache:clear; ls var/cache/prod | grep -E 'Container\.php$'
     composer remove --no-progress walk/moved-bundle >"$RUNNER_TEMP/remove.log" 2>&1; s=$?; result "$1, package removed" "exit $s"; grep -vE '^\{|Deprecat|Linked' "$RUNNER_TEMP/remove.log" | tail -25 | cut -c1-240
+    ls -d vendor/walk/moved-bundle 2>/dev/null
     $C about >"$RUNNER_TEMP/about.log" 2>&1; result "$1, a command afterwards" "exit $?"
 }
 again "script of the project"
