@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-real-25
+    group: walkthrough-release
     cancel-in-progress: true
 
 env:
@@ -143,16 +143,15 @@ jobs:
                   retention-days: 3
                   if-no-files-found: ignore
     real:
-        name: Platform Legacy ${{ matrix.line }} with the next user package, PHP ${{ matrix.php }}
+        name: Platform Legacy ${{ matrix.line }} ${{ matrix.branch }}, PHP ${{ matrix.php }}
         runs-on: ubuntu-22.04
         timeout-minutes: 60
         strategy:
             fail-fast: false
             matrix:
                 include:
-                    - { line: '2.5', php: '7.4', node: '14', release: 'v2.5.0.15', version: 'v1.0.15', commit: '5ce8e362ca6ad491b1eaaaa5d7d2c6910b83c23e' }
-                    - { line: '2.5', php: '8.0', node: '14', release: 'v2.5.0.15', version: 'v1.0.15', commit: '5ce8e362ca6ad491b1eaaaa5d7d2c6910b83c23e' }
-                    - { line: '2.5', php: '8.4', node: '14', release: 'v2.5.0.15', version: 'v1.0.15', commit: '5ce8e362ca6ad491b1eaaaa5d7d2c6910b83c23e' }
+                    - { line: '3.3', php: '8.0', node: '20', release: 'v3.3.44.22', version: 'v2.3.16', commit: 'f0b3dbf1a52d84e2af925424b47f080afc794729', branch: 'release-3.3.44.23' }
+                    - { line: '3.3', php: '8.4', node: '20', release: 'v3.3.44.22', version: 'v2.3.16', commit: 'f0b3dbf1a52d84e2af925424b47f080afc794729', branch: 'release-3.3.44.23' }
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
@@ -175,4 +174,5 @@ jobs:
                   RELEASE: ${{ matrix.release }}
                   VERSION: ${{ matrix.version }}
                   COMMIT: ${{ matrix.commit }}
+                  BRANCH: ${{ matrix.branch }}
               run: bash walk/real.sh
