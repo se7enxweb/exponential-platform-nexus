@@ -10,8 +10,14 @@ environment() {
 case $LINE in legacy*) REPO=exponential-platform-legacy;; *) REPO=exponential-platform-nexus;; esac
 [ "$START" = previous ] && REF=$PREVIOUS || REF=$RELEASE
 git ls-remote "https://github.com/se7enxweb/$REPO.git" "refs/heads/$REF" "refs/tags/$REF"
-# the project as a release: the files of $REF under the number of the README's command
-created() { r composer create-project --no-progress --repository="{\"type\":\"package\",\"package\":{\"name\":\"se7enxweb/$REPO\",\"version\":\"$2\",\"type\":\"project\",\"source\":{\"type\":\"git\",\"url\":\"https://github.com/se7enxweb/$REPO.git\",\"reference\":\"$REF\"}}}" "se7enxweb/$REPO:$1" platform; }
+# the project from Packagist: a new one with the number of the README's command, the release before with its own number
+created() {
+    local v=$1; [ "$START" = previous ] && v=$REF
+    composer create-project --no-progress "se7enxweb/$REPO:$v" platform >"$RUNNER_TEMP/create" 2>&1; local e=$? got
+    got=$(grep -oE "Installing se7enxweb/$REPO \([^)]*\)" "$RUNNER_TEMP/create" | head -1 | sed 's/.*(//; s/[):].*//')
+    result "create-project $v" "exit $e, version $got"; [ $e = 0 ] || { tail -30 "$RUNNER_TEMP/create"; return 1; }
+    [ "$got" = "$REF" ] || { result "expected version" "$REF"; FAILED=1; }
+}
 VERSION=${REF#release-}; VERSION=${VERSION#v}
 case $LINE in
 legacy-5)
@@ -54,7 +60,7 @@ pages() {
 pages "as in the README"
 sed -i 's/^APP_ENV=.*/APP_ENV=prod/' .env.local; case $LINE in nexus*) r yarn build:prod;; esac; r $C cache:clear; pages "in prod"
 audit() { composer audit --locked --no-dev --abandoned=ignore >"$RUNNER_TEMP/a" 2>&1; local s=$?; result "$1, audit" "exit $s"; [ $s = 0 ] || { FAILED=1; grep -E 'Package |Advisory ID|Reason|ignored' "$RUNNER_TEMP/a" | cut -c1-200; }; }
-have() { php -r '$n=[]; foreach (json_decode(file_get_contents("composer.lock"),true)["packages"] as $p) if (in_array($p["name"],["egulias/email-validator","masterminds/html5","league/commonmark","api-platform/core","php-http/client-common","php-http/message","se7enxweb/exponential","se7enxweb/exponential-platform-dxp-core"])) $n[]=$p["name"]." ".$p["version"].($p["name"]=="se7enxweb/exponential"?"#".substr($p["source"]["reference"],0,10):""); echo implode(", ",$n);'; }
+have() { php -r '$n=[]; foreach (json_decode(file_get_contents("composer.lock"),true)["packages"] as $p) if (in_array($p["name"],["egulias/email-validator","masterminds/html5","league/commonmark","api-platform/core","php-http/client-common","php-http/message","se7enxweb/eztags","se7enxweb/exponential","se7enxweb/exponential-platform-dxp-core"])) $n[]=$p["name"]." ".$p["version"].($p["name"]=="se7enxweb/exponential"?"#".substr($p["source"]["reference"],0,10):""); echo implode(", ",$n);'; }
 result "packages at the start" "$(have)"
 if [ "$START" = previous ]; then
     # the update command of the release notes, with the project's own scripts
