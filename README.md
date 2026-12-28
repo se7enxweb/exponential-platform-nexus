@@ -188,7 +188,7 @@ this project's initial deployment. The 7x forks are the permanent fix:
 
 ```bash
 # 1. Clone the project
-git clone git@github.com:se7enxweb/exponential-platform-nexus.git
+git clone -b 1.3.0.x https://github.com/se7enxweb/exponential-platform-nexus.git
 cd exponential-platform-nexus
 
 # 2. Install PHP dependencies
@@ -212,8 +212,9 @@ corepack enable
 # 7. Install Node dependencies
 yarn install
 
-# 8. Build site frontend assets (CSS/JS)
-yarn build:prod
+# 8. Build site frontend assets (CSS/JS):
+# development (APP_ENV=dev, the value in .env) reads public/assets/app/build_dev, production public/assets/app/build
+yarn build:dev        # with APP_ENV=prod: yarn build:prod
 
 # 9. Publish Symfony bundle assets and build the Admin UI
 php bin/console assets:install --symlink --relative public
@@ -281,7 +282,7 @@ installation and operations guide, including all 7x fork details.
 ## Installation
 
 ```bash
-git clone git@github.com:se7enxweb/exponential-platform-nexus.git
+git clone -b 1.3.0.x https://github.com/se7enxweb/exponential-platform-nexus.git
 cd exponential-platform-nexus
 ```
 

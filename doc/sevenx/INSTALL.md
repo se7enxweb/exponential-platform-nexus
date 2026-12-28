@@ -627,7 +627,8 @@ See [Section 8](#8-file--directory-permissions).
 source ~/.nvm/nvm.sh && nvm use 24    # REQUIRED — do not skip this
 corepack enable
 yarn install
-yarn build:prod
+# development (APP_ENV=dev, the value in .env) reads public/assets/app/build_dev, production public/assets/app/build
+yarn build:dev        # with APP_ENV=prod: yarn build:prod
 ```
 
 #### Step 6 — Build Admin UI assets
