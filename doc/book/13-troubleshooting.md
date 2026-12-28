@@ -168,12 +168,12 @@ ls -dt var/cache/*/ | head -3                                # the environments 
 
 ### `The engine "node" is incompatible with this module` (1.1.0.x to 1.3.0.x)
 
-- **Cause:** `package.json` declares `engines`: `^18 || ^20` (1.1.0.x), `^18` (1.2.0.x), `^22` (1.3.0.x), and Yarn
+- **Cause:** `package.json` declares `engines`: `^18 || ^20` (1.1.0.x), `^18` (1.2.0.x), `^24` (1.3.0.x), and Yarn
   enforces it.
 - **Fix:** use the version in `.nvmrc`:
 
   ```bash
-  nvm install && nvm use       # reads .nvmrc: v22 on master, v20 on the 1.0.0.x branch, v18 on 1.1.0.x and 1.2.0.x, v22 on 1.3.0.x
+  nvm install && nvm use       # reads .nvmrc: v22 on master, v20 on the 1.0.0.x branch, v18 on 1.1.0.x and 1.2.0.x, v24 on 1.3.0.x
   node --version
   ```
 

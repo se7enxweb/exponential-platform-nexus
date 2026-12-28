@@ -483,7 +483,7 @@ git diff config/bundles.php config/routes/
 
 ### Front end and secrets
 
-Node.js 22 (`.nvmrc` `v22`, `engines` `^22`); the admin interface is built with `yarn ibexa:build` from
+Node.js 24, 24.11 or later (`.nvmrc` `v24`, `engines` `^24`); the admin interface is built with `yarn ibexa:build` from
 `@ibexa/frontend-config`, the site theme with `yarn build:prod` (`webpack.config.project.js`). The 1.3.0.x `.env`
 ships `APP_SECRET=` empty: set a value before the first request ([chapter 14](14-security-hardening.md)).
 

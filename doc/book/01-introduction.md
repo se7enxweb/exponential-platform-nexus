@@ -195,7 +195,7 @@ compares the two directions from the other side.
 
 | You want | Choose |
 |---|---|
-| A new site on current software, no legacy kernel needed | **1.3.0.x**: Symfony 7.4, PHP 8.4 or newer, Node.js 22 |
+| A new site on current software, no legacy kernel needed | **1.3.0.x**: Symfony 7.4, PHP 8.4 or newer, Node.js 24 |
 | A new site that also needs the Exponential legacy administration or legacy extensions | **1.2.0.x** (Symfony 5.4, PHP 8.2 or newer) or **1.1.0.x** (Symfony 5.4, PHP 8.0 or newer) |
 | To move an existing site of the 2.5 generation without changing generation | the **2.5** line (`master`, `v2.5.0.x`) or **1.0.0.x** |
 | The CJW demo content in German and English | the **2.5** line (`cjw-exponential-media`), or `1.0.0.x` (SQL dumps, `exponential-cjw` on SQLite) |

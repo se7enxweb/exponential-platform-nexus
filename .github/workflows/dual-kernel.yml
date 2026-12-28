@@ -141,6 +141,9 @@ jobs:
           code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)
           echo "legacy front end: $code"; test "$code" = 200
           head -c 600 var/legacy_site.html
+          # redirects of the legacy kernel must not name index.php, which the platform rejects
+          code=$(curl -s -L -o var/legacy_logout.html -w '%{http_code} %{url_effective}' http://127.0.0.1:8080/legacy_site/user/logout)
+          echo "legacy redirect after logout: $code"; test "$code" = '200 http://127.0.0.1:8080/legacy_site/'
 
       - name: Exponential 6 (Legacy) admin
         run: |
@@ -156,6 +159,29 @@ jobs:
           php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=write --dk-remote-id="dk-legacy-$id" --dk-name="Written by the Exponential 6 kernel"
           php bin/console cache:pool:clear --all >/dev/null
           php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
+
+      - name: The project starts in production
+        env:
+          APP_ENV: prod
+          APP_DEBUG: '0'
+        run: |
+          # The development container never compiles what only production uses. The web server reads .env.local.
+          printf 'APP_ENV=prod\nAPP_DEBUG=0\n' >> .env.local
+          if [ -f var/data_dev.db ]; then cp var/data_dev.db var/data_prod.db; fi
+          # production reads public/assets/app/build, the checks above built the development assets
+          yarn build:prod
+          php bin/console cache:clear
+          php bin/console about | grep -E 'Environment +prod'
+          nohup php -S 127.0.0.1:8081 -t public public/index.php > var/server-prod.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8081/ && break; sleep 2; done
+          fail=0
+          for path in / /adminui/login /legacy_site/ /legacy_admin/user/login; do
+              code=$(curl -s -L -D var/prod-headers.txt -o var/prod.html -w '%{http_code}' "http://127.0.0.1:8081$path") || true
+              echo "production $path: HTTP $code"
+              if [ "$code" != 200 ]; then fail=1; head -c 800 var/prod.html; grep -hE 'CRITICAL|Uncaught' var/server-prod.log var/log/prod.log 2>/dev/null | tail -n 3 | cut -c1-1500 || true; fi
+              if grep -qi '^x-debug-token' var/prod-headers.txt; then echo "$path was answered in development mode"; fail=1; fi
+          done
+          exit $fail
 
       - name: Logs
         if: always()
