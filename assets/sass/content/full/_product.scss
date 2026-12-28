@@ -1,0 +1,119 @@
+// Full view of a product, and the field types of the Exponential shop
+.product-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+    margin: 2.5rem 0 1rem;
+    @include media-breakpoint-down(md) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+}
+
+.product-main-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.product-caption {
+    margin-top: .75rem;
+    font-size: .875rem;
+}
+
+.product-offer {
+    padding: 1.5rem;
+    border: 1px solid rgba($black, .12);
+    border-radius: .5rem;
+}
+
+.ezprice-field {
+    margin-bottom: 1.25rem;
+    .product-offer &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.ezprice-amount {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ezprice-vat {
+    font-size: .875rem;
+    opacity: .75;
+}
+
+.ezoption-field,
+.ezmultioption-field {
+    dl {
+        margin: 0;
+    }
+    dt {
+        margin-top: .75rem;
+    }
+    dd {
+        margin: .125rem 0 0;
+    }
+}
+
+.option-set-name {
+    margin: 0;
+    font-weight: 700;
+}
+
+.ezsrrating-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    font-size: .875rem;
+}
+
+.rating-stars {
+    position: relative;
+    font-size: 1.05rem;
+    line-height: 1;
+    white-space: nowrap;
+    &::before,
+    &::after {
+        content: '\2605\2605\2605\2605\2605';
+    }
+    &::before {
+        color: rgba($black, .2);
+    }
+    &::after {
+        position: absolute;
+        inset: 0;
+        width: 0;
+        overflow: hidden;
+        color: #b45309;
+    }
+    @for $half from 1 through 10 {
+        &[data-rating="#{$half * .5}"]::after {
+            width: $half * 10%;
+        }
+    }
+}
+
+.product-specifications {
+    margin-top: 2.5rem;
+}
+
+.ezmatrix-field {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    border-collapse: collapse;
+    th,
+    td {
+        padding: .625rem .75rem;
+        border-bottom: 1px solid rgba($black, .15);
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: break-word;
+    }
+    td:first-child {
+        font-weight: 700;
+    }
+}

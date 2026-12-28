@@ -3,32 +3,61 @@
 
 {#
 
-A product of the Exponential shop. The platform has no price, options and basket of Exponential: the page shows the
-product, it does not sell it.
+A product of the Exponential shop: with its price, options, rating and specifications, but without the basket, which
+only Exponential has. A field the platform cannot read renders nothing, and is left out with what surrounds it.
 
 #}
 
 {% extends nglayouts.layoutTemplate %}
 
 {% block content %}
+    {% set shop_fields = {} %}
+    {% for identifier in ['price', 'additional_options', 'rating', 'specifications']|filter(identifier => content.hasField(identifier)) %}
+        {% set field_content %}{{ ng_render_field(content.fields[identifier]) }}{% endset %}
+        {% if field_content|trim is not empty %}
+            {% set shop_fields = shop_fields|merge({(identifier): field_content}) %}
+        {% endif %}
+    {% endfor %}
+
     <article class="view-type view-type-{{ view_type }} product">
         <header class="full-page-header{% if not show_path or path_array|length <= 2 %} no-breadcrumbs{% endif %}">
             <div class="container">
                 <h1 class="full-page-title">{{ content.name }}</h1>
 
-                {% if not content.fields.product_number.empty %}
-                    <div class="full-page-info">
+                <div class="full-page-info">
+                    {% if not content.fields.product_number.empty %}
                         <span>{{ 'ngsite.product.number'|trans({'%number%': content.fields.product_number.value.text}) }}</span>
-                    </div>
-                {% endif %}
+                    {% endif %}
+                    {% if content.hasField('tags') and content.fields.tags.fieldTypeIdentifier == 'ezkeyword' and not content.fields.tags.empty %}
+                        <span>{{ content.fields.tags.value.values|join(', ') }}</span>
+                    {% endif %}
+                </div>
+
+                {{ shop_fields.rating|default }}
             </div>
         </header>
 
         {% set images = content.fieldRelationLocations('image') %}
-        {% if images is not empty %}
-            <div class="full-page-image">
-                <div class="container container-wide">
-                    {% include '@ibexadesign/content/parts/related_multimedia.html.twig' with {'multimedia_items': images} %}
+        {% set has_offer = shop_fields.price is defined or shop_fields.additional_options is defined %}
+        {% if images is not empty or has_offer %}
+            <div class="container container-wide">
+                <div class="product-main{% if images is empty or not has_offer %} product-main-single{% endif %}">
+                    {% if images is not empty %}
+                        <div class="product-media">
+                            {% include '@ibexadesign/content/parts/related_multimedia.html.twig' with {'multimedia_items': images} %}
+
+                            {% if content.hasField('caption') and not content.fields.caption.empty %}
+                                <div class="product-caption">{{ ng_render_field(content.fields.caption) }}</div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    {% if has_offer %}
+                        <div class="product-offer">
+                            {{ shop_fields.price|default }}
+                            {{ shop_fields.additional_options|default }}
+                        </div>
+                    {% endif %}
                 </div>
             </div>
         {% endif %}
@@ -43,6 +72,13 @@ product, it does not sell it.
 
                 {% if not content.fields.description.empty %}
                     {{ ng_render_field(content.fields.description) }}
+                {% endif %}
+
+                {% if shop_fields.specifications is defined %}
+                    <section class="product-specifications">
+                        <h2>{{ content.fields.specifications.name }}</h2>
+                        {{ shop_fields.specifications }}
+                    </section>
                 {% endif %}
             </div>
 
