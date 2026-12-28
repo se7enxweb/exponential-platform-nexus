@@ -1,7 +1,7 @@
 . walk/lib.sh
 # an existing and a new project with one commit of the user package as its next release
 export COMPOSER_NO_INTERACTION=1 COMPOSER_MEMORY_LIMIT=-1; composer config -g github-oauth.github.com "$GH_TOKEN" 2>/dev/null; composer --version
-S=$(openssl rand -hex 16); echo "::add-mask::$S"; F=0
+ENTRIES=; S=$(openssl rand -hex 16); echo "::add-mask::$S"; F=0
 bad() { result "$@"; F=1; }
 have() { composer show 2>/dev/null | grep -E '^(egulias/email-validator|se7enxweb/(email-validator|ezplatform-user|exponential-platform-dxp|exponential|synergy)|swiftmailer/swiftmailer) ' | awk '{print $1, $2}' | sed 's,.*/,,' | paste -sd, ; }
 create() { composer create-project --no-install --no-scripts --no-progress "se7enxweb/exponential-platform-legacy:$RELEASE" "$1" >/dev/null 2>&1; result "$1 project of $RELEASE" "exit $?"; }
@@ -23,6 +23,11 @@ create existing; cd existing || exit 1; environment
 COMPOSER_NO_SECURITY_BLOCKING=1 composer install --no-progress $N >"$RUNNER_TEMP/old" 2>&1; s=$?; result "existing project, as installed before" "exit $s | $(have)"; [ $s = 0 ] || { tail -30 "$RUNNER_TEMP/old"; exit 1; }
 if [ "$LINE" = 2.5 ]; then r php bin/console cache:clear; r php bin/console ezplatform:install exponential-oss; else r php bin/console exponential:install exponential-oss --no-interaction; r php bin/console lexik:jwt:generate-keypair --skip-if-exists; r php bin/console ezplatform:graphql:generate-schema; fi
 php ../walk/nextrelease.php se7enxweb/ezplatform-user "$VERSION" "$COMMIT" || exit 1
+if [ "$LINE" = 3.3 ] && php -r 'exit(PHP_VERSION_ID < 80100 ? 0 : 1);'; then
+    composer update --no-progress $N >"$RUNNER_TEMP/new" 2>&1; result "existing project, composer update without entries for client-common" "exit $? | $(have)"; grep -E 'client-common' "$RUNNER_TEMP/new" | sort -u | cut -c1-200 | head -3
+    composer update --no-progress $N se7enxweb/ezplatform-user egulias/email-validator >"$RUNNER_TEMP/new" 2>&1; s=$?; [ $s = 0 ] && result "existing project, update of the two packages by name" "exit 0 | $(have)" || { bad "existing project, update of the two packages by name" "exit $s"; tail -20 "$RUNNER_TEMP/new"; }
+    php ../walk/entries.php; ENTRIES=1
+fi
 composer update --no-progress $N >"$RUNNER_TEMP/new" 2>&1; s=$?; result "existing project, composer update" "exit $s | $(have)"; grep -E 'email-validator|ezplatform-user' "$RUNNER_TEMP/new" | sort -u | head; [ $s = 0 ] || { tail -40 "$RUNNER_TEMP/new"; exit 1; }
 common "existing project"
 r php bin/console cache:clear; r php bin/console cache:warmup; php bin/console about >/dev/null 2>&1; s=$?; [ $s = 0 ] && result "existing project, console" "exit 0" || bad "existing project, console" "exit $s"
@@ -40,6 +45,7 @@ for u in / $ADMIN /user/forgot-password /legacy_admin/user/login; do c=$(curl -s
 grep -hE 'CRITICAL|Uncaught' var/log/*.log var/logs/*.log 2>/dev/null | cut -c1-400 | sort -u | head -4
 cd ..; create new; cd new || exit 1; environment
 php ../walk/nextrelease.php se7enxweb/ezplatform-user "$VERSION" "$COMMIT" || exit 1
+[ -z "$ENTRIES" ] || php ../walk/entries.php
 composer update --no-progress $N >"$RUNNER_TEMP/new" 2>&1; s=$?; [ $s = 0 ] && result "new project, installed" "exit 0 | $(have)" || { bad "new project, installed" "exit $s"; tail -40 "$RUNNER_TEMP/new"; exit 1; }
 common "new project"; r php bin/console cache:clear; php bin/console about >/dev/null 2>&1; s=$?; [ $s = 0 ] && result "new project, console" "exit 0" || bad "new project, console" "exit $s"
 php -r '$n=function($f){foreach(json_decode(file_get_contents($f),true)["packages"] as $p)$r[$p["name"]]=$p["version"];return $r;}; $a=$n("../existing/composer.lock");$b=$n("composer.lock"); echo "packages that differ between the two: ",json_encode(array_diff_assoc($a,$b)+array_diff_assoc($b,$a)),"\n";'
