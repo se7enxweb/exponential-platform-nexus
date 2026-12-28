@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-update25
+    group: walkthrough-proof25
     cancel-in-progress: true
 
 env:
@@ -176,4 +176,4 @@ jobs:
                   VERSION: ${{ matrix.version }}
                   COMMIT: ${{ matrix.commit }}
                   BRANCH: ${{ matrix.branch }}
-              run: bash walk/update25.sh
+              run: bash walk/proof25.sh
