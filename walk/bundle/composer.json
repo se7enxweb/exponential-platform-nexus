@@ -1,0 +1,1 @@
+{"name": "walk/moved-bundle", "description": "A bundle that is removed again", "type": "symfony-bundle", "version": "1.0.0", "license": "MIT", "autoload": {"psr-4": {"Walk\\MovedBundle\\": "src/"}}}

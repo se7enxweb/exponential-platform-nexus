@@ -8,7 +8,7 @@ permissions:
     contents: read
 
 concurrency:
-    group: walkthrough-update
+    group: walkthrough-lines
     cancel-in-progress: true
 
 env:
@@ -41,10 +41,14 @@ jobs:
                     # - { name: 'Platform Legacy with a database of its own, MariaDB', kind: legacy, db: mysql, get: create-project, node: '20', core: '54', own: '1' }
                     # - { name: 'New project of line 5, MariaDB', kind: line, db: mysql, own: '1', line: '^5.0' }
                     # - { name: 'New project of line 6, MariaDB', kind: line, db: mysql, own: '1', line: '^6.0' }
-                    - { name: 'Update of the core, Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18', update: '1' }
-                    - { name: 'Update of the core, Platform Legacy, PHP 8.4', kind: line, script: update, db: mysql, own: '1' }
-                    - { name: 'Update of the core, Platform Legacy, PHP 8.0', kind: line, script: update, db: mysql, own: '1', php: '8.0', entries: '1' }
-                    - { name: 'Update of the core, Platform Legacy, PHP 7.4', kind: line, script: update, db: mysql, own: '1', php: '7.4', entries: '1' }
+                    # - { name: 'Update of the core, Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18', update: '1' }
+                    # - { name: 'Update of the core, Platform Legacy, PHP 8.4', kind: line, script: update, db: mysql, own: '1' }
+                    # - { name: 'Update of the core, Platform Legacy, PHP 8.0', kind: line, script: update, db: mysql, own: '1', php: '8.0', entries: '1' }
+                    # - { name: 'Update of the core, Platform Legacy, PHP 7.4', kind: line, script: update, db: mysql, own: '1', php: '7.4', entries: '1' }
+                    - { name: 'README and a removed package, Platform Legacy 5', kind: line, script: line, line: 'legacy-5', db: mysql, own: '1', node: '24' }
+                    - { name: 'README and a removed package, Platform Legacy 6', kind: line, script: line, line: 'legacy-6', db: mysql, own: '1', node: '24' }
+                    - { name: 'README and a removed package, Nexus 1.3', kind: line, script: line, line: 'nexus-1.3', db: mysql, own: '1', node: '24' }
+                    - { name: 'README and a removed package, Nexus 6', kind: line, script: line, line: 'nexus-6', db: mysql, own: '1', node: '24' }
         env:
             KIND: ${{ matrix.kind }}
             DB: ${{ matrix.db }}
@@ -100,6 +104,8 @@ jobs:
 
             - name: Platform
               if: ${{ !cancelled() && matrix.kind != 'exponential' }}
+              env:
+                  GH_TOKEN: ${{ github.token }}
               run: bash walk/${{ matrix.script || (matrix.line && 'newproject') || 'platform' }}.sh
 
             - name: Pages
