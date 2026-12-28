@@ -6,6 +6,7 @@ namespace App;
 
 use App\DependencyInjection\AppExtension;
 use App\DependencyInjection\CompilerPass;
+use App\DependencyInjection\DatabaseSettings;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -77,6 +78,8 @@ final class Kernel extends BaseKernel
         }
 
         $container->import($configDir . '/app/server/' . $serverEnvironment . '.yaml');
+
+        (new DatabaseSettings($configDir . '/app/database'))->load($builder);
     }
 
     private function configureRoutes(RoutingConfigurator $routes): void

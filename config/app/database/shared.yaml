@@ -1,0 +1,27 @@
+# The database is that of an Exponential 6 installation.
+#
+# Used when ibexa.shared_database.exponential_root is set. Siteaccesses, languages, tree roots and the storage directory
+# are then read from that installation. What the project configures anywhere else, for example in
+# config/app/server/<SERVER_ENVIRONMENT>.yaml, goes before the values of this file.
+parameters:
+    # The designs of the siteaccesses of Exponential, by siteaccess group. All others get the first group. A siteaccess
+    # the project puts into a group itself is left there.
+    app.shared_database.site_groups:
+        fh_group: []
+        bold_group: [bold, bold_ger]
+
+    # The IDs differ from installation to installation, the remote IDs of the demo content do not. An object that is not
+    # there is left out of the page, with a line in the log.
+    ngsite.fh_group.locations.site_info.id: media-o-site-info
+    ngsite.bold_group.locations.site_info.id: media-o-site-info-bold
+
+    # Only used if Exponential names no tree root for the siteaccess (site.ini IndexPage, content.ini RootNode)
+    ngsite.fh_group.locations.tree_root.id: media-n-939
+    ngsite.bold_group.locations.tree_root.id: media-n-940
+
+    ngsite.default.locations.ng_component_hero.id: media-o-components-hero
+    ngsite.default.locations.ng_component_quote.id: media-o-components-quote
+    ngsite.default.locations.ng_component_about.id: media-o-components-about
+    ngsite.default.locations.ng_component_features.id: media-o-components-features
+    ngsite.default.locations.ng_component_logos.id: media-o-components-logos
+    ngsite.default.locations.ng_component_lead.id: media-o-components-lead

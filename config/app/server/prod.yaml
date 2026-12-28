@@ -7,8 +7,8 @@
 # addresses come from the environment, and no demo tracking code is set.
 #
 # Set the variables below in .env.local (or the server environment) before
-# going live. The location ids match the demo content; change them when the
-# site runs on its own content tree.
+# going live. The locations of the site, such as its root, are not in this file:
+# see config/app/database/. A value set here goes before the ones there.
 
 parameters:
     env(SITE_DOMAIN): localhost
@@ -19,19 +19,6 @@ parameters:
     ngsite.fh_group.site_domain: '%env(SITE_DOMAIN)%'
     ngsite.bold_group.site_domain: '%env(SITE_DOMAIN)%'
 
-    ngsite.fh_group.locations.site_info.id: 65
-    ngsite.bold_group.locations.site_info.id: 442
-
-    ngsite.fh_group.locations.tree_root.id: 385
-    ngsite.bold_group.locations.tree_root.id: 386
-
-    ngsite.default.locations.ng_component_hero.id: 407
-    ngsite.default.locations.ng_component_quote.id: 445
-    ngsite.default.locations.ng_component_about.id: 413
-    ngsite.default.locations.ng_component_features.id: 422
-    ngsite.default.locations.ng_component_logos.id: 420
-    ngsite.default.locations.ng_component_lead.id: 470
-
     collected_info_sender: '%env(COLLECTED_INFO_SENDER)%'
     collected_info_recipient: '%env(COLLECTED_INFO_RECIPIENT)%'
 
@@ -41,7 +28,8 @@ parameters:
 ibexa:
     siteaccess:
         match:
-            # A production site usually maps host names to siteaccesses, e.g.:
+            # A production site usually maps host names to siteaccesses (fh_eng, or the names of
+            # Exponential if its database is shared), e.g.:
             #Map\Host:
             #    www.example.com: fh_eng
             URIElement: 1
