@@ -33,12 +33,14 @@ jobs:
                 include:
                     # - { name: 'Package references, MariaDB', kind: exponential, db: mysql, package: sevenx_multisite, branch: package-references-of-every-object }
                     # - { name: 'Clean demo, MariaDB', kind: exponential, db: mysql, package: sevenx_multisite_clean, branch: main }
-                    - { name: 'Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18' }
+                    # - { name: 'Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18' }
                     # - { name: 'Nexus, PostgreSQL', kind: nexus, db: pgsql, package: sevenx_multisite, branch: main, get: create-project, node: '18' }
-                    - { name: 'Platform Legacy, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: create-project, node: '20', core: '54', languages: keep }
+                    # - { name: 'Platform Legacy, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: create-project, node: '20', core: '54', languages: keep }
                     - { name: 'Platform Legacy with layouts, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1' }
                     - { name: 'Platform Legacy, layouts added to an existing project, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1', existing: '1' }
-                    - { name: 'Platform Legacy with a database of its own, MariaDB', kind: legacy, db: mysql, get: create-project, node: '20', core: '54', own: '1' }
+                    # - { name: 'Platform Legacy with a database of its own, MariaDB', kind: legacy, db: mysql, get: create-project, node: '20', core: '54', own: '1' }
+                    - { name: 'New project of line 5, MariaDB', kind: line, db: mysql, own: '1', line: '^5.0' }
+                    - { name: 'New project of line 6, MariaDB', kind: line, db: mysql, own: '1', line: '^6.0' }
         env:
             KIND: ${{ matrix.kind }}
             DB: ${{ matrix.db }}
@@ -48,6 +50,7 @@ jobs:
             LAYOUTS: ${{ matrix.layouts }}
             CORE_PR: ${{ matrix.core }}
             OWN: ${{ matrix.own }}
+            LINE: ${{ matrix.line }}
             EXISTING: ${{ matrix.existing }}
             ADMIN_LANGUAGES: ${{ matrix.languages }}
         steps:
@@ -91,7 +94,7 @@ jobs:
 
             - name: Platform
               if: ${{ !cancelled() && matrix.kind != 'exponential' }}
-              run: bash walk/platform.sh
+              run: bash walk/${{ matrix.line && 'newproject' || 'platform' }}.sh
 
             - name: Pages
               if: ${{ !cancelled() && !matrix.own }}

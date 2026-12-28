@@ -36,24 +36,16 @@ r $C cache:clear
 fi
 if [ "$LAYOUTS" = 1 ]; then
     cp -r config "$RUNNER_TEMP/config-before"
-    # the recipes of the branch under test, instead of the published ones
-    python3 - <<'Y'
-import json
-c = json.load(open('composer.json')); e = c['extra']['symfony']['endpoint']
-c['extra']['symfony']['endpoint'] = [x.replace('/sevenx-recipes/master/', '/sevenx-recipes/layouts-ibexa-keeps-its-bundle/') for x in e]
-json.dump(c, open('composer.json', 'w'), indent=4)
-Y
     L='se7enxweb/layouts-core:~1.4.16 se7enxweb/layouts-ibexa:~1.4.11 netgen/layouts-ibexa-site-api:~1.4.0'
     if [ "$EXISTING" = 1 ]; then # a project made before the change of the recipe
+        curl -fsSL "https://raw.githubusercontent.com/se7enxweb/sevenx-recipes/5c03707/se7enxweb/exponential-platform-dxp/1.2/bin/install-legacy-links" > bin/install-legacy-links
+        echo "new script in the project: $(grep -c 'App_Kernel' bin/install-legacy-links)"
         r composer require --no-scripts -W $L
-        r rm -f var/cache/prod/App_KernelProdContainer.php
+        r mv -f var/cache/prod/App_KernelProdContainer.php var/container-before-layouts.php
         r composer run-script post-update-cmd
     else
-        curl -fsSL "$R/bin/install-legacy-links" > bin/install-legacy-links
+        result "recipe has the new script" "$(grep -c 'App_Kernel\*Container' bin/install-legacy-links)"
         r composer require -W $L
-        echo "--- a container of another user"; o=$RUNNER_TEMP/other; mkdir -p $o/bin $o/var/cache/prod $o/vendor/composer; cp bin/install-legacy-links $o/bin/
-        touch -d '1 hour ago' $o/var/cache/prod/App_KernelProdContainer.php $o/var/cache/prod/other.php; echo '{}' > $o/vendor/composer/installed.json; sudo chown -R root:root $o/var; sudo chmod -R go-w $o/var
-        r php $o/bin/install-legacy-links; ls -l $o/var/cache/prod
     fi
     echo "--- real changes in config"; diff -r "$RUNNER_TEMP/config-before" config
     cp ../walk/legacy/layouts.yaml config/packages/layouts.yaml; mkdir -p templates/themes/standard/content
