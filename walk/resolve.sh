@@ -16,7 +16,10 @@ line() { # name, package, user package, its stand-in version
       new() { php "$T/walk/standin.php" "$T/$N.lock" "$U" "$W" "$T/walk/validator-provide"; }
       go "existing, update today" "update"; back
       new || exit; go "existing, update" "update"; composer audit --locked --no-dev >"$L" 2>&1; e=$?; result "$N, audit afterwards" "exit $e | $(grep -oE '(PKSA|CVE)-[A-Za-z0-9-]+' "$L" | sort -u | tr '\n' ' ')"; grep -vE '^ *$|^[+-]' "$L" | cut -c1-200 | head -30
+      for x in report ignore; do composer audit --locked --no-dev --abandoned=$x >"$L" 2>&1; result "$N, audit with --abandoned=$x" "exit $?"; done
       composer install --dry-run --no-scripts --no-plugins >"$L" 2>&1; result "$N, install from the new lock file" "exit $?"
+      back; new; go "existing, update the user package and the validator" "update $U walk/validator-provide egulias/email-validator"
+      back; new; go "existing, update the user package and the original name" "update $U egulias/email-validator"
       back; new; go "existing, update se7enxweb packages" "update se7enxweb/*"; back; new; go "existing, update se7enxweb packages with -W" "update se7enxweb/* -W"
       back; new; mv composer.lock "$T/old.lock"; go "new project" "update"; back
       if grep -q '"se7enxweb/layouts-core"' composer.json; then new; php -r '$c=json_decode(file_get_contents("composer.json"),true); unset($c["require"]["se7enxweb/layouts-core"]); file_put_contents("composer.json",preg_replace("/\": \[\]/","\": {}",json_encode($c,448)));'; go "existing without layouts, update" "update"; back; fi )
