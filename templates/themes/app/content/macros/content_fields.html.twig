@@ -8,7 +8,8 @@
     {% set image_field = false %}
     {% if content.hasField('teaser_image') and not content.fields.teaser_image.empty %}
         {% set image_field = content.fields.teaser_image %}
-    {% elseif content.hasField('image') and not content.fields.image.empty %}
+    {# The image of a product is a list of related images, a list item has no room for a gallery #}
+    {% elseif content.hasField('image') and not content.fields.image.empty and content.fields.image.fieldTypeIdentifier != 'ezobjectrelationlist' %}
         {% set image_field = content.fields.image %}
     {% endif %}
 

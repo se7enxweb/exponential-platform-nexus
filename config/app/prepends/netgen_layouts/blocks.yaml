@@ -13,11 +13,19 @@ block_types:
         defaults:
             view_type: list_accordion
 
+    product_highlight:
+        name: 'Product highlight'
+        icon: '/bundles/netgenlayoutsstandard/images/blocks/icon-list.svg'
+        definition_identifier: list
+        defaults:
+            view_type: product_highlight
+
 block_type_groups:
     listing:
         block_types:
             - list_zigzag
             - list_accordion
+            - product_highlight
 
 block_definitions:
     title:
@@ -68,6 +76,14 @@ block_definitions:
                         enabled: false
                     accordion:
                         name: 'Accordion'
+                valid_parameters: ['!number_of_columns']
+            product_highlight:
+                name: 'Product highlight'
+                item_view_types:
+                    standard:
+                        enabled: false
+                    product_card:
+                        name: 'Product card'
                 valid_parameters: ['!number_of_columns']
             grid:
                 item_view_types:

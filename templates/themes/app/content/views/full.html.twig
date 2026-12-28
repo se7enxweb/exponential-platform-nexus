@@ -1,0 +1,137 @@
+{# content \Netgen\IbexaSiteApi\API\Values\Content #}
+{# location \Netgen\IbexaSiteApi\API\Values\Location #}
+
+{#
+
+Full view of every class without a template of its own, with the page structure of the generic full view of Exponential:
+the header, the first image, the intro, every other field with content and the children of a container.
+
+A field type which the platform cannot show (e.g. a price of Exponential) renders nothing, so it is left out, as are
+the fields which are not meant for visitors. Exponential writes e-mail addresses in a form that robots cannot read, the
+platform has no such form: an address field (e.g. the recipient of a form) is left out, authors are shown by name.
+
+#}
+
+{% extends nglayouts.layoutTemplate %}
+
+{% set title_fields = ['title', 'name', 'short_title', 'short_name'] %}
+{% set intro_fields = ['full_intro', 'intro', 'short_description', 'summary', 'lead', 'teaser_intro'] %}
+{% set text_types = ['ezxmltext', 'ezrichtext', 'eztext'] %}
+{# Accounts, sign-in data, newsletter configuration, page metadata and layouts: the field types Exponential leaves out #}
+{% set hidden_types = [
+    'ezuser', 'ezpassword', 'ezsubtreesubscription', 'sevenxauthentication2fa',
+    'eznewsletter', 'cjwnewsletterlist', 'cjwnewsletterlistvirtual', 'cjwnewsletteredition', 'cjwnewslettersubscription',
+    'xrowmetadata', 'novaseometas', 'ezpage', 'eztags', 'ezemail'
+] %}
+
+{% block content %}
+    {% set image_field = null %}
+    {% for identifier in ['image', 'teaser_image']|filter(identifier => content.hasField(identifier)) %}
+        {% set field = content.fields[identifier] %}
+        {% if image_field is null and field.fieldTypeIdentifier == 'ezimage' and not field.empty %}
+            {% set image_field = field %}
+        {% endif %}
+    {% endfor %}
+    {% for field in content.fields %}
+        {% if image_field is null and field.fieldTypeIdentifier == 'ezimage' and not field.empty %}
+            {% set image_field = field %}
+        {% endif %}
+    {% endfor %}
+
+    <article class="view-type view-type-{{ view_type }} {{ content.contentInfo.contentTypeIdentifier|replace({'_': '-'}) }} generic-full">
+        {% block article_header %}
+            <header class="full-page-header{% if not show_path or path_array|length <= 2 %} no-breadcrumbs{% endif %}">
+                <div class="container">
+                    <h1 class="full-page-title">{{ content.name }}</h1>
+
+                    <div class="full-page-info">
+                        {% include '@ibexadesign/content/parts/time.html.twig' %}
+                    </div>
+                </div>
+            </header>
+        {% endblock %}
+
+        {% block image %}
+            {% if image_field is not null %}
+                {% set image_alias = ng_image_alias(image_field, 'i1320') %}
+                {% if image_alias %}
+                    <div class="full-page-image">
+                        <div class="container container-wide">
+                            <figure class="image-wrapper">
+                                <img src="{{ asset(image_alias.uri) }}" loading="lazy" alt="{{ image_field.value.alternativeText|default('') }}" />
+                            </figure>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endif %}
+        {% endblock %}
+
+        <div class="container container-narrow">
+            {% block body %}
+                <div class="full-page-body">
+                    {% set intro %}
+                        {% for identifier in intro_fields|filter(identifier => content.hasField(identifier)) %}
+                            {% set field = content.fields[identifier] %}
+                            {% if not field.empty %}
+                                {{ ng_render_field(field) }}
+                            {% endif %}
+                        {% endfor %}
+                    {% endset %}
+                    {% if intro|trim is not empty %}
+                        <div class="full-page-intro">
+                            {{ intro }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in content.fields %}
+                        {% if not field.empty
+                            and field.fieldDefIdentifier not in title_fields
+                            and field.fieldDefIdentifier not in intro_fields
+                            and field.fieldTypeIdentifier not in hidden_types
+                            and not field.innerFieldDefinition.isInfoCollector
+                            and (image_field is null or field.fieldDefIdentifier != image_field.fieldDefIdentifier)
+                        %}
+                            {# The captured form stays markup, an assigned string would be escaped #}
+                            {% set field_content %}
+                                {% if field.fieldTypeIdentifier == 'ezauthor' %}
+                                    {{ field.value.authors|map(author => author.name)|join(', ') }}
+                                {% else %}
+                                    {{ ng_render_field(field) }}
+                                {% endif %}
+                            {% endset %}
+                            {% if field_content|trim is empty %}
+                                {# The platform cannot show it #}
+                            {% elseif field.fieldTypeIdentifier in text_types %}
+                                {{ field_content }}
+                            {% else %}
+                                <div class="full-page-field">
+                                    <h2 class="full-page-field-label">{{ field.name }}</h2>
+                                    <div class="full-page-field-value">{{ field_content }}</div>
+                                </div>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if content.hasField('tags') and content.fields.tags.fieldTypeIdentifier == 'eztags' %}
+                        {% include '@ibexadesign/content/parts/tags.html.twig' %}
+                    {% endif %}
+                </div>
+            {% endblock %}
+
+            {% if content.contentInfo.innerContentType.isContainer and location is not empty %}
+                {% set pager = location.filterChildren([], 12, max(1, app.request.query.get('page', 1)|number_format(0, '', ''))) %}
+                {% if pager|length > 0 %}
+                    <section class="full-page-children">
+                        {% for child in pager %}
+                            {{ ng_view_content(child, 'line') }}
+                        {% endfor %}
+
+                        {% if pager.haveToPaginate() %}
+                            {{ pagerfanta(pager, 'ngsite') }}
+                        {% endif %}
+                    </section>
+                {% endif %}
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}

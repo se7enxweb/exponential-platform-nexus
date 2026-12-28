@@ -1,0 +1,193 @@
+// The tour of the demo content of Exponential
+.exp-tour {
+    $ink: #111;
+    $muted: #5c5c5c;
+    $line: #dee2e6;
+    $card: #f8f9fc;
+    $radius: 1rem;
+
+    .exp-tour-hero {
+        padding: 3.5rem 0 2.5rem;
+        background: linear-gradient(180deg, rgba($primary, .25), $white);
+        @include media-breakpoint-down(sm) {
+            padding: 2.25rem 0 1.75rem;
+        }
+    }
+
+    .exp-tour-eyebrow {
+        display: inline-block;
+        font-size: .8rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: $ink;
+        background: $primary;
+        border-radius: 999px;
+        padding: .3rem .8rem;
+        margin: 0 0 1rem;
+    }
+
+    .full-page-title {
+        font-size: clamp(2rem, 4.6vw, 3.4rem);
+        line-height: 1.08;
+        font-weight: 800;
+        margin: 0 0 1rem;
+        max-width: 18ch;
+    }
+
+    .exp-tour-lead {
+        font-size: 1.2rem;
+        line-height: 1.55;
+        max-width: 46rem;
+        margin: 0 0 1.5rem;
+    }
+
+    .exp-tour-btn,
+    .exp-tour-text p + p a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: .55rem 1.1rem;
+        border: 2px solid $ink;
+        border-radius: 999px;
+        color: $ink;
+        background: $white;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        transition: background .15s;
+        &:hover {
+            background: $ink;
+            color: $white;
+        }
+    }
+
+    .exp-tour-btn.is-primary,
+    .exp-tour-text p + p a:first-child {
+        background: $primary;
+        border-color: $primary;
+        &:hover {
+            background: $ink;
+            border-color: $ink;
+        }
+    }
+
+    .exp-tour-index {
+        border-top: 1px solid $line;
+        border-bottom: 1px solid $line;
+        padding: 1rem 0;
+        ol {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+            gap: .35rem 1.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            counter-reset: stop;
+        }
+        li {
+            counter-increment: stop;
+        }
+        a {
+            display: flex;
+            gap: .6rem;
+            align-items: baseline;
+            padding: .3rem 0;
+            font-size: .95rem;
+            text-decoration: none;
+            &::before {
+                content: counter(stop, decimal-leading-zero);
+                font-weight: 700;
+                color: $muted;
+                min-width: 1.6rem;
+            }
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .exp-tour-stops {
+        padding-top: 1rem;
+        padding-bottom: 2rem;
+    }
+
+    .exp-tour-stop {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 2.5rem;
+        align-items: center;
+        padding: 3rem 0;
+        border-bottom: 1px solid $line;
+        scroll-margin-top: 6rem;
+        &:nth-child(even) .exp-tour-shot {
+            order: 2;
+        }
+        h2 {
+            font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+            line-height: 1.15;
+            font-weight: 800;
+            margin: 1rem 0 .75rem;
+        }
+        @include media-breakpoint-down(lg) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem;
+            padding: 2.25rem 0;
+            &:nth-child(even) .exp-tour-shot {
+                order: 0;
+            }
+        }
+    }
+
+    .exp-tour-shot {
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid $line;
+            border-radius: $radius;
+            box-shadow: 0 18px 40px -22px rgba($black, .45);
+        }
+        &.is-empty {
+            aspect-ratio: 16 / 10;
+            border: 1px dashed $line;
+            border-radius: $radius;
+            background: $card;
+        }
+    }
+
+    .exp-tour-no {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.6rem;
+        height: 2.6rem;
+        margin-right: .6rem;
+        border-radius: 50%;
+        background: $ink;
+        color: $white;
+        font-weight: 800;
+    }
+
+    .exp-tour-where {
+        font-size: .8rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: $muted;
+    }
+
+    .exp-tour-text {
+        p {
+            font-size: 1.08rem;
+            line-height: 1.6;
+            margin: 0 0 1.25rem;
+        }
+        p + p {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin: 0;
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{# content \Netgen\IbexaSiteApi\API\Values\Content #}
+{# location \Netgen\IbexaSiteApi\API\Values\Location #}
+
+{% import '@NetgenToolbar/macros.html.twig' as toolbar_macros %}
+
+<article {{ toolbar_macros.item_params(content, location) }} class="view-type view-type-{{ view_type }} review visitor-entry">
+    <h3 class="visitor-entry-title"><a href="{{ ibexa_path(location) }}">{{ content.name }}</a></h3>
+
+    <p class="visitor-entry-info">
+        {% if not content.fields.author.empty %}{{ content.fields.author.value.text }}, {% endif %}
+        {% include '@ibexadesign/content/parts/time.html.twig' %}
+        {% if not content.fields.rating.empty %}
+            <span>{{ 'ngsite.product.rating'|trans({'%rating%': content.fields.rating.value.value}) }}</span>
+        {% endif %}
+    </p>
+
+    {% if not content.fields.body.empty %}
+        {{ ng_render_field(content.fields.body) }}
+    {% endif %}
+</article>

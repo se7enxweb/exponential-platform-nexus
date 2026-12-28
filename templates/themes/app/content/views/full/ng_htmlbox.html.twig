@@ -5,6 +5,7 @@
 
 {% block content %}
     <div class="view-type view-type-{{ view_type }} ng-htmlbox">
+        <h1 class="full-page-title">{{ content.name }}</h1>
         {{ content.fields.html_code.value.text|raw }}
     </div>
 {% endblock %}

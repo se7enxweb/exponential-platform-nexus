@@ -1,0 +1,35 @@
+// Full view of the classes without a template of their own
+.full-page-field {
+    margin: 0 0 1.5rem;
+}
+
+.full-page-field-label {
+    @include text-base;
+    font-weight: 700;
+    margin: 0 0 .25rem;
+}
+
+.full-page-children {
+    margin-top: 4rem;
+}
+
+// A review or a comment
+.visitor-entry {
+    padding: 1.5rem 0;
+    + .visitor-entry {
+        border-top: 1px solid rgba($black, .15);
+    }
+}
+
+.visitor-entry-title {
+    font-size: 1.25rem;
+}
+
+.visitor-entry-info {
+    margin: .25rem 0 .75rem;
+    font-size: .875rem;
+    opacity: .75;
+    > span {
+        margin-left: .5rem;
+    }
+}
