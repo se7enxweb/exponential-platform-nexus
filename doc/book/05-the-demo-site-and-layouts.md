@@ -75,6 +75,10 @@ If you load other content, these IDs are what you change. On the branches, `conf
 `ngsite.bold_group.locations.tree_root.id: 2`, although the demo data of that line has Bold Agency at location 386
 too; set 386 there ([chapter 4](04-installing.md#45-the-110x-line)).
 
+On 1.2.0.x these IDs are in `config/app/database/own.yaml` and only used on the platform's own database. On a database
+shared with Exponential, `config/app/database/shared.yaml` names the same objects by their remote IDs
+([chapter 8.10.1](08-configuration.md#8101-objects-of-the-content-on-120x)).
+
 A quick way to see that the IDs match your content is to ask for the root of each site through the console of
 1.3.0.x:
 

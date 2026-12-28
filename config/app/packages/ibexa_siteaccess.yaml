@@ -1,13 +1,11 @@
+# What is the same for every database. The siteaccesses of the public site, the languages, the tree root and the
+# storage directory are in config/app/database/, because they depend on the content.
 parameters:
     ngsite.admin_siteaccess_name: adminui
 
 ibexa:
     siteaccess:
-        default_siteaccess: fh_eng
         list:
-            - fh_eng
-            - bold_eng
-            - bold_ger
             - '%ngsite.admin_siteaccess_name%'
             - ngadminui
             - legacy_admin
@@ -17,57 +15,23 @@ ibexa:
             ngadmin_group:
                 - ngadminui
                 - legacy_admin
-            frontend_group:
-                - fh_eng
-                - bold_eng
-                - bold_ger
-            fh_group:
-                - fh_eng
-            bold_group:
-                - bold_eng
-                - bold_ger
     system:
         admin_group:
             design: ngadmin
-            languages:
-                - eng-GB
-                - ger-DE
             session:
                 name: eZSESSID
         ngadmin_group:
             design: ngadminui
-            languages:
-                - eng-GB
             session:
                 name: eZSESSID
         fh_group:
             design: fh
-            translation_siteaccesses:
-                - fh_eng
-            content:
-                tree_root:
-                    location_id: '%ngsite.fh_group.locations.tree_root.id%'
             session:
                 name: eZSESSID
         bold_group:
             design: bold
-            translation_siteaccesses:
-                - bold_eng
-                - bold_ger
-            content:
-                tree_root:
-                    location_id: '%ngsite.bold_group.locations.tree_root.id%'
             session:
                 name: eZSESSID
-        fh_eng:
-            languages:
-                - eng-GB
-        bold_eng:
-            languages:
-                - eng-GB
-        bold_ger:
-            languages:
-                - ger-DE
 
 netgen_layouts:
     design_list:

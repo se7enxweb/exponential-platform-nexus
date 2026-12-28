@@ -75,6 +75,12 @@ jobs:
                   mkdir -p public
                   vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/RepositoryInstaller
 
+            - name: Test the settings for both kinds of databases
+              run: |
+                  for directory in DependencyInjection Config NamedObject OpenGraph; do
+                      vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php "tests/$directory"
+                  done
+
     install:
         name: PHP ${{ matrix.php }}, ${{ matrix.database }}
         runs-on: ubuntu-latest

@@ -25,8 +25,6 @@ nova_ezseo:
                 sitemap:
                     - url: "https://%ngsite.bold_group.site_domain%/sitemap.xml"
             sitemap_includes:
-                subtrees:
-                    - "%ngsite.bold_group.locations.tree_root.id%"
                 contentTypeIdentifiers:
                     - ng_article
                     - ng audio
@@ -61,8 +59,6 @@ nova_ezseo:
                 sitemap:
                     - url: "https://%ngsite.fh_group.site_domain%/sitemap.xml"
             sitemap_includes:
-                subtrees:
-                    - "%ngsite.fh_group.locations.tree_root.id%"
                 contentTypeIdentifiers:
                     - ng_article
                     - ng audio

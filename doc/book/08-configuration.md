@@ -496,7 +496,9 @@ The administration siteaccess name is the parameter `ngsite.admin_siteaccess_nam
 **1.2.0.x** (`config/app/packages/ibexa_siteaccess.yaml`) has the same four plus two legacy ones:
 `ngadminui` and `legacy_admin` in `ngadmin_group` (design `ngadminui`). `legacy_admin` is configured with
 `ez_publish_legacy.system.legacy_admin.legacy_mode: true`, so it is served entirely by the legacy kernel. Sessions are
-named `eZSESSID`, the name the legacy kernel uses, so a login is shared between the two kernels.
+named `eZSESSID`, the name the legacy kernel uses, so a login is shared between the two kernels. `fh_eng`, `bold_eng`
+and `bold_ger` are in `config/app/database/own.yaml`; they do not exist on a database shared with Exponential, whose own
+siteaccesses are used then ([8.10.1](#8101-objects-of-the-content-on-120x)).
 
 **1.1.0.x** (`config/app/packages/ezpublish_siteaccess.yaml`) has the same six siteaccesses as 1.2.0.x under the
 `ezpublish:` key; `admin_group` there lists only `eng-GB`.
@@ -729,6 +731,35 @@ per-group scopes, and include the mail sender name and address used by the legac
 
 The location IDs fit the shipped demo data only. After installing different content, or after an import that
 renumbers locations, set them to the real IDs; a wrong `tree_root.id` shows as a 404 on the site's home page.
+
+### 8.10.1 Objects of the content on 1.2.0.x
+
+Everything that depends on the content of the database is in one of two files. The setting
+`ibexa.shared_database.exponential_root` decides which one is loaded:
+
+| | `config/app/database/own.yaml` | `config/app/database/shared.yaml` |
+|---|---|---|
+| Used | without `exponential_root`: a new installation with the demo content | with `exponential_root`: the database of an Exponential 6 installation |
+| Siteaccesses, languages, tree roots, `var_dir` | in the file | read from the Exponential installation, see `php bin/console exponential:settings:show` |
+| Site info, components | by location ID | by remote ID, which is the same in every installation of the demo content |
+
+Both have the lowest priority: what you set in `config/app/server/<SERVER_ENVIRONMENT>.yaml` or in a package file goes
+first. On a shared database the server file needs no IDs, languages or directories, only this:
+
+```yaml
+ibexa:
+    shared_database:
+        exponential_root: /var/www/exponential
+```
+
+- `ngsite.<group>.locations.site_info.id` and `ngsite.default.locations.ng_component_*.id` take a location ID, the remote
+  ID of a location or the remote ID of its content. On a shared database that is also true for
+  `ngsite.<group>.locations.tree_root.id`, which is only used if Exponential names no tree root for the siteaccess.
+- The public siteaccesses of Exponential get the design of the first group in `app.shared_database.site_groups`
+  (`fh_group`), those listed for another group get that one. To choose yourself, put the siteaccess into a group in
+  `ibexa.siteaccess.groups`.
+- An object that is not there does not break a page. Without its site info a site has no name, logo, menus and footer
+  links; a component type without its folder is left out of the list of components. The log has a line that names the ID.
 
 ---
 

@@ -1,0 +1,34 @@
+services:
+    App\NamedObject\SiteInfoProvider:
+        decorates: netgen.ibexa_site_api.named_object.provider
+        arguments:
+            $provider: '@.inner'
+            $loadService: '@netgen.ibexa_site_api.load_service'
+            $configResolver: '@ibexa.config.resolver'
+            $logger: '@logger'
+
+    App\Config\RemoteIdConfigResolver:
+        arguments:
+            # Not before they are needed: the chain has this resolver as a member
+            $services: !service_locator
+                config_resolver: '@ibexa.config.resolver'
+                persistence_handler: '@ibexa.api.persistence_handler'
+            $logger: '@logger'
+        tags:
+            - { name: ibexa.site.config.resolver, priority: 300 }
+
+    app.opengraph.handler.site_name:
+        class: App\OpenGraph\SiteInfoHandler
+        decorates: ngsite.opengraph.handler.site_name
+        arguments:
+            $handler: '@.inner'
+            $namedObjectProvider: '@netgen.ibexa_site_api.named_object.provider'
+            $fieldIdentifier: site_name
+
+    app.opengraph.handler.site_image:
+        class: App\OpenGraph\SiteInfoHandler
+        decorates: ngsite.opengraph.handler.site_image
+        arguments:
+            $handler: '@.inner'
+            $namedObjectProvider: '@netgen.ibexa_site_api.named_object.provider'
+            $fieldIdentifier: site_opengraph_image

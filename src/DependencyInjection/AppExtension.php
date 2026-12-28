@@ -23,6 +23,9 @@ final class AppExtension extends Extension implements PrependExtensionInterface
 
     public function prepend(ContainerBuilder $container): void
     {
+        // This extension is the last one: the core package has read the settings of Exponential
+        (new DatabaseSettings(__DIR__ . '/../../config/app/database'))->prependSites($container);
+
         foreach ((new Finder())->in(__DIR__ . '/../../config/app/prepends')->directories() as $directory) {
             foreach ((new Finder())->files()->in($directory->getPathname()) as $file) {
                 /** @var array<string, mixed> $config */
