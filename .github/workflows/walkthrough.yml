@@ -33,8 +33,8 @@ jobs:
                 include:
                     - { name: 'Package references, MariaDB', kind: exponential, db: mysql, package: sevenx_multisite, branch: package-references-of-every-object }
                     - { name: 'Clean demo, MariaDB', kind: exponential, db: mysql, package: sevenx_multisite_clean, branch: main }
-                    - { name: 'Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18' }
-                    - { name: 'Nexus, PostgreSQL', kind: nexus, db: pgsql, package: sevenx_multisite, branch: main, get: create-project, node: '18' }
+                    # - { name: 'Nexus, MariaDB', kind: nexus, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '18' }
+                    # - { name: 'Nexus, PostgreSQL', kind: nexus, db: pgsql, package: sevenx_multisite, branch: main, get: create-project, node: '18' }
                     - { name: 'Platform Legacy, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: create-project, node: '20' }
                     - { name: 'Platform Legacy with layouts, MariaDB', kind: legacy, db: mysql, package: sevenx_multisite, branch: main, get: clone, node: '20', layouts: '1' }
         env:

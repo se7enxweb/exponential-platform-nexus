@@ -15,6 +15,7 @@ if [ "$KIND" = nexus ]; then
 fi
 [ "$KIND" = legacy ] && r python3 walk/img.py 8001 8002 out/visitor.json
 if [ "$KIND" != exponential ]; then
+    echo "=== messages of the Platform's server"; grep -E 'CRITICAL|"level_name":"(CRITICAL|ERROR)"|Fatal|Uncaught' "$RUNNER_TEMP/server-8002.log" | grep -v '\[404\]' | cut -c1-900 | sort | uniq -c | sort -rn | head -12
     echo "=== log of the Platform"; grep -hE 'CRITICAL|ERROR' "$P"/var/log/*.log 2>/dev/null | sed -E 's/^\[[^]]*\] //' | cut -c1-220 | sort | uniq -c | sort -rn | head -15
 fi
 exit $FAILED

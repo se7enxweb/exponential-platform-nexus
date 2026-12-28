@@ -30,9 +30,14 @@ r $C exponential:database:adopt; r $C exponential:database:adopt --apply --backu
 r $C cache:clear
 if [ "$LAYOUTS" = 1 ]; then
     cp -r config "$RUNNER_TEMP/config-before"
-    r composer require -W "se7enxweb/layouts-core:~1.4.16" "se7enxweb/layouts-ibexa:~1.4.11" "netgen/layouts-ibexa-site-api:~1.4.0"
-    echo "--- git diff config"; git diff --stat config; echo "--- git status config"; git status --short config
-    echo "--- real changes in config"; diff -r "$RUNNER_TEMP/config-before" config
+    # The command changes config/bundles.php: the layouts bundle is taken out, although the new package has the same one
+    r composer require --no-scripts -W "se7enxweb/layouts-core:~1.4.16" "se7enxweb/layouts-ibexa:~1.4.11" "netgen/layouts-ibexa-site-api:~1.4.0"
+    echo "--- git diff config"; git diff --stat config; echo "--- real changes in config"; diff -r "$RUNNER_TEMP/config-before" config
+    L='    Netgen\\Bundle\\LayoutsIbexaBundle\\NetgenLayoutsIbexaBundle::class => ['"'all' => true],"
+    grep -q 'NetgenLayoutsIbexaBundle::class' config/bundles.php || sed -i "/NetgenLayoutsIbexaSiteApiBundle::class/i $L" config/bundles.php
+    echo "--- after the line is back"; diff -r "$RUNNER_TEMP/config-before" config; php -l config/bundles.php
+    r mv var/cache/prod "$RUNNER_TEMP/cache-before"
+    r $C cache:clear; r composer run-script post-update-cmd
     cp ../walk/legacy/layouts.yaml config/packages/layouts.yaml; mkdir -p templates/themes/standard/content
     cp ../walk/legacy/layouts_page.html.twig templates/themes/standard/; cp ../walk/legacy/page.html.twig templates/themes/standard/content/
     r $C exponential:database:adopt; r $C cache:clear

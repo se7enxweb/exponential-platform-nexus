@@ -2,6 +2,8 @@
 composer config -g github-oauth.github.com "$GH_TOKEN" 2>/dev/null
 r git clone -q --depth 1 -b "$BRANCH" https://github.com/se7enxweb/exponential.git exponential || exit 1
 cd "$X"; result "Exponential commit" "$(git log -1 --format=%H)"
+# a branch counts as main, which some extensions require
+export COMPOSER_ROOT_VERSION=dev-main
 r composer install --no-progress || exit 1
 theme=$(composer show se7enxweb/sevenx-themes-media 2>/dev/null | awk '/^versions/{print $NF}'); result "theme (expected $THEME_VERSION)" "$theme"
 export EXP_INSTALL_DB_PASSWORD="$DB_PW"
