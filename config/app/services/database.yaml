@@ -32,3 +32,10 @@ services:
             $handler: '@.inner'
             $namedObjectProvider: '@netgen.ibexa_site_api.named_object.provider'
             $fieldIdentifier: site_opengraph_image
+
+    app.opengraph.handler.rich_text:
+        class: App\OpenGraph\RichTextHandler
+        decorates: netgen_open_graph.handler.field_type.rich_text
+        arguments:
+            $richTextHandler: '@.inner'
+            $xmlTextHandler: '@netgen_open_graph.handler.field_type.xml_text'
