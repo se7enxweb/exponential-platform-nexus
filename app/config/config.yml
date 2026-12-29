@@ -282,15 +282,6 @@ sensio_framework_extra:
     router:
         annotations: false
 
-# Httplug configuration
-httplug:
-    plugins:
-        logger: ~
-    clients:
-        default:
-            factory: httplug.factory.curl
-            plugins: [httplug.plugin.logger]
-
 lexik_translation:
     fallback_locale: [en]
     managed_locales: [de, en]
