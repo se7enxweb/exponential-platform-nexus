@@ -1,0 +1,85 @@
+name: One database for Exponential and the Platform
+
+on:
+    push:
+        branches: [shared-database-pages]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: shared-database-line6
+    cancel-in-progress: true
+
+env:
+    # The branches under test
+    CORE_BRANCH: 6.x-dev
+    LAYOUTS_CORE_BRANCH: dev-master
+    LAYOUTS_IBEXA_BRANCH: dev-ibexa6
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+    EXP_SETUP_TELEMETRY: 0
+    EXP_TELEMETRY_CHANNEL_INTERNAL: 1
+
+jobs:
+    walk:
+        name: Nexus 6, ${{ matrix.db }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 120
+        strategy:
+            fail-fast: false
+            matrix:
+                db: [sqlite, mysql, pgsql]
+        env:
+            DB: ${{ matrix.db }}
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  persist-credentials: false
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: '8.5'
+                  coverage: none
+                  extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
+                  ini-values: memory_limit=2G, date.timezone=UTC, opcache.jit=disable, opcache.jit_buffer_size=0
+                  tools: composer:v2
+
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version: '24'
+
+            - name: Passwords for this run
+              run: |
+                  for name in DB_PW ADMIN_PW; do
+                      value="Aa1-$(openssl rand -hex 12)"
+                      echo "::add-mask::$value"
+                      echo "$name=$value" >> "$GITHUB_ENV"
+                  done
+
+            - name: Database
+              run: bash walk/database.sh
+
+            - name: Exponential
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bash walk/exponential.sh
+
+            - name: Platform
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bash walk/platform.sh
+
+            - name: Pages
+              if: ${{ !cancelled() }}
+              run: bash walk/pages.sh
+
+            - name: Keep the page comparison
+              if: always()
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              with:
+                  name: pages-${{ matrix.db }}
+                  path: out/
+                  retention-days: 3
+                  if-no-files-found: ignore

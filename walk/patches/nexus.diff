@@ -1,0 +1,2443 @@
+diff --git a/assets/sass/content/full/_generic.scss b/assets/sass/content/full/_generic.scss
+new file mode 100644
+index 00000000..47aad922
+--- /dev/null
++++ b/assets/sass/content/full/_generic.scss
+@@ -0,0 +1,35 @@
++// Full view of the classes without a template of their own
++.full-page-field {
++    margin: 0 0 1.5rem;
++}
++
++.full-page-field-label {
++    @include text-base;
++    font-weight: 700;
++    margin: 0 0 .25rem;
++}
++
++.full-page-children {
++    margin-top: 4rem;
++}
++
++// A review or a comment
++.visitor-entry {
++    padding: 1.5rem 0;
++    + .visitor-entry {
++        border-top: 1px solid rgba($black, .15);
++    }
++}
++
++.visitor-entry-title {
++    font-size: 1.25rem;
++}
++
++.visitor-entry-info {
++    margin: .25rem 0 .75rem;
++    font-size: .875rem;
++    opacity: .75;
++    > span {
++        margin-left: .5rem;
++    }
++}
+diff --git a/assets/sass/content/full/_product.scss b/assets/sass/content/full/_product.scss
+new file mode 100644
+index 00000000..331fa705
+--- /dev/null
++++ b/assets/sass/content/full/_product.scss
+@@ -0,0 +1,119 @@
++// Full view of a product, and the field types of the Exponential shop
++.product-main {
++    display: grid;
++    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
++    gap: 3rem;
++    align-items: start;
++    margin: 2.5rem 0 1rem;
++    @include media-breakpoint-down(md) {
++        grid-template-columns: minmax(0, 1fr);
++        gap: 2rem;
++    }
++}
++
++.product-main-single {
++    grid-template-columns: minmax(0, 1fr);
++}
++
++.product-caption {
++    margin-top: .75rem;
++    font-size: .875rem;
++}
++
++.product-offer {
++    padding: 1.5rem;
++    border: 1px solid rgba($black, .12);
++    border-radius: .5rem;
++}
++
++.ezprice-field {
++    margin-bottom: 1.25rem;
++    .product-offer &:last-child {
++        margin-bottom: 0;
++    }
++}
++
++.ezprice-amount {
++    display: block;
++    font-size: 2rem;
++    font-weight: 700;
++    line-height: 1.2;
++}
++
++.ezprice-vat {
++    font-size: .875rem;
++    opacity: .75;
++}
++
++.ezoption-field,
++.ezmultioption-field {
++    dl {
++        margin: 0;
++    }
++    dt {
++        margin-top: .75rem;
++    }
++    dd {
++        margin: .125rem 0 0;
++    }
++}
++
++.option-set-name {
++    margin: 0;
++    font-weight: 700;
++}
++
++.ezsrrating-field {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    gap: .5rem;
++    font-size: .875rem;
++}
++
++.rating-stars {
++    position: relative;
++    font-size: 1.05rem;
++    line-height: 1;
++    white-space: nowrap;
++    &::before,
++    &::after {
++        content: '\2605\2605\2605\2605\2605';
++    }
++    &::before {
++        color: rgba($black, .2);
++    }
++    &::after {
++        position: absolute;
++        inset: 0;
++        width: 0;
++        overflow: hidden;
++        color: #b45309;
++    }
++    @for $half from 1 through 10 {
++        &[data-rating="#{$half * .5}"]::after {
++            width: $half * 10%;
++        }
++    }
++}
++
++.product-specifications {
++    margin-top: 2.5rem;
++}
++
++.ezmatrix-field {
++    width: 100%;
++    margin-bottom: 1.5rem;
++    border-collapse: collapse;
++    th,
++    td {
++        padding: .625rem .75rem;
++        border-bottom: 1px solid rgba($black, .15);
++        text-align: left;
++        vertical-align: top;
++        overflow-wrap: break-word;
++    }
++    td:first-child {
++        font-weight: 700;
++    }
++}
+diff --git a/assets/sass/content/full/_tour.scss b/assets/sass/content/full/_tour.scss
+new file mode 100644
+index 00000000..d9a3a1e2
+--- /dev/null
++++ b/assets/sass/content/full/_tour.scss
+@@ -0,0 +1,193 @@
++// The tour of the demo content of Exponential
++.exp-tour {
++    $ink: #111;
++    $muted: #5c5c5c;
++    $line: #dee2e6;
++    $card: #f8f9fc;
++    $radius: 1rem;
++
++    .exp-tour-hero {
++        padding: 3.5rem 0 2.5rem;
++        background: linear-gradient(180deg, rgba($primary, .25), $white);
++        @include media-breakpoint-down(sm) {
++            padding: 2.25rem 0 1.75rem;
++        }
++    }
++
++    .exp-tour-eyebrow {
++        display: inline-block;
++        font-size: .8rem;
++        font-weight: 700;
++        letter-spacing: .08em;
++        text-transform: uppercase;
++        color: $ink;
++        background: $primary;
++        border-radius: 999px;
++        padding: .3rem .8rem;
++        margin: 0 0 1rem;
++    }
++
++    .full-page-title {
++        font-size: clamp(2rem, 4.6vw, 3.4rem);
++        line-height: 1.08;
++        font-weight: 800;
++        margin: 0 0 1rem;
++        max-width: 18ch;
++    }
++
++    .exp-tour-lead {
++        font-size: 1.2rem;
++        line-height: 1.55;
++        max-width: 46rem;
++        margin: 0 0 1.5rem;
++    }
++
++    .exp-tour-btn,
++    .exp-tour-text p + p a {
++        display: inline-flex;
++        align-items: center;
++        min-height: 44px;
++        padding: .55rem 1.1rem;
++        border: 2px solid $ink;
++        border-radius: 999px;
++        color: $ink;
++        background: $white;
++        font-weight: 600;
++        line-height: 1.2;
++        text-decoration: none;
++        transition: background .15s;
++        &:hover {
++            background: $ink;
++            color: $white;
++        }
++    }
++
++    .exp-tour-btn.is-primary,
++    .exp-tour-text p + p a:first-child {
++        background: $primary;
++        border-color: $primary;
++        &:hover {
++            background: $ink;
++            border-color: $ink;
++        }
++    }
++
++    .exp-tour-index {
++        border-top: 1px solid $line;
++        border-bottom: 1px solid $line;
++        padding: 1rem 0;
++        ol {
++            display: grid;
++            grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
++            gap: .35rem 1.5rem;
++            list-style: none;
++            margin: 0;
++            padding: 0;
++            counter-reset: stop;
++        }
++        li {
++            counter-increment: stop;
++        }
++        a {
++            display: flex;
++            gap: .6rem;
++            align-items: baseline;
++            padding: .3rem 0;
++            font-size: .95rem;
++            text-decoration: none;
++            &::before {
++                content: counter(stop, decimal-leading-zero);
++                font-weight: 700;
++                color: $muted;
++                min-width: 1.6rem;
++            }
++            &:hover {
++                text-decoration: underline;
++            }
++        }
++    }
++
++    .exp-tour-stops {
++        padding-top: 1rem;
++        padding-bottom: 2rem;
++    }
++
++    .exp-tour-stop {
++        display: grid;
++        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
++        gap: 2.5rem;
++        align-items: center;
++        padding: 3rem 0;
++        border-bottom: 1px solid $line;
++        scroll-margin-top: 6rem;
++        &:nth-child(even) .exp-tour-shot {
++            order: 2;
++        }
++        h2 {
++            font-size: clamp(1.5rem, 2.6vw, 2.1rem);
++            line-height: 1.15;
++            font-weight: 800;
++            margin: 1rem 0 .75rem;
++        }
++        @include media-breakpoint-down(lg) {
++            grid-template-columns: minmax(0, 1fr);
++            gap: 1.25rem;
++            padding: 2.25rem 0;
++            &:nth-child(even) .exp-tour-shot {
++                order: 0;
++            }
++        }
++    }
++
++    .exp-tour-shot {
++        img {
++            display: block;
++            width: 100%;
++            height: auto;
++            border: 1px solid $line;
++            border-radius: $radius;
++            box-shadow: 0 18px 40px -22px rgba($black, .45);
++        }
++        &.is-empty {
++            aspect-ratio: 16 / 10;
++            border: 1px dashed $line;
++            border-radius: $radius;
++            background: $card;
++        }
++    }
++
++    .exp-tour-no {
++        display: inline-flex;
++        align-items: center;
++        justify-content: center;
++        width: 2.6rem;
++        height: 2.6rem;
++        margin-right: .6rem;
++        border-radius: 50%;
++        background: $ink;
++        color: $white;
++        font-weight: 800;
++    }
++
++    .exp-tour-where {
++        font-size: .8rem;
++        font-weight: 700;
++        letter-spacing: .06em;
++        text-transform: uppercase;
++        color: $muted;
++    }
++
++    .exp-tour-text {
++        p {
++            font-size: 1.08rem;
++            line-height: 1.6;
++            margin: 0 0 1.25rem;
++        }
++        p + p {
++            display: flex;
++            flex-wrap: wrap;
++            gap: .6rem;
++            margin: 0;
++        }
++    }
++}
+diff --git a/assets/sass/content/item_view_types/_product_card.scss b/assets/sass/content/item_view_types/_product_card.scss
+new file mode 100644
+index 00000000..f053ec38
+--- /dev/null
++++ b/assets/sass/content/item_view_types/_product_card.scss
+@@ -0,0 +1,43 @@
++.product-highlight .product-card {
++    margin-bottom: 2.5rem;
++}
++
++.product-card {
++    display: grid;
++    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
++    gap: 2.5rem;
++    align-items: center;
++    @include media-breakpoint-down(md) {
++        grid-template-columns: minmax(0, 1fr);
++        gap: 1.5rem;
++    }
++}
++
++.product-card-media img {
++    display: block;
++    width: 100%;
++    height: auto;
++    border-radius: .375rem;
++}
++
++.product-card-title {
++    margin: 0 0 .5rem;
++    a {
++        color: inherit;
++        text-decoration: none;
++    }
++}
++
++.product-card-number {
++    margin: 0 0 .75rem;
++    font-size: .875rem;
++    opacity: .75;
++}
++
++.product-card-intro {
++    margin-bottom: 1.25rem;
++}
++
++.product-card-more {
++    margin: 0;
++}
+diff --git a/assets/sass/style.scss b/assets/sass/style.scss
+index 2ef05a32..d4b1aebb 100644
+--- a/assets/sass/style.scss
++++ b/assets/sass/style.scss
+@@ -83,12 +83,16 @@
+ @import 'content/item_view_types/line';
+ @import 'content/item_view_types/search';
+ @import 'content/item_view_types/card';
++@import 'content/item_view_types/product_card';
+ @import 'content/item_view_types/zigzag';
+ @import 'content/item_view_types/accordion';
+ @import 'content/item_view_types/slide';
+ 
+ // Full views
+ @import 'content/full/full_page_elements';
++@import 'content/full/generic';
++@import 'content/full/product';
++@import 'content/full/tour';
+ @import 'content/full/recipe';
+ @import 'content/full/video';
+ @import 'content/full/gallery';
+diff --git a/config/app/database/own.yaml b/config/app/database/own.yaml
+new file mode 100644
+index 00000000..2bf7c2fa
+--- /dev/null
++++ b/config/app/database/own.yaml
+@@ -0,0 +1,75 @@
++# The database is the platform's own, with the demo content of this project (exponential:install).
++#
++# Used when ibexa.shared_database.exponential_root is not set. What the project configures anywhere else, for example in
++# config/app/server/<SERVER_ENVIRONMENT>.yaml, goes before the values of this file.
++parameters:
++    # Of a site info location: its ID, its remote ID or the remote ID of its content
++    ngsite.fh_group.locations.site_info.id: 65
++    ngsite.bold_group.locations.site_info.id: 442
++
++    ngsite.fh_group.locations.tree_root.id: 385
++    ngsite.bold_group.locations.tree_root.id: 386
++
++    ngsite.fh_group.locations.showcase.id: 357
++    ngsite.bold_group.locations.showcase.id: 357
++
++    ngsite.default.locations.ng_component_hero.id: 407
++    ngsite.default.locations.ng_component_quote.id: 445
++    ngsite.default.locations.ng_component_about.id: 413
++    ngsite.default.locations.ng_component_features.id: 422
++    ngsite.default.locations.ng_component_logos.id: 420
++    ngsite.default.locations.ng_component_lead.id: 470
++
++ibexa:
++    siteaccess:
++        default_siteaccess: fh_eng
++        list:
++            - fh_eng
++            - bold_eng
++            - bold_ger
++        groups:
++            frontend_group:
++                - fh_eng
++                - bold_eng
++                - bold_ger
++            fh_group:
++                - fh_eng
++            bold_group:
++                - bold_eng
++                - bold_ger
++    system:
++        default:
++            # This reflects the installer, complete the installation before you change it. It is recommended to install
++            # clean, then change the setting before you start adding binary content, otherwise you will need to modify
++            # your database data by hand to avoid exceptions.
++            var_dir: var/site
++        admin_group:
++            languages:
++                - eng-GB
++                - ger-DE
++        legacy_group:
++            languages:
++                - eng-GB
++                - ger-DE
++        fh_group:
++            translation_siteaccesses:
++                - fh_eng
++            content:
++                tree_root:
++                    location_id: '%ngsite.fh_group.locations.tree_root.id%'
++        bold_group:
++            translation_siteaccesses:
++                - bold_eng
++                - bold_ger
++            content:
++                tree_root:
++                    location_id: '%ngsite.bold_group.locations.tree_root.id%'
++        fh_eng:
++            languages:
++                - eng-GB
++        bold_eng:
++            languages:
++                - eng-GB
++        bold_ger:
++            languages:
++                - ger-DE
+diff --git a/config/app/database/shared.yaml b/config/app/database/shared.yaml
+new file mode 100644
+index 00000000..c0503057
+--- /dev/null
++++ b/config/app/database/shared.yaml
+@@ -0,0 +1,27 @@
++# The database is that of an Exponential 6 installation.
++#
++# Used when ibexa.shared_database.exponential_root is set. Siteaccesses, languages, tree roots and the storage directory
++# are then read from that installation. What the project configures anywhere else, for example in
++# config/app/server/<SERVER_ENVIRONMENT>.yaml, goes before the values of this file.
++parameters:
++    # The designs of the siteaccesses of Exponential, by siteaccess group. All others get the first group. A siteaccess
++    # the project puts into a group itself is left there.
++    app.shared_database.site_groups:
++        fh_group: []
++        bold_group: [bold, bold_ger]
++
++    # The IDs differ from installation to installation, the remote IDs of the demo content do not. An object that is not
++    # there is left out of the page, with a line in the log.
++    ngsite.fh_group.locations.site_info.id: media-o-site-info
++    ngsite.bold_group.locations.site_info.id: media-o-site-info-bold
++
++    # Only used if Exponential names no tree root for the siteaccess (site.ini IndexPage, content.ini RootNode)
++    ngsite.fh_group.locations.tree_root.id: media-n-939
++    ngsite.bold_group.locations.tree_root.id: media-n-940
++
++    ngsite.default.locations.ng_component_hero.id: media-o-components-hero
++    ngsite.default.locations.ng_component_quote.id: media-o-components-quote
++    ngsite.default.locations.ng_component_about.id: media-o-components-about
++    ngsite.default.locations.ng_component_features.id: media-o-components-features
++    ngsite.default.locations.ng_component_logos.id: media-o-components-logos
++    ngsite.default.locations.ng_component_lead.id: media-o-components-lead
+diff --git a/config/app/packages/ibexa_siteaccess.yaml b/config/app/packages/ibexa_siteaccess.yaml
+index c93d24af..accbcf4c 100644
+--- a/config/app/packages/ibexa_siteaccess.yaml
++++ b/config/app/packages/ibexa_siteaccess.yaml
+@@ -1,13 +1,11 @@
++# What is the same for every database. The siteaccesses of the public site, the languages, the tree root and the
++# storage directory are in config/app/database/, because they depend on the content.
+ parameters:
+     ngsite.admin_siteaccess_name: adminui
+ 
+ ibexa:
+     siteaccess:
+-        default_siteaccess: fh_eng
+         list:
+-            - fh_eng
+-            - bold_eng
+-            - bold_ger
+             - '%ngsite.admin_siteaccess_name%'
+             # The Exponential 6 (Legacy) kernel, served through the Legacy Bridge
+             - legacy_site
+@@ -15,58 +13,23 @@ ibexa:
+         groups:
+             admin_group:
+                 - '%ngsite.admin_siteaccess_name%'
+-            fh_group:
+-                - fh_eng
+-            bold_group:
+-                - bold_eng
+-                - bold_ger
+             legacy_group:
+                 - legacy_site
+                 - legacy_admin
+-            frontend_group:
+-                - fh_eng
+-                - bold_eng
+-                - bold_ger
+     system:
+         admin_group:
+             design: ngadmin
+-            languages:
+-                - eng-GB
+-                - ger-DE
+             session:
+                 name: IBX_SESSION_ID
+         fh_group:
+             design: fh
+-            translation_siteaccesses:
+-                - fh_eng
+-            content:
+-                tree_root:
+-                    location_id: '%ngsite.fh_group.locations.tree_root.id%'
+             session:
+                 name: IBX_SESSION_ID
+         bold_group:
+             design: bold
+-            translation_siteaccesses:
+-                - bold_eng
+-                - bold_ger
+-            content:
+-                tree_root:
+-                    location_id: '%ngsite.bold_group.locations.tree_root.id%'
+             session:
+                 name: IBX_SESSION_ID
+-        fh_eng:
+-            languages:
+-                - eng-GB
+-        bold_eng:
+-            languages:
+-                - eng-GB
+-        bold_ger:
+-            languages:
+-                - ger-DE
+         legacy_group:
+-            languages:
+-                - eng-GB
+-                - ger-DE
+             session:
+                 name: IBX_SESSION_ID
+ 
+diff --git a/config/app/prepends/ibexa/content_view.yaml b/config/app/prepends/ibexa/content_view.yaml
+index 188388ba..39609498 100644
+--- a/config/app/prepends/ibexa/content_view.yaml
++++ b/config/app/prepends/ibexa/content_view.yaml
+@@ -3,15 +3,21 @@ system:
+         ng_site_api:
+             site_api_is_primary_content_view: true
+             fallback_to_secondary_content_view: false
+-            fail_on_missing_field: "%kernel.debug%"
++            # A field the content does not have is left out of the page, with a line in the log
++            fail_on_missing_field: false
+             render_missing_field_info: false
+             named_objects: []
+             named_queries: []
+             cross_siteaccess_content:
+                 excluded_siteaccess_groups:
+                     - admin_group
++                    - legacy_group
+         ng_content_view:
+             full:
++                tour:
++                    template: "@ibexadesign/content/views/full/tour.html.twig"
++                    match:
++                        Id\Remote: showcase-s1-tour
+                 ng_category:
+                     template: "@ibexadesign/content/views/full/ng_category.html.twig"
+                     controller: ngsite.controller.check_redirect
+@@ -37,6 +43,7 @@ system:
+                         Identifier\ContentType:
+                             - ng_article
+                             - ng_audio
++                            - ng_banner
+                             - ng_blog_post
+                             - ng_contact_form
+                             - ng_frontpage
+@@ -47,10 +54,19 @@ system:
+                             - ng_recipe
+                             - ng_topic
+                             - ng_video
+-                match_all:
++                            - product
++                # Items which are never a page of their own: the start page is shown, as in Exponential
++                part_of_page:
+                     redirect:
+-                        target: '@=namedLocation("homepage")'
++                        target: '@=namedLocation("homepage")'
+                         permanent: "@=!parameter('kernel.debug')"
++                    match:
++                        Identifier\ContentType:
++                            - ng_container
++                            - ng_person
++                # Every other class shows its fields, as in Exponential
++                match_all:
++                    template: "@ibexadesign/content/views/full.html.twig"
+                     match: ~
+             payload:
+                 common:
+@@ -74,6 +90,7 @@ system:
+                     template: "@ibexadesign/content/views/line/{content_type}.html.twig"
+                     match:
+                         Identifier\ContentType:
++                            - comment
+                             - file
+                             - ng_article
+                             - ng_audio
+@@ -86,6 +103,7 @@ system:
+                             - ng_news
+                             - ng_recipe
+                             - ng_video
++                            - review
+                 match_all:
+                     template: "@ibexadesign/content/views/line.html.twig"
+                     match: ~
+@@ -218,6 +236,17 @@ system:
+                     params:
+                         with_intro: true
+                     match: ~
++            product_card:
++                common:
++                    template: "@ibexadesign/content/views/product_card/{content_type}.html.twig"
++                    match:
++                        Identifier\ContentType:
++                            - product
++                match_all:
++                    template: "@ibexadesign/content/views/card.html.twig"
++                    params:
++                        with_intro: false
++                    match: ~
+             zigzag:
+                 common:
+                     template: "@ibexadesign/content/views/zigzag/{content_type}.html.twig"
+diff --git a/config/app/prepends/netgen_layouts/block_view.yaml b/config/app/prepends/netgen_layouts/block_view.yaml
+index 24514f5e..560569ed 100644
+--- a/config/app/prepends/netgen_layouts/block_view.yaml
++++ b/config/app/prepends/netgen_layouts/block_view.yaml
+@@ -39,6 +39,12 @@ system:
+                             block\definition: list
+                             block\view_type: list_accordion
+ 
++                    list\product_highlight:
++                        template: "@nglayouts/block/list/product_highlight.html.twig"
++                        match:
++                            block\definition: list
++                            block\view_type: product_highlight
++
+                     list\grid_featured:
+                         template: "@nglayouts/block/list/grid_featured.html.twig"
+                         match:
+@@ -72,6 +78,12 @@ view:
+                     block\definition: list
+                     block\view_type: list_accordion
+ 
++            list\product_highlight:
++                template: "@NetgenLayoutsStandard/app/block/list/list.html.twig"
++                match:
++                    block\definition: list
++                    block\view_type: product_highlight
++
+             list\grid_featured:
+                 template: "@NetgenLayoutsStandard/app/block/list/grid.html.twig"
+                 match:
+diff --git a/config/app/prepends/netgen_layouts/blocks.yaml b/config/app/prepends/netgen_layouts/blocks.yaml
+index 7718ec64..988fc398 100644
+--- a/config/app/prepends/netgen_layouts/blocks.yaml
++++ b/config/app/prepends/netgen_layouts/blocks.yaml
+@@ -13,11 +13,19 @@ block_types:
+         defaults:
+             view_type: list_accordion
+ 
++    product_highlight:
++        name: 'Product highlight'
++        icon: '/bundles/netgenlayoutsstandard/images/blocks/icon-list.svg'
++        definition_identifier: list
++        defaults:
++            view_type: product_highlight
++
+ block_type_groups:
+     listing:
+         block_types:
+             - list_zigzag
+             - list_accordion
++            - product_highlight
+ 
+ block_definitions:
+     title:
+@@ -69,6 +77,14 @@ block_definitions:
+                     accordion:
+                         name: 'Accordion'
+                 valid_parameters: ['!number_of_columns']
++            product_highlight:
++                name: 'Product highlight'
++                item_view_types:
++                    standard:
++                        enabled: false
++                    product_card:
++                        name: 'Product card'
++                valid_parameters: ['!number_of_columns']
+             grid:
+                 item_view_types:
+                     standard_with_intro:
+diff --git a/config/app/server/dev/app.yaml b/config/app/server/dev/app.yaml
+index 457bd18c..67caf53b 100644
+--- a/config/app/server/dev/app.yaml
++++ b/config/app/server/dev/app.yaml
+@@ -2,22 +2,6 @@ parameters:
+     ngsite.fh_group.site_domain: localhost
+     ngsite.bold_group.site_domain: localhost
+ 
+-    ngsite.fh_group.locations.site_info.id: 65
+-    ngsite.bold_group.locations.site_info.id: 442
+-
+-    ngsite.fh_group.locations.tree_root.id: 385
+-    ngsite.bold_group.locations.tree_root.id: 386
+-
+-    ngsite.fh_group.locations.showcase.id: 357
+-    ngsite.bold_group.locations.showcase.id: 357
+-
+-    ngsite.default.locations.ng_component_hero.id: 407
+-    ngsite.default.locations.ng_component_quote.id: 445
+-    ngsite.default.locations.ng_component_about.id: 413
+-    ngsite.default.locations.ng_component_features.id: 422
+-    ngsite.default.locations.ng_component_logos.id: 420
+-    ngsite.default.locations.ng_component_lead.id: 470
+-
+     collected_info_sender: info@netgen.io
+     collected_info_recipient: test@netgen.io
+ 
+diff --git a/config/app/server/prod.yaml b/config/app/server/prod.yaml
+index 5b868baf..e04c4d93 100644
+--- a/config/app/server/prod.yaml
++++ b/config/app/server/prod.yaml
+@@ -7,8 +7,8 @@
+ # addresses come from the environment, and no demo tracking code is set.
+ #
+ # Set the variables below in .env.local (or the server environment) before
+-# going live. The location ids match the demo content; change them when the
+-# site runs on its own content tree.
++# going live. The locations of the site, such as its root, are not in this file:
++# see config/app/database/. A value set here goes before the ones there.
+ 
+ parameters:
+     env(SITE_DOMAIN): localhost
+@@ -19,22 +19,6 @@ parameters:
+     ngsite.fh_group.site_domain: '%env(SITE_DOMAIN)%'
+     ngsite.bold_group.site_domain: '%env(SITE_DOMAIN)%'
+ 
+-    ngsite.fh_group.locations.site_info.id: 65
+-    ngsite.bold_group.locations.site_info.id: 442
+-
+-    ngsite.fh_group.locations.tree_root.id: 385
+-    ngsite.bold_group.locations.tree_root.id: 386
+-
+-    ngsite.fh_group.locations.showcase.id: 357
+-    ngsite.bold_group.locations.showcase.id: 357
+-
+-    ngsite.default.locations.ng_component_hero.id: 407
+-    ngsite.default.locations.ng_component_quote.id: 445
+-    ngsite.default.locations.ng_component_about.id: 413
+-    ngsite.default.locations.ng_component_features.id: 422
+-    ngsite.default.locations.ng_component_logos.id: 420
+-    ngsite.default.locations.ng_component_lead.id: 470
+-
+     collected_info_sender: '%env(COLLECTED_INFO_SENDER)%'
+     collected_info_recipient: '%env(COLLECTED_INFO_RECIPIENT)%'
+ 
+@@ -44,7 +28,8 @@ parameters:
+ ibexa:
+     siteaccess:
+         match:
+-            # A production site usually maps host names to siteaccesses, e.g.:
++            # A production site usually maps host names to siteaccesses (fh_eng, or the names of
++            # Exponential if its database is shared), e.g.:
+             #Map\Host:
+             #    www.example.com: fh_eng
+             URIElement: 1
+diff --git a/config/app/services/database.yaml b/config/app/services/database.yaml
+new file mode 100644
+index 00000000..15e2bb61
+--- /dev/null
++++ b/config/app/services/database.yaml
+@@ -0,0 +1,40 @@
++services:
++    App\NamedObject\SiteInfoProvider:
++        decorates: netgen.ibexa_site_api.named_object.provider
++        arguments:
++            $provider: '@.inner'
++            $loadService: '@netgen.ibexa_site_api.load_service'
++            $configResolver: '@ibexa.config.resolver'
++            $logger: '@logger'
++
++    App\Config\RemoteIdConfigResolver:
++        arguments:
++            # Not before they are needed: the chain has this resolver as a member
++            $services: !service_locator
++                config_resolver: '@ibexa.config.resolver'
++                persistence_handler: '@ibexa.api.persistence_handler'
++            $logger: '@logger'
++        tags:
++            - { name: ibexa.site.config.resolver, priority: 300 }
++
++    app.opengraph.handler.site_name:
++        class: App\OpenGraph\SiteInfoHandler
++        decorates: ngsite.opengraph.handler.site_name
++        arguments:
++            $handler: '@.inner'
++            $namedObjectProvider: '@netgen.ibexa_site_api.named_object.provider'
++            $fieldIdentifier: site_name
++
++    app.opengraph.handler.site_image:
++        class: App\OpenGraph\SiteInfoHandler
++        decorates: ngsite.opengraph.handler.site_image
++        arguments:
++            $handler: '@.inner'
++            $namedObjectProvider: '@netgen.ibexa_site_api.named_object.provider'
++            $fieldIdentifier: site_opengraph_image
++
++    app.opengraph.handler.rich_text:
++        class: App\OpenGraph\RichTextHandler
++        decorates: netgen_open_graph.handler.field_type.rich_text
++        arguments:
++            $richTextHandler: '@.inner'
+diff --git a/config/app/services/menu.yaml b/config/app/services/menu.yaml
+new file mode 100644
+index 00000000..23772a19
+--- /dev/null
++++ b/config/app/services/menu.yaml
+@@ -0,0 +1,15 @@
++services:
++    App\Menu\FooterLinksMenuBuilder:
++        arguments:
++            $factory: '@ngsite.menu.factory.location'
++            $loadService: '@netgen.ibexa_site_api.load_service'
++            $urlMatcher: '@router.default'
++            $urlAliasService: '@ibexa.api.service.url_alias'
++            # The folder [SiteInfo] FooterLinksRemoteID names in the menu.ini of Exponential
++            $folderRemoteId: 'media-o-footer-links'
++
++    app.menu.footer_links:
++        class: Knp\Menu\MenuItem
++        factory: ['@App\Menu\FooterLinksMenuBuilder', createMenu]
++        tags:
++            - { name: knp_menu.menu, alias: app_footer_links }
+diff --git a/config/packages/ibexa.yaml b/config/packages/ibexa.yaml
+index 56da7323..b3e6d06d 100644
+--- a/config/packages/ibexa.yaml
++++ b/config/packages/ibexa.yaml
+@@ -56,10 +56,7 @@ ibexa:
+         default:
+             # Cache pool service, needs to be different per repository (database) on multi repository install.
+             cache_service_name: '%cache_pool%'
+-            # These reflect the current installers, complete installation before you change them. For changing var_dir
+-            # it is recommended to install clean, then change setting before you start adding binary content, otherwise you'll
+-            # need to manually modify your database data to reflect this to avoid exceptions.
+-            var_dir: var/site
++            # The storage directory (var_dir) is set in config/app/database/
+             content:
+                 # As we by default enable IbexaHttpCacheBundle which is designed to expire all affected cache
+                 # on changes, and as error / redirects now have separate ttl, we easier allow ttl to be greatly increased
+diff --git a/src/Config/RemoteIdConfigResolver.php b/src/Config/RemoteIdConfigResolver.php
+new file mode 100644
+index 00000000..0d37a8f3
+--- /dev/null
++++ b/src/Config/RemoteIdConfigResolver.php
+@@ -0,0 +1,171 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Config;
++
++use Doctrine\DBAL\Exception as DatabaseException;
++use Ibexa\Contracts\Core\Persistence\Handler as PersistenceHandler;
++use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
++use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
++use Ibexa\Core\MVC\Exception\ParameterNotFoundException;
++use Psr\Log\LoggerInterface;
++use Symfony\Component\DependencyInjection\ServiceLocator;
++
++use function is_string;
++use function preg_match;
++use function sprintf;
++
++/**
++ * Lets locations be configured by a remote ID where the platform and its bundles know location IDs only.
++ *
++ * Location IDs differ in every database shared with Exponential, the remote IDs of its demo content do not. A remote ID
++ * can be that of the location or of its content.
++ *
++ * - The tree root is taken from the parameter "ngsite.<siteaccess or group>.locations.tree_root.id" if neither the
++ *   project nor the settings of Exponential name one.
++ * - The parent locations of the layout components. A type whose location does not exist is left out.
++ */
++final class RemoteIdConfigResolver implements ConfigResolverInterface
++{
++    private const TREE_ROOT = 'content.tree_root.location_id';
++
++    private const COMPONENTS = 'ibexa_component.parent_locations';
++
++    /** The root of all content, the default of the platform */
++    private const CONTENT_ROOT_ID = 2;
++
++    private bool $isResolving = false;
++
++    /** @var array<string, int> 0 if there is none */
++    private array $locationIds = [];
++
++    /**
++     * @param ServiceLocator $services "config_resolver", the chain this resolver is a part of, and "persistence_handler"
++     */
++    public function __construct(
++        private readonly ServiceLocator $services,
++        private readonly LoggerInterface $logger,
++    ) {}
++
++    public function getParameter(string $paramName, ?string $namespace = null, ?string $scope = null): mixed
++    {
++        $isKnown = match ($paramName) {
++            self::TREE_ROOT => $namespace === null || $namespace === 'ibexa.site_access.config',
++            self::COMPONENTS => $namespace === 'netgen_layouts',
++            default => false,
++        };
++
++        if (!$isKnown || $this->isResolving) {
++            // The next resolver of the chain is asked
++            throw new ParameterNotFoundException($paramName, $namespace ?? '', [$scope ?? '']);
++        }
++
++        $value = $this->getConfigured($paramName, $namespace, $scope);
++
++        return match ($paramName) {
++            self::TREE_ROOT => $this->getTreeRoot((int) $value, $scope),
++            default => $this->getComponentLocations($value),
++        };
++    }
++
++    public function hasParameter(string $paramName, ?string $namespace = null, ?string $scope = null): bool
++    {
++        // The other resolvers of the chain know whether it is configured
++        return false;
++    }
++
++    public function setDefaultNamespace(string $defaultNamespace): void
++    {
++        // Only parameters with a fixed namespace are resolved here
++    }
++
++    public function getDefaultNamespace(): string
++    {
++        return 'ngsite';
++    }
++
++    private function getTreeRoot(int $configuredId, ?string $scope): int
++    {
++        if ($configuredId !== self::CONTENT_ROOT_ID) {
++            return $configuredId;
++        }
++
++        try {
++            $id = $this->getConfigured('locations.tree_root.id', 'ngsite', $scope);
++        } catch (ParameterNotFoundException) {
++            return $configuredId;
++        }
++
++        return is_string($id) ? $this->getLocationId($id) ?? $configuredId : $configuredId;
++    }
++
++    /**
++     * @param array<string, int|string> $locations
++     *
++     * @return array<string, int>
++     */
++    private function getComponentLocations(array $locations): array
++    {
++        $locationIds = [];
++        foreach ($locations as $contentType => $id) {
++            $locationId = $this->getLocationId($id);
++            if ($locationId !== null) {
++                $locationIds[$contentType] = $locationId;
++            }
++        }
++
++        return $locationIds;
++    }
++
++    private function getConfigured(string $paramName, ?string $namespace, ?string $scope): mixed
++    {
++        $this->isResolving = true;
++
++        try {
++            return $this->services->get('config_resolver')->getParameter($paramName, $namespace, $scope);
++        } finally {
++            $this->isResolving = false;
++        }
++    }
++
++    private function getLocationId(int|string $id): ?int
++    {
++        if (preg_match('/^\d+$/', (string) $id) === 1) {
++            return (int) $id;
++        }
++
++        if (!isset($this->locationIds[$id])) {
++            // A location that is missing is looked for, and reported, once in a request
++            $this->locationIds[$id] = $this->loadLocationId($id) ?? 0;
++        }
++
++        return $this->locationIds[$id] !== 0 ? $this->locationIds[$id] : null;
++    }
++
++    private function loadLocationId(string $remoteId): ?int
++    {
++        /** @var PersistenceHandler $persistence the repository needs the settings that are resolved here */
++        $persistence = $this->services->get('persistence_handler');
++
++        try {
++            try {
++                return $persistence->locationHandler()->loadByRemoteId($remoteId)->id;
++            } catch (NotFoundException) {
++                $mainLocationId = $persistence->contentHandler()->loadContentInfoByRemoteId($remoteId)->mainLocationId;
++                if ($mainLocationId !== null) {
++                    return (int) $mainLocationId;
++                }
++            }
++        } catch (DatabaseException|NotFoundException) {
++            // Reported below
++        }
++
++        $this->logger->warning(sprintf(
++            'There is no location with the remote ID "%s", what is set up with it is left out. The remote IDs are the parameters "ngsite.<siteaccess or group>.locations.*.id".',
++            $remoteId,
++        ));
++
++        return null;
++    }
++}
+diff --git a/src/DependencyInjection/AppExtension.php b/src/DependencyInjection/AppExtension.php
+index 48de1bc1..deb37e50 100644
+--- a/src/DependencyInjection/AppExtension.php
++++ b/src/DependencyInjection/AppExtension.php
+@@ -23,6 +23,9 @@ final class AppExtension extends Extension implements PrependExtensionInterface
+ 
+     public function prepend(ContainerBuilder $container): void
+     {
++        // This extension is the last one: the core package has read the settings of Exponential
++        new DatabaseSettings(__DIR__ . '/../../config/app/database')->prependSites($container);
++
+         foreach (new Finder()->in(__DIR__ . '/../../config/app/prepends')->directories() as $directory) {
+             foreach (new Finder()->files()->in($directory->getPathname()) as $file) {
+                 /** @var array<string, mixed> $config */
+diff --git a/src/DependencyInjection/DatabaseSettings.php b/src/DependencyInjection/DatabaseSettings.php
+new file mode 100644
+index 00000000..7d087608
+--- /dev/null
++++ b/src/DependencyInjection/DatabaseSettings.php
+@@ -0,0 +1,188 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\DependencyInjection;
++
++use Symfony\Component\Config\Resource\FileResource;
++use Symfony\Component\DependencyInjection\ContainerBuilder;
++use Symfony\Component\Yaml\Yaml;
++
++use function array_diff;
++use function array_filter;
++use function array_key_first;
++use function array_map;
++use function array_merge;
++use function array_reverse;
++use function array_unique;
++use function array_values;
++use function file_get_contents;
++use function in_array;
++
++/**
++ * Adds the settings that depend on the content of the database, with a lower priority than all others.
++ *
++ * The demo content of this project has fixed location IDs. On the database of an Exponential installation the core
++ * package reads siteaccesses, languages, tree roots and the storage directory from that installation. It takes them
++ * only where the project sets nothing, so the settings of the demo content must not be there then.
++ */
++final class DatabaseSettings
++{
++    public const SITE_GROUPS_PARAMETER = 'app.shared_database.site_groups';
++
++    /** The group the core package puts the siteaccesses of the Exponential installation into */
++    private const EXPONENTIAL_GROUP = 'exponential';
++
++    private const FRONTEND_GROUP = 'frontend_group';
++
++    public function __construct(private readonly string $configDir) {}
++
++    /**
++     * To be called when the whole configuration of the project is loaded.
++     */
++    public function load(ContainerBuilder $container): void
++    {
++        $file = $this->configDir . ($this->isShared($container) ? '/shared.yaml' : '/own.yaml');
++        $container->addResource(new FileResource($file));
++
++        /** @var array<string, array<string, mixed>> $configs */
++        $configs = Yaml::parse((string) file_get_contents($file));
++
++        foreach ($configs['parameters'] ?? [] as $name => $value) {
++            if (!$container->hasParameter($name)) {
++                $container->setParameter($name, $value);
++            }
++        }
++
++        unset($configs['parameters']);
++
++        foreach ($configs as $extension => $config) {
++            $container->prependExtensionConfig($extension, $config);
++        }
++    }
++
++    /**
++     * Gives the siteaccesses of the Exponential installation a design and a language switch.
++     *
++     * To be called when the core package has added them.
++     */
++    public function prependSites(ContainerBuilder $container): void
++    {
++        if (!$this->isShared($container)) {
++            return;
++        }
++
++        $groups = [];
++        $languages = [];
++        // The first configuration has the lowest priority
++        foreach ($container->getExtensionConfig('ibexa') as $config) {
++            $config = $container->getParameterBag()->resolveValue([
++                'groups' => $config['siteaccess']['groups'] ?? [],
++                'system' => array_filter(array_map(
++                    static fn (?array $settings): ?string => $settings['languages'][0] ?? null,
++                    $config['system'] ?? [],
++                )),
++            ]);
++            foreach ($config['groups'] as $group => $members) {
++                $groups[$group] = array_merge($groups[$group] ?? [], (array) $members);
++            }
++            $languages = array_merge($languages, $config['system']);
++        }
++
++        $sites = $this->getSites($container, $groups);
++        if ($sites === []) {
++            return;
++        }
++
++        $newGroups = [self::FRONTEND_GROUP => array_values(array_diff(array_merge(...array_values($sites)), $groups[self::FRONTEND_GROUP] ?? []))];
++        $settings = [];
++
++        foreach ($sites as $group => $siteAccesses) {
++            $newGroups[$group] = array_values(array_diff($siteAccesses, $groups[$group] ?? []));
++
++            foreach ($siteAccesses as $siteAccess) {
++                $settings[$siteAccess]['translation_siteaccesses'] = $this->getTranslations($siteAccess, $siteAccesses, $languages);
++            }
++        }
++
++        $container->prependExtensionConfig('ibexa', ['siteaccess' => ['groups' => $newGroups], 'system' => $settings]);
++    }
++
++    private function isShared(ContainerBuilder $container): bool
++    {
++        $root = null;
++        foreach ($container->getExtensionConfig('ibexa') as $config) {
++            $root = $config['shared_database']['exponential_root'] ?? $root;
++        }
++
++        return $root !== null;
++    }
++
++    /**
++     * The public siteaccesses of the Exponential installation by the group that gives them their design.
++     *
++     * @param array<string, string[]> $groups
++     *
++     * @return array<string, string[]>
++     */
++    private function getSites(ContainerBuilder $container, array $groups): array
++    {
++        /** @var array<string, string[]> $siteGroups */
++        $siteGroups = $container->getParameter(self::SITE_GROUPS_PARAMETER);
++
++        $sites = [];
++        foreach (array_unique($groups[self::EXPONENTIAL_GROUP] ?? []) as $siteAccess) {
++            $group = null;
++            $isOther = false;
++            foreach ($groups as $name => $members) {
++                if (in_array($name, [self::EXPONENTIAL_GROUP, self::FRONTEND_GROUP], true) || !in_array($siteAccess, $members, true)) {
++                    continue;
++                }
++                if (isset($siteGroups[$name])) {
++                    $group = $name;
++                } else {
++                    // An administration of the project, or a site with a design of its own
++                    $isOther = true;
++                }
++            }
++
++            if ($group === null && $isOther) {
++                continue;
++            }
++
++            foreach (array_reverse($siteGroups) as $name => $members) {
++                if ($group === null && in_array($siteAccess, $members, true)) {
++                    $group = $name;
++                }
++            }
++
++            $group ??= array_key_first($siteGroups);
++            if ($group !== null) {
++                $sites[$group][] = $siteAccess;
++            }
++        }
++
++        return $sites;
++    }
++
++    /**
++     * The siteaccess itself and the first one of every other language.
++     *
++     * @param string[] $siteAccesses
++     * @param array<string, string> $languages the main language of every siteaccess
++     *
++     * @return string[]
++     */
++    private function getTranslations(string $siteAccess, array $siteAccesses, array $languages): array
++    {
++        $translations = [$languages[$siteAccess] ?? '' => $siteAccess];
++        foreach ($siteAccesses as $other) {
++            $translations[$languages[$other] ?? ''] ??= $other;
++        }
++
++        return array_values(array_filter(
++            $siteAccesses,
++            static fn (string $name): bool => in_array($name, $translations, true),
++        ));
++    }
++}
+diff --git a/src/Kernel.php b/src/Kernel.php
+index d76b86d7..13a7ec7b 100644
+--- a/src/Kernel.php
++++ b/src/Kernel.php
+@@ -6,6 +6,7 @@ namespace App;
+ 
+ use App\DependencyInjection\AppExtension;
+ use App\DependencyInjection\CompilerPass;
++use App\DependencyInjection\DatabaseSettings;
+ use RuntimeException;
+ use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
+ use Symfony\Component\Config\Loader\LoaderInterface;
+@@ -73,6 +74,8 @@ final class Kernel extends BaseKernel
+         }
+ 
+         $container->import($configDir . '/app/server/' . $serverEnvironment . '.yaml');
++
++        (new DatabaseSettings($configDir . '/app/database'))->load($builder);
+     }
+ 
+     private function configureRoutes(RoutingConfigurator $routes): void
+diff --git a/src/Menu/FooterLinksMenuBuilder.php b/src/Menu/FooterLinksMenuBuilder.php
+new file mode 100644
+index 00000000..6d53632c
+--- /dev/null
++++ b/src/Menu/FooterLinksMenuBuilder.php
+@@ -0,0 +1,125 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Menu;
++
++use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
++use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
++use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
++use Ibexa\Contracts\Core\Repository\URLAliasService;
++use Ibexa\Core\FieldType\Url\Value as UrlValue;
++use Knp\Menu\FactoryInterface;
++use Knp\Menu\ItemInterface;
++use Netgen\IbexaSiteApi\API\LoadService;
++use Netgen\IbexaSiteApi\API\Values\Location;
++use Symfony\Component\Routing\Exception\MethodNotAllowedException;
++use Symfony\Component\Routing\Exception\ResourceNotFoundException;
++use Symfony\Component\Routing\Matcher\UrlMatcherInterface;
++
++use function in_array;
++use function parse_url;
++use function preg_match;
++use function trim;
++
++use const PHP_URL_PATH;
++
++/**
++ * Builds the second line of links in the footer: sign in, sign up and the like.
++ *
++ * Exponential reads them from the menu items in one folder, which editors maintain there. The folder also lists views
++ * only Exponential has, such as its cart and its tag cloud. A link is shown only if its address exists here.
++ */
++final class FooterLinksMenuBuilder
++{
++    private const MENU_NAME = 'footer_links';
++
++    private const LIMIT = 25;
++
++    public function __construct(
++        private readonly FactoryInterface $factory,
++        private readonly LoadService $loadService,
++        private readonly UrlMatcherInterface $urlMatcher,
++        private readonly URLAliasService $urlAliasService,
++        private readonly string $folderRemoteId,
++    ) {}
++
++    public function createMenu(): ItemInterface
++    {
++        $menu = $this->factory->createItem('root');
++
++        try {
++            $folder = $this->loadService->loadContentByRemoteId($this->folderRemoteId)->mainLocation;
++        } catch (NotFoundException|UnauthorizedException) {
++            return $menu;
++        }
++
++        if (!$folder instanceof Location || !$folder->isVisible) {
++            return $menu;
++        }
++
++        $menu->setAttribute('location-id', $folder->id);
++
++        $index = 0;
++        foreach ($folder->getChildren(self::LIMIT) as $link) {
++            if ($link->contentInfo->contentTypeIdentifier !== 'ng_menu_item' || !$this->isAvailable($link)) {
++                continue;
++            }
++
++            $menu->addChild(
++                $this->factory->createItem(
++                    '',
++                    ['ibexa_location' => $link, 'index' => $index++, 'menu_name' => self::MENU_NAME],
++                ),
++            );
++        }
++
++        return $menu;
++    }
++
++    private function isAvailable(Location $link): bool
++    {
++        $value = $link->content->getField('item_url')->value;
++        $url = $value instanceof UrlValue ? trim((string) $value->link) : '';
++
++        // Without an address of its own the item links to a content object
++        if ($url === '' || preg_match('~^(?:[a-z][a-z0-9+.-]*:|//|#)~i', $url) === 1) {
++            return true;
++        }
++
++        $path = parse_url($url, PHP_URL_PATH);
++        if (in_array($path, [null, '', '/'], true)) {
++            return true;
++        }
++
++        return $path !== false && ($this->isRoute($path) || $this->isContentPath($path));
++    }
++
++    private function isRoute(string $path): bool
++    {
++        // A link is opened with GET, whatever the request was that brought the visitor to this page
++        $context = $this->urlMatcher->getContext();
++        $this->urlMatcher->setContext((clone $context)->setMethod('GET'));
++
++        try {
++            $this->urlMatcher->match('/' . trim($path, '/'));
++        } catch (MethodNotAllowedException|ResourceNotFoundException) {
++            return false;
++        } finally {
++            $this->urlMatcher->setContext($context);
++        }
++
++        return true;
++    }
++
++    private function isContentPath(string $path): bool
++    {
++        try {
++            $this->urlAliasService->lookup(trim($path, '/'));
++        } catch (InvalidArgumentException|NotFoundException) {
++            return false;
++        }
++
++        return true;
++    }
++}
+diff --git a/src/NamedObject/SiteInfoProvider.php b/src/NamedObject/SiteInfoProvider.php
+new file mode 100644
+index 00000000..c668dc47
+--- /dev/null
++++ b/src/NamedObject/SiteInfoProvider.php
+@@ -0,0 +1,106 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\NamedObject;
++
++use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
++use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
++use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
++use Netgen\Bundle\IbexaSiteApiBundle\NamedObject\Provider;
++use Netgen\IbexaSiteApi\API\Exceptions\TranslationNotMatchedException;
++use Netgen\IbexaSiteApi\API\LoadService;
++use Netgen\IbexaSiteApi\API\Values\Content;
++use Netgen\IbexaSiteApi\API\Values\Location;
++use Netgen\TagsBundle\API\Repository\Values\Tags\Tag;
++use Psr\Log\LoggerInterface;
++
++use function is_string;
++use function sprintf;
++
++/**
++ * Finds the site info also by the remote ID of its content, and does without it when it is missing.
++ *
++ * Every page needs the site info: name, logo, menus and footer come from it. In a database shared with Exponential its
++ * location has other IDs in every installation, only the remote ID of the content is always the same. If there is none,
++ * the home page takes its place: it has no such fields, so these parts of the page stay empty.
++ */
++final class SiteInfoProvider extends Provider
++{
++    private const SITE_INFO = 'site_info';
++
++    /** @var array<string, Location> */
++    private array $siteInfos = [];
++
++    public function __construct(
++        private readonly Provider $provider,
++        private readonly LoadService $loadService,
++        private readonly ConfigResolverInterface $configResolver,
++        private readonly LoggerInterface $logger,
++    ) {}
++
++    public function hasContent(string $name): bool
++    {
++        return $this->provider->hasContent($name);
++    }
++
++    public function getContent(string $name): Content
++    {
++        return $this->provider->getContent($name);
++    }
++
++    public function hasLocation(string $name): bool
++    {
++        return $this->provider->hasLocation($name);
++    }
++
++    public function getLocation(string $name): Location
++    {
++        if ($name !== self::SITE_INFO) {
++            return $this->provider->getLocation($name);
++        }
++
++        $id = $this->configResolver->getParameter('locations.site_info.id', 'ngsite');
++
++        return $this->siteInfos[(string) $id] ??= $this->loadSiteInfo($id);
++    }
++
++    public function hasTag(string $name): bool
++    {
++        return $this->provider->hasTag($name);
++    }
++
++    public function getTag(string $name): Tag
++    {
++        return $this->provider->getTag($name);
++    }
++
++    private function loadSiteInfo(int|string|null $id): Location
++    {
++        if ($id !== null) {
++            try {
++                return $this->provider->getLocation(self::SITE_INFO);
++            } catch (NotFoundException|TranslationNotMatchedException|UnauthorizedException) {
++                // It can be the remote ID of the content
++            }
++        }
++
++        if (is_string($id)) {
++            try {
++                $location = $this->loadService->loadContentByRemoteId($id)->mainLocation;
++                if ($location instanceof Location) {
++                    return $location;
++                }
++            } catch (NotFoundException|TranslationNotMatchedException|UnauthorizedException) {
++                // Reported below
++            }
++        }
++
++        $this->logger->error(sprintf(
++            'The site info "%s" cannot be loaded: site name, logo, menus and footer are left out. Set the parameter "ngsite.<siteaccess or group>.locations.site_info.id".',
++            $id ?? '',
++        ));
++
++        return $this->provider->getLocation('homepage');
++    }
++}
+diff --git a/src/OpenGraph/RichTextHandler.php b/src/OpenGraph/RichTextHandler.php
+new file mode 100644
+index 00000000..af057ddd
+--- /dev/null
++++ b/src/OpenGraph/RichTextHandler.php
+@@ -0,0 +1,58 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\OpenGraph;
++
++use eZ\Publish\Core\FieldType\XmlText\Value as XmlTextValue;
++use Ibexa\Contracts\Core\Repository\Values\Content\Content;
++use Netgen\Bundle\OpenGraphBundle\Handler\ContentAware;
++use Netgen\Bundle\OpenGraphBundle\Handler\HandlerInterface;
++use Netgen\Bundle\OpenGraphBundle\MetaTag\Item;
++
++use function is_string;
++use function reset;
++use function str_replace;
++use function strip_tags;
++use function trim;
++
++/**
++ * Makes a tag of a rich text field, also when the field is an XML text field.
++ *
++ * The texts are rich text in the platform's own database, and XML text in a database shared with Exponential.
++ */
++final class RichTextHandler implements HandlerInterface, ContentAware
++{
++    private Content $content;
++
++    public function __construct(
++        private readonly ContentAware&HandlerInterface $richTextHandler,
++    ) {}
++
++    public function setContent(Content $content): void
++    {
++        $this->content = $content;
++    }
++
++    /**
++     * @param mixed[] $params
++     */
++    public function getMetaTags(string $tagName, array $params = []): array
++    {
++        // The first parameter is the identifier of the field, or a list of them
++        $identifiers = (array) ($params[0] ?? []);
++        $identifier = reset($identifiers);
++        $value = is_string($identifier) ? $this->content->getFieldValue($identifier) : null;
++
++        if ($value instanceof XmlTextValue) {
++            $text = trim(str_replace("\n", ' ', strip_tags((string) $value->xml->saveXML())));
++
++            // The second parameter is the value for an empty field
++            return [new Item($tagName, $text !== '' ? $text : (string) ($params[1] ?? ''))];
++        }
++
++        $this->richTextHandler->setContent($this->content);
++
++        return $this->richTextHandler->getMetaTags($tagName, $params);
++    }
++}
+diff --git a/src/OpenGraph/SiteInfoHandler.php b/src/OpenGraph/SiteInfoHandler.php
+new file mode 100644
+index 00000000..9f48c67c
+--- /dev/null
++++ b/src/OpenGraph/SiteInfoHandler.php
+@@ -0,0 +1,32 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\OpenGraph;
++
++use Netgen\Bundle\IbexaSiteApiBundle\NamedObject\Provider;
++use Netgen\Bundle\OpenGraphBundle\Handler\HandlerInterface;
++
++/**
++ * Leaves out a tag made of a field of the site info when the site info, or the value of the field, is missing.
++ */
++final class SiteInfoHandler implements HandlerInterface
++{
++    public function __construct(
++        private readonly HandlerInterface $handler,
++        private readonly Provider $namedObjectProvider,
++        private readonly string $fieldIdentifier,
++    ) {}
++
++    /**
++     * @param mixed[] $params
++     */
++    public function getMetaTags(string $tagName, array $params = []): array
++    {
++        $content = $this->namedObjectProvider->getLocation('site_info')->content;
++        $hasValue = $content->hasField($this->fieldIdentifier) && !$content->getField($this->fieldIdentifier)->isEmpty();
++
++        // The first parameter is the value to use without the field
++        return $hasValue || ($params[0] ?? '') !== '' ? $this->handler->getMetaTags($tagName, $params) : [];
++    }
++}
+diff --git a/src/Templating/MainHeading.php b/src/Templating/MainHeading.php
+new file mode 100644
+index 00000000..5c948188
+--- /dev/null
++++ b/src/Templating/MainHeading.php
+@@ -0,0 +1,130 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Templating;
++
++use function html_entity_decode;
++use function htmlspecialchars;
++use function mb_strtolower;
++use function preg_match;
++use function preg_replace;
++use function preg_replace_callback;
++use function strip_tags;
++use function strlen;
++use function substr;
++use function trim;
++
++use const ENT_QUOTES;
++use const ENT_SUBSTITUTE;
++use const PREG_OFFSET_CAPTURE;
++
++/**
++ * Gives a page exactly one main heading.
++ *
++ * The blocks of a layout do not know each other: three hero components print three main headings, a front page
++ * without a title block prints none. Exponential prints the name of the page as the main heading, hidden from view,
++ * in every layout. Here it is added when no heading of the page is its title already, and every other main heading
++ * becomes a heading of the second level. The site styles headings by class, so nothing changes its look.
++ */
++final class MainHeading
++{
++    /** Scripts, comments and form values hold text, not headings */
++    private const OPAQUE = '<!--.*?-->|<(?<element>script|style|template|textarea)\b.*?</\k<element>\s*>';
++
++    private const TITLE_CLASS = '/\bclass\s*=\s*(["\'])(?:[^"\']*\s)?full-page-title(?:\s[^"\']*)?\1/i';
++
++    /**
++     * @param string|null $pageName Name of the page, null if it is not known (the first main heading is kept then)
++     */
++    public function apply(string $html, ?string $pageName = null): string
++    {
++        $pageName = trim((string) $pageName);
++        $kept = $this->findTitle($html, $pageName);
++
++        if ($kept === null && $pageName !== '') {
++            $heading = '<h1 class="visually-hidden">' . htmlspecialchars($pageName, ENT_QUOTES | ENT_SUBSTITUTE) . '</h1>';
++            $withHeading = $this->insert($html, $heading);
++
++            if ($withHeading === null) {
++                // Not a page of the site's layouts: the first heading stays what it is
++                $kept = 0;
++            } else {
++                $html = $withHeading;
++                $kept = $this->findTitle($html, $pageName);
++            }
++        }
++
++        $index = 0;
++
++        return $this->replaceHeadings(
++            $html,
++            static function (array $match) use (&$index, $kept): string {
++                return $index++ === ($kept ?? 0) ? $match[0] : '<h2' . $match['attributes'] . '>' . $match['text'] . '</h2>';
++            },
++        );
++    }
++
++    /**
++     * Returns the position of the heading which is the title of the page: one with the class of a page title, or
++     * one with the name of the page as its text.
++     */
++    private function findTitle(string $html, string $pageName): ?int
++    {
++        $byName = null;
++        $byClass = null;
++        $index = 0;
++
++        $this->replaceHeadings(
++            $html,
++            function (array $match) use (&$byName, &$byClass, &$index, $pageName): string {
++                if (preg_match(self::TITLE_CLASS, $match['attributes']) === 1) {
++                    $byClass ??= $index;
++                } elseif ($pageName !== '' && $this->normalize($match['text']) === $this->normalize(htmlspecialchars($pageName))) {
++                    $byName ??= $index;
++                }
++
++                ++$index;
++
++                return $match[0];
++            },
++        );
++
++        return $byClass ?? $byName;
++    }
++
++    /**
++     * @param callable(array<int|string, string>): string $callback
++     */
++    private function replaceHeadings(string $html, callable $callback): string
++    {
++        $result = preg_replace_callback(
++            '~(?<opaque>' . self::OPAQUE . ')|<h1\b(?<attributes>[^>]*)>(?<text>.*?)</h1\s*>~is',
++            static fn (array $match): string => $match['opaque'] !== '' ? $match[0] : $callback($match),
++            $html,
++        );
++
++        // Null if the page is too long for the limits of the regular expressions
++        return $result ?? $html;
++    }
++
++    private function insert(string $html, string $heading): ?string
++    {
++        foreach (['~<main\b[^>]*>~i', '~<div id="main"[^>]*>~i'] as $pattern) {
++            if (preg_match($pattern, $html, $match, PREG_OFFSET_CAPTURE) === 1) {
++                $position = $match[0][1] + strlen($match[0][0]);
++
++                return substr($html, 0, $position) . $heading . substr($html, $position);
++            }
++        }
++
++        return null;
++    }
++
++    private function normalize(string $html): string
++    {
++        $text = html_entity_decode(strip_tags($html), ENT_QUOTES);
++
++        return mb_strtolower(trim((string) preg_replace('/\s+/u', ' ', $text)));
++    }
++}
+diff --git a/src/Twig/MainHeadingExtension.php b/src/Twig/MainHeadingExtension.php
+new file mode 100644
+index 00000000..7ba69746
+--- /dev/null
++++ b/src/Twig/MainHeadingExtension.php
+@@ -0,0 +1,21 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Twig;
++
++use App\Templating\MainHeading;
++use Twig\Extension\AbstractExtension;
++use Twig\TwigFilter;
++
++final class MainHeadingExtension extends AbstractExtension
++{
++    public function __construct(private readonly MainHeading $mainHeading) {}
++
++    public function getFilters(): array
++    {
++        return [
++            new TwigFilter('app_main_heading', $this->mainHeading->apply(...), ['is_safe' => ['html']]),
++        ];
++    }
++}
+diff --git a/templates/nglayouts/themes/app/block/list/product_highlight.html.twig b/templates/nglayouts/themes/app/block/list/product_highlight.html.twig
+new file mode 100644
+index 00000000..1e736c7c
+--- /dev/null
++++ b/templates/nglayouts/themes/app/block/list/product_highlight.html.twig
+@@ -0,0 +1,3 @@
++{% extends '@nglayouts/block/list/list.html.twig' %}
++
++{% set css_class = 'product-highlight ' ~ block.parameter('css_class').value %}
+diff --git a/templates/themes/app/content/macros/content_fields.html.twig b/templates/themes/app/content/macros/content_fields.html.twig
+index 5f06d6aa..931e57d7 100644
+--- a/templates/themes/app/content/macros/content_fields.html.twig
++++ b/templates/themes/app/content/macros/content_fields.html.twig
+@@ -8,7 +8,8 @@
+     {% set image_field = false %}
+     {% if content.hasField('teaser_image') and not content.fields.teaser_image.empty %}
+         {% set image_field = content.fields.teaser_image %}
+-    {% elseif content.hasField('image') and not content.fields.image.empty %}
++    {# The image of a product is a list of related images, a list item has no room for a gallery #}
++    {% elseif content.hasField('image') and not content.fields.image.empty and content.fields.image.fieldTypeIdentifier != 'ibexa_object_relation_list' %}
+         {% set image_field = content.fields.image %}
+     {% endif %}
+ 
+diff --git a/templates/themes/app/content/views/full.html.twig b/templates/themes/app/content/views/full.html.twig
+new file mode 100644
+index 00000000..f1ce738b
+--- /dev/null
++++ b/templates/themes/app/content/views/full.html.twig
+@@ -0,0 +1,137 @@
++{# content \Netgen\IbexaSiteApi\API\Values\Content #}
++{# location \Netgen\IbexaSiteApi\API\Values\Location #}
++
++{#
++
++Full view of every class without a template of its own, with the page structure of the generic full view of Exponential:
++the header, the first image, the intro, every other field with content and the children of a container.
++
++A field type which the platform cannot show (e.g. a price of Exponential) renders nothing, so it is left out, as are
++the fields which are not meant for visitors. Exponential writes e-mail addresses in a form that robots cannot read, the
++platform has no such form: an address field (e.g. the recipient of a form) is left out, authors are shown by name.
++
++#}
++
++{% extends nglayouts.layoutTemplate %}
++
++{% set title_fields = ['title', 'name', 'short_title', 'short_name'] %}
++{% set intro_fields = ['full_intro', 'intro', 'short_description', 'summary', 'lead', 'teaser_intro'] %}
++{% set text_types = ['ezxmltext', 'ibexa_richtext', 'ibexa_text'] %}
++{# Accounts, sign-in data, newsletter configuration, page metadata and layouts: the field types Exponential leaves out #}
++{% set hidden_types = [
++    'ibexa_user', 'ezpassword', 'ezsubtreesubscription', 'sevenxauthentication2fa',
++    'eznewsletter', 'cjwnewsletterlist', 'cjwnewsletterlistvirtual', 'cjwnewsletteredition', 'cjwnewslettersubscription',
++    'xrowmetadata', 'novaseometas', 'ezpage', 'eztags', 'ibexa_email'
++] %}
++
++{% block content %}
++    {% set image_field = null %}
++    {% for identifier in ['image', 'teaser_image']|filter(identifier => content.hasField(identifier)) %}
++        {% set field = content.fields[identifier] %}
++        {% if image_field is null and field.fieldTypeIdentifier == 'ibexa_image' and not field.empty %}
++            {% set image_field = field %}
++        {% endif %}
++    {% endfor %}
++    {% for field in content.fields %}
++        {% if image_field is null and field.fieldTypeIdentifier == 'ibexa_image' and not field.empty %}
++            {% set image_field = field %}
++        {% endif %}
++    {% endfor %}
++
++    <article class="view-type view-type-{{ view_type }} {{ content.contentInfo.contentTypeIdentifier|replace({'_': '-'}) }} generic-full">
++        {% block article_header %}
++            <header class="full-page-header{% if not show_path or path_array|length <= 2 %} no-breadcrumbs{% endif %}">
++                <div class="container">
++                    <h1 class="full-page-title">{{ content.name }}</h1>
++
++                    <div class="full-page-info">
++                        {% include '@ibexadesign/content/parts/time.html.twig' %}
++                    </div>
++                </div>
++            </header>
++        {% endblock %}
++
++        {% block image %}
++            {% if image_field is not null %}
++                {% set image_alias = ng_image_alias(image_field, 'i1320') %}
++                {% if image_alias %}
++                    <div class="full-page-image">
++                        <div class="container container-wide">
++                            <figure class="image-wrapper">
++                                <img src="{{ asset(image_alias.uri) }}" loading="lazy" alt="{{ image_field.value.alternativeText|default('') }}" />
++                            </figure>
++                        </div>
++                    </div>
++                {% endif %}
++            {% endif %}
++        {% endblock %}
++
++        <div class="container container-narrow">
++            {% block body %}
++                <div class="full-page-body">
++                    {% set intro %}
++                        {% for identifier in intro_fields|filter(identifier => content.hasField(identifier)) %}
++                            {% set field = content.fields[identifier] %}
++                            {% if not field.empty %}
++                                {{ ng_render_field(field) }}
++                            {% endif %}
++                        {% endfor %}
++                    {% endset %}
++                    {% if intro|trim is not empty %}
++                        <div class="full-page-intro">
++                            {{ intro }}
++                        </div>
++                    {% endif %}
++
++                    {% for field in content.fields %}
++                        {% if not field.empty
++                            and field.fieldDefIdentifier not in title_fields
++                            and field.fieldDefIdentifier not in intro_fields
++                            and field.fieldTypeIdentifier not in hidden_types
++                            and not field.innerFieldDefinition.isInfoCollector
++                            and (image_field is null or field.fieldDefIdentifier != image_field.fieldDefIdentifier)
++                        %}
++                            {# The captured form stays markup, an assigned string would be escaped #}
++                            {% set field_content %}
++                                {% if field.fieldTypeIdentifier == 'ibexa_author' %}
++                                    {{ field.value.authors|map(author => author.name)|join(', ') }}
++                                {% else %}
++                                    {{ ng_render_field(field) }}
++                                {% endif %}
++                            {% endset %}
++                            {% if field_content|trim is empty %}
++                                {# The platform cannot show it #}
++                            {% elseif field.fieldTypeIdentifier in text_types %}
++                                {{ field_content }}
++                            {% else %}
++                                <div class="full-page-field">
++                                    <h2 class="full-page-field-label">{{ field.name }}</h2>
++                                    <div class="full-page-field-value">{{ field_content }}</div>
++                                </div>
++                            {% endif %}
++                        {% endif %}
++                    {% endfor %}
++
++                    {% if content.hasField('tags') and content.fields.tags.fieldTypeIdentifier == 'eztags' %}
++                        {% include '@ibexadesign/content/parts/tags.html.twig' %}
++                    {% endif %}
++                </div>
++            {% endblock %}
++
++            {% if content.contentInfo.innerContentType.isContainer and location is not empty %}
++                {% set pager = location.filterChildren([], 12, max(1, app.request.query.get('page', 1)|number_format(0, '', ''))) %}
++                {% if pager|length > 0 %}
++                    <section class="full-page-children">
++                        {% for child in pager %}
++                            {{ ng_view_content(child, 'line') }}
++                        {% endfor %}
++
++                        {% if pager.haveToPaginate() %}
++                            {{ pagerfanta(pager, 'ngsite') }}
++                        {% endif %}
++                    </section>
++                {% endif %}
++            {% endif %}
++        </div>
++    </article>
++{% endblock %}
+diff --git a/templates/themes/app/content/views/full/ng_banner.html.twig b/templates/themes/app/content/views/full/ng_banner.html.twig
+new file mode 100644
+index 00000000..f08348ed
+--- /dev/null
++++ b/templates/themes/app/content/views/full/ng_banner.html.twig
+@@ -0,0 +1,39 @@
++{# content \Netgen\IbexaSiteApi\API\Values\Content #}
++{# location \Netgen\IbexaSiteApi\API\Values\Location #}
++
++{% extends nglayouts.layoutTemplate %}
++
++{% block content %}
++    <div class="view-type view-type-{{ view_type }} ng-banner">
++        <header class="full-page-header{% if not show_path or path_array|length <= 2 %} no-breadcrumbs{% endif %}">
++            <div class="container">
++                {% if not content.fields.eyebrow_title.empty %}
++                    <div class="full-page-eyebrow">
++                        <span class="important-notice">{{ content.fields.eyebrow_title.value.text }}</span>
++                    </div>
++                {% endif %}
++                <h1 class="full-page-title">{{ content.name }}</h1>
++            </div>
++        </header>
++
++        {% if not content.fields.image.empty %}
++            <div class="full-page-image">
++                <div class="container container-wide">
++                    {% include '@ibexadesign/content/parts/related_multimedia/image.html.twig' with {'is_slider': false} %}
++                </div>
++            </div>
++        {% endif %}
++
++        <div class="container container-narrow">
++            <div class="full-page-body">
++                {% if not content.fields.description.empty %}
++                    {{ ng_render_field(content.fields.description) }}
++                {% endif %}
++
++                {% if not content.fields.link.empty %}
++                    {{ ng_render_field(content.fields.link, {'parameters': {'css_class': 'btn btn-primary'}}) }}
++                {% endif %}
++            </div>
++        </div>
++    </div>
++{% endblock %}
+diff --git a/templates/themes/app/content/views/full/ng_htmlbox.html.twig b/templates/themes/app/content/views/full/ng_htmlbox.html.twig
+index 6630dc56..bd50a01f 100644
+--- a/templates/themes/app/content/views/full/ng_htmlbox.html.twig
++++ b/templates/themes/app/content/views/full/ng_htmlbox.html.twig
+@@ -5,6 +5,7 @@
+ 
+ {% block content %}
+     <div class="view-type view-type-{{ view_type }} ng-htmlbox">
++        <h1 class="full-page-title">{{ content.name }}</h1>
+         {{ content.fields.html_code.value.text|raw }}
+     </div>
+ {% endblock %}
+diff --git a/templates/themes/app/content/views/full/product.html.twig b/templates/themes/app/content/views/full/product.html.twig
+new file mode 100644
+index 00000000..3e69aa10
+--- /dev/null
++++ b/templates/themes/app/content/views/full/product.html.twig
+@@ -0,0 +1,100 @@
++{# content \Netgen\IbexaSiteApi\API\Values\Content #}
++{# location \Netgen\IbexaSiteApi\API\Values\Location #}
++
++{#
++
++A product of the Exponential shop: with its price, options, rating and specifications, but without the basket, which
++only Exponential has. A field the platform cannot read renders nothing, and is left out with what surrounds it.
++
++#}
++
++{% extends nglayouts.layoutTemplate %}
++
++{% block content %}
++    {% set shop_fields = {} %}
++    {% for identifier in ['price', 'additional_options', 'rating', 'specifications']|filter(identifier => content.hasField(identifier)) %}
++        {% set field_content %}{{ ng_render_field(content.fields[identifier]) }}{% endset %}
++        {% if field_content|trim is not empty %}
++            {% set shop_fields = shop_fields|merge({(identifier): field_content}) %}
++        {% endif %}
++    {% endfor %}
++
++    <article class="view-type view-type-{{ view_type }} product">
++        <header class="full-page-header{% if not show_path or path_array|length <= 2 %} no-breadcrumbs{% endif %}">
++            <div class="container">
++                <h1 class="full-page-title">{{ content.name }}</h1>
++
++                <div class="full-page-info">
++                    {% if not content.fields.product_number.empty %}
++                        <span>{{ 'ngsite.product.number'|trans({'%number%': content.fields.product_number.value.text}) }}</span>
++                    {% endif %}
++                    {% if content.hasField('tags') and content.fields.tags.fieldTypeIdentifier == 'ibexa_keyword' and not content.fields.tags.empty %}
++                        <span>{{ content.fields.tags.value.values|join(', ') }}</span>
++                    {% endif %}
++                </div>
++
++                {{ shop_fields.rating|default }}
++            </div>
++        </header>
++
++        {% set images = content.fieldRelationLocations('image') %}
++        {% set has_offer = shop_fields.price is defined or shop_fields.additional_options is defined %}
++        {% if images is not empty or has_offer %}
++            <div class="container container-wide">
++                <div class="product-main{% if images is empty or not has_offer %} product-main-single{% endif %}">
++                    {% if images is not empty %}
++                        <div class="product-media">
++                            {% include '@ibexadesign/content/parts/related_multimedia.html.twig' with {'multimedia_items': images} %}
++
++                            {% if content.hasField('caption') and not content.fields.caption.empty %}
++                                <div class="product-caption">{{ ng_render_field(content.fields.caption) }}</div>
++                            {% endif %}
++                        </div>
++                    {% endif %}
++
++                    {% if has_offer %}
++                        <div class="product-offer">
++                            {{ shop_fields.price|default }}
++                            {{ shop_fields.additional_options|default }}
++                        </div>
++                    {% endif %}
++                </div>
++            </div>
++        {% endif %}
++
++        <div class="container container-narrow">
++            <div class="full-page-body">
++                {% if not content.fields.short_description.empty %}
++                    <div class="full-page-intro">
++                        {{ ng_render_field(content.fields.short_description) }}
++                    </div>
++                {% endif %}
++
++                {% if not content.fields.description.empty %}
++                    {{ ng_render_field(content.fields.description) }}
++                {% endif %}
++
++                {% if shop_fields.specifications is defined %}
++                    <section class="product-specifications">
++                        <h2>{{ content.fields.specifications.name }}</h2>
++                        {{ shop_fields.specifications }}
++                    </section>
++                {% endif %}
++            </div>
++
++            {% if location is not empty %}
++                {% for type in ['review', 'comment'] %}
++                    {% set entries = location.filterChildren([type], 50) %}
++                    {% if entries|length > 0 %}
++                        <section class="full-page-children">
++                            <h2>{{ ('ngsite.product.' ~ type ~ 's')|trans }}</h2>
++                            {% for entry in entries %}
++                                {{ ng_view_content(entry, 'line') }}
++                            {% endfor %}
++                        </section>
++                    {% endif %}
++                {% endfor %}
++            {% endif %}
++        </div>
++    </article>
++{% endblock %}
+diff --git a/templates/themes/app/content/views/full/tour.html.twig b/templates/themes/app/content/views/full/tour.html.twig
+new file mode 100644
+index 00000000..2895a6b5
+--- /dev/null
++++ b/templates/themes/app/content/views/full/tour.html.twig
+@@ -0,0 +1,73 @@
++{# content \Netgen\IbexaSiteApi\API\Values\Content #}
++{# location \Netgen\IbexaSiteApi\API\Values\Location #}
++
++{#
++
++The tour of the demo content of Exponential (/exponential-live), the page with the remote ID showcase-s1-tour. Its
++children (ng_shortcut) are the stops, in the order of the page: title, where it is (teaser_title), why it matters and
++the links (teaser_intro), and a screenshot (image).
++
++#}
++
++{% extends nglayouts.layoutTemplate %}
++
++{% block content %}
++    {% set stops = location is not empty ? location.filterChildren(['ng_shortcut'], 100).currentPageResults : [] %}
++    {% set stops = stops|sort((a, b) => a.priority <=> b.priority) %}
++
++    <div class="view-type view-type-{{ view_type }} exp-tour">
++        <header class="exp-tour-hero">
++            <div class="container">
++                <p class="exp-tour-eyebrow">{{ 'ngsite.tour.eyebrow'|trans }}</p>
++                <h1 class="full-page-title">{{ 'ngsite.tour.title'|trans }}</h1>
++                {% if not content.fields.teaser_intro.empty %}
++                    <div class="exp-tour-lead">{{ ng_render_field(content.fields.teaser_intro) }}</div>
++                {% endif %}
++                {% if stops|length > 0 %}
++                    <div class="exp-tour-actions">
++                        <a class="exp-tour-btn is-primary" href="#stop-1">{{ 'ngsite.tour.start'|trans }}</a>
++                    </div>
++                {% endif %}
++            </div>
++        </header>
++
++        {% if stops|length > 0 %}
++            <nav class="exp-tour-index" aria-label="{{ 'ngsite.tour.stops'|trans }}">
++                <div class="container">
++                    <ol>
++                        {% for stop in stops %}
++                            <li><a href="#stop-{{ loop.index }}">{{ stop.content.fields.title.value.text }}</a></li>
++                        {% endfor %}
++                    </ol>
++                </div>
++            </nav>
++        {% endif %}
++
++        <div class="container exp-tour-stops">
++            {% for stop in stops %}
++                {% set fields = stop.content.fields %}
++                <section class="exp-tour-stop" id="stop-{{ loop.index }}" aria-labelledby="stop-{{ loop.index }}-title">
++                    {% set image_alias = fields.image.empty ? null : ng_image_alias(fields.image, 'i1320') %}
++                    {% if image_alias %}
++                        <figure class="exp-tour-shot">
++                            <img src="{{ asset(image_alias.uri) }}" width="{{ image_alias.width }}" height="{{ image_alias.height }}"
++                                loading="lazy" alt="{{ fields.image.value.alternativeText|default(stop.content.name) }}" />
++                        </figure>
++                    {% else %}
++                        <div class="exp-tour-shot is-empty" aria-hidden="true"></div>
++                    {% endif %}
++                    <div class="exp-tour-body">
++                        <span class="exp-tour-no" aria-hidden="true">{{ loop.index }}</span>
++                        {% if not fields.teaser_title.empty %}
++                            <span class="exp-tour-where">{{ fields.teaser_title.value.text }}</span>
++                        {% endif %}
++                        <h2 id="stop-{{ loop.index }}-title">{{ fields.title.value.text }}</h2>
++                        {% if not fields.teaser_intro.empty %}
++                            <div class="exp-tour-text">{{ ng_render_field(fields.teaser_intro) }}</div>
++                        {% endif %}
++                    </div>
++                </section>
++            {% endfor %}
++        </div>
++    </div>
++{% endblock %}
+diff --git a/templates/themes/app/content/views/line/comment.html.twig b/templates/themes/app/content/views/line/comment.html.twig
+new file mode 100644
+index 00000000..ced1d6fd
+--- /dev/null
++++ b/templates/themes/app/content/views/line/comment.html.twig
+@@ -0,0 +1,17 @@
++{# content \Netgen\IbexaSiteApi\API\Values\Content #}
++{# location \Netgen\IbexaSiteApi\API\Values\Location #}
++
++{% import '@NetgenToolbar/macros.html.twig' as toolbar_macros %}
++
++<article {{ toolbar_macros.item_params(content, location) }} class="view-type view-type-{{ view_type }} comment visitor-entry">
++    <h3 class="visitor-entry-title"><a href="{{ ibexa_path(location) }}">{{ content.name }}</a></h3>
++
++    <p class="visitor-entry-info">
++        {% if not content.fields.author.empty %}{{ content.fields.author.value.text }}, {% endif %}
++        {% include '@ibexadesign/content/parts/time.html.twig' %}
++    </p>
++
++    {% if not content.fields.message.empty %}
++        {{ ng_render_field(content.fields.message) }}
++    {% endif %}
++</article>
+diff --git a/templates/themes/app/content/views/line/review.html.twig b/templates/themes/app/content/views/line/review.html.twig
+new file mode 100644
+index 00000000..b3d5e172
+--- /dev/null
++++ b/templates/themes/app/content/views/line/review.html.twig
+@@ -0,0 +1,20 @@
++{# content \Netgen\IbexaSiteApi\API\Values\Content #}
++{# location \Netgen\IbexaSiteApi\API\Values\Location #}
++
++{% import '@NetgenToolbar/macros.html.twig' as toolbar_macros %}
++
++<article {{ toolbar_macros.item_params(content, location) }} class="view-type view-type-{{ view_type }} review visitor-entry">
++    <h3 class="visitor-entry-title"><a href="{{ ibexa_path(location) }}">{{ content.name }}</a></h3>
++
++    <p class="visitor-entry-info">
++        {% if not content.fields.author.empty %}{{ content.fields.author.value.text }}, {% endif %}
++        {% include '@ibexadesign/content/parts/time.html.twig' %}
++        {% if not content.fields.rating.empty %}
++            <span>{{ 'ngsite.product.rating'|trans({'%rating%': content.fields.rating.value.value}) }}</span>
++        {% endif %}
++    </p>
++
++    {% if not content.fields.body.empty %}
++        {{ ng_render_field(content.fields.body) }}
++    {% endif %}
++</article>
+diff --git a/templates/themes/app/content/views/product_card/product.html.twig b/templates/themes/app/content/views/product_card/product.html.twig
+new file mode 100644
+index 00000000..6e563d2e
+--- /dev/null
++++ b/templates/themes/app/content/views/product_card/product.html.twig
+@@ -0,0 +1,44 @@
++{# content \Netgen\IbexaSiteApi\API\Values\Content #}
++{# location \Netgen\IbexaSiteApi\API\Values\Location #}
++
++{% import '@NetgenToolbar/macros.html.twig' as toolbar_macros %}
++
++{% set image = content.fieldRelations('image')|filter(item => item.hasField('image') and not item.fields.image.empty)|first %}
++
++<article {{ toolbar_macros.item_params(content, location) }} class="view-type view-type-{{ view_type }} product product-card">
++    <div class="product-card-media">
++        {% if image %}
++            {{ ng_render_field(
++                image.fields.image, {
++                    parameters: {
++                        alias: 'i770',
++                        alt_text: content.name,
++                        link_href: ibexa_path(location)
++                    }
++                }
++            ) }}
++        {% endif %}
++    </div>
++
++    <div class="product-card-body">
++        <h2 class="product-card-title"><a href="{{ ibexa_path(location) }}">{{ content.name }}</a></h2>
++
++        {% if not content.fields.product_number.empty %}
++            <p class="product-card-number">{{ 'ngsite.product.number'|trans({'%number%': content.fields.product_number.value.text}) }}</p>
++        {% endif %}
++
++        {% if not content.fields.short_description.empty %}
++            <div class="product-card-intro">
++                {{ ng_render_field(content.fields.short_description) }}
++            </div>
++        {% endif %}
++
++        {% if content.hasField('price') %}
++            {{ ng_render_field(content.fields.price) }}
++        {% endif %}
++
++        <p class="product-card-more">
++            <a class="btn btn-primary" href="{{ ibexa_path(location) }}">{{ 'ngsite.product.details'|trans }}</a>
++        </p>
++    </div>
++</article>
+diff --git a/templates/themes/app/pagelayout.html.twig b/templates/themes/app/pagelayout.html.twig
+index e636ffce..025761a8 100644
+--- a/templates/themes/app/pagelayout.html.twig
++++ b/templates/themes/app/pagelayout.html.twig
+@@ -42,6 +42,7 @@
+ {% include "@NetgenToolbar/ngtoolbar.html.twig" %}
+ 
+ <div id="page"{% if page_css_class|default is not empty %} class="{{ page_css_class }}"{% endif %}{% if location is defined and location is not empty %} data-path='["{{ location.pathArray|join('","') }}"]'{% endif %}>
++    {% set page_content %}
+     {% block layout %}
+         {% block header %}
+             {% include '@ibexadesign/pagelayout/header.html.twig' %}
+@@ -59,6 +60,8 @@
+             {% include '@ibexadesign/pagelayout/footer.html.twig' %}
+         {% endblock %}
+     {% endblock %}
++    {% endset %}
++    {{ page_content|app_main_heading(content.name|default(null)) }}
+ 
+     {% include '@NetgenLayouts/preview/body.html.twig' %}
+ </div>
+diff --git a/templates/themes/app/pagelayout/footer.html.twig b/templates/themes/app/pagelayout/footer.html.twig
+index 02cd490c..f5a506f5 100644
+--- a/templates/themes/app/pagelayout/footer.html.twig
++++ b/templates/themes/app/pagelayout/footer.html.twig
+@@ -56,6 +56,12 @@
+             </ul>
+         </nav>
+ 
++        <div class="footer-menu footer-links">
++            {% block page_footer_links %}
++                {{ render_esi(controller('ngsite.controller.menu', {menuName: 'app_footer_links'})) }}
++            {% endblock %}
++        </div>
++
+         <div class="footer-info">
+             {% if not ngsite.siteInfoContent.fields.related_cookie_policy.empty %}
+                 <a href="#" class="js-open-ng-cc d-block my-2">{{ 'ngsite.layout.cookie_settings'|trans }}</a>
+diff --git a/translations/messages.de.yaml b/translations/messages.de.yaml
+index 89fe3fea..94ce064e 100644
+--- a/translations/messages.de.yaml
++++ b/translations/messages.de.yaml
+@@ -63,3 +63,14 @@ ngsite.share_on_facebook: 'Auf Facebook teilen'
+ ngsite.change_language: 'Sprache ändern'
+ 
+ ngsite.main_navigation: 'Hauptnavigation'
++
++ngsite.product.number: 'Artikel %number%'
++ngsite.product.details: 'Produktdetails ansehen'
++ngsite.product.rating: '%rating% von 5'
++ngsite.product.reviews: 'Kundenbewertungen'
++ngsite.product.comments: 'Kundenkommentare'
++
++ngsite.tour.eyebrow: 'Exponential, live'
++ngsite.tour.title: 'Exponential von seiner besten Seite, live auf diesem Server'
++ngsite.tour.start: 'Tour starten'
++ngsite.tour.stops: 'Stationen der Tour'
+diff --git a/translations/messages.en.yaml b/translations/messages.en.yaml
+index 57c38862..1451ceee 100644
+--- a/translations/messages.en.yaml
++++ b/translations/messages.en.yaml
+@@ -63,3 +63,14 @@ ngsite.share_on_facebook: 'Share on Facebook'
+ ngsite.change_language: 'Change language'
+ 
+ ngsite.main_navigation: 'Main navigation'
++
++ngsite.product.number: 'Item %number%'
++ngsite.product.details: 'View product details'
++ngsite.product.rating: '%rating% out of 5'
++ngsite.product.reviews: 'Customer reviews'
++ngsite.product.comments: 'Customer comments'
++
++ngsite.tour.eyebrow: 'Exponential, live'
++ngsite.tour.title: 'See Exponential at its best, live on this server'
++ngsite.tour.start: 'Start the tour'
++ngsite.tour.stops: 'Stops of the tour'
