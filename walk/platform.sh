@@ -13,7 +13,8 @@ secret=$(openssl rand -hex 16); echo "::add-mask::$secret"
 printf 'imports:\n    - { resource: prod.yaml }\n\nibexa:\n    shared_database:\n        exponential_root: %s\n' "$X" > config/app/server/local.yaml
 
 # The packages under test: the branches of line 6, and changes that have no pull request yet as patches
-branch() { composer config "repositories.$1" vcs "https://github.com/se7enxweb/$2"; }
+# Read with git, not through the API of GitHub: its limit per hour is shared by all jobs of the repository
+branch() { composer config "repositories.$1" "{\"type\":\"vcs\",\"url\":\"https://github.com/se7enxweb/$2\",\"no-api\":true}"; }
 branch core core; branch layouts-core layouts-core; branch layouts-ibexa layouts-ibexa; branch link ibexa-fieldtype-enhanced-link; branch schema doctrine-schema; branch xmltext ezplatform-xmltext-fieldtype; branch sitebundle site-bundle; branch bridge LegacyBridge
 r composer require --no-scripts --no-progress -W \
     "se7enxweb/exponential-platform-dxp-core:$CORE_BRANCH as 6.0.0.99" \

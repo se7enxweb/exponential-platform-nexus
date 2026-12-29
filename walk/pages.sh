@@ -1,5 +1,6 @@
 . walk/lib.sh
 . walk/tables.sh
+[ -f "$P/vendor/autoload.php" ] || { echo "The packages of the Platform are not installed; no pages to compare."; exit 1; }
 serve() { # directory, port, document root, router
     ( cd "$1" && PHP_CLI_SERVER_WORKERS=4 APP_ENV=prod SERVER_ENVIRONMENT=local nohup php -d memory_limit=1G -d display_errors=0 -d output_buffering=65536 -d variables_order=EGPCS -d opcache.enable_cli=1 -d max_execution_time=300 -S 127.0.0.1:$2 -t "$3" "$4" >"$RUNNER_TEMP/server-$2.log" 2>&1 & )
 }
