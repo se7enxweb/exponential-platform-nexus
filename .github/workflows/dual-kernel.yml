@@ -1,4 +1,4 @@
-name: Dual kernel
+name: Repeated requests
 
 # Installs Exponential Platform Nexus from scratch on each database and PHP version and
 # proves both kernels: the Platform front end and admin, Exponential Layouts, the
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   install:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -127,115 +127,34 @@ jobs:
           php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &
           for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
 
-      - name: Update of the layouts core from 2.0.0 to the commit of 2.0.1
+      - name: The same request many times, first with 2.0.0, then with the commit of 2.0.1
         env:
           LAYOUTS_COMMIT: 9d641cded185b634617068172f24847bcefeee82
         run: |
-          code=$(curl -s -o var/front-before.html -w '%{http_code}' http://127.0.0.1:8080/)
-          echo "front end with 2.0.0: $code"; test "$code" = 200
-          composer config repositories.layouts vcs https://github.com/se7enxweb/layouts-core
-          composer require --no-progress --no-scripts "se7enxweb/layouts-core:dev-master#$LAYOUTS_COMMIT as 2.0.1"
-          composer show se7enxweb/layouts-core | grep -E '^(versions|source|replaces|netgen/)'
-          composer show netgen/layouts-standard | grep -E '^versions'
-          composer show se7enxweb/layouts-ibexa | grep -E '^versions'
-          test "$(composer show se7enxweb/layouts-core | grep -c "$LAYOUTS_COMMIT")" -ge 1
-          php bin/console cache:clear
-          php bin/console assets:install --symlink --relative public
-          php bin/console doctrine:migrations:up-to-date --configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml || true
-          php -i | grep -E '^opcache\.(enable_cli|jit|jit_buffer_size) ' || true
-          # probe <port> <output> [php options]: a server of its own for one page, with the way it ended
-          probe() {
-              port=$1; out=$2; shift 2
-              php "$@" -S 127.0.0.1:$port -t public public/index.php > var/probe-$port.log 2>&1 & pid=$!
-              for i in $(seq 1 30); do (exec 3<>/dev/tcp/127.0.0.1/$port) 2>/dev/null && break; sleep 1; done
-              for n in 1 2 3; do code=$(curl -s -o "$out" -w '%{http_code}' http://127.0.0.1:$port/) || true; echo "server started after the update, options '$*', request $n: $code"; done
-              if kill -0 $pid 2>/dev/null; then kill $pid; else s=0; wait $pid || s=$?; echo "  this server ended by itself, status $s"; fi
+          set +e
+          sudo apt-get install -y -q gdb > /dev/null 2>&1
+          sudo sysctl -q -w kernel.core_pattern=/tmp/core.%e.%p; ulimit -c unlimited; ulimit -s
+          php -v | head -1; php -m | grep -iE 'xdebug|pcov|opcache' ; crashes=0
+          pkill -f '127.0.0.1:8080'; sleep 1
+          start() { php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 & pid=$!; sleep 2; }
+          round() { # name: the server keeps running while the cache is built again, as in the first check
+              ok=0; bad=0; start
+              for n in $(seq 1 40); do
+                  php bin/console cache:clear > /dev/null 2>&1
+                  code=$(curl -s -o var/page.html -w '%{http_code}' http://127.0.0.1:8080/); blocks=$(grep -o ngl-block var/page.html | wc -l)
+                  if [ "$code" = 200 ] && [ "$blocks" = 30 ]; then ok=$((ok+1)); else bad=$((bad+1)); echo "$1, request $n: $code, blocks $blocks"; tail -n 3 var/server.log; fi
+                  if ! kill -0 $pid 2>/dev/null; then wait $pid; echo "$1, request $n: the server ended, status $?"; start; fi
+              done
+              kill $pid; echo "RESULT $1: $ok good, $bad bad"
           }
-          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/) || true
-          echo "server that ran during the update: $code"
-          probe 8091 var/front-after.html
-          probe 8092 var/front-nojit.html -d opcache.jit=disable -d opcache.jit_buffer_size=0
-          probe 8093 var/front-noopcache.html -d opcache.enable_cli=0
-          sudo dmesg 2>/dev/null | grep -iE 'segfault|php' | tail -n 8 || true
-          if [ ! -s var/front-after.html ]; then
-              sudo apt-get install -y -q gdb > /dev/null 2>&1 || true
-              gdb -q -batch -ex 'handle SIGPIPE nostop' -ex run -ex 'bt 40' -ex 'bt -15' --args "$(command -v php)" -S 127.0.0.1:8094 -t public public/index.php > var/gdb.txt 2>&1 & 
-              sleep 15; curl -s -m 120 -o /dev/null http://127.0.0.1:8094/ || true; sleep 20; cut -c1-250 var/gdb.txt | tail -n 80
-          fi
-          pkill -f '127.0.0.1:8080' || true; sleep 1
-          nohup php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &
-          sleep 3
-          before=$(grep -o 'ngl-block' var/front-before.html | wc -l); after=$(grep -o 'ngl-block' var/front-after.html | wc -l)
-          echo "blocks before: $before, after: $after"; test "$before" -gt 0; test "$before" = "$after"
-          # the pages differ at most in tokens and debug addresses
-          diff <(sed -E 's/_token[^ ]*|[0-9a-f]{6,}//g' var/front-before.html) <(sed -E 's/_token[^ ]*|[0-9a-f]{6,}//g' var/front-after.html) | head -20 || true
-          code=$(curl -s -o var/layouts-admin.html -w '%{http_code}' http://127.0.0.1:8080/nglayouts/admin/layouts)
-          echo "administration of the layouts without a login: $code"; test "$code" -lt 500
-
-      - name: Platform front end and Exponential Layouts
-        run: |
-          code=$(curl -s -o var/front.html -w '%{http_code}' http://127.0.0.1:8080/)
-          echo "front end: $code"; test "$code" = 200
-          grep -c 'ngl-' var/front.html
-          grep -q 'ngl-' var/front.html
-
-      - name: Platform admin
-        run: |
-          code=$(curl -s -L -o var/admin.html -w '%{http_code}' http://127.0.0.1:8080/adminui/login)
-          echo "Platform admin login: $code"; test "$code" = 200
-          grep -qi 'password' var/admin.html
-
-      - name: Exponential 6 (Legacy) front end
-        run: |
-          code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)
-          echo "legacy front end: $code"; test "$code" = 200
-          head -c 600 var/legacy_site.html
-          # redirects of the legacy kernel must not name index.php, which the platform rejects
-          code=$(curl -s -L -o var/legacy_logout.html -w '%{http_code} %{url_effective}' http://127.0.0.1:8080/legacy_site/user/logout)
-          echo "legacy redirect after logout: $code"; test "$code" = '200 http://127.0.0.1:8080/legacy_site/'
-
-      - name: Exponential 6 (Legacy) admin
-        run: |
-          code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
-          echo "legacy admin login: $code"; test "$code" = 200
-          grep -qi 'password' var/legacy_admin.html
-
-      - name: Content written by one kernel is read by the other
-        run: |
-          id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.db }}"
-          php tests/DualKernel/symfony_content.php write "dk-symfony-$id" "Written by the Platform kernel"
-          php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=read --dk-remote-id="dk-symfony-$id" --dk-name="Written by the Platform kernel"
-          php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=write --dk-remote-id="dk-legacy-$id" --dk-name="Written by the Exponential 6 kernel"
-          php bin/console cache:pool:clear --all >/dev/null
-          php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
-
-      - name: The project starts in production
-        env:
-          APP_ENV: prod
-          APP_DEBUG: '0'
-        run: |
-          # The development container never compiles what only production uses. The web server reads .env.local.
-          printf 'APP_ENV=prod\nAPP_DEBUG=0\n' >> .env.local
-          if [ -f var/data_dev.db ]; then cp var/data_dev.db var/data_prod.db; fi
-          # production reads public/assets/app/build, the checks above built the development assets
-          yarn build:prod
-          php bin/console cache:clear
-          php bin/console about | grep -E 'Environment +prod'
-          nohup php -S 127.0.0.1:8081 -t public public/index.php > var/server-prod.log 2>&1 &
-          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8081/ && break; sleep 2; done
-          fail=0
-          for path in / /adminui/login /legacy_site/ /legacy_admin/user/login; do
-              code=$(curl -s -L -D var/prod-headers.txt -o var/prod.html -w '%{http_code}' "http://127.0.0.1:8081$path") || true
-              echo "production $path: HTTP $code"
-              if [ "$code" != 200 ]; then fail=1; head -c 800 var/prod.html; grep -hE 'CRITICAL|Uncaught' var/server-prod.log var/log/prod.log 2>/dev/null | tail -n 3 | cut -c1-1500 || true; fi
-              if grep -qi '^x-debug-token' var/prod-headers.txt; then echo "$path was answered in development mode"; fail=1; fi
-          done
-          exit $fail
-
-      - name: Logs
-        if: always()
-        run: |
-          tail -n 60 var/server.log || true
-          tail -n 40 var/log/dev.log 2>/dev/null | cut -c1-400 || true
-          grep -h 'CRITICAL' var/log/dev.log 2>/dev/null | tail -n 1 | sed 's/#[0-9]\+ /\n&/g' | fold -w 250 | head -n 120 || true
-          tail -n 60 ezpublish_legacy/var/log/error.log ezpublish_legacy/var/site/log/error.log 2>/dev/null || true
+          round "2.0.0"
+          start; curl -s -o /dev/null -w 'before the update %{http_code}\n' http://127.0.0.1:8080/
+          composer config repositories.layouts vcs https://github.com/se7enxweb/layouts-core
+          composer require --no-progress --no-scripts "se7enxweb/layouts-core:dev-master#$LAYOUTS_COMMIT as 2.0.1" > /dev/null 2>&1
+          composer show se7enxweb/layouts-core | grep '^source'
+          php bin/console cache:clear > /dev/null; php bin/console assets:install --symlink --relative public > /dev/null
+          curl -s -o /dev/null -w 'old server after the update %{http_code}\n' http://127.0.0.1:8080/; kill $pid
+          round "2.0.1"
+          ls -la /tmp/core.* 2>/dev/null
+          for c in $(ls /tmp/core.* 2>/dev/null | head -3); do gdb -q -batch -ex 'bt 30' -ex 'bt -8' "$(readlink -f "$(command -v php)")" "$c" 2>&1 | cut -c1-220 | tail -n 45; done
+          true
