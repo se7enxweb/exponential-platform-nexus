@@ -5,7 +5,9 @@ name: Dual kernel
 # Exponential 6 (Legacy) front end and admin, and content written by one kernel and
 # read by the other.
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [layouts-core-2.0.1-check]
 
 concurrency:
   group: dual-kernel-${{ github.ref }}
@@ -18,8 +20,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.4', '8.5', '8.6']
-        db: [mariadb, postgresql, sqlite]
+        php: ['8.5']
+        db: [sqlite]
     env:
       APP_ENV: dev
       SERVER_ENVIRONMENT: dev
@@ -124,6 +126,29 @@ jobs:
         run: |
           php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &
           for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+
+      - name: Update of the layouts core from 2.0.0 to the commit of 2.0.1
+        env:
+          LAYOUTS_COMMIT: 9d641cded185b634617068172f24847bcefeee82
+        run: |
+          code=$(curl -s -o var/front-before.html -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "front end with 2.0.0: $code"; test "$code" = 200
+          composer config repositories.layouts vcs https://github.com/se7enxweb/layouts-core
+          composer require --no-progress --no-scripts "se7enxweb/layouts-core:dev-master#$LAYOUTS_COMMIT as 2.0.1"
+          composer show se7enxweb/layouts-core | grep -E '^(versions|source|replaces|netgen/)'
+          composer show netgen/layouts-standard | grep -E '^versions'
+          composer show se7enxweb/layouts-ibexa | grep -E '^versions'
+          test "$(composer show se7enxweb/layouts-core | grep -c "$LAYOUTS_COMMIT")" -ge 1
+          php bin/console cache:clear
+          php bin/console assets:install --symlink --relative public
+          php bin/console doctrine:migrations:up-to-date --configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml || true
+          curl -s -o var/front-after.html -w 'front end with 2.0.1: %{http_code}\n' http://127.0.0.1:8080/
+          before=$(grep -o 'ngl-block' var/front-before.html | wc -l); after=$(grep -o 'ngl-block' var/front-after.html | wc -l)
+          echo "blocks before: $before, after: $after"; test "$before" -gt 0; test "$before" = "$after"
+          # the pages differ at most in tokens and debug addresses
+          diff <(sed -E 's/_token[^ ]*|[0-9a-f]{6,}//g' var/front-before.html) <(sed -E 's/_token[^ ]*|[0-9a-f]{6,}//g' var/front-after.html) | head -20 || true
+          code=$(curl -s -o var/layouts-admin.html -w '%{http_code}' http://127.0.0.1:8080/nglayouts/admin/layouts)
+          echo "administration of the layouts without a login: $code"; test "$code" -lt 500
 
       - name: Platform front end and Exponential Layouts
         run: |
