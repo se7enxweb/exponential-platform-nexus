@@ -15,7 +15,7 @@ concurrency:
 jobs:
   install:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -196,18 +196,17 @@ jobs:
           if [ -f var/data_dev.db ]; then cp var/data_dev.db var/data_prod.db; fi
           # production reads public/assets/app/build, the checks above built the development assets
           yarn build:prod
-          php bin/console cache:clear
-          php bin/console about | grep -E 'Environment +prod'
           ulimit -c unlimited || true
-          cp -a var/cache/prod "$RUNNER_TEMP/cache-prod"; cp var/data_prod.db "$RUNNER_TEMP/data_prod.db"; mkdir -p "$RUNNER_TEMP/starts"
-          # Every start gets the same fresh cache and database. $1 name, $2 starts, then the options of PHP
+          cp var/data_prod.db "$RUNNER_TEMP/data_prod.db"; mkdir -p "$RUNNER_TEMP/starts"
+          # Every start follows cache:clear at once, as in the job that crashes, so the files of the cache are new. $1 name, $2 starts, then the options of PHP
           try() {
               local name=$1 n=$2 crashed=0 i pid path code last status; shift 2
               for i in $(seq 1 "$n"); do
-                  rsync -a --delete "$RUNNER_TEMP/cache-prod/" var/cache/prod/; cp "$RUNNER_TEMP/data_prod.db" var/data_prod.db
+                  cp "$RUNNER_TEMP/data_prod.db" var/data_prod.db
+                  php bin/console cache:clear > /dev/null 2>&1; php bin/console about 2>/dev/null | grep -E 'Environment +prod' > /dev/null
                   php "$@" -S 127.0.0.1:8081 -t public public/index.php > var/server-prod.log 2>&1 & pid=$!
                   last=none
-                  curl -s -o /dev/null --retry 60 --retry-connrefused --retry-delay 1 http://127.0.0.1:8081/ || true
+                  for w in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8081/ && break; sleep 2; done
                   for path in / /adminui/login /legacy_site/ /legacy_admin/user/login; do
                       last=$path; code=$(curl -s -L -m 120 -o /dev/null -w '%{http_code}' "http://127.0.0.1:8081$path") || true
                       kill -0 "$pid" 2>/dev/null || break
@@ -225,9 +224,9 @@ jobs:
               php $options -S 127.0.0.1:8099 -t "$RUNNER_TEMP/opcache" > /dev/null 2>&1 & pid=$!
               echo "options '$options': $(curl -s --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8099/)"; kill "$pid"; wait "$pid" 2>/dev/null || true
           done
-          try as-installed 15
-          try jit-off 15 $jit
-          try opcache-off 10 $none
+          try as-installed 20
+          try jit-off 12 $jit
+          try opcache-off 8 $none
 
       - name: Backtrace of a crash of PHP
         if: always() && matrix.php == '8.6'
