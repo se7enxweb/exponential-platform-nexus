@@ -322,6 +322,10 @@ tables from Doctrine's schema tools, so `doctrine:schema:validate`, `doctrine:sc
 `doctrine:migrations:diff` for the application's own entities neither report nor try to drop them. Keep the filter
 when you edit the file.
 
+On 6.x the filter is `~^(?!nglayouts_(?!migration_versions$))~`, and `App\EventListener\LayoutsMigrationsFilter` hides the
+remaining table `nglayouts_migration_versions`. Only the commands `doctrine:migrations:*` that are called with the
+configuration of the layouts see it. Without that, they report all migrations of the layouts as open.
+
 ### 7.3.3 Other bundle tables
 
 Bundles add their own tables next to the repository. On the v5 reference installation these are:

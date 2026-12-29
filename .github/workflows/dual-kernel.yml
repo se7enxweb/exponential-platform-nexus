@@ -99,6 +99,12 @@ jobs:
           php bin/install-legacy-links
           php bin/console exponential:install exponential-media --no-interaction
 
+      - name: The migrations of the layouts are known as executed
+        if: matrix.db == 'mariadb'
+        run: |
+          vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/EventListener
+          php bin/console doctrine:migrations:up-to-date --configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml
+
       - name: Project scripts
         run: |
           php bin/console assets:install --symlink --relative public
