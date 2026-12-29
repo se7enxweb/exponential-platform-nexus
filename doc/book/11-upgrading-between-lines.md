@@ -543,7 +543,8 @@ php bin/console kaliop:migration:migrate                         # project conte
 php bin/console cache:clear
 ```
 
-Then rebuild the front end if `package.json` or the theme changed ([chapter 9](09-frontend-and-themes.md)) and, on
+Reload PHP after every `composer install` or `composer update` (PHP-FPM, Apache or Exponential Velocity; restart PHP's
+built-in server), because a running PHP keeps using the old code. Then rebuild the front end if `package.json` or the theme changed ([chapter 9](09-frontend-and-themes.md)) and, on
 1.3.0.x, check `config/bundles.php` and `config/routes/` as in [11.6](#116-from-120x-to-130x-ibexa-oss-46-to-platform-v5-symfony-74).
 On 1.0.0.x and 1.1.0.x the legacy kernel is a Composer package installed into `ezpublish_legacy/`; a Composer run
 replaces that directory, so anything placed there by hand (rather than by the `ngsite:symlink:*` and
