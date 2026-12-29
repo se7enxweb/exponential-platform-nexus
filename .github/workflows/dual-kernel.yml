@@ -28,6 +28,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: shivammathur/setup-php@v2
+        env:
+          # With debug symbols, for the backtrace of a crash
+          debug: ${{ matrix.php == '8.6' }}
         with:
           php-version: ${{ matrix.php }}
           extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
@@ -99,6 +102,12 @@ jobs:
           php bin/install-legacy-links
           php bin/console exponential:install exponential-media --no-interaction
 
+      - name: The migrations of the layouts are known as executed
+        if: matrix.db == 'mariadb'
+        run: |
+          vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/EventListener
+          php bin/console doctrine:migrations:up-to-date --configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml
+
       - name: Project scripts
         run: |
           php bin/console assets:install --symlink --relative public
@@ -120,8 +129,22 @@ jobs:
           composer run-script ibexa-assets
           yarn build:dev
 
+      - name: State of OPcache and JIT in the built-in server
+        if: matrix.php == '8.6'
+        run: |
+          # A crash of the built-in server leaves a core dump, which the last step turns into a backtrace
+          mkdir -p "$RUNNER_TEMP/cores" "$RUNNER_TEMP/opcache"
+          sudo sysctl -q -w kernel.core_pattern="$RUNNER_TEMP/cores/core.%p"
+          # The built-in server uses OPcache and JIT by its own rules, so it is asked itself
+          printf '%s' '<?php $s = function_exists("opcache_get_status") ? opcache_get_status(false) : false; echo json_encode(["php" => PHP_VERSION, "sapi" => PHP_SAPI, "opcache" => $s["opcache_enabled"] ?? false, "jit" => $s["jit"] ?? null, "opcache.jit" => ini_get("opcache.jit"), "opcache.jit_buffer_size" => ini_get("opcache.jit_buffer_size")]), "\n";' > "$RUNNER_TEMP/opcache/index.php"
+          php -S 127.0.0.1:8099 -t "$RUNNER_TEMP/opcache" > /dev/null 2>&1 &
+          server=$!
+          curl -s --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8099/ || true
+          kill "$server"
+
       - name: Start the web server
         run: |
+          ulimit -c unlimited || true
           php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &
           for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
 
@@ -174,6 +197,7 @@ jobs:
           yarn build:prod
           php bin/console cache:clear
           php bin/console about | grep -E 'Environment +prod'
+          ulimit -c unlimited || true
           nohup php -S 127.0.0.1:8081 -t public public/index.php > var/server-prod.log 2>&1 &
           for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8081/ && break; sleep 2; done
           fail=0
@@ -184,6 +208,21 @@ jobs:
               if grep -qi '^x-debug-token' var/prod-headers.txt; then echo "$path was answered in development mode"; fail=1; fi
           done
           exit $fail
+
+      - name: Backtrace of a crash of PHP
+        if: always() && matrix.php == '8.6'
+        run: |
+          shopt -s nullglob
+          cores=("$RUNNER_TEMP"/cores/core.*)
+          if [ "${#cores[@]}" = 0 ]; then echo "No PHP process crashed."; exit 0; fi
+          echo "== the last requests"; tail -n 12 var/server.log var/server-prod.log 2>/dev/null || true
+          command -v gdb > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq gdb > /dev/null; }
+          # PHP's own commands for gdb, among them zbacktrace: the PHP functions at the time of the crash
+          curl -sf -o "$RUNNER_TEMP/php.gdb" https://raw.githubusercontent.com/php/php-src/PHP-8.6/.gdbinit || : > "$RUNNER_TEMP/php.gdb"
+          for core in "${cores[@]:0:3}"; do
+              echo "== $core"
+              sudo gdb -batch -ex 'set pagination off' -ex "source $RUNNER_TEMP/php.gdb" -ex 'bt 60' -ex 'x/8i $pc' -ex 'info registers' -ex 'info threads' -ex 'info sharedlibrary' -ex 'zbacktrace' "$(readlink -f "$(command -v php)")" "$core" 2>&1 | cut -c1-500
+          done
 
       - name: Logs
         if: always()

@@ -8,7 +8,9 @@ doctrine:
 
         profiling_collect_backtrace: '%kernel.debug%'
 
-        schema_filter: ~^(?!nglayouts_)~
+        # The tables of the layouts are hidden. The list of their migrations is hidden by App\EventListener\LayoutsMigrationsFilter,
+        # except from the commands which manage these migrations.
+        schema_filter: ~^(?!nglayouts_(?!migration_versions$))~
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
