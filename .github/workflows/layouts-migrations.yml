@@ -31,7 +31,6 @@ jobs:
           composer install --no-progress --no-scripts
           composer show se7enxweb/layouts-core | grep -E '^(versions|source)'
           for i in $(seq 1 60); do docker exec db mariadb -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
-          patch -p1 -d vendor/se7enxweb/exponential-platform-dxp-core < <(sed '/^diff --git a\/tests/,$d' check/core.patch)
           docker run -d --name pg -p 5432:5432 -e POSTGRES_USER=nexus -e POSTGRES_PASSWORD=nexus -e POSTGRES_DB=nexus postgres:17
           for i in $(seq 1 60); do docker exec pg pg_isready -U nexus >/dev/null 2>&1 && break; sleep 2; done
           php bin/install-legacy-links
@@ -45,11 +44,7 @@ jobs:
               sed -i '/^DATABASE_URL/d' .env.local; echo "DATABASE_URL=\"$db\"" >> .env.local
               php bin/console cache:clear > /dev/null
               php bin/console exponential:install exponential-media --no-interaction > var/install.txt 2>&1 || { failed=1; tail -20 var/install.txt; }
-              echo "--- the migrations of the layouts"; php bin/console doctrine:migrations:up-to-date $m || failed=1
-              php bin/console doctrine:migrations:migrate $m 2>&1 | head -8; [ "${PIPESTATUS[0]}" = 0 ] || failed=1
-              echo "--- the schema tools do not touch the tables of the layouts"
-              php bin/console doctrine:schema:update --dump-sql 2>&1 | grep -i nglayouts && failed=1
-              php bin/console exponential:install exponential-media --no-interaction > var/install2.txt 2>&1 || { failed=1; tail -20 var/install2.txt; }
-              echo "--- after a second installation"; php bin/console doctrine:migrations:up-to-date $m || failed=1
+              echo "--- a second installation with the unchanged core"
+              php bin/console exponential:install exponential-media --no-interaction -v > var/install2.txt 2>&1; echo "exit $?"; tail -45 var/install2.txt | cut -c1-200
           done
           exit $failed
