@@ -5,7 +5,8 @@ name: Dual kernel
 # Exponential 6 (Legacy) front end and admin, and content written by one kernel and
 # read by the other.
 
-on: [push, pull_request, workflow_dispatch]
+# This branch only looks for the crash of PHP 8.6 at the production start; it is not merged
+on: [push]
 
 concurrency:
   group: dual-kernel-${{ github.ref }}
@@ -18,8 +19,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.4', '8.5', '8.6']
-        db: [mariadb, postgresql, sqlite]
+        php: ['8.6']
+        db: [sqlite]
     env:
       APP_ENV: dev
       SERVER_ENVIRONMENT: dev
@@ -198,16 +199,35 @@ jobs:
           php bin/console cache:clear
           php bin/console about | grep -E 'Environment +prod'
           ulimit -c unlimited || true
-          nohup php -S 127.0.0.1:8081 -t public public/index.php > var/server-prod.log 2>&1 &
-          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8081/ && break; sleep 2; done
-          fail=0
-          for path in / /adminui/login /legacy_site/ /legacy_admin/user/login; do
-              code=$(curl -s -L -D var/prod-headers.txt -o var/prod.html -w '%{http_code}' "http://127.0.0.1:8081$path") || true
-              echo "production $path: HTTP $code"
-              if [ "$code" != 200 ]; then fail=1; head -c 800 var/prod.html; grep -hE 'CRITICAL|Uncaught' var/server-prod.log var/log/prod.log 2>/dev/null | tail -n 3 | cut -c1-1500 || true; fi
-              if grep -qi '^x-debug-token' var/prod-headers.txt; then echo "$path was answered in development mode"; fail=1; fi
+          cp -a var/cache/prod "$RUNNER_TEMP/cache-prod"; cp var/data_prod.db "$RUNNER_TEMP/data_prod.db"; mkdir -p "$RUNNER_TEMP/starts"
+          # Every start gets the same fresh cache and database. $1 name, $2 starts, then the options of PHP
+          try() {
+              local name=$1 n=$2 crashed=0 i pid path code last status; shift 2
+              for i in $(seq 1 "$n"); do
+                  rsync -a --delete "$RUNNER_TEMP/cache-prod/" var/cache/prod/; cp "$RUNNER_TEMP/data_prod.db" var/data_prod.db
+                  php "$@" -S 127.0.0.1:8081 -t public public/index.php > var/server-prod.log 2>&1 & pid=$!
+                  last=none
+                  curl -s -o /dev/null --retry 60 --retry-connrefused --retry-delay 1 http://127.0.0.1:8081/ || true
+                  for path in / /adminui/login /legacy_site/ /legacy_admin/user/login; do
+                      last=$path; code=$(curl -s -L -m 120 -o /dev/null -w '%{http_code}' "http://127.0.0.1:8081$path") || true
+                      kill -0 "$pid" 2>/dev/null || break
+                      [ "$code" = 200 ] || echo "$name, start $i, $path: HTTP $code"
+                  done
+                  if kill -0 "$pid" 2>/dev/null; then kill "$pid"; wait "$pid" 2>/dev/null || true
+                  else status=0; wait "$pid" || status=$?; crashed=$((crashed+1)); echo "$name, start $i: died with status $status (process $pid) at $last"; tail -n 6 var/server-prod.log; cp var/server-prod.log "$RUNNER_TEMP/starts/$name-$i.log"; mv "$RUNNER_TEMP/cores/core.$pid" "$RUNNER_TEMP/cores/core.$name-$i" || true; fi
+              done
+              echo "RESULT | $name | $crashed of $n starts crashed | options: $*"
+          }
+          state='$s = opcache_get_status(false); echo "opcache ", var_export($s["opcache_enabled"] ?? false, true), ", jit ", json_encode($s["jit"] ?? null), "\n";'
+          printf '<?php %s' "$state" > "$RUNNER_TEMP/opcache/index.php"
+          jit="-d opcache.jit=disable -d opcache.jit_buffer_size=0"; none="-d opcache.enable=0"
+          for options in "" "$jit" "$none"; do
+              php $options -S 127.0.0.1:8099 -t "$RUNNER_TEMP/opcache" > /dev/null 2>&1 & pid=$!
+              echo "options '$options': $(curl -s --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8099/)"; kill "$pid"; wait "$pid" 2>/dev/null || true
           done
-          exit $fail
+          try as-installed 15
+          try jit-off 15 $jit
+          try opcache-off 10 $none
 
       - name: Backtrace of a crash of PHP
         if: always() && matrix.php == '8.6'
@@ -219,7 +239,9 @@ jobs:
           command -v gdb > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq gdb > /dev/null; }
           # PHP's own commands for gdb, among them zbacktrace: the PHP functions at the time of the crash
           curl -sf -o "$RUNNER_TEMP/php.gdb" https://raw.githubusercontent.com/php/php-src/PHP-8.6/.gdbinit || : > "$RUNNER_TEMP/php.gdb"
-          for core in "${cores[@]:0:3}"; do
+          ls -la "$RUNNER_TEMP/cores"
+          # two of the ordinary starts and one of each other kind
+          for core in $(for n in as-installed as-installed jit-off opcache-off; do echo "$n"; done | sort | uniq -c | while read -r c n; do ls "$RUNNER_TEMP/cores/core.$n"* 2>/dev/null | head -n "$c"; done); do
               echo "== $core"
               sudo gdb -batch -ex 'set pagination off' -ex "source $RUNNER_TEMP/php.gdb" -ex 'bt 60' -ex 'x/8i $pc' -ex 'info registers' -ex 'info threads' -ex 'info sharedlibrary' -ex 'zbacktrace' "$(readlink -f "$(command -v php)")" "$core" 2>&1 | cut -c1-500
           done
