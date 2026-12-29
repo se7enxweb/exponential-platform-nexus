@@ -6,7 +6,7 @@ on:
 
 jobs:
   migrations:
-    name: MariaDB and SQLite
+    name: MariaDB, PostgreSQL and SQLite
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -18,7 +18,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_mysql, mysqli, pdo_sqlite, sqlite3
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
           ini-values: memory_limit=-1, date.timezone=UTC, opcache.jit=disable, opcache.jit_buffer_size=0
           coverage: none
           tools: composer
@@ -31,43 +31,25 @@ jobs:
           composer install --no-progress --no-scripts
           composer show se7enxweb/layouts-core | grep -E '^(versions|source)'
           for i in $(seq 1 60); do docker exec db mariadb -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+          patch -p1 -d vendor/se7enxweb/exponential-platform-dxp-core < <(sed '/^diff --git a\/tests/,$d' check/core.patch)
+          docker run -d --name pg -p 5432:5432 -e POSTGRES_USER=nexus -e POSTGRES_PASSWORD=nexus -e POSTGRES_DB=nexus postgres:17
+          for i in $(seq 1 60); do docker exec pg pg_isready -U nexus >/dev/null 2>&1 && break; sleep 2; done
           php bin/install-legacy-links
-          php bin/console exponential:install exponential-media --no-interaction | tail -5
-      - name: MariaDB
+          vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/EventListener
+      - name: Fresh installations
         run: |
-          set +e
+          set +e; failed=0
           m="--configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml --no-interaction"
-          sql() { docker exec db mariadb -uroot -proot -N -B nexus -e "$1"; }
-          state() { for t in $(sql "select table_name from information_schema.tables where table_schema='nexus' and (table_name like 'nglayouts%' or table_name like 'ngbm%') order by 1"); do echo "$t $(sql "select count(*) from $t") $(sql "checksum table $t" | cut -f2) $(sql "show create table $t" | sed 's/AUTO_INCREMENT=[0-9]*//' | md5sum | cut -c1-8)"; done; }
-          say() { echo; echo "=== $1"; }
-          say "1. fresh installation with 2.0.0"
-          php bin/console doctrine:migrations:up-to-date $m; state > before.txt; grep -c . before.txt; sql "show tables like '%migration_versions'"
-          docker exec db sh -c 'mariadb-dump -uroot -proot nexus > /tmp/fresh.sql'
-          say "2. the owner runs the migrations"
-          php bin/console doctrine:migrations:migrate $m 2>&1 | cut -c1-300 | head -60
-          state > after.txt; echo "--- tables, rows, checksum, structure: before and after"; diff before.txt after.txt && echo "nothing changed"
-          say "3. once more"
-          php bin/console doctrine:migrations:migrate $m 2>&1 | cut -c1-300 | head -30
-          state > again.txt; diff after.txt again.txt && echo "nothing changed"
-          say "4. back to the fresh installation, the migrations are marked as done with the tool"
-          docker exec db sh -c 'mariadb -uroot -proot -e "drop database nexus; create database nexus character set utf8mb4 collate utf8mb4_unicode_520_ci" && mariadb -uroot -proot nexus < /tmp/fresh.sql'
-          php bin/console doctrine:migrations:version --add --all $m 2>&1 | tail -4; sql "select count(*) from nglayouts_migration_versions"
-          echo "--- with the filter of the project"; php bin/console doctrine:migrations:up-to-date $m
-          php bin/console doctrine:migrations:migrate $m 2>&1 | cut -c1-300 | head -20
-          say "5. the same with a filter which shows the table of the versions"
-          grep -n schema_filter config/packages/doctrine.yaml
-          sed -i 's/schema_filter: .*/schema_filter: ~^(?!nglayouts_(?!migration_versions$))~/' config/packages/doctrine.yaml
-          php bin/console cache:clear > /dev/null
-          php bin/console doctrine:migrations:up-to-date $m; php bin/console doctrine:migrations:migrate $m 2>&1 | cut -c1-300 | head -20
-          state > marked.txt; diff before.txt marked.txt
-          git checkout -q config/packages/doctrine.yaml
-      - name: SQLite
-        run: |
-          set +e
-          m="--configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml --no-interaction"
-          sed -i '/^DATABASE_URL/d' .env.local; echo 'DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_dev.db"' >> .env.local
-          php bin/console cache:clear > /dev/null
-          php bin/console exponential:install exponential-media --no-interaction | tail -3
-          tables() { sqlite3 var/data_dev.db ".schema nglayouts%" ".schema ngbm%" | md5sum; }
-          php bin/console doctrine:migrations:up-to-date $m; tables
-          php bin/console doctrine:migrations:migrate $m 2>&1 | cut -c1-300 | head -20; tables
+          for db in 'mysql://root:root@127.0.0.1:3306/nexus?serverVersion=10.11.0-MariaDB&charset=utf8mb4' 'postgresql://nexus:nexus@127.0.0.1:5432/nexus?serverVersion=17&charset=utf8' 'sqlite:///%kernel.project_dir%/var/data_dev.db'; do
+              echo; echo "=== ${db%%:*}"
+              sed -i '/^DATABASE_URL/d' .env.local; echo "DATABASE_URL=\"$db\"" >> .env.local
+              php bin/console cache:clear > /dev/null
+              php bin/console exponential:install exponential-media --no-interaction > var/install.txt 2>&1 || { failed=1; tail -20 var/install.txt; }
+              echo "--- the migrations of the layouts"; php bin/console doctrine:migrations:up-to-date $m || failed=1
+              php bin/console doctrine:migrations:migrate $m 2>&1 | head -8; [ "${PIPESTATUS[0]}" = 0 ] || failed=1
+              echo "--- the schema tools do not touch the tables of the layouts"
+              php bin/console doctrine:schema:update --dump-sql 2>&1 | grep -i nglayouts && failed=1
+              php bin/console exponential:install exponential-media --no-interaction > var/install2.txt 2>&1 || { failed=1; tail -20 var/install2.txt; }
+              echo "--- after a second installation"; php bin/console doctrine:migrations:up-to-date $m || failed=1
+          done
+          exit $failed

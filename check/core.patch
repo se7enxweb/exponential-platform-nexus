@@ -1,0 +1,222 @@
+From 9ac460f40e5e036218ca7e3a0e74e77559b58ef7 Mon Sep 17 00:00:00 2001
+From: 7x <info@se7enx.com>
+Date: Tue, 29 Dec 2026 12:38:07 -0800
+Subject: [PATCH] Fixed: A fresh media site on SQLite or PostgreSQL no longer
+ reports the migrations of the layouts as open
+
+---
+ .../Installer/ExponentialMediaInstaller.php   |  52 +++++++-
+ ...ialMediaInstallerLayoutsMigrationsTest.php | 117 ++++++++++++++++++
+ 2 files changed, 163 insertions(+), 6 deletions(-)
+ create mode 100644 tests/bundle/RepositoryInstaller/Installer/ExponentialMediaInstallerLayoutsMigrationsTest.php
+
+diff --git a/src/bundle/RepositoryInstaller/Installer/ExponentialMediaInstaller.php b/src/bundle/RepositoryInstaller/Installer/ExponentialMediaInstaller.php
+index 8f94175471..beae0c5ee2 100644
+--- a/src/bundle/RepositoryInstaller/Installer/ExponentialMediaInstaller.php
++++ b/src/bundle/RepositoryInstaller/Installer/ExponentialMediaInstaller.php
+@@ -8,6 +8,10 @@ declare(strict_types=1);
+ 
+ namespace Ibexa\Bundle\RepositoryInstaller\Installer;
+ 
++use DateTimeImmutable;
++use Doctrine\DBAL\Schema\PrimaryKeyConstraint;
++use Doctrine\DBAL\Schema\Table;
++use Doctrine\DBAL\Types\Types;
+ use Ibexa\Contracts\DoctrineSchema\Database\Capabilities\DatabaseCapabilitiesResolver;
+ use Ibexa\Contracts\DoctrineSchema\Database\DatabasePlatformName;
+ use Ibexa\Core\Base\Exceptions\InvalidArgumentException;
+@@ -63,6 +67,10 @@ class ExponentialMediaInstaller extends CoreInstaller
+         'netgen/layouts-core',
+     ];
+ 
++    private const string LAYOUTS_MIGRATIONS_TABLE = 'nglayouts_migration_versions';
++
++    private const string LAYOUTS_MIGRATIONS_NAMESPACE = 'Netgen\\Layouts\\Migrations\\Doctrine\\';
++
+     private string $storagePath = 'public/var/site/storage';
+ 
+     public function setStoragePath(string $storagePath): void
+@@ -262,14 +270,13 @@ class ExponentialMediaInstaller extends CoreInstaller
+             )),
+         };
+ 
+-        $candidateFiles = array_map(
+-            fn (string $package): string => $this->projectDir . '/vendor/' . $package . '/' . $relativeSchemaFile,
+-            self::LAYOUTS_CORE_PACKAGES
+-        );
+-
+-        foreach ($candidateFiles as $candidateFile) {
++        $candidateFiles = [];
++        foreach (self::LAYOUTS_CORE_PACKAGES as $package) {
++            $packageDir = $this->projectDir . '/vendor/' . $package;
++            $candidateFiles[] = $candidateFile = $packageDir . '/' . $relativeSchemaFile;
+             if (is_readable($candidateFile)) {
+                 $this->runQueriesFromFile(realpath($candidateFile) ?: $candidateFile);
++                $this->recordLayoutsMigrations($packageDir . '/migrations/Doctrine');
+ 
+                 return;
+             }
+@@ -280,4 +287,37 @@ class ExponentialMediaInstaller extends CoreInstaller
+             implode(' and ', $candidateFiles)
+         ));
+     }
++
++    /**
++     * Records the migrations of Exponential Layouts as executed, because the schema file creates the tables in their
++     * final form. The MySQL schema file brings this table with its rows, the other ones do not have it.
++     */
++    private function recordLayoutsMigrations(string $migrationsDir): void
++    {
++        $migrationFiles = glob($migrationsDir . '/Version*.php') ?: [];
++        if ($migrationFiles === [] || $this->tableExists(self::LAYOUTS_MIGRATIONS_TABLE)) {
++            return;
++        }
++
++        $table = new Table(self::LAYOUTS_MIGRATIONS_TABLE);
++        $table->addColumn('version', Types::STRING, ['length' => 191]);
++        $table->addColumn('executed_at', Types::DATETIME_MUTABLE, ['notnull' => false]);
++        $table->addColumn('execution_time', Types::INTEGER, ['notnull' => false]);
++        $table->addPrimaryKeyConstraint(
++            PrimaryKeyConstraint::editor()->setUnquotedColumnNames('version')->create()
++        );
++        $this->db->createSchemaManager()->createTable($table);
++
++        $now = new DateTimeImmutable();
++        foreach ($migrationFiles as $migrationFile) {
++            $this->db->insert(
++                self::LAYOUTS_MIGRATIONS_TABLE,
++                [
++                    'version' => self::LAYOUTS_MIGRATIONS_NAMESPACE . basename($migrationFile, '.php'),
++                    'executed_at' => $now,
++                ],
++                ['executed_at' => Types::DATETIME_IMMUTABLE]
++            );
++        }
++    }
+ }
+diff --git a/tests/bundle/RepositoryInstaller/Installer/ExponentialMediaInstallerLayoutsMigrationsTest.php b/tests/bundle/RepositoryInstaller/Installer/ExponentialMediaInstallerLayoutsMigrationsTest.php
+new file mode 100644
+index 0000000000..27fcea44f4
+--- /dev/null
++++ b/tests/bundle/RepositoryInstaller/Installer/ExponentialMediaInstallerLayoutsMigrationsTest.php
+@@ -0,0 +1,117 @@
++<?php
++
++/**
++ * @copyright Copyright (C) Ibexa AS. All rights reserved.
++ * @license For full copyright and license information view LICENSE file distributed with this source code.
++ */
++declare(strict_types=1);
++
++namespace Ibexa\Tests\Bundle\RepositoryInstaller\Installer;
++
++use Doctrine\DBAL\Connection;
++use Doctrine\DBAL\DriverManager;
++use Doctrine\Migrations\Metadata\ExecutedMigration;
++use Doctrine\Migrations\Metadata\Storage\TableMetadataStorage;
++use Doctrine\Migrations\Metadata\Storage\TableMetadataStorageConfiguration;
++use Doctrine\Migrations\Version\AlphabeticalComparator;
++use Ibexa\Bundle\RepositoryInstaller\Installer\ExponentialMediaInstaller;
++use PHPUnit\Framework\Attributes\CoversClass;
++use PHPUnit\Framework\Attributes\RequiresPhpExtension;
++use PHPUnit\Framework\TestCase;
++use ReflectionMethod;
++use Symfony\Component\Console\Output\BufferedOutput;
++use Symfony\Component\Filesystem\Filesystem;
++
++/**
++ * The migrations of Exponential Layouts are not reported as open after a fresh installation.
++ */
++#[CoversClass(ExponentialMediaInstaller::class)]
++#[RequiresPhpExtension('pdo_sqlite')]
++final class ExponentialMediaInstallerLayoutsMigrationsTest extends TestCase
++{
++    private const string TABLE = 'nglayouts_migration_versions';
++
++    private const string LAYOUTS_SCHEMA = 'CREATE TABLE nglayouts_layout (id integer NOT NULL PRIMARY KEY);' . "\n";
++
++    private Connection $db;
++
++    private string $projectDir;
++
++    protected function setUp(): void
++    {
++        $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
++        $this->projectDir = sys_get_temp_dir() . '/' . uniqid('layouts-migrations-', true);
++    }
++
++    protected function tearDown(): void
++    {
++        (new Filesystem())->remove($this->projectDir);
++    }
++
++    public function testMigrationsAreRecordedAsExecuted(): void
++    {
++        $this->createLayoutsPackage(self::LAYOUTS_SCHEMA, ['Version000700', 'Version010300']);
++        $this->importLayoutsSchema();
++
++        $configuration = new TableMetadataStorageConfiguration();
++        $configuration->setTableName(self::TABLE);
++        $storage = new TableMetadataStorage($this->db, new AlphabeticalComparator(), $configuration);
++
++        // Fails if Doctrine expects another structure of the table
++        $executed = $storage->getExecutedMigrations()->getItems();
++
++        self::assertSame(
++            [
++                'Netgen\Layouts\Migrations\Doctrine\Version000700',
++                'Netgen\Layouts\Migrations\Doctrine\Version010300',
++            ],
++            array_map(static fn (ExecutedMigration $migration): string => (string) $migration->getVersion(), $executed)
++        );
++        self::assertNotNull($executed[0]->getExecutedAt());
++    }
++
++    public function testRecordsOfTheSchemaFileAreKept(): void
++    {
++        $this->createLayoutsPackage(
++            self::LAYOUTS_SCHEMA
++            . 'CREATE TABLE ' . self::TABLE . " (version varchar(191) NOT NULL PRIMARY KEY);\n"
++            . 'INSERT INTO ' . self::TABLE . " VALUES ('from the schema file');\n",
++            ['Version000700']
++        );
++        $this->importLayoutsSchema();
++
++        self::assertSame(['from the schema file'], $this->db->fetchFirstColumn('SELECT version FROM ' . self::TABLE));
++    }
++
++    public function testPackageWithoutMigrations(): void
++    {
++        $this->createLayoutsPackage(self::LAYOUTS_SCHEMA, []);
++        $this->importLayoutsSchema();
++
++        self::assertSame(['nglayouts_layout'], $this->db->createSchemaManager()->listTableNames());
++    }
++
++    /**
++     * @param list<string> $migrations
++     */
++    private function createLayoutsPackage(
++        string $schema,
++        array $migrations
++    ): void {
++        $packageDir = $this->projectDir . '/vendor/se7enxweb/layouts-core';
++        $filesystem = new Filesystem();
++        $filesystem->dumpFile($packageDir . '/tests/_fixtures/schema/schema.sqlite.sql', $schema);
++        foreach ($migrations as $migration) {
++            $filesystem->dumpFile($packageDir . '/migrations/Doctrine/' . $migration . '.php', "<?php\n");
++        }
++    }
++
++    private function importLayoutsSchema(): void
++    {
++        $installer = new ExponentialMediaInstaller($this->db);
++        $installer->setOutput(new BufferedOutput());
++        $installer->setProjectDir($this->projectDir);
++
++        (new ReflectionMethod($installer, 'importLayoutsSchema'))->invoke($installer);
++    }
++}
+-- 
+2.52.1
+
