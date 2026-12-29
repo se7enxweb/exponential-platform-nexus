@@ -16081,16 +16081,16 @@
         },
         {
             "name": "se7enxweb/http-cache",
-            "version": "v6.0.0.1",
+            "version": "v6.0.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/http-cache.git",
-                "reference": "ca5ae0386a8ad7095aa09953ebbd76f6e31a94a9"
+                "reference": "75767ae4db603fb0b6a86ccc41a212f949381da3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/http-cache/zipball/ca5ae0386a8ad7095aa09953ebbd76f6e31a94a9",
-                "reference": "ca5ae0386a8ad7095aa09953ebbd76f6e31a94a9",
+                "url": "https://api.github.com/repos/se7enxweb/http-cache/zipball/75767ae4db603fb0b6a86ccc41a212f949381da3",
+                "reference": "75767ae4db603fb0b6a86ccc41a212f949381da3",
                 "shasum": ""
             },
             "require": {
@@ -16157,10 +16157,10 @@
             ],
             "description": "HTTP cache handling for Ibexa DXP.",
             "support": {
-                "source": "https://github.com/se7enxweb/http-cache/tree/v6.0.0.1"
+                "source": "https://github.com/se7enxweb/http-cache/tree/v6.0.0.2"
             },
-            "time": "2026-12-18T18:52:18+00:00",
-            "published-time": "2026-12-19T00:50:38+00:00"
+            "time": "2026-12-29T18:47:24+00:00",
+            "published-time": "2026-12-29T19:49:22+00:00"
         },
         {
             "name": "se7enxweb/i18n",
