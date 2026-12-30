@@ -8,6 +8,41 @@ name: Dual kernel
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
+  composer-scripts:
+    # The installation guide's first step: Composer runs the project's own commands
+    name: Commands after composer install
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSER_NO_INTERACTION: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: composer
+
+      - name: Composer install
+        run: |
+          set -o pipefail
+          composer install --no-progress --no-ansi 2>&1 | tee "$RUNNER_TEMP/composer.log"
+
+      - name: Every command has run
+        run: |
+          fail=0
+          if grep -n 'Skipping "' "$RUNNER_TEMP/composer.log"; then echo "::error::Composer skipped commands of the project"; fail=1; fi
+          for command in 'cache:clear' 'assets:install' 'ezpublish:legacy:assets_install' 'ezpublish:legacybundles:install_extensions'; do
+            grep -qE "Executing script bin/console $command( .*)? \\[OK\\]" "$RUNNER_TEMP/composer.log" || { echo "::error::$command did not run"; fail=1; }
+          done
+          test -d public/bundles || { echo "::error::public/bundles is missing"; fail=1; }
+          test -L public/var || { echo "::error::public/var is missing"; fail=1; }
+          test -d public/var/site/storage || { echo "::error::the storage directory is missing"; fail=1; }
+          exit $fail
+
   install:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -95,13 +130,14 @@ jobs:
 
       - name: Install the demo database
         run: |
+          # the links first: the demo stores its pictures and files through them
           php bin/install-legacy-links
+          php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
           php bin/console exponential:install exponential-media --no-interaction
 
       - name: Project scripts
         run: |
           php bin/console assets:install --symlink --relative public
-          php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
           php bin/console ezpublish:legacybundles:install_extensions --relative
           php bin/console ngsite:symlink:project
           php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
