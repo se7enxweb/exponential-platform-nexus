@@ -131,7 +131,7 @@ repository and is composed using the `se7enxweb/exponential-platform-dxp` Compos
 ## Requirements
 
 - **PHP 8.0+** (`^8.0`; tested on PHP 8.0 to 8.6, also admits 8.7)
-- PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`,
+- PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`, `sockets`,
   `pdo_sqlite` or `pdo_mysql` or `pdo_pgsql`
 - **Composer 2.x**
 - **Node.js 20** (via [nvm](https://github.com/nvm-sh/nvm) recommended)
