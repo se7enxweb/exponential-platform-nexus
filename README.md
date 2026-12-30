@@ -429,6 +429,8 @@ committed to the fork repository first, then the updated `composer.lock` committ
 
 ## Copyright
 
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+
 Copyright (C) 1998–2026 7x (formerly Brookins Consulting). All rights reserved.
 
 Copyright (C) 1999–2025 eZ Systems AS / Ibexa AS. All rights reserved.
