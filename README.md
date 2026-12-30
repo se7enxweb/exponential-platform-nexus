@@ -617,3 +617,7 @@ Rich text custom tags come from the Exponential Platform custom tag library
 ([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 2.x): ready-made tags with typed
 attributes, nesting rules, English and German labels and accessible templates. See
 [doc/custom-tags.md](doc/custom-tags.md) (Deutsch: [doc/ger-de/custom-tags.md](doc/ger-de/custom-tags.md)).
+
+## Copyright
+
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
