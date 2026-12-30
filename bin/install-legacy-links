@@ -6,6 +6,8 @@
  *
  * A compiled container that is older than the installed packages is removed first.
  *
+ * The directory for stored pictures and files, src/LegacyRoot/var/site/storage, is created when it is missing.
+ *
  * Symlinks created:
  *
  *   ezpublish_legacy/extension/app
@@ -112,6 +114,19 @@ $links = [
         '../ngadminui/toolbar.ini.append.php',
     ],
 ];
+
+// Directories that links above lead to and that Git does not keep while they are empty. Without them the link leads
+// nowhere, and the installation of the demo cannot store its pictures and files.
+$directories = [
+    'src/LegacyRoot/var/site/storage',
+];
+
+foreach ($directories as $directory) {
+    if (!is_dir($root . '/' . $directory) && !mkdir($root . '/' . $directory, 0775, true) && !is_dir($root . '/' . $directory)) {
+        fwrite(STDERR, "The directory {$directory} could not be created.\n");
+        exit(1);
+    }
+}
 
 $ok = 0;
 $skipped = 0;
