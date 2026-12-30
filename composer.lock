@@ -16668,16 +16668,16 @@
         },
         {
             "name": "se7enxweb/information-collection-bundle",
-            "version": "v5.0.1",
+            "version": "v5.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/NetgenInformationCollectionBundle.git",
-                "reference": "38a00c0eeecb26701089b7aa395d3e100c5529b3"
+                "reference": "2a1df070f3f0aaf6bcb13fdc41abca26a3f973c4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/NetgenInformationCollectionBundle/zipball/38a00c0eeecb26701089b7aa395d3e100c5529b3",
-                "reference": "38a00c0eeecb26701089b7aa395d3e100c5529b3",
+                "url": "https://api.github.com/repos/se7enxweb/NetgenInformationCollectionBundle/zipball/2a1df070f3f0aaf6bcb13fdc41abca26a3f973c4",
+                "reference": "2a1df070f3f0aaf6bcb13fdc41abca26a3f973c4",
                 "shasum": ""
             },
             "require": {
@@ -16742,7 +16742,7 @@
                 "netgen"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/NetgenInformationCollectionBundle/tree/v5.0.1"
+                "source": "https://github.com/se7enxweb/NetgenInformationCollectionBundle/tree/v5.0.2"
             },
             "funding": [
                 {
@@ -16770,8 +16770,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-30T15:34:02+00:00",
-            "published-time": "2026-12-30T15:59:20+00:00"
+            "time": "2026-12-30T17:24:34+00:00",
+            "published-time": "2026-12-30T18:33:39+00:00"
         },
         {
             "name": "se7enxweb/layouts-core",
