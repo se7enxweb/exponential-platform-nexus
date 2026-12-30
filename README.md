@@ -130,7 +130,7 @@ repository and is composed using the `se7enxweb/oss` Composer metapackage.
 ## Requirements
 
 - **PHP 8.2+** (tested on PHP 8.2 to 8.6)
-- PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`,
+- PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`, `sockets`,
   `pdo_sqlite` or `pdo_mysql` or `pdo_pgsql`
 - **Composer 2.x**
 - **Node.js 18** (via [nvm](https://github.com/nvm-sh/nvm) recommended)
