@@ -98,13 +98,14 @@ cp .env .env.local
 # 3. PHP packages, in the tested versions of composer.lock
 composer install --no-scripts
 
-# 4. Install the database: both kernels' tables, Exponential Platform Layouts and the media site demo content
+# 4. The links to the Exponential kernel first: the demo stores its pictures and files through them.
+#    Then the database: both kernels' tables, Exponential Platform Layouts and the media site demo content
 php bin/install-legacy-links
+php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
 php bin/console exponential:install exponential-media --no-interaction
 
 # 5. Bundle assets, legacy extensions and autoloads
 php bin/console assets:install --symlink --relative public
-php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
 php bin/console ezpublish:legacybundles:install_extensions --relative
 php bin/console ngsite:symlink:project
 php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php

@@ -99,7 +99,9 @@ jobs:
 
       - name: Install the demo database
         run: |
+          # the links first: the demo stores its pictures and files through them
           php bin/install-legacy-links
+          php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
           php bin/console exponential:install exponential-media --no-interaction
 
       - name: The migrations of the layouts are known as executed
@@ -111,7 +113,6 @@ jobs:
       - name: Project scripts
         run: |
           php bin/console assets:install --symlink --relative public
-          php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
           php bin/console ezpublish:legacybundles:install_extensions --relative
           php bin/console ngsite:symlink:project
           php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
@@ -154,6 +155,18 @@ jobs:
           echo "front end: $code"; test "$code" = 200
           grep -c 'ngl-' var/front.html
           grep -q 'ngl-' var/front.html
+
+      - name: A demo picture
+        run: |
+          source=$(ls -d vendor/*/media-site-data/netgen-media/storage | head -n 1)
+          picture=$(cd "$source" && find images -type f \( -name '*.jpg' -o -name '*.jpeg' -o -name '*.png' \) | sort | head -n 1)
+          test -n "$picture"
+          # a server of its own that hands out files, as Apache, nginx and Velocity do
+          php -S 127.0.0.1:8082 -t public > var/files.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8082/index.php && break; sleep 1; done
+          code=$(curl -s -o var/picture -w '%{http_code} %{content_type}' "http://127.0.0.1:8082/var/site/storage/$picture")
+          echo "/var/site/storage/$picture: HTTP $code"
+          cmp var/picture "$source/$picture"
 
       - name: Platform admin
         run: |
