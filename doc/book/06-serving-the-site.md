@@ -235,9 +235,16 @@ mirrors the rules of the shipped Apache example (section 6.4) plus the Encore ou
 
 - `webserver.scripts` lists the scripts that may run when asked for by name. Any other `.php` path goes to the front
   controller, as it would behind the `RewriteRule .* /index.php` of the Apache example. On 1.3.0.x with the legacy
-  bridge installed, add `"/index_rest.php"` and route `^/api/` to it with
-  `"frontControllers": { "^/api/": "index_rest.php" }`, which is what the reference installation's Apache rules do
-  (section 6.6).
+  bridge installed, add `"/index_rest.php"` and route the legacy REST API to it. `/api/ibexa/` and the API Platform
+  pages (`/api/docs` and the like) stay with `index.php`, which the pattern leaves out, as the Apache rules in
+  section 6.6 do:
+
+  ```json
+  "frontControllers": {
+      "^/api/(?!(ibexa|docs|contexts|errors|validation_errors|index|\\.well-known)(/|\\.|$))": "index_rest.php"
+  }
+  ```
+
 - `web.static.paths` restricts which files are sent as files. It is optional for these lines, because `public/` holds
   only public files, but it keeps a stray file from being served. Anchor every pattern with `^/`.
 - `compat.ini` overrides the preset's PHP limits (the `ini` key of the preset, written into `Q.compat`).
@@ -572,7 +579,8 @@ The reference installation's additional HTTPS directives, with the site's own au
     <IfModule mod_rewrite.c>
         RewriteEngine On
         RewriteBase /
-        RewriteRule ^api/ index_rest.php [L]
+        # Only with the legacy bridge: the legacy REST API. /api/ibexa/ and the API Platform pages stay with index.php.
+        RewriteRule ^api/(?!(ibexa|docs|contexts|errors|validation_errors|index|\.well-known)(/|\.|$)) index_rest.php [L]
         RewriteRule ^index_rest\.php - [L]
         RewriteRule ^var/([^/]+/)?storage/images(-versioned)?/.* - [L]
         RewriteRule ^favicon\.ico - [L]
@@ -596,6 +604,12 @@ The reference installation's additional HTTPS directives, with the site's own au
 
 What to know about it:
 
+- Two REST APIs share `/api/` when the legacy bridge is installed: the platform's own under `/api/ibexa/v2` (with the
+  API Platform pages such as `/api/docs`), answered by `index.php`, and the legacy one (`/api/ezp/v1` and the other
+  legacy providers), answered by `index_rest.php`. The first rule sends only the second group to the legacy kernel.
+  Without the legacy bridge leave out both `index_rest.php` rules; `index.php` then answers all of `/api/`.
+  To check: `curl -s -o /dev/null -w '%{http_code}\n' -H 'Accept: application/json' https://www.example.com/api/ibexa/v2/`
+  prints `200`.
 - The live file also carries rules for `design/`, `extension/`, `share/icons/`, `packages/` and
   `index_treemenu.php` that belong to the Exponential legacy layout. They are harmless on 1.3.0.x but do nothing
   useful there, and `public/index_treemenu.php` does not exist in that installation; leave them out of a new site.
