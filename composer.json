@@ -231,6 +231,7 @@
         }
     },
     "replace": {
+        "se7enxweb/exponential-graphql": "*",
         "symfony/polyfill-ctype": "*",
         "symfony/polyfill-iconv": "*",
         "symfony/polyfill-php72": "*"
