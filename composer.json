@@ -154,8 +154,6 @@
             "require": "^8.1",
             "endpoint": [
                 "https://raw.githubusercontent.com/se7enxweb/sevenx-recipes/master/index.json",
-                "https://api.github.com/repos/netgen/recipes/contents/index.json?ref=flex",
-                "https://api.github.com/repos/netgen-layouts/recipes/contents/index.json?ref=flex",
                 "flex://defaults"
             ],
             "docker": false
