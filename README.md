@@ -157,7 +157,7 @@ this project's initial deployment. The 7x forks are the permanent fix:
 ## Requirements
 
 - **PHP 8.4 to 8.6** (tested in CI on 8.4, 8.5 and 8.6 with MariaDB, PostgreSQL and SQLite)
-- PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`, `pdo_sqlite` or `pdo_mysql` or `pdo_pgsql`
+- PHP extensions: `gd`, `curl`, `json`, `xsl`, `xml`, `intl`, `mbstring`, `ctype`, `iconv`, `sockets`, `pdo_sqlite` or `pdo_mysql` or `pdo_pgsql`
 - **Composer 2.x**
 - **Node.js 24** (via [nvm](https://github.com/nvm-sh/nvm) recommended)
 - **Yarn 1.22.x** (via corepack after `nvm use 24`)
