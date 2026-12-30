@@ -27,7 +27,7 @@ Details: [chapter 1](book/01-introduction.md), [chapter 2](book/02-requirements.
 ## 2. Requirements at a glance
 
 - **PHP** at the version of your line, with at least `ctype`, `curl`, `dom`, `fileinfo`, `gd` (or `imagick` in
-  addition), `iconv`, `intl`, `mbstring`, `opcache`, `pdo` with the driver of your database (`pdo_mysql`,
+  addition), `iconv`, `intl`, `mbstring`, `opcache`, `sockets`, `pdo` with the driver of your database (`pdo_mysql`,
   `pdo_pgsql`, or `pdo_sqlite` and `sqlite3`), `simplexml`, `tokenizer`, `xml`, `xmlreader`, `xmlwriter`, `xsl` and
   `zip`; `apcu` for the 2.5 generation's configuration as shipped; `date.timezone` set. The complete list per line,
   with the reason for each extension, is in [chapter 2](book/02-requirements.md).

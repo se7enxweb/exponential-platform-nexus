@@ -71,7 +71,7 @@ Moving a site from one line to the next is described in
 
 ## Requirements
 
-- **PHP 8.4 to 8.7** with `ctype`, `curl`, `gd`, `iconv`, `intl`, `json`, `mbstring`, `xml`, `xsl`, `zip` and the
+- **PHP 8.4 to 8.7** with `ctype`, `curl`, `gd`, `iconv`, `intl`, `json`, `mbstring`, `xml`, `xsl`, `zip`, `sockets` and the
   PDO driver of your database (`pdo_mysql`, `pdo_pgsql`, or `pdo_sqlite` and `sqlite3`); `memory_limit` of 512M or
   more for Composer.
 - **Composer 2**.

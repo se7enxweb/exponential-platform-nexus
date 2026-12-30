@@ -90,7 +90,7 @@
 
 - **PHP 8.4+** (PHP 8.5 strongly recommended — the server at `alpha.se7enx.com` runs PHP 8.5.5)
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`,
-  `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`
+  `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`, `sockets`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP;
   verify with `php -m | grep -i sqlite`)
 - `memory_limit` ≥ 256M (512M recommended)
