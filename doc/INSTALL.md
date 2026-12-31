@@ -209,6 +209,95 @@ For a quick look on a development machine, `symfony server:start` serves `public
 | Images missing after `composer update` (2.5 generation) | Recreate the storage link of step 4; [chapter 13.2](book/13-troubleshooting.md#132-composer-and-dependencies) |
 | Anything else | The log: `var/logs/prod.log` (2.5 generation) or `var/log/prod.log`; then [chapter 13](book/13-troubleshooting.md) |
 
+### Updating an older project
+
+Deutsch: [ger-de/update-of-older-projects.md](ger-de/update-of-older-projects.md)
+
+Do this in a copy of the project (development or test), not on the live server, and bring the result live with Git.
+
+The packages of older projects have been replaced by their `se7enxweb` successors. During `composer update` Symfony
+Flex then takes the files of the old packages out of the project and writes those of the new ones. It changes
+`.env`, `.gitignore`, `config/bundles.php` and others, and entries of your own can get lost.
+The steps are needed at a `composer update` of a 1.2 project as long as packages are still being replaced.
+If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing was replaced: skip steps 3 and 4.
+
+1. Commit your own files, but no databases and no uploaded files. Then take the requirements of the new version into
+   your `composer.json` and commit that as well. Leave out names that your project does not have: if Git reports
+   "pathspec ... did not match", it has done nothing, so repeat the command without that name.
+   ```bash
+   git status
+   git add .env .env.dev .gitignore composer.json composer.lock symfony.lock config src templates assets translations
+   git commit -m "Before the update"
+   # edit composer.json
+   git commit -m "composer.json of the new version" composer.json
+   ```
+2. Update, without the scripts for now, and look at what changed:
+   ```bash
+   composer update --no-scripts
+   git status
+   git diff
+   ```
+3. Put your files back. This also restores your own `APP_SECRET`: Flex adds another one at the end of `.env`, and the
+   last one counts. Here too, leave out names that your project does not have: if Git reports "pathspec ... did not
+   match", it has put nothing back, so repeat the command without that name.
+   ```bash
+   git checkout HEAD -- .env .env.dev .gitignore config src
+   ```
+4. Of the new files the project needs only `config/packages/synergy.yaml`. List the others (in Bash):
+   ```bash
+   new='assets config public/favicon.ico public/favicon.png src templates translations :!config/packages/synergy.yaml'
+   git ls-files --others --exclude-standard -- $new
+   ```
+   Then move them to a folder beside the project:
+   ```bash
+   to=../added-by-the-update/$(date +%Y%m%d-%H%M%S)
+   git ls-files -z --others --exclude-standard -- $new | while IFS= read -r -d '' f; do
+       mkdir -p "$to/$(dirname "$f")" && mv "$f" "$to/$f"
+   done
+   ```
+   The welcome page and its page layout (`templates/base.html.twig`, `templates/themes/standard/`) are among them; they
+   do not belong in a Nexus project.
+
+   Projects from v1.2.0.8 or older also need two things from v1.2.0.9, or the console stops with "Cannot autowire
+   service". The first is this file:
+   ```bash
+   curl -f -o src/DependencyInjection/CompilerPass/ExponentialMediaInstallerArgumentsPass.php \
+     https://raw.githubusercontent.com/se7enxweb/exponential-platform-nexus/v1.2.0.9/src/DependencyInjection/CompilerPass/ExponentialMediaInstallerArgumentsPass.php
+   ```
+   The second is this line in `src/Kernel.php`, below the line with `ExponentialInstallerTagPass`:
+   ```php
+   $container->addCompilerPass(new CompilerPass\ExponentialMediaInstallerArgumentsPass());
+   ```
+5. Move the old cache away, check the console, let the scripts run, build the front end, and open a page of the
+   site:
+   ```bash
+   mv var/cache/prod var/cache/prod.before-update
+   php bin/console list
+   composer install
+   yarn install
+   yarn build:prod
+   composer ibexa-assets
+   php bin/console cache:clear
+   ```
+   If all is well, commit:
+   ```bash
+   git add .env .env.dev .gitignore composer.json composer.lock symfony.lock config src templates assets translations
+   git commit -m "Updated packages"
+   ```
+6. On the live server fetch the result with Git. `symfony.lock` comes with it, so Flex leaves your files alone there. While
+   the packages are being replaced the site cannot work, so switch to maintenance mode first:
+   ```bash
+   git pull
+   composer install --no-scripts
+   mv var/cache/prod var/cache/prod.before-update
+   composer install
+   yarn install
+   yarn build:prod
+   composer ibexa-assets
+   php bin/console cache:clear
+   git status
+   ```
+
 ## 9. More
 
 - [The book](book/README.md): every chapter, and which ones you need
