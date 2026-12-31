@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4f9ee44bf642ea7354db4a59ff7f71ef",
+    "content-hash": "51665679cadeacb767ad675e60c704ab",
     "packages": [
         {
             "name": "api-platform/core",
@@ -10125,16 +10125,16 @@
         },
         {
             "name": "se7enxweb/exp_request_shield",
-            "version": "v0.0.1.23",
+            "version": "v0.0.1.25",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exp_request_shield.git",
-                "reference": "3c16e876720227140fe79c2d8de00c70ac8ca730"
+                "reference": "0bd4a342fccca9a0196629b8b804e9f95faba366"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/3c16e876720227140fe79c2d8de00c70ac8ca730",
-                "reference": "3c16e876720227140fe79c2d8de00c70ac8ca730",
+                "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/0bd4a342fccca9a0196629b8b804e9f95faba366",
+                "reference": "0bd4a342fccca9a0196629b8b804e9f95faba366",
                 "shasum": ""
             },
             "require": {
@@ -10184,8 +10184,8 @@
                 "issues": "https://github.com/se7enxweb/exp_request_shield/issues",
                 "source": "https://github.com/se7enxweb/exp_request_shield"
             },
-            "time": "2026-12-17T22:11:04+00:00",
-            "published-time": "2026-12-17T22:11:13+00:00"
+            "time": "2026-12-22T22:49:24+00:00",
+            "published-time": "2026-12-22T22:52:24+00:00"
         },
         {
             "name": "se7enxweb/expai",
@@ -26109,7 +26109,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4",
+        "php": ">=8.4.1",
         "ext-gd": "*",
         "ext-curl": "*",
         "ext-json": "*",
