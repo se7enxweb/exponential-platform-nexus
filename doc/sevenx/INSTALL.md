@@ -1978,16 +1978,10 @@ DATABASE_COLLATION=utf8mb4_unicode_520_ci
 
 ---
 
-### 22f. Any → Oracle (export only)
+### 22f. Oracle → PostgreSQL
 
-Oracle XE (Express Edition) is free to use but **not open-source**. The recommended
-free/open-source path for Oracle targets:
-
-1. Use [ora2pg](https://github.com/darold/ora2pg) (GPL v3) to migrate **Oracle → PostgreSQL** first
-2. Then use **22d** or **22e** to reach MySQL/MariaDB if needed
-
-For the reverse direction (Oracle → open-source DB), `ora2pg` handles Oracle →
-PostgreSQL; from PostgreSQL you can reach any other engine via the sections above.
+[ora2pg](https://github.com/darold/ora2pg) (GPL v3) copies the tables and data of an Oracle database to PostgreSQL. From
+there, **22a** leads to SQLite and **22e** to MySQL/MariaDB.
 
 ```bash
 # Install ora2pg (Perl, GPL v3)

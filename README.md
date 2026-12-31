@@ -307,7 +307,7 @@ operations guide covering:
 - Solr search engine integration (optional)
 - Varnish HTTP cache integration (optional)
 - Troubleshooting — including all 7x fork-specific issues
-- Database conversion (SQLite ↔ MySQL ↔ PostgreSQL ↔ Oracle)
+- Database conversion between SQLite, MySQL and PostgreSQL, and from Oracle to PostgreSQL
 
 ---
 
