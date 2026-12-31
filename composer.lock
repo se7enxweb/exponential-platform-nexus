@@ -12206,16 +12206,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v4.6.33.8",
+            "version": "v4.6.33.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "29acd7616caea9191d8f76e417a932ce32014886"
+                "reference": "9581fe82f98ccbdf70c937001457b17c9563b018"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/29acd7616caea9191d8f76e417a932ce32014886",
-                "reference": "29acd7616caea9191d8f76e417a932ce32014886",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/9581fe82f98ccbdf70c937001457b17c9563b018",
+                "reference": "9581fe82f98ccbdf70c937001457b17c9563b018",
                 "shasum": ""
             },
             "require": {
@@ -12337,10 +12337,10 @@
             "description": "Ibexa DXP and Open Source core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://ibexa.co",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v4.6.33.8"
+                "source": "https://github.com/se7enxweb/core/tree/v4.6.33.9"
             },
-            "time": "2026-12-30T06:29:42+00:00",
-            "published-time": "2026-12-30T08:36:07+00:00"
+            "time": "2026-12-31T12:02:57+00:00",
+            "published-time": "2026-12-31T15:43:52+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
@@ -19591,27 +19591,27 @@
         },
         {
             "name": "se7enxweb/user",
-            "version": "v4.6.33.2",
+            "version": "v4.6.33.3",
             "source": {
-                "url": "https://github.com/se7enxweb/user.git",
                 "type": "git",
-                "reference": "3f199a52ac86b58b145f232cd1e9b13793279c6d"
+                "url": "https://github.com/se7enxweb/user.git",
+                "reference": "0f198e51272bda5e1ecd6cd87b574adde82efb3e"
             },
             "dist": {
-                "url": "https://api.github.com/repos/se7enxweb/user/zipball/3f199a52ac86b58b145f232cd1e9b13793279c6d",
                 "type": "zip",
-                "shasum": "",
-                "reference": "3f199a52ac86b58b145f232cd1e9b13793279c6d"
+                "url": "https://api.github.com/repos/se7enxweb/user/zipball/0f198e51272bda5e1ecd6cd87b574adde82efb3e",
+                "reference": "0f198e51272bda5e1ecd6cd87b574adde82efb3e",
+                "shasum": ""
             },
             "require": {
-                "php": ">=7.4 <8.8",
                 "jms/translation-bundle": "^1.5",
+                "php": ">=7.4 <8.8",
                 "se7enxweb/content-forms": "^4.6.33.1",
                 "se7enxweb/doctrine-migrations": "^4.6.33.1",
+                "se7enxweb/email-validator": "~3.2.7",
                 "se7enxweb/exponential-platform-dxp-core": "^4.6.33.1",
                 "se7enxweb/notifications": "^4.6.33.1",
                 "se7enxweb/synergy": "~5.4.61",
-                "se7enxweb/email-validator": "~3.2.7",
                 "symfony/swiftmailer-bundle": "^3.4",
                 "twig/twig": "^3.0"
             },
@@ -19655,17 +19655,15 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
-            "authors": [],
             "description": "Ibexa User bundle",
             "homepage": "",
-            "keywords": [],
             "support": {
-                "source": "https://github.com/se7enxweb/user/tree/v4.6.33.2"
+                "source": "https://github.com/se7enxweb/user/tree/v4.6.33.3"
             },
-            "funding": [],
-            "time": "2026-12-28T16:34:34+00:00"
+            "time": "2026-12-30T19:22:54+00:00",
+            "published-time": "2026-12-31T11:47:41+00:00"
         },
         {
             "name": "se7enxweb/xrowextract",
