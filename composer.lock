@@ -9274,76 +9274,85 @@
         },
         {
             "name": "se7enxweb/design-system-twig",
-            "version": "v6.0.0.1",
+            "version": "v6.0.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/design-system-twig.git",
-                "reference": "da9ba20455fae43adee3bc229c7426c6693163ae"
+                "reference": "d0de78b36efd26d29d05333a627220bd53df3d70"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/design-system-twig/zipball/da9ba20455fae43adee3bc229c7426c6693163ae",
-                "reference": "da9ba20455fae43adee3bc229c7426c6693163ae",
+                "url": "https://api.github.com/repos/se7enxweb/design-system-twig/zipball/d0de78b36efd26d29d05333a627220bd53df3d70",
+                "reference": "d0de78b36efd26d29d05333a627220bd53df3d70",
                 "shasum": ""
             },
             "require": {
-                "ibexa/core": "~6.0.x-dev",
-                "ibexa/design-engine": "~6.0.x-dev",
                 "php": ">=8.4",
+                "se7enxweb/admin-ui-assets": "^6.0",
+                "se7enxweb/design-engine": "^6.0",
                 "symfony/config": "^8.1",
                 "symfony/dependency-injection": "^8.1",
-                "symfony/event-dispatcher": "^8.1",
-                "symfony/http-foundation": "^8.1",
                 "symfony/http-kernel": "^8.1",
+                "symfony/options-resolver": "^8.1",
+                "symfony/translation-contracts": "^3.6",
                 "symfony/uid": "^8.1",
                 "symfony/ux-twig-component": "^2.32",
                 "symfony/webpack-encore-bundle": "^2.2",
-                "symfony/yaml": "^8.1",
-                "twig/html-extra": "^3.20"
+                "twig/html-extra": "^3.20",
+                "twig/twig": "^3.20"
             },
             "replace": {
                 "ibexa/design-system-twig": "^6.0"
             },
             "require-dev": {
-                "friends-of-behat/mink-extension": "^3.0@alpha",
-                "ibexa/behat": "~6.0.x-dev",
-                "ibexa/code-style": "~2.3.1",
-                "ibexa/doctrine-migrations": "~6.0.x-dev",
-                "ibexa/doctrine-schema": "~6.0.x-dev",
-                "ibexa/phpstan": "~6.0.x-dev",
-                "ibexa/test-core": "~6.0.x-dev",
-                "ibexa/twig-components": "~6.0.x-dev",
-                "phpstan/phpstan": "^2.0",
+                "friendsofphp/php-cs-fixer": "^3.75",
+                "ibexa/jms-translation-bundle": "^3.0",
+                "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
                 "phpunit/phpunit": "^11.5",
-                "qossmic/deptrac": "^2.0"
+                "se7enxweb/exponential-platform-dxp-core": "^6.0",
+                "symfony/css-selector": "^8.1",
+                "symfony/dom-crawler": "^8.1",
+                "symfony/framework-bundle": "^8.1",
+                "symfony/translation": "^8.1",
+                "symfony/twig-bundle": "^8.1",
+                "symfony/yaml": "^8.1"
             },
             "type": "ibexa-bundle",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "6.0.x-dev"
+                    "dev-6.x": "6.0.x-dev"
                 }
             },
             "autoload": {
                 "psr-4": {
                     "Ibexa\\DesignSystemTwig\\": "src/lib/",
-                    "Ibexa\\Bundle\\DesignSystemTwig\\": "src/bundle/",
-                    "Ibexa\\Contracts\\DesignSystemTwig\\": "src/contracts/"
+                    "Ibexa\\Bundle\\DesignSystemTwig\\": "src/bundle/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
+            "authors": [
+                {
+                    "name": "7x",
+                    "homepage": "https://se7enx.com"
+                }
+            ],
+            "description": "Twig components of the Exponential Platform administration interface",
+            "homepage": "https://github.com/se7enxweb/design-system-twig",
             "keywords": [
-                "ibexa-dxp"
+                "design-system",
+                "exponential-platform",
+                "symfony-bundle",
+                "twig"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/design-system-twig/tree/v6.0.0.1"
+                "source": "https://github.com/se7enxweb/design-system-twig/tree/v6.0.0.2"
             },
-            "time": "2026-12-18T18:44:39+00:00",
-            "published-time": "2026-12-19T00:49:30+00:00"
+            "time": "2026-12-30T19:07:35+00:00",
+            "published-time": "2026-12-30T20:55:47+00:00"
         },
         {
             "name": "se7enxweb/doctrine-migrations",
@@ -16208,16 +16217,16 @@
         },
         {
             "name": "se7enxweb/ibexa-admin-ui-extra",
-            "version": "3.0.0",
+            "version": "3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ibexa-admin-ui-extra.git",
-                "reference": "a2a03957e5d91299ae2c387527fb32ecf6ac1c1f"
+                "reference": "f004fd19c9befac2265341a6b65fa31ab439d34d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ibexa-admin-ui-extra/zipball/a2a03957e5d91299ae2c387527fb32ecf6ac1c1f",
-                "reference": "a2a03957e5d91299ae2c387527fb32ecf6ac1c1f",
+                "url": "https://api.github.com/repos/se7enxweb/ibexa-admin-ui-extra/zipball/f004fd19c9befac2265341a6b65fa31ab439d34d",
+                "reference": "f004fd19c9befac2265341a6b65fa31ab439d34d",
                 "shasum": ""
             },
             "require": {
@@ -16229,6 +16238,7 @@
             "require-dev": {
                 "matthiasnoback/symfony-dependency-injection-test": "^6.0.0",
                 "phpunit/phpunit": "^10",
+                "se7enxweb/exponential-platform-dxp": "^6.0.0.1",
                 "se7enxweb/graphql": "^6.0.0.1"
             },
             "type": "ezplatform-bundle",
@@ -16255,10 +16265,10 @@
             "description": "Netgen's extra Admin UI bits for Ibexa CMS",
             "homepage": "https://github.com/netgen/ibexa-admin-ui-extra",
             "support": {
-                "source": "https://github.com/se7enxweb/ibexa-admin-ui-extra/tree/3.0.0"
+                "source": "https://github.com/se7enxweb/ibexa-admin-ui-extra/tree/3.0.1"
             },
-            "time": "2026-12-19T07:11:29+00:00",
-            "published-time": "2026-12-19T15:25:28+00:00"
+            "time": "2026-12-30T20:54:11+00:00",
+            "published-time": "2026-12-30T22:23:50+00:00"
         },
         {
             "name": "se7enxweb/ibexa-fieldtype-enhanced-link",
