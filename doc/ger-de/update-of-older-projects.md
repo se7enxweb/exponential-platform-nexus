@@ -54,8 +54,8 @@ und 4 aus.
    Flex kann in der Kopie außerdem `public/.htaccess`, `public/index_cluster.php`, `public/index_rest.php` und
    `bin/install-legacy-links` angelegt haben. Git ignoriert diese Dateien. Kopieren Sie sie nicht auf die Live-Website.
 
-   Projekte aus v1.2.0.8 oder älter brauchen außerdem zwei Dinge aus v1.2.0.9, sonst bricht die Konsole mit "Cannot
-   autowire service" ab. Das erste ist diese Datei:
+   Projekte aus v1.2.0.8 oder älter brauchen außerdem drei Dinge aus v1.2.0.9. Ohne die ersten beiden bricht die
+   Konsole mit "Cannot autowire service" ab. Das erste ist diese Datei:
    ```bash
    curl -f -o src/DependencyInjection/CompilerPass/ExponentialMediaInstallerArgumentsPass.php \
      https://raw.githubusercontent.com/se7enxweb/exponential-platform-nexus/v1.2.0.9/src/DependencyInjection/CompilerPass/ExponentialMediaInstallerArgumentsPass.php
@@ -64,6 +64,14 @@ und 4 aus.
    ```php
    $container->addCompilerPass(new CompilerPass\ExponentialMediaInstallerArgumentsPass());
    ```
+   Das dritte ist diese Zeile in `package.json`, direkt unter `"devDependencies": {`. Ohne sie bricht
+   `composer ibexa-assets` mit "item.node is not a function" ab. Fügen Sie nur diese Zeile ein, und behalten Sie den
+   Rest Ihrer `package.json`:
+   ```json
+   "webpack-sources": "^3.6.0",
+   ```
+   Getestet wurde das mit v1.2.0.8. Projekte aus v1.2.0.0 und v1.2.0.1 haben eine ältere `package.json` und keine
+   `yarn.lock`; das Update aus diesen beiden Versionen ist nicht getestet.
 5. Schieben Sie den alten Cache beiseite, prüfen Sie die Konsole, lassen Sie die Skripte laufen, bauen Sie das
    Frontend und öffnen Sie eine Seite der Website:
    ```bash
@@ -77,7 +85,8 @@ und 4 aus.
    ```
    Wenn alles stimmt, committen Sie:
    ```bash
-   git add .env .env.dev .gitignore composer.json composer.lock symfony.lock config src templates assets translations
+   git add .env .env.dev .gitignore composer.json composer.lock symfony.lock package.json yarn.lock
+   git add config src templates assets translations
    git commit -m "Pakete aktualisiert"
    ```
 6. Holen Sie das Ergebnis auf dem Live-Server mit Git. `symfony.lock` kommt dabei mit, deshalb lässt Flex Ihre Dateien
