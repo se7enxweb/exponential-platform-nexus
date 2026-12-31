@@ -241,6 +241,9 @@ jobs:
           done
           exit $fail
 
+      - name: Stored files survive a cache clear
+        run: php tests/FileStorage/default_filesystem.php
+
       - name: Backtrace of a crash of PHP
         if: always() && matrix.php == '8.6'
         run: |
