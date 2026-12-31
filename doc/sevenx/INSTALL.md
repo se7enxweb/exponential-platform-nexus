@@ -2,7 +2,7 @@
 
 > **Exponential Platform Nexus v5** is the 7x fork and customisation of the Netgen
 > Media Site skeleton for Ibexa DXP v5 OSS. It runs on **Symfony 7.4 LTS** with
-> **PHP 8.4+** (PHP 8.5 recommended) and includes a suite of 7x-maintained forks that
+> **PHP 8.4.1+** (PHP 8.5 recommended) and includes a suite of 7x-maintained forks that
 > resolve PHP 8.4, Twig 3.24, and Webpack Encore 5.x incompatibilities in upstream
 > packages.
 >
@@ -89,7 +89,7 @@
 
 ### PHP
 
-- **PHP 8.4+** (PHP 8.5 strongly recommended — the server at `alpha.se7enx.com` runs PHP 8.5.5)
+- **PHP 8.4.1+** (PHP 8.5 strongly recommended — the server at `alpha.se7enx.com` runs PHP 8.5.5)
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`,
   `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`, `sockets`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP;
@@ -98,8 +98,8 @@
 - `date.timezone` must be set in `php.ini`
 - `max_execution_time` ≥ 120 (300 recommended for CLI operations)
 
-> **PHP 8.4 minimum is non-negotiable** for this project. The `composer.json` declares
-> `"php": ">=8.4"`. The 7x forks in this project exist specifically because upstream
+> **PHP 8.4.1 minimum is non-negotiable** for this project. The `composer.json` declares
+> `"php": ">=8.4.1"`. The 7x forks in this project exist specifically because upstream
 > packages had regressions under PHP 8.4 that were not fixed in time.
 
 ### Web Server

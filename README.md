@@ -289,7 +289,7 @@ cd exponential-platform-nexus
 See [doc/sevenx/INSTALL.md](doc/sevenx/INSTALL.md) for the complete installation and
 operations guide covering:
 
-- Requirements (PHP 8.4+, Node.js 24, etc.)
+- Requirements (PHP 8.4.1+, Node.js 24, etc.)
 - Environment configuration (`.env.local` reference)
 - Database setup (SQLite, MySQL/MariaDB, PostgreSQL)
 - All 7x forks — what they fix, how to install, how to update
