@@ -51,6 +51,9 @@ und 4 aus.
    Darunter sind die Willkommensseite und ihr Seitenlayout (`templates/base.html.twig`,
    `templates/themes/standard/`); sie gehören nicht in ein Nexus-Projekt.
 
+   Flex kann in der Kopie außerdem `public/.htaccess`, `public/index_cluster.php`, `public/index_rest.php` und
+   `bin/install-legacy-links` angelegt haben. Git ignoriert diese Dateien. Kopieren Sie sie nicht auf die Live-Website.
+
    Projekte aus v1.2.0.8 oder älter brauchen außerdem zwei Dinge aus v1.2.0.9, sonst bricht die Konsole mit "Cannot
    autowire service" ab. Das erste ist diese Datei:
    ```bash
