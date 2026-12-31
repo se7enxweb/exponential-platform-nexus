@@ -258,8 +258,8 @@ If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing
    The welcome page and its page layout (`templates/base.html.twig`, `templates/themes/standard/`) are among them; they
    do not belong in a Nexus project.
 
-   Projects from v1.2.0.8 or older also need two things from v1.2.0.9, or the console stops with "Cannot autowire
-   service". The first is this file:
+   Projects from v1.2.0.8 or older also need three things from v1.2.0.9. Without the first two the console stops with
+   "Cannot autowire service". The first is this file:
    ```bash
    curl -f -o src/DependencyInjection/CompilerPass/ExponentialMediaInstallerArgumentsPass.php \
      https://raw.githubusercontent.com/se7enxweb/exponential-platform-nexus/v1.2.0.9/src/DependencyInjection/CompilerPass/ExponentialMediaInstallerArgumentsPass.php
@@ -268,6 +268,13 @@ If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing
    ```php
    $container->addCompilerPass(new CompilerPass\ExponentialMediaInstallerArgumentsPass());
    ```
+   The third is this line in `package.json`, directly below `"devDependencies": {`. Without it `composer ibexa-assets`
+   stops with "item.node is not a function". Add only this line and keep the rest of your `package.json`:
+   ```json
+   "webpack-sources": "^3.6.0",
+   ```
+   This was tested with v1.2.0.8. Projects from v1.2.0.0 and v1.2.0.1 have an older `package.json` and no `yarn.lock`;
+   the update from these two versions has not been tested.
 5. Move the old cache away, check the console, let the scripts run, build the front end, and open a page of the
    site:
    ```bash
@@ -281,7 +288,8 @@ If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing
    ```
    If all is well, commit:
    ```bash
-   git add .env .env.dev .gitignore composer.json composer.lock symfony.lock config src templates assets translations
+   git add .env .env.dev .gitignore composer.json composer.lock symfony.lock package.json yarn.lock
+   git add config src templates assets translations
    git commit -m "Updated packages"
    ```
 6. On the live server fetch the result with Git. `symfony.lock` comes with it, so Flex leaves your files alone there. While
