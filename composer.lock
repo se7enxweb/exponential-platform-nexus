@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d3f88c9b2f7b589e588696c1fb9e0e6d",
+    "content-hash": "9712fce0301845b184089cd535a911de",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
