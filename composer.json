@@ -63,7 +63,7 @@
         "se7enxweb/rest": "^6.0.0.1",
         "se7enxweb/post-install": "^6.0.0.3",
         "php-http/message-factory": "^1.1",
-        "se7enxweb/exponential-platform-custom-tags-bundle": "^6.0@dev"
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^6.0"
     },
     "require-dev": {
         "netgen/coding-standard": "^1.0",

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "55ea45c28a94dc3480c7dbcca8786862",
+    "content-hash": "4f9ee44bf642ea7354db4a59ff7f71ef",
     "packages": [
         {
             "name": "api-platform/core",
@@ -13020,16 +13020,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-custom-tags-bundle",
-            "version": "6.x-dev",
+            "version": "v6.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-platform-custom-tags-bundle.git",
-                "reference": "d15c2d91bab1bae9e8da30d74fef9dab7c0dce88"
+                "reference": "feb0eeb71ccfe62bdc1a9eec6a3aacf2b464e0a1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-platform-custom-tags-bundle/zipball/d15c2d91bab1bae9e8da30d74fef9dab7c0dce88",
-                "reference": "d15c2d91bab1bae9e8da30d74fef9dab7c0dce88",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-platform-custom-tags-bundle/zipball/feb0eeb71ccfe62bdc1a9eec6a3aacf2b464e0a1",
+                "reference": "feb0eeb71ccfe62bdc1a9eec6a3aacf2b464e0a1",
                 "shasum": ""
             },
             "require": {
@@ -13041,10 +13041,10 @@
                 "symfony/console": "^8.1",
                 "symfony/dependency-injection": "^8.1",
                 "symfony/http-kernel": "^8.1",
+                "symfony/translation": "^8.1",
                 "symfony/yaml": "^8.1",
                 "twig/twig": "^3.0"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "extra": {
                 "branch-alias": {
@@ -13078,10 +13078,10 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/exponential-platform-custom-tags-bundle/issues",
-                "source": "https://github.com/se7enxweb/exponential-platform-custom-tags-bundle/tree/6.x"
+                "source": "https://github.com/se7enxweb/exponential-platform-custom-tags-bundle/tree/v6.0.0"
             },
-            "time": "2026-12-26T15:26:31+00:00",
-            "published-time": "2026-12-26T15:46:52+00:00"
+            "time": "2026-12-30T22:49:24+00:00",
+            "published-time": "2026-12-31T00:23:31+00:00"
         },
         {
             "name": "se7enxweb/exponential-platform-dxp",
@@ -15655,16 +15655,16 @@
         },
         {
             "name": "se7enxweb/fieldtype-query",
-            "version": "v6.0.0.1",
+            "version": "v6.0.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/fieldtype-query.git",
-                "reference": "ec1be354f2b0ec85a00cee4b32297af07206c7fd"
+                "reference": "6d598cd6e2e545f20b1e8de6134ee51d4bc0d488"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/fieldtype-query/zipball/ec1be354f2b0ec85a00cee4b32297af07206c7fd",
-                "reference": "ec1be354f2b0ec85a00cee4b32297af07206c7fd",
+                "url": "https://api.github.com/repos/se7enxweb/fieldtype-query/zipball/6d598cd6e2e545f20b1e8de6134ee51d4bc0d488",
+                "reference": "6d598cd6e2e545f20b1e8de6134ee51d4bc0d488",
                 "shasum": ""
             },
             "require": {
@@ -15691,13 +15691,10 @@
             "require-dev": {
                 "ibexa/code-style": "~2.3.1",
                 "ibexa/design-engine": "~6.0.x-dev",
-                "ibexa/design-system-twig": "~6.0.x-dev",
-                "ibexa/doctrine-migrations": "~6.0.x-dev",
                 "ibexa/doctrine-schema": "~6.0.x-dev",
                 "ibexa/fieldtype-richtext": "~6.0.x-dev",
                 "ibexa/http-cache": "~6.0.x-dev",
                 "ibexa/notifications": "~6.0.x-dev",
-                "ibexa/phpstan": "~6.0.x-dev",
                 "ibexa/rector": "~6.0.x-dev",
                 "ibexa/search": "~6.0.x-dev",
                 "ibexa/twig-components": "~6.0.x-dev",
@@ -15705,7 +15702,9 @@
                 "phpspec/phpspec": "^7.1 || ^8.0",
                 "phpstan/phpstan": "^2.0",
                 "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0"
+                "phpstan/phpstan-symfony": "^2.0",
+                "se7enxweb/design-system-twig": "^6.0.0.2",
+                "se7enxweb/doctrine-migrations": "^6.0.0.2"
             },
             "type": "ibexa-bundle",
             "extra": {
@@ -15722,14 +15721,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Ibexa Field Type that defines a query.",
             "support": {
-                "source": "https://github.com/se7enxweb/fieldtype-query/tree/v6.0.0.1"
+                "source": "https://github.com/se7enxweb/fieldtype-query/tree/v6.0.0.2"
             },
-            "time": "2026-12-18T18:52:45+00:00",
-            "published-time": "2026-12-19T00:50:01+00:00"
+            "time": "2026-12-31T00:46:19+00:00",
+            "published-time": "2026-12-31T01:21:20+00:00"
         },
         {
             "name": "se7enxweb/fieldtype-richtext",
@@ -16184,16 +16183,16 @@
         },
         {
             "name": "se7enxweb/i18n",
-            "version": "v6.0.0.1",
+            "version": "v6.0.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/i18n.git",
-                "reference": "d4a97dc27fc44365338765e1199ddebb0540ba5e"
+                "reference": "e982eab2cf79c6c54cf04a5f6347b32e2388c4ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/i18n/zipball/d4a97dc27fc44365338765e1199ddebb0540ba5e",
-                "reference": "d4a97dc27fc44365338765e1199ddebb0540ba5e",
+                "url": "https://api.github.com/repos/se7enxweb/i18n/zipball/e982eab2cf79c6c54cf04a5f6347b32e2388c4ba",
+                "reference": "e982eab2cf79c6c54cf04a5f6347b32e2388c4ba",
                 "shasum": ""
             },
             "require": {
@@ -16212,14 +16211,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Ibexa translations",
             "support": {
-                "source": "https://github.com/se7enxweb/i18n/tree/v6.0.0.1"
+                "source": "https://github.com/se7enxweb/i18n/tree/v6.0.0.2"
             },
-            "time": "2026-12-18T18:45:18+00:00",
-            "published-time": "2026-12-19T00:50:48+00:00"
+            "time": "2026-12-31T01:08:43+00:00",
+            "published-time": "2026-12-31T01:21:20+00:00"
         },
         {
             "name": "se7enxweb/ibexa-admin-ui-extra",
@@ -26106,9 +26105,7 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "se7enxweb/exponential-platform-custom-tags-bundle": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
