@@ -258,6 +258,9 @@ If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing
    The welcome page and its page layout (`templates/base.html.twig`, `templates/themes/standard/`) are among them; they
    do not belong in a Nexus project.
 
+   Flex may also have created `public/.htaccess`, `public/index_cluster.php`, `public/index_rest.php` and
+   `bin/install-legacy-links` in the copy. Git ignores these files. Do not copy them to the live site.
+
    Projects from v1.2.0.8 or older also need three things from v1.2.0.9. Without the first two the console stops with
    "Cannot autowire service". The first is this file:
    ```bash
