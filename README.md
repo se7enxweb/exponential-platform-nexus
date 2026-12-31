@@ -97,7 +97,7 @@ Exponential Platform Nexus supports PHP 8.3 -> 8.5 please use the latest version
 - Full support for Unicode
 - Template engine
 - A headless CRUD REST API
-- Database abstraction layer supporting MySQL, SQLite, Postgres and Oracle
+- Database abstraction layer supporting MySQL, SQLite and Postgres
 - MVC architecture
 - Support for the latest Image and Video File Formats (webp, webm, png, jpeg, etc)
 - Support for highly available and scalable configurations (multi-server clusters)
