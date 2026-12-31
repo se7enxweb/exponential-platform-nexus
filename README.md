@@ -101,7 +101,7 @@ PHP available on your OS. The other lines need PHP 8.0 (1.1.0.x), 8.2 (1.2.0.x) 
 - Full support for Unicode
 - Template engine
 - A headless CRUD REST API
-- Database abstraction layer supporting MySQL, SQLite, Postgres and Oracle
+- Database abstraction layer supporting MySQL, SQLite and Postgres
 - MVC architecture
 - Support for the latest Image and Video File Formats (webp, webm, png, jpeg, etc)
 - Support for highly available and scalable configurations (multi-server clusters)
