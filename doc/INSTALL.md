@@ -309,6 +309,42 @@ If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing
    git status
    ```
 
+**If you have already updated without putting your files back**, `.env` may end with one or two blocks of default values,
+and the last value counts. Look for them:
+```bash
+grep -nE '###[<>] se7enxweb/(exponential-platform-dxp|synergy) ###' .env
+```
+Each block reaches from its line with `###>` to its line with `###<`. Compare the values in it with the same names further
+up in `.env`. If you have changed a value inside a block since then, or a name exists only there, carry it over. Then
+delete each block, both marker lines included. Look at these names first; they count unless the
+web server or `.env.local` sets them:
+- `APP_ENV`: the block sets `dev`. A live site must run in `prod`.
+- `MAILER_DSN`: the block sets `null://null`, and the site sends no mail.
+- `APP_SECRET`: the value in the block has been in use since the update. After the repair your own value counts again, and
+  signed-in users may have to sign in again.
+
+Then take back the other changes. Flex may also have removed lines from `config/bundles.php` and files from `config`.
+Without them the console stops, for example with "There is no extension able to load the configuration". Compare with your
+last commit from before the update; `git log` shows its number:
+```bash
+git diff <number> -- .gitignore config src
+```
+Put back what is missing and take out the lines that are new. If you have not changed these files since then, one command
+does both:
+```bash
+git checkout <number> -- .gitignore config src
+```
+If the line with `IbexaDoctrineMigrationsBundle` is new, it has to go: its command `ibexa:doctrine:migrations:diff` could
+write migrations that drop or change tables. Do not run migration files that it generated.
+
+Then do steps 4 and 5. If you have already committed the update, step 4 does not list the new files. This does, with
+`$new` from step 4; move away those that are not your own:
+```bash
+git diff --name-only --diff-filter=A <number> -- $new
+```
+
+Keep the new `symfony.lock` and commit it. With it, Flex does not add the blocks again.
+
 ## 9. More
 
 - [The book](book/README.md): every chapter, and which ones you need

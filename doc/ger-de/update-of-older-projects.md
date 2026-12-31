@@ -103,3 +103,39 @@ und 4 aus.
    php bin/console cache:clear
    git status
    ```
+
+**Wenn Sie schon aktualisiert und Ihre Dateien nicht zurückgeholt haben**, stehen am Ende von `.env` möglicherweise ein
+oder zwei Blöcke mit Standardwerten, und der letzte Wert zählt. Suchen Sie danach:
+```bash
+grep -nE '###[<>] se7enxweb/(exponential-platform-dxp|synergy) ###' .env
+```
+Jeder Block reicht von seiner Zeile mit `###>` bis zu seiner Zeile mit `###<`. Vergleichen Sie die Werte darin mit den
+gleichen Namen weiter oben in `.env`. Wenn Sie seitdem einen Wert in einem Block geändert haben oder ein Name nur dort
+steht, übernehmen Sie ihn nach oben. Löschen Sie dann jeden Block samt seinen beiden Markierungszeilen. Sehen Sie zuerst
+nach diesen Namen; sie gelten, wenn weder der Webserver noch `.env.local` sie setzt:
+- `APP_ENV`: Der Block setzt `dev`. Eine Live-Website muss in `prod` laufen.
+- `MAILER_DSN`: Der Block setzt `null://null`, und die Website verschickt keine E-Mails.
+- `APP_SECRET`: Der Wert im Block gilt seit der Aktualisierung. Nach der Reparatur gilt wieder Ihr eigener Wert, und
+  angemeldete Benutzer müssen sich eventuell neu anmelden.
+
+Nehmen Sie dann die anderen Änderungen zurück. Flex hat möglicherweise auch Zeilen aus `config/bundles.php` und Dateien
+aus `config` entfernt. Ohne sie bricht die Konsole ab, zum Beispiel mit "There is no extension able to load the
+configuration". Vergleichen Sie mit Ihrem letzten Commit vor der Aktualisierung; `git log` zeigt seine Nummer:
+```bash
+git diff <Nummer> -- .gitignore config src
+```
+Holen Sie zurück, was fehlt, und nehmen Sie die neuen Zeilen heraus. Wenn Sie diese Dateien seitdem nicht geändert haben,
+erledigt ein Befehl beides:
+```bash
+git checkout <Nummer> -- .gitignore config src
+```
+Ist die Zeile mit `IbexaDoctrineMigrationsBundle` neu, muss sie heraus: Ihr Befehl `ibexa:doctrine:migrations:diff` konnte
+Migrationen schreiben, die Tabellen löschen oder ändern. Führen Sie Migrationsdateien, die er erzeugt hat, nicht aus.
+
+Machen Sie dann die Schritte 4 und 5. Wenn Sie die Aktualisierung schon committet haben, zeigt Schritt 4 die neuen Dateien
+nicht an. Dieser Befehl zeigt sie, mit `$new` aus Schritt 4; verschieben Sie die, die nicht von Ihnen sind:
+```bash
+git diff --name-only --diff-filter=A <Nummer> -- $new
+```
+
+Behalten Sie die neue `symfony.lock` und committen Sie sie. Mit ihr fügt Flex die Blöcke nicht noch einmal ein.
