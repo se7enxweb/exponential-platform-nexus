@@ -45,6 +45,9 @@ jobs:
           coverage: none
           tools: composer
 
+      - name: The script that links the settings of the project
+        run: php tests/LegacyLinks/install_legacy_links.php
+
       - name: Composer install
         run: |
           set -o pipefail
