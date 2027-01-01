@@ -1,0 +1,43 @@
+name: New locks
+on:
+  push:
+    branches: [new-locks-check]
+permissions:
+  contents: read
+jobs:
+  lock:
+    name: ${{ matrix.project }} ${{ matrix.ref }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: exponential-platform-legacy, ref: 6.x, php: '8.5', packages: 'site-bundle tagsbundle information-collection-bundle enhanced-selection-bundle synergy' }
+          - { project: exponential-platform-legacy, ref: 5.x, php: '8.3', packages: 'site-bundle' }
+          - { project: exponential-platform-nexus, ref: 6.x, php: '8.5', packages: 'site-bundle tagsbundle information-collection-bundle enhanced-selection-bundle synergy' }
+          - { project: exponential-platform-nexus, ref: 1.3.0.x, php: '8.4', packages: 'site-bundle' }
+          - { project: exponential-platform-nexus, ref: 1.2.0.x, php: '8.2', packages: 'site-bundle tagsbundle' }
+    env:
+      COMPOSER_NO_INTERACTION: 1
+    steps:
+      - uses: actions/checkout@v6
+        with: { repository: 'se7enxweb/${{ matrix.project }}', ref: '${{ matrix.ref }}' }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', coverage: none, extensions: 'gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium', ini-values: 'memory_limit=-1' }
+      - run: |
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          composer --version
+          cp composer.lock ../before.lock
+      - name: Update the named packages only
+        run: |
+          composer update --no-install --no-scripts $(printf 'se7enxweb/%s ' ${{ matrix.packages }})
+          git status --short
+      - name: The lock is right, and Composer accepts it
+        run: |
+          composer validate --no-check-publish --no-check-all
+          composer audit --locked || echo "audit: exit code $?"
+          composer install --dry-run --no-scripts 2>&1 | tail -4
+      - uses: actions/upload-artifact@v4
+        with: { name: 'lock-${{ matrix.project }}-${{ matrix.ref }}', path: composer.lock }
