@@ -207,6 +207,9 @@ jobs:
           echo "Platform admin login: $code"; test "$code" = 200
           grep -qi 'password' var/admin.html
 
+      - name: Pages of the Platform administration
+        run: php tests/DualKernel/admin_pages.php http://127.0.0.1:8080 /adminui /dashboard /queues/list
+
       - name: Exponential 6 (Legacy) front end
         run: |
           code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)

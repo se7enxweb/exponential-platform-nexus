@@ -379,7 +379,7 @@ Why:
   of this line set `ngsite.bold_group.locations.tree_root.id: 2`, while the Bold Agency site of the demo data is
   location 386; since `v1.1.0.8` (commit `7ca39f53f`) they set 386. On an older copy set 386 in the file you use
   (`config/app/server/dev/app.yaml` or `prod.yaml`) so that `bold_eng` starts at the Bold Agency home page.
-- **`MESSENGER_TRANSPORT_DSN`.** The committed default is `doctrine://default?auto_setup=0`. The 7x guide sets `sync://`
+- **`MESSENGER_TRANSPORT_DSN`.** The committed default is `doctrine://default`. The 7x guide sets `sync://`
   for SQLite; the 1.3.0.x reference installation runs SQLite with the default and works. `sync://` is the simpler choice
   for a single server.
 
