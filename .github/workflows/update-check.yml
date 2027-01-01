@@ -53,13 +53,14 @@ jobs:
           php bin/console assets:install --symlink --relative public
           php bin/console lexik:jwt:generate-keypair --skip-if-exists
           (corepack enable || npm install -g yarn) && yarn install --non-interactive --network-timeout 600000
-          if [ ${{ matrix.project }} = nexus ]; then composer run-script ibexa-assets; yarn build:prod; else
+          composer run-script ibexa-assets
+          if [ ${{ matrix.project }} = nexus ]; then yarn build:prod; else
             php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
             php bin/console ezpublish:legacybundles:install_extensions --relative
             php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
             php bin/console cache:clear
           fi
-          yarn build && yarn ibexa:build
+          yarn build; yarn ibexa:build
           php -S 127.0.0.1:8081 -t public public/index.php > ../server.log 2>&1 &
           for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8081${{ matrix.admin }} && break; sleep 2; done
           for path in / ${{ matrix.admin }} /legacy_admin/user/login; do echo "BEFORE PAGE $path: $(curl -s -L -o page.html -w '%{http_code}' "http://127.0.0.1:8081$path")"; done
