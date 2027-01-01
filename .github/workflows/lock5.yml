@@ -1,4 +1,4 @@
-name: Lock of Legacy 5.x
+name: Locks of line 5
 on:
   push:
     branches: [new-locks-check-5.x]
@@ -8,19 +8,26 @@ env:
   COMPOSER_NO_INTERACTION: 1
 jobs:
   lock5:
+    name: Lock of ${{ matrix.project }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: legacy, ref: lock-updates-5.x, php: '8.3', more: se7enxweb/richtext-datatype-bundle }
+          - { project: nexus, ref: 1.3.0.x, php: '8.4', more: 'se7enxweb/synergy se7enxweb/tagsbundle se7enxweb/post-install' }
     steps:
       - uses: actions/checkout@v6
-        with: { repository: se7enxweb/exponential-platform-legacy, ref: 5.x }
+        with: { repository: 'se7enxweb/exponential-platform-${{ matrix.project }}', ref: '${{ matrix.ref }}' }
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '8.3', coverage: none, extensions: 'gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1' }
+        with: { php-version: '${{ matrix.php }}', coverage: none, extensions: 'gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1' }
       - run: |
           export COMPOSER_NO_AUDIT=0
           composer config -g github-oauth.github.com "${{ github.token }}"
-          composer update --no-install --no-scripts se7enxweb/site-bundle se7enxweb/tagsbundle se7enxweb/post-install se7enxweb/synergy se7enxweb/sevenx_exponential_platform_v5_database_translator
+          composer update --no-install --no-scripts se7enxweb/fieldtype-richtext se7enxweb/admin-ui se7enxweb/core-persistence se7enxweb/i18n ${{ matrix.more }}
           composer validate --no-check-publish --no-check-all
           composer audit --locked --abandoned=ignore
           composer install --dry-run --no-scripts 2>&1 | tail -4
       - uses: actions/upload-artifact@v4
-        with: { name: lock-legacy-5.x, path: composer.lock }
+        with: { name: 'lock-${{ matrix.project }}', path: composer.lock }
