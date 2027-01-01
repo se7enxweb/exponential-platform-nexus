@@ -413,7 +413,7 @@ the message itself.
 
 ## 7.5 Migrations
 
-There are three separate sets of migrations; do not mix them up.
+There are four separate sets of migrations; do not mix them up.
 
 **The project's own Doctrine migrations.** Every branch has a `config/packages/doctrine_migrations.yaml` pointing the
 namespace `DoctrineMigrations` at `%kernel.project_dir%/migrations`, and every branch ships that directory empty
@@ -442,6 +442,28 @@ php bin/console doctrine:migrations:migrate --configuration=vendor/se7enxweb/lay
 
 The first form is the one in [`doc/cjw/PACKAGE_CHANGELOG.md`](https://github.com/se7enxweb/exponential-platform-nexus/blob/master/doc/cjw/PACKAGE_CHANGELOG.md); the configuration files
 were found at those paths on the v2 to v4 and the v5 reference installations respectively.
+
+**The platform's own migrations (1.3.0.x, from 1.3.0.22 on).** They change the tables of the platform itself and have
+commands of their own, `ibexa:doctrine:migrations:*`. An older project gets these commands with core 5.1.7 or newer and
+this line in `config/bundles.php`, right before the one of `IbexaRepositoryInstallerBundle`:
+
+```php
+Ibexa\Bundle\DoctrineMigrations\IbexaDoctrineMigrationsBundle::class => ['all' => true],
+```
+
+Run them after every update of the core. Back up the database first:
+
+```bash
+php bin/console cache:clear
+php bin/console ibexa:doctrine:migrations:migrate
+```
+
+The first run lists up to 18 migrations, because the installer does not record the earlier ones. Most of them find
+nothing to do. A second run says that nothing is left.
+
+**Does a separate Exponential use the same database?** Then do not run them before you have read the
+[notes of core v5.1.6](https://github.com/se7enxweb/core/releases/tag/v5.1.6) and set
+`ibexa.shared_database.used_by_exponential: true`.
 
 **Content migrations.** Each line carries a content migration bundle: `se7enxweb/ezmigrationbundle ^5.9.4` on the
 2.5 generation (`master`, `1.0.0.x`), `se7enxweb/ezmigrationbundle ^6.0` on 1.1.0.x,

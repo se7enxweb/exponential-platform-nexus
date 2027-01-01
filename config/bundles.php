@@ -29,6 +29,7 @@ return [
     Ibexa\Bundle\Solr\IbexaSolrBundle::class => ['all' => true],
     Ibexa\Bundle\SystemInfo\IbexaSystemInfoBundle::class => ['all' => true],
     Ibexa\Bundle\Cron\IbexaCronBundle::class => ['all' => true],
+    Ibexa\Bundle\DoctrineMigrations\IbexaDoctrineMigrationsBundle::class => ['all' => true],
     Ibexa\Bundle\RepositoryInstaller\IbexaRepositoryInstallerBundle::class => ['all' => true],
     Ibexa\Bundle\DoctrineSchema\DoctrineSchemaBundle::class => ['all' => true],
     Ibexa\Bundle\ContentForms\IbexaContentFormsBundle::class => ['all' => true],

@@ -1370,6 +1370,7 @@ git checkout HEAD -- config/bundles.php config/routes/netgen_layouts.yaml
 
 # 4. Run Doctrine migrations
 php bin/console doctrine:migration:migrate --allow-no-migration --env=prod
+php bin/console ibexa:doctrine:migrations:migrate --allow-no-migration --env=prod   # the tables of the platform
 
 # 5. Publish bundle public assets
 php bin/console assets:install --symlink --relative public --env=prod
@@ -1409,8 +1410,9 @@ chmod -R a+rX var/cache/
 ```bash
 git pull --rebase
 COMPOSER_ALLOW_SUPERUSER=1 composer install
-php bin/console doctrine:migration:migrate --allow-no-migration
 php bin/console cache:clear
+php bin/console doctrine:migration:migrate --allow-no-migration
+php bin/console ibexa:doctrine:migrations:migrate --allow-no-migration   # the tables of the platform
 ```
 
 ### Update Composer packages
@@ -1425,14 +1427,18 @@ COMPOSER_ALLOW_SUPERUSER=1 composer update se7enxweb/layouts-core
 # After update, ALWAYS check for accidentally removed Layouts bundles:
 git diff config/bundles.php config/routes/
 # Then run:
-php bin/console doctrine:migration:migrate --allow-no-migration
 php bin/console cache:clear
+php bin/console doctrine:migration:migrate --allow-no-migration
+php bin/console ibexa:doctrine:migrations:migrate --allow-no-migration   # the tables of the platform
 ```
 
 > 💾 **Git Save Point — After composer update**
 > ```bash
 > git add composer.lock && git commit -m "chore(deps): composer update $(date +%Y-%m-%d)"
 > ```
+
+**The tables of the platform** have migrations of their own. Back up the database before you run them. If a separate
+Exponential uses the same database, read [chapter 7.5](../book/07-databases.md#75-migrations) first.
 
 ### Updating the 7x forks
 
