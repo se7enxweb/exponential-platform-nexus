@@ -16,7 +16,9 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - { php: '8.5', database: postgresql, name: settings of the job, options: '' }
+                    - { php: '8.5', database: postgresql, name: settings of the job 1, options: '' }
+                    - { php: '8.5', database: postgresql, name: settings of the job 2, options: '' }
+                    - { php: '8.5', database: postgresql, name: settings of the job 3, options: '' }
                     - { php: '8.5', database: postgresql, name: without JIT, options: '-d opcache.jit=off -d opcache.jit_buffer_size=0' }
         steps:
             - uses: actions/checkout@v4

@@ -6,8 +6,9 @@ out="$GITHUB_WORKSPACE/result"; mkdir -p "$out" /tmp/cores
 ended=0; end=$((SECONDS + 3300))
 for i in $(seq 1 "$rounds"); do
   [ $SECONDS -lt $end ] || { echo "time is over after $((i - 1)) rounds"; break; }
-  # the first round is exactly that of the job
-  if [ "$i" -gt 1 ]; then rm -rf ezpublish_legacy/var/cache ezpublish_legacy/var/*/cache; fi
+  # every round has the files of the first one
+  if [ "$i" = 1 ]; then sudo tar cf /tmp/before.tar . ; lscpu | grep 'Model name'; free -m | sed -n 2p
+  else find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +; tar xf /tmp/before.tar; fi
   ( php "$@" -S 127.0.0.1:8080 -t public > "$out/server-$i.log" 2>&1 & p=$!; echo $p > "$out/pid"; wait $p; echo "$?" > "$out/status-$i" ) &
   for n in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
   p=$(cat "$out/pid")
