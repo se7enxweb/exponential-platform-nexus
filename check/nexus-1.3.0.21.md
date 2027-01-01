@@ -21,12 +21,13 @@ An update of this template does not reach your project. It needs the steps below
 Back up the database, then:
 
 ```bash
+composer config allow-plugins.php-http/discovery false
 composer update se7enxweb/site-bundle
 php bin/console cache:clear
 php bin/console ngsite:database:create-tables
 ```
 
-The last command adds the table if it is missing, and enters the users that are enabled already. A table that exists stays as it is. This shows that the table is there:
+The first command stops a plugin that adds a package to your `composer.json` on its own. The last one adds the table if it is missing, and enters the users that are enabled already. A table that exists stays as it is. This shows that the table is there:
 
 ```bash
 php bin/console dbal:run-sql "SELECT COUNT(*) AS users FROM nguser_setting"
@@ -40,7 +41,7 @@ If your project is older than 1.3.0.20, follow the notes of [1.3.0.20](https://g
 
 - Updated: `se7enxweb/site-bundle` 5.1.4, before 5.1.2 ([notes](https://github.com/se7enxweb/site-bundle/releases/tag/v5.1.4)). If the table is missing, a user is created all the same, and the log names the command that adds it. The keys for a forgotten password are read from the table that Exponential Platform 5 uses.
 - Fixed: If a real folder is in the place of a link to the Exponential kernel, `bin/install-legacy-links` says which one and what to do. It never moves or removes the folder.
-- Fixed: `composer update` no longer adds a package to `composer.json` on its own. In an existing project, set `"php-http/discovery": false` under `config`, `allow-plugins` yourself.
+- Fixed: `composer update` no longer adds a package to `composer.json` on its own. For existing projects, the commands above set it.
 - Updated: `symfony.lock` has the entries of the packages that the template already contains, so an update does not set them up a second time.
 - Updated: The guide for backups names the folder for stored files (`doc/book/10-operations.md`, 10.10).
 - Added: The install tests store a file across a cache clear and check the script for the links.
