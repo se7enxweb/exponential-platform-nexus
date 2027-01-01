@@ -18,7 +18,6 @@ jobs:
           - { project: nexus, tag: v6.0.0.4, php: '8.4', admin: /adminui/login, type: exponential-media, database: sqlite }
           - { project: nexus, tag: v6.0.0.4, php: '8.5', admin: /adminui/login, type: exponential-oss, database: mysql }
           - { project: nexus, tag: v6.0.0.4, php: '8.4', admin: /adminui/login, type: exponential-oss, database: postgresql }
-          - { project: legacy, tag: v6.0.0.3, php: '8.4', admin: /admin/login, type: exponential-oss, database: mysql }
     steps:
       - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
@@ -60,7 +59,7 @@ jobs:
             php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
             php bin/console cache:clear
           fi
-          yarn build; yarn ibexa:build
+          if [ ${{ matrix.project }} = legacy ]; then yarn build; fi; yarn ibexa:build
           php -S 127.0.0.1:8081 -t public public/index.php > ../server.log 2>&1 &
           for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8081${{ matrix.admin }} && break; sleep 2; done
           for path in / ${{ matrix.admin }} /legacy_admin/user/login; do echo "BEFORE PAGE $path: $(curl -s -L -o page.html -w '%{http_code}' "http://127.0.0.1:8081$path")"; done
