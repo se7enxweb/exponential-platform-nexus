@@ -15,8 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { project: legacy, ref: 6.x, php: '8.5' }
-          - { project: nexus, ref: 6.x, php: '8.5' }
+          - { project: legacy, ref: 6.x, php: '8.4' }
+          - { project: nexus, ref: 6.x, php: '8.4' }
     steps:
       - uses: actions/checkout@v6
         with: { repository: 'se7enxweb/exponential-platform-${{ matrix.project }}', ref: '${{ matrix.ref }}' }
