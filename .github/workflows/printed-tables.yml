@@ -1,0 +1,63 @@
+name: Printed tables section
+on:
+  push:
+    branches: [new-locks-check]
+permissions:
+  contents: read
+jobs:
+  guide:
+    name: 6.0.0.3, ${{ matrix.database }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, mysql, postgresql]
+    services:
+      mysql:
+        image: mysql:8.4
+        env: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: exponential }
+        ports: ['3306:3306']
+        options: --health-cmd "mysqladmin ping -h127.0.0.1 -proot" --health-interval 5s --health-retries 30
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: exponential, POSTGRES_PASSWORD: exponential, POSTGRES_DB: exponential }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U exponential" --health-interval 5s --health-retries 30
+    env:
+      COMPOSER_NO_INTERACTION: 1
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.5', coverage: none, extensions: 'gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium', ini-values: 'memory_limit=-1' }
+      - run: |
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+          composer config -g github-oauth.github.com "${{ github.token }}"
+      - run: composer create-project se7enxweb/exponential-platform-legacy project v6.0.0.3 --no-progress
+      - name: Install
+        working-directory: project
+        run: |
+          case "${{ matrix.database }}" in
+            mysql) url='mysql://root:root@127.0.0.1:3306/exponential?serverVersion=8.4.0&charset=utf8mb4' ;;
+            postgresql) url='postgresql://exponential:exponential@127.0.0.1:5432/exponential?serverVersion=17&charset=utf8' ;;
+            *) url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db' ;;
+          esac
+          printf 'APP_ENV=dev\nSERVER_ENVIRONMENT=dev\nAPP_SECRET=%s\nDATABASE_URL="%s"\nMESSENGER_TRANSPORT_DSN=sync://\nSEARCH_ENGINE=legacy\n' "$(openssl rand -hex 16)" "$url" > .env.local
+          php bin/console exponential:install --no-interaction exponential-oss
+      - name: Take the commands out of the guide
+        run: |
+          awk '/^### Add the tables of three bundles/{s=1;next} /^### /{s=0} s' INSTALL.md > section.md
+          awk '/^```bash/{b=1;n++;next} /^```/{b=0} b{print > ("block" n ".sh")}' section.md
+          cat block1.sh; echo ----; cat block2.sh
+      - name: The tables are missing before
+        working-directory: project
+        run: if bash -e ../block2.sh; then echo "the tables were there already"; exit 1; fi
+      - name: The commands as printed
+        working-directory: project
+        run: bash -e ../block1.sh
+      - name: The tables are there
+        working-directory: project
+        run: bash -e ../block2.sh
+      - name: The commands a second time
+        working-directory: project
+        run: bash -e ../block1.sh && bash -e ../block2.sh
