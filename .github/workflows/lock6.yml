@@ -1,0 +1,33 @@
+name: Locks of line 6
+on:
+  push:
+    branches: [new-locks-check-6.x]
+permissions:
+  contents: read
+env:
+  COMPOSER_NO_INTERACTION: 1
+jobs:
+  lock6:
+    name: Lock of ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: legacy, ref: 6.x, php: '8.5' }
+          - { project: nexus, ref: 6.x, php: '8.5' }
+    steps:
+      - uses: actions/checkout@v6
+        with: { repository: 'se7enxweb/exponential-platform-${{ matrix.project }}', ref: '${{ matrix.ref }}' }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', coverage: none, extensions: 'gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1' }
+      - run: |
+          export COMPOSER_NO_AUDIT=0
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          composer update --no-install --no-scripts $(jq -r '[.packages[],.["packages-dev"][]][].name|select(startswith("se7enxweb/") and . != "se7enxweb/exponential")' composer.lock)
+          composer validate --no-check-publish --no-check-all
+          composer audit --locked --abandoned=ignore
+          composer install --dry-run --no-scripts 2>&1 | tail -4
+      - uses: actions/upload-artifact@v4
+        with: { name: 'lock-${{ matrix.project }}', path: composer.lock }
