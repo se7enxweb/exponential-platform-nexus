@@ -413,7 +413,7 @@ the message itself.
 
 ## 7.5 Migrations
 
-There are three separate sets of migrations; do not mix them up.
+There are four separate sets of migrations; do not mix them up.
 
 **The project's own Doctrine migrations.** Every branch has a `config/packages/doctrine_migrations.yaml` pointing the
 namespace `DoctrineMigrations` at `%kernel.project_dir%/migrations`, and every branch ships that directory empty
@@ -442,6 +442,30 @@ php bin/console doctrine:migrations:migrate --configuration=vendor/se7enxweb/lay
 
 The first form is the one in [`doc/cjw/PACKAGE_CHANGELOG.md`](https://github.com/se7enxweb/exponential-platform-nexus/blob/master/doc/cjw/PACKAGE_CHANGELOG.md); the configuration files
 were found at those paths on the v2 to v4 and the v5 reference installations respectively.
+
+**The platform's own migrations (1.2.0.x, from v1.2.0.19 on).** They change the tables of the platform itself and have
+commands of their own, `ibexa:doctrine:migrations:*`. An older project gets these commands with core 4.6.33.10 or newer
+and this line in `config/bundles.php`, right before the one of `IbexaRepositoryInstallerBundle`:
+
+```php
+Ibexa\Bundle\DoctrineMigrations\IbexaDoctrineMigrationsBundle::class => ['all' => true],
+```
+
+You need them if Exponential works on the same database and its users want to bookmark pages of its administration. On
+MySQL, MariaDB and PostgreSQL a foreign key of the platform refuses that. Back up the database, then run:
+
+```bash
+php bin/console cache:clear
+php bin/console exponential:database:adopt --apply
+```
+
+This adds what is missing and records the migrations that have nothing left to do. Run the next command only if the
+output names `DropBookmarkLocationForeignKeyMigration` under "Migrations left for you to run". It removes the key and
+changes nothing else:
+
+```bash
+php bin/console ibexa:doctrine:migrations:execute --up 'Ibexa\Bundle\RepositoryInstaller\Migration\DropBookmarkLocationForeignKeyMigration'
+```
 
 **Content migrations.** Each line carries a content migration bundle: `se7enxweb/ezmigrationbundle ^5.9.4` on the
 2.5 generation (`master`, `1.0.0.x`), `se7enxweb/ezmigrationbundle ^6.0` on 1.1.0.x,

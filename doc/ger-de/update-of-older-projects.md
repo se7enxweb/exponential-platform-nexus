@@ -154,8 +154,13 @@ erledigt ein Befehl beides:
 ```bash
 git checkout <Nummer> -- .gitignore config src
 ```
-Ist die Zeile mit `IbexaDoctrineMigrationsBundle` neu, muss sie heraus: Ihr Befehl `ibexa:doctrine:migrations:diff` konnte
-Migrationen schreiben, die Tabellen löschen oder ändern. Führen Sie Migrationsdateien, die er erzeugt hat, nicht aus.
+Ist die Zeile mit `IbexaDoctrineMigrationsBundle` neu, sehen Sie mit
+`composer show se7enxweb/exponential-platform-dxp-core` nach, welche Version der Kern hat:
+- Ab 4.6.33.10 darf die Zeile bleiben. Die Vorlage hat sie ab v1.2.0.19 auch.
+- Mit einem älteren Kern muss sie heraus: Ihr Befehl `ibexa:doctrine:migrations:diff` konnte Migrationen schreiben, die
+  Tabellen löschen oder ändern.
+
+Führen Sie Migrationsdateien, die ein älterer Kern erzeugt hat, nicht aus.
 
 Machen Sie dann die Schritte 4 und 5. Wenn Sie die Aktualisierung schon committet haben, zeigt Schritt 4 die neuen Dateien
 nicht an. Dieser Befehl zeigt sie, mit `$new` aus Schritt 4; verschieben Sie die, die nicht von Ihnen sind:
