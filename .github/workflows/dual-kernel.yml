@@ -241,6 +241,9 @@ jobs:
           done
           exit $fail
 
+      - name: Stored files survive a cache clear
+        run: php tests/FileStorage/default_filesystem.php
+
       - name: Logs
         if: always()
         run: |

@@ -589,12 +589,13 @@ Errors can also be sent to Sentry: every line requires `sentry/sentry-symfony` a
 
 ## 10.10 Backups and restore
 
-A Nexus site is restored from four things. Back up all four together, at the same moment as far as possible:
+A Nexus site is restored from the following. Back up all of it together, at the same moment as far as possible:
 
 | What | Where | Notes |
 |---|---|---|
 | The database | MySQL/MariaDB, PostgreSQL, or a SQLite file | content, users, layouts, rules, everything in the editor |
 | Binary files | `public/var/site/storage/` (`web/var/site/storage/` on 1.0.0.x) | the originals are irreplaceable; `_aliases/` can be skipped and regenerated |
+| Files your own code stores | `var/storage/flysystem/`, if it uses the [default file storage](#10101-files-in-the-default-file-storage) | |
 | Local configuration | `.env.local`, `.env.<env>.local`, `config/` changes not in Git, JWT key files if you configured any | contains secrets: store encrypted |
 | The code | your Git repository and `composer.lock`, `yarn.lock` | rebuild `vendor/` and `node_modules/` from the lock files rather than backing them up |
 
@@ -635,6 +636,32 @@ an image, a search and a login to the administration interface.
 
 Exponential Platform Layouts lives in the database and comes back with it. To move single layouts between installations, Layouts
 has `nglayouts:export <type> <uuids>` and `nglayouts:import`; see their `--help`.
+
+### 10.10.1 Files in the default file storage
+
+Your own code can store files with the service `League\Flysystem\Filesystem` (`default_filesystem` in
+`config/packages/oneup_flysystem.yaml`). The platform itself does not use it: uploaded pictures and files lie elsewhere.
+
+New projects keep these files in `var/storage/flysystem/`. `cache:clear` leaves this folder alone and Git ignores it.
+The web server's user must be able to write below `var/`, and the folder belongs in your backup.
+
+Projects created earlier keep them in `var/cache/<environment>/flysystem/`, where `cache:clear` removes them. An update
+of the packages with Composer does not change this setting. Merging a newer tag of Nexus into your project does. Neither
+of them moves files. If your code uses this service, do this while nobody writes files, **before** the next `cache:clear`
+and before you merge:
+
+1. Copy the files (here for production; nothing in the new folder is overwritten):
+
+   ```bash
+   mkdir -p var/storage/flysystem
+   cp -Rpn var/cache/prod/flysystem/. var/storage/flysystem/
+   ```
+
+   If the old cache has already been set aside, by Composer or by hand, the files are in the `flysystem/` folder inside it,
+   for example `var/cache/prod.before-update-<time>/flysystem/`.
+2. In `config/packages/oneup_flysystem.yaml`, set `location: '%kernel.project_dir%/var/storage/flysystem'`.
+3. If `.gitignore` does not contain `/var/`, add `/var/storage/flysystem/`.
+4. Run `php bin/console cache:clear --env=prod`.
 
 ## 10.11 Performance
 
