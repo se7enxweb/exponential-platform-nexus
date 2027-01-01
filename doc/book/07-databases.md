@@ -553,8 +553,8 @@ SEARCH_ENGINE=legacy
   there is no Solr to run alongside.
 - The application's own `config/packages/messenger.yaml` defines only a `sync://` transport, so no worker is needed
   for application messages. `doc/sevenx/INSTALL.md` recommends `MESSENGER_TRANSPORT_DSN=sync://` for SQLite; the
-  reference installation leaves the variable at `doctrine://default?auto_setup=0`, which no configuration file there
-  uses.
+  reference installation leaves the variable at `doctrine://default`, which only `se7enxweb/ibexa-search-extra` uses
+  (see [10.6](10-operations.md#106-background-workers-messenger)).
 
 If you change `APP_ENV` to `prod`, the same URL points to `var/data_prod.db`, a different and possibly empty file.
 Either copy the database to the new name or give `DATABASE_URL` a fixed file name, such as

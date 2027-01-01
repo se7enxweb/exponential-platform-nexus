@@ -306,7 +306,7 @@ set plus `MAILER_URL` and `IMAGEMAGICK_PATH`, and without `DEFAULT_URI`; 1.1.0.x
 | `APP_HTTP_CACHE` | wraps the kernel in the Symfony reverse proxy (`AppCache`) | not in `.env` (off); read by `public/index.php` since 5 October 2026 (branch heads, `v1.1.0.8`, `v1.2.0.1` and `1.3.0.6`), ignored by the older releases |
 | `SESSION_HANDLER_ID`, `SESSION_SAVE_PATH` | session storage | native files under `var/sessions/<env>` |
 | `MAILER_DSN` | Symfony Mailer transport | `null://null` (mail discarded) |
-| `MESSENGER_TRANSPORT_DSN` | Messenger transport | `doctrine://default?auto_setup=0` |
+| `MESSENGER_TRANSPORT_DSN` | Messenger transport | `doctrine://default` |
 | `LOCK_DSN` | Symfony Lock store | `flock` |
 | `JWT_SECRET_KEY`, `JWT_PUBLIC_KEY`, `JWT_PASSPHRASE` | REST/GraphQL JWT keys | key paths under `config/jwt/`, a placeholder passphrase |
 | `CORS_ALLOW_ORIGIN` | NelmioCors | localhost only |
@@ -874,7 +874,7 @@ The live reference installation of the 1.3.0.x line runs with:
 | Database | SQLite, `var/data_dev.db` through `DATABASE_URL` ([chapter 7](07-databases.md)) |
 | `SEARCH_ENGINE` | `legacy` |
 | `CACHE_POOL` | `cache.tagaware.filesystem` |
-| `MESSENGER_TRANSPORT_DSN` | `doctrine://default?auto_setup=0` |
+| `MESSENGER_TRANSPORT_DSN` | `doctrine://default` |
 | Secrets vault | none; no `config/secrets/` and no `config/jwt/` key files |
 
 Its configuration matches the 1.3.0.x branch as it was before 5 October 2026, file for file (it predates that

@@ -383,8 +383,11 @@ None of the lines needs a long-running worker out of the box:
   (`doctrine://ibexa.current?table_name=ibexa_messenger_messages&auto_setup=false`), and its own bus,
   `ibexa.messenger.bus`. Nothing in the open-source packages of the reference installation dispatches to it.
 
-The `.env` of 1.1.0.x and later sets `MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=0`, which takes effect only
-if you route messages to an `async` transport that uses it.
+The `.env` of 1.3.0.x and 6.x sets `MESSENGER_TRANSPORT_DSN=doctrine://default`. The transport
+`netgen_ibexa_search_extra_asynchronous_indexing` of `se7enxweb/ibexa-search-extra` uses it. The page "Queues" of the
+administration reads that transport, also when nothing is sent to it. The table `messenger_messages` is created at the
+first access. In a project whose `.env` still has `?auto_setup=0`, create the table once with
+`php bin/console messenger:setup-transports`, or remove that option.
 
 When you or a bundle start sending messages to a queue, run a worker under a process manager (systemd or
 Supervisor), with limits so a leaking worker is replaced:
@@ -398,8 +401,8 @@ php bin/console messenger:consume ibexa.messenger.transport --bus=ibexa.messenge
     --limit=100 --time-limit=60 --memory-limit=256M
 ```
 
-`auto_setup` is off in both DSNs, so the queue table must exist before the first message: create it with
-`messenger:setup-transports` or through your migrations. After every deploy, stop the workers so they restart with
+`auto_setup` is off in the DSN of the Ibexa Messenger transport, so its table must exist before the first message: create
+it with `messenger:setup-transports` or through your migrations. After every deploy, stop the workers so they restart with
 the new code: `php bin/console messenger:stop-workers --env=prod`.
 
 ## 10.7 Search: legacy search engine and Solr
