@@ -70,7 +70,6 @@ class AppKernel extends Kernel
             // Netgen dependencies
             new Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle(),
             new Lolautruche\EzCoreExtraBundle\EzCoreExtraBundle(),
-            new Http\HttplugBundle\HttplugBundle(),
         ];
 
         // Sentry Bundle entfernt, da nicht installiert
