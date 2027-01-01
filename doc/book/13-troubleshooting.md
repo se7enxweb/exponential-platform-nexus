@@ -97,18 +97,23 @@ ls -dt var/cache/*/ | head -3                                # the environments 
 - **Symptom:** HTTP 500 with `Call to undefined method Netgen\Layouts\...\Parameter::isEmpty()`, or RichText fails
   with an XSL stylesheet that cannot be found.
 - **Cause:** Composer installed `netgen/layouts-core` or `ibexa/fieldtype-richtext` instead of the forks
-  `se7enxweb/layouts-core` and `se7enxweb/fieldtype-richtext` that the metapackage `se7enxweb/exponential-platform-dxp`
-  requires.
+  `se7enxweb/layouts-core` and `se7enxweb/fieldtype-richtext`. The metapackage `se7enxweb/exponential-platform-dxp`
+  requires only the second one; the template requires `se7enxweb/layouts-core` from 1.3.0.22 on.
 - **Fix:**
 
   ```bash
   composer show se7enxweb/layouts-core netgen/layouts-core
   composer why netgen/layouts-core
-  composer update se7enxweb/exponential-platform-dxp se7enxweb/layouts-core --with-dependencies
-  php bin/console cache:clear
   ```
 
-  Do not require the forks directly in the project; the metapackage pins them.
+  If it is `netgen/layouts-core`, change to our package as the
+  [guide](../sevenx/INSTALL.md#3e-symfony-flex-recipe-hazard) shows: remove its entry from `symfony.lock` first. If it is
+  `ibexa/fieldtype-richtext`, run:
+
+  ```bash
+  composer update se7enxweb/exponential-platform-dxp --with-dependencies
+  php bin/console cache:clear
+  ```
 
 ### The legacy kernel directory lost your changes (1.0.0.x, 1.1.0.x)
 
