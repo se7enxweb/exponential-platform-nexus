@@ -87,7 +87,7 @@
             "netgen/git-hooks": true,
             "phpstan/extension-installer": true,
             "se7enxweb/exponential-legacy-installer": true,
-            "php-http/discovery": true,
+            "php-http/discovery": false,
             "*": false
         },
         "optimize-autoloader": true,
