@@ -69,6 +69,7 @@ jobs:
           for p in friendsofsymfony/http-cache se7enxweb/exponential-platform-dxp-core se7enxweb/doctrine-schema se7enxweb/synergy se7enxweb/site-bundle se7enxweb/tagsbundle se7enxweb/enhanced-selection-bundle se7enxweb/information-collection-bundle; do composer show "$p" | grep -E '^versions' | sed "s#^#AFTER $p #"; done
           composer audit --locked --abandoned=ignore
           php bin/console ibexa:doctrine:migrations:up-to-date
+          composer show --format=json | jq -r '.installed[]|"INSTALLED \(.name) \(.version)"' | grep se7enxweb/
           php -S 127.0.0.1:8081 -t public public/index.php > ../server.log 2>&1 &
           for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8081/adminui/login && break; sleep 2; done
           for path in /adminui/login /legacy_admin/user/login; do code=$(curl -s -L -o page.html -w '%{http_code}' "http://127.0.0.1:8081$path"); echo "PAGE $path: $code"; test "$code" = 200; done
@@ -121,3 +122,28 @@ jobs:
           composer why-not se7enxweb/tagsbundle v6.0.4 --locked || true
       - uses: actions/upload-artifact@v4
         with: { name: lock-legacy-5.x, path: composer.lock }
+
+  lock6:
+    name: Lock of ${{ matrix.project }} 6.x, ${{ matrix.how }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [legacy, nexus]
+        how: [named, all]
+    steps:
+      - uses: actions/checkout@v6
+        with: { repository: 'se7enxweb/exponential-platform-${{ matrix.project }}', ref: 6.x }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', coverage: none, extensions: 'gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1' }
+      - run: |
+          export COMPOSER_NO_AUDIT=0
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          with=--with-all-dependencies; if [ ${{ matrix.how }} = named ]; then with=; fi
+          composer update --no-install --no-scripts $with se7enxweb/exponential-platform-dxp-core se7enxweb/tagsbundle se7enxweb/messenger se7enxweb/user
+          composer validate --no-check-publish --no-check-all
+          composer audit --locked --abandoned=ignore
+          composer install --dry-run --no-scripts 2>&1 | tail -4
+      - uses: actions/upload-artifact@v4
+        with: { name: 'lock-${{ matrix.project }}-6.x-${{ matrix.how }}', path: composer.lock }
