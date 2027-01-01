@@ -501,7 +501,7 @@ to this project's repository — do not remove them.
 Ibexa\Bundle\FieldTypeRichText\IbexaFieldTypeRichTextBundle::class => ['all' => true],
 
 // Required — must be present for Twig UX components:
-Symfony\UX\TwigComponent\Bundle\TwigComponentBundle::class => ['all' => true],
+Symfony\UX\TwigComponent\TwigComponentBundle::class => ['all' => true],
 
 // Required — Exponential Platform Layouts core bundles.
 // These are registered by the netgen/layouts-core Flex recipe.
@@ -516,9 +516,9 @@ Netgen\Bundle\LayoutsAdminBundle\NetgenLayoutsAdminBundle::class => ['all' => tr
 
 > **This is the single most common source of breakage when running `composer update`.**
 
-When Composer transitions from `netgen/layouts-core` to `se7enxweb/layouts-core`
-(or vice versa), Symfony Flex runs the `netgen/layouts-core` **unconfigure recipe**.
-This recipe removes:
+When Composer replaces `netgen/layouts-core` by `se7enxweb/layouts-core`, Symfony Flex
+takes back what the recipe of `netgen/layouts-core` once set up, because `symfony.lock`
+still has an entry for that package. It removes:
 
 1. `Netgen\Bundle\LayoutsBundle\NetgenLayoutsBundle` from `config/bundles.php`
 2. `Netgen\Bundle\LayoutsAdminBundle\NetgenLayoutsAdminBundle` from `config/bundles.php`
@@ -532,30 +532,60 @@ Container extension "netgen_layouts" is not registered.
 
 and the Exponential Platform Layouts admin/app routes are missing.
 
-**Recovery (after an accidental recipe unconfigure):**
+**The safe way: take the entry out of `symfony.lock` first**
+
+Flex only takes a recipe back if the package has an entry in `symfony.lock`. Open
+`symfony.lock`, remove the whole block `"netgen/layouts-core": { ... }` (one block, from
+its name to its closing brace and comma) and commit that. Then change the package:
 
 ```bash
-cd /path/to/project
+git add symfony.lock && git commit -m "Updated: symfony.lock without netgen/layouts-core"
 
-# Restore both files from git HEAD (last known good state):
-git checkout HEAD -- config/bundles.php config/routes/netgen_layouts.yaml
-
-# Clear cache and verify:
+composer require "se7enxweb/layouts-core:~2.0.3" --with-dependencies
 php bin/console cache:clear
-curl -sk -o /dev/null -w "%{http_code}\n" https://your-site-domain/
 ```
 
-**Prevention:**
+Both bundles and the route file stay where they are, and a later `composer update`
+leaves them alone too.
 
-After any `composer update` that touches `netgen/layouts-*` or `se7enxweb/layouts-*`
-packages, always check:
+**If the site already answers with HTTP 500**
+
+If `config/` is in git, put both files back from the last commit. Changes in these two
+files that are not committed yet are lost, so look at `git diff config/` first:
 
 ```bash
-git diff config/bundles.php config/routes/
+git checkout HEAD -- config/bundles.php config/routes/netgen_layouts.yaml
+php bin/console cache:clear
 ```
 
-If `NetgenLayoutsBundle`, `NetgenLayoutsAdminBundle`, or `config/routes/netgen_layouts.yaml`
-are missing, restore them immediately before proceeding.
+Without git, put these back by hand:
+
+1. In `config/bundles.php`, inside the list:
+
+   ```php
+   Netgen\Bundle\LayoutsBundle\NetgenLayoutsBundle::class => ['all' => true],
+   Netgen\Bundle\LayoutsAdminBundle\NetgenLayoutsAdminBundle::class => ['all' => true],
+   ```
+
+2. The file `config/routes/netgen_layouts.yaml`:
+
+   ```yaml
+   netgen_layouts:
+       resource: "@NetgenLayoutsBundle/Resources/config/routing.yaml"
+       prefix: "%netgen_layouts.route_prefix%"
+   ```
+
+3. Clear the cache: `php bin/console cache:clear`
+
+Flex has removed the entry from `symfony.lock` by then. Keep it that way and commit
+`symfony.lock` together with both files: a later `composer update` doesn't remove them again.
+
+**After every `composer update`** that touches `netgen/layouts-*` or `se7enxweb/layouts-*`,
+check that nothing is missing:
+
+```bash
+git diff config/bundles.php config/routes/ symfony.lock
+```
 
 ---
 
@@ -1473,7 +1503,9 @@ php bin/console cache:clear
 
 ### HTTP 500 — "Container extension `netgen_layouts` is not registered"
 
-The Symfony Flex recipe unconfigure removed `NetgenLayoutsBundle` from `bundles.php`.
+Symfony Flex removed `NetgenLayoutsBundle` and `NetgenLayoutsAdminBundle` from `config/bundles.php`
+and deleted `config/routes/netgen_layouts.yaml`. Section 3e shows how to avoid this, and what to
+put back without git.
 
 ```bash
 git checkout HEAD -- config/bundles.php config/routes/netgen_layouts.yaml
