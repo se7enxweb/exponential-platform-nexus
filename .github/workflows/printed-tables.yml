@@ -8,13 +8,19 @@ env:
   COMPOSER_NO_INTERACTION: 1
 jobs:
   advice:
-    name: The advice followed, Legacy, mysql
+    name: The advice followed, Legacy, ${{ matrix.database }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [mysql, postgresql]
+    env:
+      DATABASE: ${{ matrix.database }}
     steps:
       - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '8.5', coverage: none, extensions: 'gd, curl, intl, xsl, xml, mbstring, zip, pdo_mysql, mysqli, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1, date.timezone=UTC' }
+        with: { php-version: '8.5', coverage: none, extensions: 'gd, curl, intl, xsl, xml, mbstring, zip, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1, date.timezone=UTC' }
       - run: |
           echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
           composer config -g github-oauth.github.com "${{ github.token }}"
@@ -22,9 +28,15 @@ jobs:
       - name: Throwaway database
         working-directory: project
         run: |
-          docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=site mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
-          for i in $(seq 1 90); do docker exec db mysql -h127.0.0.1 -uroot -proot -e 'SELECT 1' site >/dev/null 2>&1 && break; sleep 2; done
-          url='mysql://root:root@127.0.0.1:3306/site?serverVersion=8.4.0&charset=utf8mb4'
+          if [ "$DATABASE" = mysql ]; then
+            docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=site mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+            for i in $(seq 1 90); do docker exec db mysql -h127.0.0.1 -uroot -proot -e 'SELECT 1' site >/dev/null 2>&1 && break; sleep 2; done
+            url='mysql://root:root@127.0.0.1:3306/site?serverVersion=8.4.0&charset=utf8mb4'
+          else
+            docker run -d --name db -p 5432:5432 -e POSTGRES_USER=site -e POSTGRES_PASSWORD=site -e POSTGRES_DB=site postgres:17
+            for i in $(seq 1 60); do docker exec db psql -h127.0.0.1 -Usite -c 'SELECT 1' site >/dev/null 2>&1 && break; sleep 2; done
+            url='postgresql://site:site@127.0.0.1:5432/site?serverVersion=17&charset=utf8'
+          fi
           printf 'APP_ENV=prod\nAPP_DEBUG=0\nSERVER_ENVIRONMENT=dev\nAPP_SECRET=%s\nDATABASE_URL="%s"\nMESSENGER_TRANSPORT_DSN=sync://\nMAILER_DSN=null://null\nSEARCH_ENGINE=legacy\n' "$(openssl rand -hex 16)" "$url" > .env.local
       - name: Core 6.0.0.9 and the site
         working-directory: project

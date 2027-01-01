@@ -1,8 +1,22 @@
 #!/usr/bin/env bash
 # What happens to a site when somebody follows the message, and when the setting is taken back.
 set -u
-q() { docker exec db mysql -h127.0.0.1 -uroot -proot -N -e "$1" site 2>/dev/null; }
-dump() { docker exec db mysqldump -h127.0.0.1 -uroot -proot --skip-dump-date --skip-extended-insert site 2>/dev/null > "../$1.sql"; echo "DUMP $1: $(wc -l < "../$1.sql") lines"; }
+if [ "$DATABASE" = mysql ]; then
+  q() { docker exec db mysql -h127.0.0.1 -uroot -proot -N -e "$1" site 2>&1 | grep -v 'Using a password'; }
+  export_db() { docker exec db mysqldump -h127.0.0.1 -uroot -proot --skip-dump-date --skip-extended-insert site 2>/dev/null; }
+  restore() {
+    docker exec db mysql -h127.0.0.1 -uroot -proot -e 'DROP DATABASE site; CREATE DATABASE site CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci' 2>/dev/null
+    docker exec -i db mysql -h127.0.0.1 -uroot -proot site < "../$1.sql" 2>/dev/null
+  }
+else
+  q() { docker exec db psql -h127.0.0.1 -Usite -At -c "$1" site 2>&1; }
+  export_db() { docker exec db pg_dump -h127.0.0.1 -Usite --inserts site | grep -vE '^.(un)?restrict '; }
+  restore() {
+    docker exec db psql -h127.0.0.1 -Usite -q -c 'DROP SCHEMA public CASCADE' -c 'CREATE SCHEMA public' site
+    docker exec -i db psql -h127.0.0.1 -Usite -q site < "../$1.sql" > /dev/null
+  }
+fi
+dump() { export_db > "../$1.sql"; echo "DUMP $1: $(wc -l < "../$1.sql") lines"; }
 changes() { echo "CHANGES $1 -> $2: $(diff "../$1.sql" "../$2.sql" | grep -c '^[<>]') lines"; diff "../$1.sql" "../$2.sql" | grep '^[<>]' | cut -c1-160 | head -25; }
 rows() { echo "ROWS ibexa_content $(q 'SELECT COUNT(*) FROM ibexa_content'), ezcontentobject $(q 'SELECT COUNT(*) FROM ezcontentobject'), ibexa_user $(q 'SELECT COUNT(*) FROM ibexa_user'), ezuser $(q 'SELECT COUNT(*) FROM ezuser')"; }
 run() { echo "--- php bin/console $*"; php bin/console "$@" --no-interaction 2>&1 | grep -v '^ *$' | cut -c1-220 | tail -n 25; echo "STATUS ${PIPESTATUS[0]}"; }
@@ -35,13 +49,16 @@ rows; dump installed; changes before installed
 names_off
 pages "line removed after install"; rows
 echo "===== 5 The corrected core"
-docker exec -i db mysql -h127.0.0.1 -uroot -proot -e 'DROP DATABASE site; CREATE DATABASE site CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci' 2>/dev/null
-docker exec -i db mysql -h127.0.0.1 -uroot -proot site < ../before.sql 2>/dev/null
+restore before; rows
 cp -R ../check/core/src vendor/se7enxweb/exponential-platform-dxp-core/
 run cache:clear
 run exponential:database:check; run exponential:database:adopt
 names_on
 run exponential:database:check; run exponential:database:adopt
+echo "----- content in the tables of Exponential, both tables there"
+q "INSERT INTO ezcontentobject (id, contentclass_id, name) VALUES (1, 1, 'x')"; rows
+run exponential:database:check; run exponential:database:adopt
+restore before
 names_off
 pages "corrected core"
 fail=0
