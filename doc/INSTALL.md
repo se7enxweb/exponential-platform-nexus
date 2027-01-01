@@ -191,6 +191,54 @@ The document root is `public/`. The siteaccesses are `fh_eng` (default), `bold_e
 siteaccess `adminui` (`/adminui/`); 1.1.0.x and 1.2.0.x also have `ngadminui` and `legacy_admin`. Full walk-through
 per line: [chapter 4](book/04-installing.md).
 
+### Updating an older project
+
+Deutsch: [ger-de/update-of-older-projects.md](ger-de/update-of-older-projects.md)
+
+Do this in a copy of the project (development or test), not on the live server, and bring the result live with Git.
+Commit your own files first, but no databases and no uploaded files.
+
+Update the packages, without the scripts for now:
+```bash
+composer update --no-scripts
+```
+
+#### If Composer refuses the update: lines to take over
+
+`composer update` stops with "Your requirements could not be resolved" in projects from older versions, because their
+`composer.json` still has requirements that today's packages no longer meet. Get the `composer.json` of the current
+version and compare. Your own packages and settings stay:
+```bash
+curl -f -o ../composer.new.json https://raw.githubusercontent.com/se7enxweb/exponential-platform-nexus/1.1.0.x/composer.json
+diff composer.json ../composer.new.json
+```
+
+Projects from v1.1.0.16 need these lines of the new file:
+
+| Section | Lines |
+|---|---|
+| `require` | `se7enxweb/twig` |
+| `conflict` | `twig/twig`, `twig/intl-extra`, `php-http/client-common` |
+| `config`, `audit`, `ignore` | the entries that your file does not have |
+| `config`, `policy`, `advisories`, `ignore-id` | the entries that your file does not have |
+
+Take the `require` and `conflict` lines together with the entries: these name corrections that only the new
+`se7enxweb/twig` contains.
+
+Then run `composer update --no-scripts` again.
+
+#### After the update
+
+Let the scripts run, build the site and the administration, and open a page of each:
+```bash
+composer install
+yarn install
+yarn build:prod
+yarn ez
+php bin/console cache:clear
+```
+This was tested with v1.1.0.16; only `composer.json` and `composer.lock` change.
+
 ## 6. Serve the site
 
 - **Exponential Velocity**, the recommended way: one process that serves HTTP and HTTPS and runs PHP itself
