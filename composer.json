@@ -65,6 +65,7 @@
         "se7enxweb/psr-http-message-bridge": "^1.2.1",
         "php-http/curl-client": "^2.3",
         "php-http/httplug-bundle": "^1.20",
+        "se7enxweb/client-common": "^2.7.5.1",
         "se7enxweb/sensiolabs-security-checker": "^5.0",
         "symfony/http-client": "*",
         "se7enxweb/admin-ui-bundle": "^2.9.15",
