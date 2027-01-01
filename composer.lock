@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "91db3b394091f4d12f600a1da8fef78a",
+    "content-hash": "3ff84ad76b0737adfd03fc8572365290",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -8447,7 +8447,6 @@
                 "GPL-2.0-or-later"
             ],
             "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
-            "homepage": "",
             "support": {
                 "source": "https://github.com/se7enxweb/doctrine-schema/tree/v4.6.33.5"
             },
@@ -8458,19 +8457,19 @@
             "name": "se7enxweb/email-validator",
             "version": "3.2.7",
             "source": {
-                "url": "https://github.com/se7enxweb/email-validator.git",
                 "type": "git",
+                "url": "https://github.com/se7enxweb/email-validator.git",
                 "reference": "7692a216a1c1fff99d7d3e3b5ea527432c13f6d5"
             },
             "dist": {
-                "url": "https://api.github.com/repos/se7enxweb/email-validator/zipball/7692a216a1c1fff99d7d3e3b5ea527432c13f6d5",
                 "type": "zip",
-                "shasum": "",
-                "reference": "7692a216a1c1fff99d7d3e3b5ea527432c13f6d5"
+                "url": "https://api.github.com/repos/se7enxweb/email-validator/zipball/7692a216a1c1fff99d7d3e3b5ea527432c13f6d5",
+                "reference": "7692a216a1c1fff99d7d3e3b5ea527432c13f6d5",
+                "shasum": ""
             },
             "require": {
-                "php": ">=7.2",
                 "doctrine/lexer": "^1.2|^2",
+                "php": ">=7.2",
                 "symfony/polyfill-intl-idn": "^1.15"
             },
             "conflict": {
@@ -8515,10 +8514,10 @@
             "homepage": "https://github.com/se7enxweb/email-validator",
             "keywords": [
                 "email",
-                "validator",
-                "validation",
                 "emailvalidation",
-                "emailvalidator"
+                "emailvalidator",
+                "validation",
+                "validator"
             ],
             "support": {
                 "source": "https://github.com/se7enxweb/email-validator/tree/3.2.7"
@@ -14146,15 +14145,15 @@
             "name": "se7enxweb/eztags",
             "version": "v2.4.38",
             "source": {
-                "url": "https://github.com/se7enxweb/eztags.git",
                 "type": "git",
+                "url": "https://github.com/se7enxweb/eztags.git",
                 "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3"
             },
             "dist": {
-                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/97b82a5e369fb8d873925d42b9d0db864f4398e3",
                 "type": "zip",
-                "shasum": "",
-                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3"
+                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/97b82a5e369fb8d873925d42b9d0db864f4398e3",
+                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3",
+                "shasum": ""
             },
             "require": {
                 "php": ">=7.4",
@@ -14162,8 +14161,8 @@
                 "se7enxweb/expui": "^1.0.0.1"
             },
             "replace": {
-                "se7enxweb/eztags-ls": "self.version",
-                "ezsystems/eztags-ls": "self.version"
+                "ezsystems/eztags-ls": "self.version",
+                "se7enxweb/eztags-ls": "self.version"
             },
             "suggest": {
                 "se7enxweb/ezfind": "Tag suggestions, related tags and the tag cloud over Solr"
@@ -14204,13 +14203,13 @@
             "description": "eZ Tags LS: taxonomy management for Exponential. A tag tree with synonyms and translations, a tags datatype with autocomplete, select and tree editing, a tags admin tab, fetch functions, attribute filters and a tag cloud.",
             "homepage": "https://github.com/se7enxweb/eztags",
             "keywords": [
-                "taxonomy",
+                "exponential",
                 "extension",
-                "tags",
+                "ezpublish-legacy",
                 "keywords",
                 "tag-cloud",
-                "exponential",
-                "ezpublish-legacy"
+                "tags",
+                "taxonomy"
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/eztags/issues",
@@ -16056,22 +16055,37 @@
             "name": "se7enxweb/layouts-core",
             "version": "1.4.17",
             "source": {
-                "url": "https://github.com/se7enxweb/layouts-core.git",
                 "type": "git",
+                "url": "https://github.com/se7enxweb/layouts-core.git",
                 "reference": "412619bbacd8f44f618c89f30ec4c97c2ddb20d5"
             },
             "dist": {
-                "url": "https://api.github.com/repos/se7enxweb/layouts-core/zipball/412619bbacd8f44f618c89f30ec4c97c2ddb20d5",
                 "type": "zip",
-                "shasum": "",
-                "reference": "412619bbacd8f44f618c89f30ec4c97c2ddb20d5"
+                "url": "https://api.github.com/repos/se7enxweb/layouts-core/zipball/412619bbacd8f44f618c89f30ec4c97c2ddb20d5",
+                "reference": "412619bbacd8f44f618c89f30ec4c97c2ddb20d5",
+                "shasum": ""
             },
             "require": {
-                "php": "^7.4 || ^8.0",
+                "doctrine/collections": "^1.8 || ^2.1",
+                "doctrine/dbal": "^2.13 || ^3.5",
+                "doctrine/doctrine-bundle": "^1.12 || ^2.7",
+                "doctrine/doctrine-migrations-bundle": "^2.2 || ^3.2",
+                "emodric/twig-package-versions": "^1.1",
                 "ext-intl": "*",
                 "ext-mbstring": "*",
-                "netgen/layouts-ui": "~1.4.0",
+                "friendsofsymfony/http-cache-bundle": "^1.3.16 || ^2.11",
+                "jean85/pretty-package-versions": "^1.6 || ^2.0",
+                "knplabs/knp-menu-bundle": "^2.3 || ^3.2",
                 "netgen/content-browser": "^1.4",
+                "netgen/layouts-ui": "~1.4.0",
+                "nikolaposa/version": "^4.1",
+                "pagerfanta/pagerfanta": "^2.7 || ^3.6",
+                "php": "^7.4 || ^8.0",
+                "ramsey/uuid": "^3.9 || ^4.2",
+                "se7enxweb/email-validator": "~3.2.7",
+                "se7enxweb/htmlpurifier": "~4.19.2",
+                "sensio/framework-extra-bundle": "^5.4 || ^6.2",
+                "swaggest/json-schema": "^0.12.41",
                 "symfony/asset": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/config": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/console": "^3.4.47 || ^5.4 || ^6.4",
@@ -16091,9 +16105,9 @@
                 "symfony/polyfill-php80": "^1.27",
                 "symfony/property-access": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/routing": "^3.4.47 || ^5.4 || ^6.4",
+                "symfony/security-bundle": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/security-core": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/security-csrf": "^3.4.47 || ^5.4 || ^6.4",
-                "symfony/security-bundle": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/serializer": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/string": "^5.4 || ^6.4",
                 "symfony/translation": "^3.4.47 || ^5.4 || ^6.4",
@@ -16102,57 +16116,42 @@
                 "symfony/validator": "^3.4.47 || ^5.4 || ^6.4",
                 "symfony/yaml": "^3.4.47 || ^5.4 || ^6.4",
                 "twig/twig": "^2.15 || ^3.9",
-                "sensio/framework-extra-bundle": "^5.4 || ^6.2",
-                "doctrine/dbal": "^2.13 || ^3.5",
-                "doctrine/doctrine-bundle": "^1.12 || ^2.7",
-                "doctrine/doctrine-migrations-bundle": "^2.2 || ^3.2",
-                "doctrine/collections": "^1.8 || ^2.1",
-                "ramsey/uuid": "^3.9 || ^4.2",
-                "se7enxweb/email-validator": "~3.2.7",
-                "se7enxweb/htmlpurifier": "~4.19.2",
-                "xemlock/htmlpurifier-html5": ">=0.1.11, <1.0",
-                "knplabs/knp-menu-bundle": "^2.3 || ^3.2",
-                "swaggest/json-schema": "^0.12.41",
-                "friendsofsymfony/http-cache-bundle": "^1.3.16 || ^2.11",
-                "pagerfanta/pagerfanta": "^2.7 || ^3.6",
-                "jean85/pretty-package-versions": "^1.6 || ^2.0",
-                "emodric/twig-package-versions": "^1.1",
-                "nikolaposa/version": "^4.1"
+                "xemlock/htmlpurifier-html5": ">=0.1.11, <1.0"
             },
             "conflict": {
+                "composer/package-versions-deprecated": "<1.11.99",
                 "ocramius/proxy-manager": "<2.1",
-                "symfony/proxy-manager-bridge": "<3.4.47",
-                "composer/package-versions-deprecated": "<1.11.99"
+                "symfony/proxy-manager-bridge": "<3.4.47"
             },
             "replace": {
                 "netgen/layouts-core": "self.version"
             },
             "require-dev": {
-                "netgen/layouts-coding-standard": "^2.0",
-                "netgen/layouts-standard": "~1.4.0",
-                "phpunit/phpunit": "^8.5 || ^9.6 || ^10.1",
-                "symfony/phpunit-bridge": "^6.4",
-                "symfony/runtime": "^5.4 || ^6.4",
-                "symfony/var-dumper": "^3.4.47 || ^5.4 || ^6.4",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-strict-rules": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "coduo/php-matcher": "^3.2 || ^6.0",
-                "sebastian/diff": "^3.0 || ^4.0 || ^5.0",
-                "matthiasnoback/symfony-dependency-injection-test": "^4.2 || ^5.0",
-                "matthiasnoback/symfony-config-test": "^4.2 || ^5.0",
-                "lchrusciel/api-test-case": "^4.1 || ^5.2",
-                "webmozart/assert": "^1.11",
                 "behat/behat": "^3.7",
                 "behat/mink": "^1.9",
                 "behat/mink-selenium2-driver": "^1.6",
-                "friends-of-behat/mink-extension": "^2.5",
+                "coduo/php-matcher": "^3.2 || ^6.0",
                 "friends-of-behat/mink-browserkit-driver": "^1.3",
+                "friends-of-behat/mink-extension": "^2.5",
+                "friends-of-behat/page-object-extension": "^0.3",
+                "friends-of-behat/suite-settings-extension": "^1.0",
                 "friends-of-behat/symfony-extension": "^2.1@beta",
                 "friends-of-behat/variadic-extension": "^1.3",
-                "friends-of-behat/suite-settings-extension": "^1.0",
-                "friends-of-behat/page-object-extension": "^0.3"
+                "lchrusciel/api-test-case": "^4.1 || ^5.2",
+                "matthiasnoback/symfony-config-test": "^4.2 || ^5.0",
+                "matthiasnoback/symfony-dependency-injection-test": "^4.2 || ^5.0",
+                "netgen/layouts-coding-standard": "^2.0",
+                "netgen/layouts-standard": "~1.4.0",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpstan/phpstan-symfony": "^2.0",
+                "phpunit/phpunit": "^8.5 || ^9.6 || ^10.1",
+                "sebastian/diff": "^3.0 || ^4.0 || ^5.0",
+                "symfony/phpunit-bridge": "^6.4",
+                "symfony/runtime": "^5.4 || ^6.4",
+                "symfony/var-dumper": "^3.4.47 || ^5.4 || ^6.4",
+                "webmozart/assert": "^1.11"
             },
             "type": "symfony-bundle",
             "extra": {
@@ -16180,12 +16179,9 @@
                 }
             ],
             "description": "Exponential Platform Layouts enables you to build and manage complex web pages in a simpler way and with less coding. This is the core of Exponential Platform Layouts, its heart and soul.",
-            "homepage": "",
-            "keywords": [],
             "support": {
                 "source": "https://github.com/se7enxweb/layouts-core/tree/1.4.17"
             },
-            "funding": [],
             "time": "2026-12-28T16:56:35+00:00"
         },
         {
@@ -18118,16 +18114,16 @@
         },
         {
             "name": "se7enxweb/site-bundle",
-            "version": "3.0.8",
+            "version": "3.0.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-bundle.git",
-                "reference": "aa9ee8ea44b249b58cba7731fdc6f410306d9165"
+                "reference": "da370607f5cb1ecfbf809fad6920810de82a6c03"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/aa9ee8ea44b249b58cba7731fdc6f410306d9165",
-                "reference": "aa9ee8ea44b249b58cba7731fdc6f410306d9165",
+                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/da370607f5cb1ecfbf809fad6920810de82a6c03",
+                "reference": "da370607f5cb1ecfbf809fad6920810de82a6c03",
                 "shasum": ""
             },
             "require": {
@@ -18214,7 +18210,7 @@
                 "site-bundle"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/site-bundle/tree/3.0.8"
+                "source": "https://github.com/se7enxweb/site-bundle/tree/3.4.0.1"
             },
             "funding": [
                 {
@@ -18242,7 +18238,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-20T08:37:59+00:00"
+            "time": "2027-01-01T00:39:25+00:00",
+            "published-time": "2027-01-01T08:39:21+00:00"
         },
         {
             "name": "se7enxweb/site-installer-bundle",
@@ -19130,29 +19127,29 @@
         },
         {
             "name": "se7enxweb/tagsbundle",
-            "version": "v5.3.4",
+            "version": "v5.3.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/TagsBundle.git",
-                "reference": "73e904f9fad38921e11d4dc615efcb3af5e7a574"
+                "reference": "4c6e3271842753b699a356b6a003dce5a3fdfb3d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/TagsBundle/zipball/73e904f9fad38921e11d4dc615efcb3af5e7a574",
-                "reference": "73e904f9fad38921e11d4dc615efcb3af5e7a574",
+                "url": "https://api.github.com/repos/se7enxweb/TagsBundle/zipball/4c6e3271842753b699a356b6a003dce5a3fdfb3d",
+                "reference": "4c6e3271842753b699a356b6a003dce5a3fdfb3d",
                 "shasum": ""
             },
             "require": {
                 "doctrine/collections": "^1.8 || ^2.1",
-                "ibexa/admin-ui": "^4.4",
-                "ibexa/content-forms": "^4.4",
-                "ibexa/core": "^4.4",
-                "ibexa/http-cache": "^4.4",
-                "ibexa/rest": "^4.4",
-                "ibexa/solr": "^4.4",
                 "lolautruche/ez-core-extra-bundle": "^4.0",
                 "pagerfanta/pagerfanta": "^2.7 || ^3.5",
                 "php": "^7.4 || ^8.0",
+                "se7enxweb/admin-ui": "^4.6.33.1",
+                "se7enxweb/content-forms": "^4.6.33.1",
+                "se7enxweb/exponential-platform-dxp-core": "^4.6.33.1",
+                "se7enxweb/http-cache": "^4.6.33.1",
+                "se7enxweb/rest": "^4.6.33.1",
+                "se7enxweb/solr": "^4.6.33.1",
                 "symfony/translation-contracts": "^2.5 || ^3.0",
                 "twig/twig": "^3.5"
             },
@@ -19198,7 +19195,7 @@
                 "taxonomy"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/TagsBundle/tree/v5.3.4"
+                "source": "https://github.com/se7enxweb/TagsBundle/tree/v5.3.5"
             },
             "funding": [
                 {
@@ -19226,7 +19223,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-10-29T17:54:24+00:00"
+            "time": "2027-01-01T06:56:23+00:00",
+            "published-time": "2027-01-01T08:39:18+00:00"
         },
         {
             "name": "se7enxweb/templated-uri-bundle",
@@ -19658,7 +19656,6 @@
                 "GPL-2.0-or-later"
             ],
             "description": "Ibexa User bundle",
-            "homepage": "",
             "support": {
                 "source": "https://github.com/se7enxweb/user/tree/v4.6.33.3"
             },
