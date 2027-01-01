@@ -47,6 +47,13 @@ system:
                             - ng_recipe
                             - ng_topic
                             - ng_video
+                # A start page without a view of its own: match_all would redirect it to itself
+                start_page:
+                    template: "@ibexadesign/content/views/full/start_page.html.twig"
+                    match:
+                        Id\Location:
+                            - '%ngsite.fh_group.locations.tree_root.id%'
+                            - '%ngsite.bold_group.locations.tree_root.id%'
                 match_all:
                     redirect:
                         target: '@=namedLocation("homepage")'
