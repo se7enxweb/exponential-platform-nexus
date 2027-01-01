@@ -144,6 +144,18 @@ ls -dt var/cache/*/ | head -3                                # the environments 
   NODE_OPTIONS=--openssl-legacy-provider npx encore production
   ```
 
+### `Cannot use import statement outside a module` during `encore` (1.0.0.x)
+
+- **Cause:** webpack-cli 3 loads `v8-compile-cache`, which compiles every file as a CommonJS script. Current versions of
+  small packages such as `async-function` offer Node.js an ES module as well, and that file then fails.
+- **Fix:** use the npm scripts, which set `DISABLE_V8_COMPILE_CACHE=1`. Composer's asset script and a direct call of
+  `encore` do not go through them; set both variables yourself:
+
+  ```bash
+  export DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider
+  composer install
+  ```
+
 ### `--openssl-legacy-provider is not allowed in NODE_OPTIONS` (1.0.0.x)
 
 - **Cause:** the opposite case: Node.js 16 or older does not know the option, and refuses to start with it.
