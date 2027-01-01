@@ -20,7 +20,7 @@ und 4 aus.
    git status
    git add .env .env.dev .gitignore composer.json composer.lock symfony.lock config src templates assets translations
    git commit -m "Vor der Aktualisierung"
-   # composer.json bearbeiten
+   # composer.json bearbeiten (Zeilen für Projekte aus v1.2.0.8: siehe unter den Schritten)
    git commit -m "composer.json der neuen Version" composer.json
    ```
 2. Aktualisieren Sie, vorerst ohne die Skripte, und sehen Sie sich die Änderungen an:
@@ -76,6 +76,7 @@ und 4 aus.
    Frontend und öffnen Sie eine Seite der Website:
    ```bash
    mv var/cache/prod var/cache/prod.before-update
+   [ ! -d var/cache/dev ] || mv var/cache/dev var/cache/dev.before-update
    php bin/console list
    composer install
    yarn install
@@ -96,6 +97,7 @@ und 4 aus.
    git pull
    composer install --no-scripts
    mv var/cache/prod var/cache/prod.before-update
+   [ ! -d var/cache/dev ] || mv var/cache/dev var/cache/dev.before-update
    composer install
    yarn install
    yarn build:prod
@@ -103,6 +105,29 @@ und 4 aus.
    php bin/console cache:clear
    git status
    ```
+
+## Wenn Composer die Aktualisierung ablehnt: diese Zeilen übernehmen
+
+In Projekten aus älteren Versionen bricht `composer update` mit "Your requirements could not be resolved" ab, weil ihre
+`composer.json` noch Anforderungen enthält, die heutige Pakete nicht mehr erfüllen. Holen Sie die `composer.json` der
+aktuellen Version und vergleichen Sie. Ihre eigenen Pakete und Einstellungen bleiben:
+```bash
+curl -f -o ../composer.new.json https://raw.githubusercontent.com/se7enxweb/exponential-platform-nexus/1.2.0.x/composer.json
+diff composer.json ../composer.new.json
+```
+
+Projekte aus v1.2.0.8 brauchen diese Änderungen:
+
+| Abschnitt | Änderung |
+|---|---|
+| `require` | die Zeile `se7enxweb/oss` durch die Zeile `se7enxweb/exponential-platform-dxp` der neuen Datei ersetzen |
+| `require` | `"se7enxweb/site-legacy-bundle": "v2.0.0-p3"` |
+| `conflict` | die Zeile `ibexa/core` entfernen |
+
+Führen Sie dann noch einmal `composer update --no-scripts` aus.
+Die Schritte oben sind mit v1.2.0.8 getestet.
+
+## Wenn Sie schon aktualisiert haben
 
 **Wenn Sie schon aktualisiert und Ihre Dateien nicht zurückgeholt haben**, stehen am Ende von `.env` möglicherweise ein
 oder zwei Blöcke mit Standardwerten, und der letzte Wert zählt. Suchen Sie danach:

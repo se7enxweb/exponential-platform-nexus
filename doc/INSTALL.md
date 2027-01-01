@@ -228,7 +228,7 @@ If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing
    git status
    git add .env .env.dev .gitignore composer.json composer.lock symfony.lock config src templates assets translations
    git commit -m "Before the update"
-   # edit composer.json
+   # edit composer.json (lines for projects from v1.2.0.8: see below the steps)
    git commit -m "composer.json of the new version" composer.json
    ```
 2. Update, without the scripts for now, and look at what changed:
@@ -282,6 +282,7 @@ If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing
    site:
    ```bash
    mv var/cache/prod var/cache/prod.before-update
+   [ ! -d var/cache/dev ] || mv var/cache/dev var/cache/dev.before-update
    php bin/console list
    composer install
    yarn install
@@ -301,6 +302,7 @@ If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing
    git pull
    composer install --no-scripts
    mv var/cache/prod var/cache/prod.before-update
+   [ ! -d var/cache/dev ] || mv var/cache/dev var/cache/dev.before-update
    composer install
    yarn install
    yarn build:prod
@@ -308,6 +310,29 @@ If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing
    php bin/console cache:clear
    git status
    ```
+
+#### If Composer refuses the update: lines to take over
+
+`composer update` stops with "Your requirements could not be resolved" in projects from older versions, because their
+`composer.json` still has requirements that today's packages no longer meet. Get the `composer.json` of the current
+version and compare. Your own packages and settings stay:
+```bash
+curl -f -o ../composer.new.json https://raw.githubusercontent.com/se7enxweb/exponential-platform-nexus/1.2.0.x/composer.json
+diff composer.json ../composer.new.json
+```
+
+Projects from v1.2.0.8 need these changes:
+
+| Section | Change |
+|---|---|
+| `require` | replace the line `se7enxweb/oss` by the line `se7enxweb/exponential-platform-dxp` of the new file |
+| `require` | `"se7enxweb/site-legacy-bundle": "v2.0.0-p3"` |
+| `conflict` | remove the line `ibexa/core` |
+
+Then run `composer update --no-scripts` again.
+The steps above were tested with v1.2.0.8.
+
+#### If you have already updated
 
 **If you have already updated without putting your files back**, `.env` may end with one or two blocks of default values,
 and the last value counts. Look for them:
