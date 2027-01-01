@@ -1,4 +1,4 @@
-name: Printed update and packages
+name: Message of the database check
 on:
   push:
     branches: [new-locks-check]
@@ -7,78 +7,43 @@ permissions:
 env:
   COMPOSER_NO_INTERACTION: 1
 jobs:
-  update:
-    name: ${{ matrix.project }} ${{ matrix.tag }}, ${{ matrix.type }}, ${{ matrix.database }}
+  advice:
+    name: The advice followed, Legacy, mysql
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { project: nexus, tag: v6.0.0.4, type: exponential-media, database: sqlite }
-          - { project: nexus, tag: v6.0.0.4, type: exponential-oss, database: mysql }
-          - { project: nexus, tag: v6.0.0.4, type: exponential-oss, database: postgresql }
-          - { project: legacy, tag: v6.0.0.3, type: exponential-oss, database: mysql }
     steps:
       - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '8.5', coverage: none, extensions: 'gd, curl, intl, xsl, xml, mbstring, zip, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1, date.timezone=UTC' }
+        with: { php-version: '8.5', coverage: none, extensions: 'gd, curl, intl, xsl, xml, mbstring, zip, pdo_mysql, mysqli, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1, date.timezone=UTC' }
       - run: |
           echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
           composer config -g github-oauth.github.com "${{ github.token }}"
-      - name: The commands of the notes
-        run: |
-          awk '/^```bash/{b=1;n++;next} /^```/{b=0} b{print > ("block" n ".sh")}' check/${{ matrix.project }}.md
-          head -99 block1.sh block2.sh block3.sh
-      - run: composer create-project se7enxweb/exponential-platform-${{ matrix.project }} project ${{ matrix.tag }} --no-progress --no-scripts
+      - run: composer create-project se7enxweb/exponential-platform-legacy project v6.0.0.3 --no-progress --no-scripts
       - name: Throwaway database
         working-directory: project
         run: |
-          case "${{ matrix.database }}" in
-            mysql)
-              docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=site mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
-              for i in $(seq 1 90); do docker exec db mysql -h127.0.0.1 -uroot -proot -e 'SELECT 1' site >/dev/null 2>&1 && break; sleep 2; done
-              url='mysql://root:root@127.0.0.1:3306/site?serverVersion=8.4.0&charset=utf8mb4' ;;
-            postgresql)
-              docker run -d --name db -p 5432:5432 -e POSTGRES_USER=site -e POSTGRES_PASSWORD=site -e POSTGRES_DB=site postgres:17
-              for i in $(seq 1 60); do docker exec db psql -h127.0.0.1 -Usite -c 'SELECT 1' site >/dev/null 2>&1 && break; sleep 2; done
-              url='postgresql://site:site@127.0.0.1:5432/site?serverVersion=17&charset=utf8' ;;
-            *) url='sqlite:///%kernel.project_dir%/var/data_prod.db' ;;
-          esac
+          docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=site mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+          for i in $(seq 1 90); do docker exec db mysql -h127.0.0.1 -uroot -proot -e 'SELECT 1' site >/dev/null 2>&1 && break; sleep 2; done
+          url='mysql://root:root@127.0.0.1:3306/site?serverVersion=8.4.0&charset=utf8mb4'
           printf 'APP_ENV=prod\nAPP_DEBUG=0\nSERVER_ENVIRONMENT=dev\nAPP_SECRET=%s\nDATABASE_URL="%s"\nMESSENGER_TRANSPORT_DSN=sync://\nMAILER_DSN=null://null\nSEARCH_ENGINE=legacy\n' "$(openssl rand -hex 16)" "$url" > .env.local
-      - name: The project as it was
+      - name: Core 6.0.0.9 and the site
         working-directory: project
         run: |
+          composer update se7enxweb/exponential-platform-dxp-core se7enxweb/tagsbundle friendsofsymfony/http-cache --with-all-dependencies --no-scripts
+          composer show se7enxweb/exponential-platform-dxp-core | grep ^versions
           composer run-script post-install-cmd
           php bin/install-legacy-links
-          php bin/console exponential:install ${{ matrix.type }} --no-interaction
-          composer show friendsofsymfony/http-cache | grep ^versions
-          if bash -e ../block2.sh; then echo "BEFORE: all tables there"; else echo "BEFORE: tables missing"; fi
-          mkdir -p var/cache/prod/flysystem; echo kept > var/cache/prod/flysystem/note.txt
-      - name: Files of your own code, as printed
+          php bin/console exponential:install exponential-oss --no-interaction
+          php bin/console assets:install --symlink --relative public
+          php bin/console lexik:jwt:generate-keypair --skip-if-exists
+          (corepack enable || npm install -g yarn) && yarn install --non-interactive --network-timeout 600000
+          composer run-script ibexa-assets && yarn build && yarn ibexa:build
+      - name: The trial
         working-directory: project
-        run: bash -e ../block3.sh
-      - name: The update as printed
-        working-directory: project
-        run: bash -e ../block1.sh
-      - name: The result
-        working-directory: project
-        run: |
-          bash -e ../block2.sh
-          test "$(cat var/storage/flysystem/note.txt)" = kept
-          for p in friendsofsymfony/http-cache se7enxweb/exponential-platform-dxp-core se7enxweb/doctrine-schema se7enxweb/synergy se7enxweb/site-bundle se7enxweb/tagsbundle se7enxweb/enhanced-selection-bundle se7enxweb/information-collection-bundle; do composer show "$p" | grep -E '^versions' | sed "s#^#AFTER $p #"; done
-          composer audit --locked --abandoned=ignore
-          php bin/console ibexa:doctrine:migrations:up-to-date
-          composer show --format=json | jq -r '.installed[]|"INSTALLED \(.name) \(.version)"' | grep se7enxweb/
-          php -S 127.0.0.1:8081 -t public public/index.php > ../server.log 2>&1 &
-          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8081/adminui/login && break; sleep 2; done
-          for path in /adminui/login /legacy_admin/user/login; do code=$(curl -s -L -o page.html -w '%{http_code}' "http://127.0.0.1:8081$path"); echo "PAGE $path: $code"; test "$code" = 200; done
-      - name: The update a second time
-        working-directory: project
-        run: bash -e ../block1.sh && bash -e ../block2.sh
+        run: bash ../check/advice.sh
       - if: failure()
         working-directory: project
-        run: tail -n 30 ../server.log var/log/prod.log 2>/dev/null | cut -c1-700 || true
+        run: tail -n 20 ../server.log var/log/prod.log 2>/dev/null | cut -c1-700 || true
 
   package:
     name: site-legacy-bundle 2.0.0-p, ${{ matrix.which }}, PHP ${{ matrix.php }}
@@ -98,52 +63,8 @@ jobs:
           export COMPOSER_NO_AUDIT=0
           composer config -g github-oauth.github.com "${{ github.token }}"
           mkdir -p empty; cd empty
-          jq -n --slurpfile p ../check/slb-${{ matrix.which }}.json '{name:"test/empty",require:{"se7enxweb/site-legacy-bundle":"2.0.0.99"},"minimum-stability":"stable",config:{"allow-plugins":false},repositories:[{type:"package",package:($p[0]+{version:"2.0.0.99",type:"library",dist:{type:"zip",url:"https://example.invalid/x.zip"}})}]}' > composer.json
+          jq -n --slurpfile p ../check/slb-${{ matrix.which }}.json '{name:"test/empty",require:{"se7enxweb/site-legacy-bundle":"2.0.0.99"},"minimum-stability":"dev","prefer-stable":true,config:{"allow-plugins":false},repositories:[{type:"package",package:($p[0]+{version:"2.0.0.99",type:"library",dist:{type:"zip",url:"https://example.invalid/x.zip"}})}]}' > composer.json
           composer update --no-install --no-scripts --no-plugins || exit 1
           echo "UPSTREAM NAMES:"; jq -r '.packages[].name' composer.lock | grep -E '^(ibexa|netgen|ezsystems)/' || echo none
           jq -r '.packages[]|select(.name|test("site-bundle|eztags|tagsbundle|dxp-core|legacy-bridge"))|"HAS "+.name+" "+.version' composer.lock
 
-  lock5:
-    name: Lock of Legacy 5.x
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v6
-        with: { repository: se7enxweb/exponential-platform-legacy, ref: 5.x }
-      - uses: shivammathur/setup-php@v2
-        with: { php-version: '8.3', coverage: none, extensions: 'gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1' }
-      - run: |
-          export COMPOSER_NO_AUDIT=0
-          composer config -g github-oauth.github.com "${{ github.token }}"
-          composer update --no-install --no-scripts se7enxweb/site-bundle se7enxweb/tagsbundle se7enxweb/post-install se7enxweb/sevenx_exponential_platform_v5_database_translator
-          composer validate --no-check-publish --no-check-all
-          composer audit --locked --abandoned=ignore
-          composer install --dry-run --no-scripts 2>&1 | tail -4
-          composer why-not se7enxweb/tagsbundle v6.0.4 --locked || true
-      - uses: actions/upload-artifact@v4
-        with: { name: lock-legacy-5.x, path: composer.lock }
-
-  lock6:
-    name: Lock of ${{ matrix.project }} 6.x, ${{ matrix.how }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [legacy, nexus]
-        how: [named, all]
-    steps:
-      - uses: actions/checkout@v6
-        with: { repository: 'se7enxweb/exponential-platform-${{ matrix.project }}', ref: 6.x }
-      - uses: shivammathur/setup-php@v2
-        with: { php-version: '8.4', coverage: none, extensions: 'gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, soap, sodium, sockets', ini-values: 'memory_limit=-1' }
-      - run: |
-          export COMPOSER_NO_AUDIT=0
-          composer config -g github-oauth.github.com "${{ github.token }}"
-          with=--with-all-dependencies; if [ ${{ matrix.how }} = named ]; then with=; fi
-          composer update --no-install --no-scripts $with se7enxweb/exponential-platform-dxp-core se7enxweb/tagsbundle se7enxweb/messenger se7enxweb/user
-          composer validate --no-check-publish --no-check-all
-          composer audit --locked --abandoned=ignore
-          composer install --dry-run --no-scripts 2>&1 | tail -4
-      - uses: actions/upload-artifact@v4
-        with: { name: 'lock-${{ matrix.project }}-6.x-${{ matrix.how }}', path: composer.lock }
