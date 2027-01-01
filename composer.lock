@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "85ae8271cbc1f646d9eec2ec54ef071b",
+    "content-hash": "647cb2470f0b3b15ea44f05ba0091760",
     "packages": [
         {
             "name": "api-platform/core",
@@ -3082,7 +3082,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:17:28+00:00"
+            "time": "2026-12-15T23:17:28+00:00",
+            "published-time": "2026-12-15T23:18:08+00:00"
         },
         {
             "name": "imagine/imagine",
@@ -3555,16 +3556,16 @@
         },
         {
             "name": "lcobucci/jwt",
-            "version": "5.7.0",
+            "version": "5.7.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lcobucci/jwt.git",
-                "reference": "d7e47accd18c44268e1dcf01eec19f24d6904862"
+                "reference": "e1f7d010dfc7f0ca80aa3e53d18ccf0d1ab70adc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lcobucci/jwt/zipball/d7e47accd18c44268e1dcf01eec19f24d6904862",
-                "reference": "d7e47accd18c44268e1dcf01eec19f24d6904862",
+                "url": "https://api.github.com/repos/lcobucci/jwt/zipball/e1f7d010dfc7f0ca80aa3e53d18ccf0d1ab70adc",
+                "reference": "e1f7d010dfc7f0ca80aa3e53d18ccf0d1ab70adc",
                 "shasum": ""
             },
             "require": {
@@ -3612,7 +3613,7 @@
             ],
             "support": {
                 "issues": "https://github.com/lcobucci/jwt/issues",
-                "source": "https://github.com/lcobucci/jwt/tree/5.7.0"
+                "source": "https://github.com/lcobucci/jwt/tree/5.7.2"
             },
             "funding": [
                 {
@@ -3624,8 +3625,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-19T21:02:34+00:00",
-            "published-time": "2026-11-19T21:06:03+00:00"
+            "time": "2026-12-30T09:33:33+00:00",
+            "published-time": "2026-12-30T09:34:12+00:00"
         },
         {
             "name": "league/commonmark",
@@ -5819,133 +5820,6 @@
             },
             "time": "2026-02-13T11:09:55+00:00",
             "published-time": "2026-02-26T12:47:15+00:00"
-        },
-        {
-            "name": "netgen/layouts-core",
-            "version": "2.0.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/netgen-layouts/layouts-core.git",
-                "reference": "e9b014f4bef20e364987e09c75c2d88516b2c66f"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/netgen-layouts/layouts-core/zipball/e9b014f4bef20e364987e09c75c2d88516b2c66f",
-                "reference": "e9b014f4bef20e364987e09c75c2d88516b2c66f",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/collections": "^2.6 || ^3.1",
-                "doctrine/dbal": "^3.10 || ^4.4",
-                "doctrine/doctrine-bundle": "^2.18 || ^3.2",
-                "doctrine/doctrine-migrations-bundle": "^3.7 || ^4.0",
-                "egulias/email-validator": "^4.0",
-                "emodric/twig-package-versions": "^2.0",
-                "ext-intl": "*",
-                "ext-mbstring": "*",
-                "friendsofsymfony/http-cache-bundle": "^3.4",
-                "justinrainbow/json-schema": "^6.10",
-                "knplabs/knp-menu-bundle": "^3.7",
-                "league/uri-polyfill": "^7.8",
-                "netgen/content-browser": "^2.0",
-                "netgen/layouts-ui": "~2.0.0",
-                "nikolaposa/version": "^4.2",
-                "pagerfanta/pagerfanta": "^3.8 || ^4.8",
-                "php": "^8.4",
-                "symfony/asset": "^7.4 || ^8.0",
-                "symfony/clock": "^7.4 || ^8.0",
-                "symfony/config": "^7.4 || ^8.0",
-                "symfony/console": "^7.4 || ^8.0",
-                "symfony/dependency-injection": "^7.4 || ^8.0",
-                "symfony/deprecation-contracts": "^3.7",
-                "symfony/emoji": "^7.4 || ^8.0",
-                "symfony/error-handler": "^7.4 || ^8.0",
-                "symfony/event-dispatcher": "^7.4 || ^8.0",
-                "symfony/event-dispatcher-contracts": "^3.7",
-                "symfony/expression-language": "^7.4 || ^8.0",
-                "symfony/form": "^7.4 || ^8.0",
-                "symfony/framework-bundle": "^7.4 || ^8.0",
-                "symfony/html-sanitizer": "^7.4 || ^8.0",
-                "symfony/http-client": "^7.4 || ^8.0",
-                "symfony/http-foundation": "^7.4 || ^8.0",
-                "symfony/http-kernel": "^7.4 || ^8.0",
-                "symfony/intl": "^7.4 || ^8.0",
-                "symfony/mime": "^7.4 || ^8.0",
-                "symfony/options-resolver": "^7.4 || ^8.0",
-                "symfony/polyfill-deepclone": "^1.37",
-                "symfony/polyfill-php85": "^1.36",
-                "symfony/routing": "^7.4 || ^8.0",
-                "symfony/security-bundle": "^7.4 || ^8.0",
-                "symfony/security-core": "^7.4 || ^8.0",
-                "symfony/security-csrf": "^7.4 || ^8.0",
-                "symfony/serializer": "^7.4 || ^8.0",
-                "symfony/string": "^7.4 || ^8.0",
-                "symfony/translation": "^7.4 || ^8.0",
-                "symfony/translation-contracts": "^3.7",
-                "symfony/twig-bundle": "^7.4 || ^8.0",
-                "symfony/uid": "^7.4 || ^8.0",
-                "symfony/validator": "^7.4 || ^8.0",
-                "symfony/yaml": "^7.4 || ^8.0",
-                "twig/extra-bundle": "^3.24",
-                "twig/intl-extra": "^3.26",
-                "twig/twig": "^3.27"
-            },
-            "conflict": {
-                "symfony/framework-bundle": "<7.4.9"
-            },
-            "require-dev": {
-                "behat/behat": "^3.32",
-                "behat/mink": "^1.13",
-                "behat/mink-selenium2-driver": "^1.7",
-                "coduo/php-matcher": "^6.0",
-                "friends-of-behat/mink-extension": "^2.7",
-                "friends-of-behat/page-object-extension": "^0.4",
-                "friends-of-behat/symfony-extension": "^2.6",
-                "matthiasnoback/symfony-dependency-injection-test": "^6.3",
-                "mtdowling/jmespath.php": "^2.9",
-                "netgen/layouts-coding-standard": "^3.0",
-                "netgen/layouts-standard": "~2.0.0",
-                "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-strict-rules": "^2.0",
-                "phpunit/phpunit": "^13.1",
-                "sebastian/diff": "^9.0",
-                "symfony/runtime": "^7.4 || ^8.0",
-                "zenstruck/browser": "^1.10"
-            },
-            "type": "symfony-bundle",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "2.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Netgen\\Layouts\\": "lib/",
-                    "Netgen\\Layouts\\Migrations\\": "migrations/",
-                    "Netgen\\Bundle\\LayoutsBundle\\": "bundles/LayoutsBundle/",
-                    "Netgen\\Bundle\\LayoutsAdminBundle\\": "bundles/LayoutsAdminBundle/",
-                    "Netgen\\Bundle\\LayoutsDebugBundle\\": "bundles/LayoutsDebugBundle/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Netgen",
-                    "homepage": "https://netgen.io"
-                }
-            ],
-            "description": "Netgen Layouts enables you to build and manage complex web pages in a simpler way and with less coding. This is the core of Netgen Layouts, its heart and soul.",
-            "support": {
-                "issues": "https://github.com/netgen-layouts/layouts-core/issues",
-                "source": "https://github.com/netgen-layouts/layouts-core/tree/2.0.2"
-            },
-            "time": "2026-07-02T12:32:31+00:00",
-            "published-time": "2026-07-02T12:45:42+00:00"
         },
         {
             "name": "netgen/layouts-ibexa",
@@ -8677,7 +8551,8 @@
                 "issues": "https://github.com/ralouphie/getallheaders/issues",
                 "source": "https://github.com/ralouphie/getallheaders/tree/develop"
             },
-            "time": "2019-03-08T08:55:37+00:00"
+            "time": "2019-03-08T08:55:37+00:00",
+            "published-time": "2019-03-08T09:01:32+00:00"
         },
         {
             "name": "rowbot/idna",
@@ -13793,16 +13668,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v5.1.6",
+            "version": "v5.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "1b46377a913b8771942c5c7c96acde098369a9fe"
+                "reference": "0dca0b50aaf02a412acf45a0a4cc9eb17949d8b9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/1b46377a913b8771942c5c7c96acde098369a9fe",
-                "reference": "1b46377a913b8771942c5c7c96acde098369a9fe",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/0dca0b50aaf02a412acf45a0a4cc9eb17949d8b9",
+                "reference": "0dca0b50aaf02a412acf45a0a4cc9eb17949d8b9",
                 "shasum": ""
             },
             "require": {
@@ -13836,8 +13711,8 @@
                 "pagerfanta/pagerfanta": "^3.6.2",
                 "php": ">=8.3 <8.8",
                 "psr/event-dispatcher": "^1.0",
-                "se7enxweb/doctrine-migrations": "^5.0.11.1",
-                "se7enxweb/doctrine-schema": "^5.0.11.1",
+                "se7enxweb/doctrine-migrations": "^5.0.11.2",
+                "se7enxweb/doctrine-schema": "^5.0.11.4",
                 "se7enxweb/jms-translation-bundle": "^2.6.2.1",
                 "se7enxweb/synergy": "~7.4.29",
                 "symfony-cmf/routing": "^3.0",
@@ -13853,6 +13728,7 @@
                 "ezsystems/ezpublish-legacy": "*",
                 "friendsofphp/php-cs-fixer": "3.5.0",
                 "phpunit/phpunit": "8.4.0",
+                "se7enxweb/tagsbundle": "<6.0.4",
                 "symfony/dependency-injection": "5.3.7",
                 "symfony/finder": "7.3.10 || 7.4.4",
                 "symfony/security-core": "5.3.0"
@@ -13875,7 +13751,7 @@
                 "phpunit/phpunit": "^9.6",
                 "se7enxweb/code-style": "^2.3.1.1",
                 "se7enxweb/rector": "^5.0.11.1",
-                "se7enxweb/test-core": "^5.0.11.1",
+                "se7enxweb/test-core": "^5.0.11.2",
                 "symfony/phpunit-bridge": "^7.4",
                 "symfony/runtime": "^7.4",
                 "webmozart/assert": "^2.3"
@@ -13911,10 +13787,10 @@
             "description": "7x Exponential Platform DXP (Stable; Open Source) core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://se7enx.com",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v5.1.6"
+                "source": "https://github.com/se7enxweb/core/tree/v5.1.7"
             },
-            "time": "2026-12-31T05:09:26+00:00",
-            "published-time": "2026-12-31T08:35:53+00:00"
+            "time": "2027-01-01T21:23:08+00:00",
+            "published-time": "2027-01-01T23:10:37+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
@@ -17014,16 +16890,16 @@
         },
         {
             "name": "se7enxweb/ibexa-site-api",
-            "version": "7.0.4.1",
+            "version": "7.0.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ibexa-site-api.git",
-                "reference": "b8c352d2445aa0a69e258e9f12597ffbc60c1bcc"
+                "reference": "433a6ad3cb78900aecaa9009349567666a6815b0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ibexa-site-api/zipball/b8c352d2445aa0a69e258e9f12597ffbc60c1bcc",
-                "reference": "b8c352d2445aa0a69e258e9f12597ffbc60c1bcc",
+                "url": "https://api.github.com/repos/se7enxweb/ibexa-site-api/zipball/433a6ad3cb78900aecaa9009349567666a6815b0",
+                "reference": "433a6ad3cb78900aecaa9009349567666a6815b0",
                 "shasum": ""
             },
             "require": {
@@ -17074,10 +16950,10 @@
             ],
             "description": "Netgen's Site API for Ibexa CMS",
             "support": {
-                "source": "https://github.com/se7enxweb/ibexa-site-api/tree/7.0.4.1"
+                "source": "https://github.com/se7enxweb/ibexa-site-api/tree/7.0.4.2"
             },
-            "time": "2026-12-20T07:37:55+00:00",
-            "published-time": "2026-12-20T07:39:30+00:00"
+            "time": "2027-01-01T16:18:43+00:00",
+            "published-time": "2027-01-01T20:51:09+00:00"
         },
         {
             "name": "se7enxweb/information-collection-bundle",
@@ -17287,6 +17163,135 @@
             ],
             "time": "2026-12-19T12:28:03+00:00",
             "published-time": "2026-12-19T15:46:20+00:00"
+        },
+        {
+            "name": "se7enxweb/layouts-core",
+            "version": "2.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/layouts-core.git",
+                "reference": "9cd2240678d410278a2cb033b9b179b1526fb96a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/layouts-core/zipball/9cd2240678d410278a2cb033b9b179b1526fb96a",
+                "reference": "9cd2240678d410278a2cb033b9b179b1526fb96a",
+                "shasum": ""
+            },
+            "require": {
+                "doctrine/collections": "^2.6 || ^3.1",
+                "doctrine/dbal": "^3.10 || ^4.4",
+                "doctrine/doctrine-bundle": "^2.18 || ^3.2",
+                "doctrine/doctrine-migrations-bundle": "^3.7 || ^4.0",
+                "egulias/email-validator": "^4.0",
+                "emodric/twig-package-versions": "^2.0",
+                "ext-intl": "*",
+                "ext-mbstring": "*",
+                "friendsofsymfony/http-cache-bundle": "^3.4",
+                "justinrainbow/json-schema": "^6.10",
+                "knplabs/knp-menu-bundle": "^3.7",
+                "league/uri-polyfill": "^7.8",
+                "netgen/content-browser": "^2.0",
+                "netgen/layouts-ui": "~2.0.0",
+                "nikolaposa/version": "^4.2",
+                "pagerfanta/pagerfanta": "^3.8 || ^4.8",
+                "php": "^8.4",
+                "symfony/asset": "^7.4 || ^8.0",
+                "symfony/clock": "^7.4 || ^8.0",
+                "symfony/config": "^7.4 || ^8.0",
+                "symfony/console": "^7.4 || ^8.0",
+                "symfony/dependency-injection": "^7.4 || ^8.0",
+                "symfony/deprecation-contracts": "^3.7",
+                "symfony/emoji": "^7.4 || ^8.0",
+                "symfony/error-handler": "^7.4 || ^8.0",
+                "symfony/event-dispatcher": "^7.4 || ^8.0",
+                "symfony/event-dispatcher-contracts": "^3.7",
+                "symfony/expression-language": "^7.4 || ^8.0",
+                "symfony/form": "^7.4 || ^8.0",
+                "symfony/framework-bundle": "^7.4 || ^8.0",
+                "symfony/html-sanitizer": "^7.4 || ^8.0",
+                "symfony/http-client": "^7.4 || ^8.0",
+                "symfony/http-foundation": "^7.4 || ^8.0",
+                "symfony/http-kernel": "^7.4 || ^8.0",
+                "symfony/intl": "^7.4 || ^8.0",
+                "symfony/mime": "^7.4 || ^8.0",
+                "symfony/options-resolver": "^7.4 || ^8.0",
+                "symfony/polyfill-deepclone": "^1.37",
+                "symfony/polyfill-php85": "^1.36",
+                "symfony/routing": "^7.4 || ^8.0",
+                "symfony/security-bundle": "^7.4 || ^8.0",
+                "symfony/security-core": "^7.4 || ^8.0",
+                "symfony/security-csrf": "^7.4 || ^8.0",
+                "symfony/serializer": "^7.4 || ^8.0",
+                "symfony/string": "^7.4 || ^8.0",
+                "symfony/translation": "^7.4 || ^8.0",
+                "symfony/translation-contracts": "^3.7",
+                "symfony/twig-bundle": "^7.4 || ^8.0",
+                "symfony/uid": "^7.4 || ^8.0",
+                "symfony/validator": "^7.4 || ^8.0",
+                "symfony/yaml": "^7.4 || ^8.0",
+                "twig/extra-bundle": "^3.24",
+                "twig/intl-extra": "^3.26",
+                "twig/twig": "^3.27"
+            },
+            "conflict": {
+                "symfony/framework-bundle": "<7.4.9"
+            },
+            "replace": {
+                "netgen/layouts-core": "self.version"
+            },
+            "require-dev": {
+                "behat/behat": "^4.0",
+                "behat/mink": "^1.13",
+                "behat/mink-selenium2-driver": "^1.7",
+                "coduo/php-matcher": "^6.0",
+                "friends-of-behat/mink-extension": "^3.0",
+                "friends-of-behat/page-object-extension": "^0.4",
+                "friends-of-behat/symfony-extension": "^2.7",
+                "matthiasnoback/symfony-dependency-injection-test": "^6.3",
+                "mtdowling/jmespath.php": "^2.9",
+                "netgen/layouts-coding-standard": "^3.0",
+                "netgen/layouts-standard": "~2.0.0",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpunit/phpunit": "^13.1",
+                "sebastian/diff": "^9.0",
+                "symfony/runtime": "^7.4 || ^8.0",
+                "zenstruck/browser": "^1.10"
+            },
+            "type": "symfony-bundle",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Netgen\\Layouts\\": "lib/",
+                    "Netgen\\Layouts\\Migrations\\": "migrations/",
+                    "Netgen\\Bundle\\LayoutsBundle\\": "bundles/LayoutsBundle/",
+                    "Netgen\\Bundle\\LayoutsAdminBundle\\": "bundles/LayoutsAdminBundle/",
+                    "Netgen\\Bundle\\LayoutsDebugBundle\\": "bundles/LayoutsDebugBundle/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Netgen",
+                    "homepage": "https://netgen.io"
+                }
+            ],
+            "description": "Exponential Platform Layouts core fork with PHP 8.4 private(set) Twig accessor compatibility.",
+            "support": {
+                "source": "https://github.com/se7enxweb/layouts-core/tree/2.0.3"
+            },
+            "time": "2027-01-01T05:59:42+00:00",
+            "published-time": "2027-01-01T20:51:09+00:00"
         },
         {
             "name": "se7enxweb/legacy-bridge",
@@ -18678,12 +18683,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator.git",
-                "reference": "63d936bac7248595f06892e3586844c1773096f6"
+                "reference": "a507bf3d23bbe3286ed417d6a3eddaf3231d233e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/sevenx_exponential_platform_v5_database_translator/zipball/63d936bac7248595f06892e3586844c1773096f6",
-                "reference": "63d936bac7248595f06892e3586844c1773096f6",
+                "url": "https://api.github.com/repos/se7enxweb/sevenx_exponential_platform_v5_database_translator/zipball/a507bf3d23bbe3286ed417d6a3eddaf3231d233e",
+                "reference": "a507bf3d23bbe3286ed417d6a3eddaf3231d233e",
                 "shasum": ""
             },
             "require": {
@@ -18730,8 +18735,8 @@
                 "issues": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/issues",
                 "source": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/tree/main"
             },
-            "time": "2026-12-18T10:01:53+00:00",
-            "published-time": "2026-12-18T10:01:58+00:00"
+            "time": "2027-01-01T19:48:58+00:00",
+            "published-time": "2027-01-01T19:49:03+00:00"
         },
         {
             "name": "se7enxweb/sevenx_smarty",
@@ -18905,16 +18910,16 @@
         },
         {
             "name": "se7enxweb/site-bundle",
-            "version": "v5.1.4",
+            "version": "v5.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-bundle.git",
-                "reference": "74df127b957ade8d5978a760de55873b47181af6"
+                "reference": "469b46ddb0b6b2a6d24b2f6cc499b6238d3214ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/74df127b957ade8d5978a760de55873b47181af6",
-                "reference": "74df127b957ade8d5978a760de55873b47181af6",
+                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/469b46ddb0b6b2a6d24b2f6cc499b6238d3214ad",
+                "reference": "469b46ddb0b6b2a6d24b2f6cc499b6238d3214ad",
                 "shasum": ""
             },
             "require": {
@@ -18990,7 +18995,7 @@
                 "site-bundle"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/site-bundle/tree/v5.1.4"
+                "source": "https://github.com/se7enxweb/site-bundle/tree/v5.1.5"
             },
             "funding": [
                 {
@@ -19018,8 +19023,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2027-01-01T02:22:58+00:00",
-            "published-time": "2027-01-01T08:39:26+00:00"
+            "time": "2027-01-01T18:01:43+00:00",
+            "published-time": "2027-01-01T20:51:17+00:00"
         },
         {
             "name": "se7enxweb/site-installer-bundle",
