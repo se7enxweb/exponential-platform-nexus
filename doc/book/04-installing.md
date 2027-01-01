@@ -615,6 +615,9 @@ Differences from the older lines:
   core package and again by the project's `src/Installer/ExponentialOssInstaller.php`), `ibexa-oss` (the default when no
   type is given) and `netgen-media` (MySQL data of `netgen/media-site-data`). `php bin/console exponential:install --help`
   lists them for your checkout.
+- **The settings of this project belong to the demo of `exponential-media`.** With any other type, first change the
+  languages of the siteaccesses in `config/app/packages/ibexa_siteaccess.yaml`: as long as they name a language that is
+  not installed (`exponential-oss` only installs `eng-GB`), signing in to the administration ends with an error.
 
 ### Step 3: assets, keys, schema, cache
 
