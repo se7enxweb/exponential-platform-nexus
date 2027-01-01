@@ -391,7 +391,8 @@ You rarely keep the demo as it is. In order of effort:
 3. **Start from a clean repository.** Install with `exponential-oss` (1.3.0.x, and on the 2.5 generation through the
    kernel fork) or `netgen-media-clean` (where it is registered) for the platform content without the demo, and build
    content types, layouts and mappings yourself. A clean repository's site root is location 2, so set the tree root
-   parameters of your line to 2. The
+   parameters of your line to 2. On 1.3.0.x and later, also leave only installed languages in
+   `config/app/packages/ibexa_siteaccess.yaml` (see [chapter 4](04-installing.md)). The
    designs and the `ng_*` view configuration still expect the Media Site content types; keep them or replace the
    configuration as well.
 
