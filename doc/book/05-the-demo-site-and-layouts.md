@@ -396,6 +396,14 @@ You rarely keep the demo as it is. In order of effort:
    designs and the `ng_*` view configuration still expect the Media Site content types; keep them or replace the
    configuration as well.
 
+   A clean repository has a start page without a view of its own, so `/` shows only its name. Create a start page with
+   a `full` view (for example an `ng_frontpage`) and an item for the site information (`ng_site_info`), and set both
+   locations in the configuration: `ngsite.*.locations.tree_root.id` and `ngsite.*.locations.site_info.id`.
+
+   On 1.3.0.21 and older, and on 6.0.0.5 and older, `/` redirects to itself instead, until both are set. In production
+   the redirect is permanent and the browser remembers it: if `/` still redirects afterwards, clear the browser's cache
+   or use another browser.
+
 Whatever you change, change it on a development copy, export what you need (the Layout Manager exports layouts as
 JSON), and move it to production deliberately; the install commands are not a deployment tool
 ([chapter 4](04-installing.md#411-running-the-install-again)).
