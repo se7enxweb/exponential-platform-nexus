@@ -119,7 +119,8 @@ A legacy-only site has no Symfony stack yet. The path is:
    type at a time.
 5. **Field types**: XmlText stays XmlText on 1.0.0.x (`se7enxweb/ezplatform-xmltext-fieldtype v1.8.11` is in the
    project). Converting it to RichText is needed before 1.1.0.x only if you want to edit it in the Symfony admin;
-   the vendor's converter command (`ezxmltext:convert-to-richtext`) is part of that package.
+   the vendor's converter command (`ezxmltext:convert-to-richtext`) is part of that package. Back up the database first:
+   the command replaces the original text in every version.
 6. **Users and passwords**: the 2.5 kernel accepts the legacy hash types; types 1 to 5 stop working at 3.0
    ([chapter 11](11-upgrading-between-lines.md)). Ask those users to reset their passwords before you move on to 1.1.0.x.
 
