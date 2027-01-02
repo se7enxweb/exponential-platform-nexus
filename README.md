@@ -141,7 +141,7 @@ this project's initial deployment. The 7x forks are the permanent fix:
 | Search | Legacy search (default) · Solr 8.x (optional) |
 | HTTP Cache | Symfony HttpCache (default) · Varnish 6/7 (optional) |
 | App Cache | Filesystem (default) · Redis 6+ (optional) |
-| Database | SQLite 3.35+ (dev default) · MySQL 8.0+ · MariaDB 10.3+ · PostgreSQL 14+ |
+| Database | SQLite 3.35+ (dev/testing) · MySQL 8.0+ · MariaDB 10.3+ · PostgreSQL 14+ |
 | API | REST API v2 · GraphQL (schema auto-generated) · JWT auth (optional, firewalls ship commented out) |
 | Admin UI | Ibexa Platform v5 Admin UI (`/adminui/`) |
 | Dependency Mgmt | Composer 2.x · Yarn 1.x |
@@ -194,9 +194,11 @@ cd exponential-platform-nexus
 # 2. Install PHP dependencies
 COMPOSER_ALLOW_SUPERUSER=1 composer install
 
-# 3. Configure environment (SQLite zero-config default — no server needed)
-cp .env .env.local
-# Edit .env.local: set APP_SECRET, and adjust DATABASE_URL if using MySQL/PostgreSQL
+# 3. Configure the environment. The .env of the project points to PostgreSQL. This writes a .env.local for SQLite,
+#    which needs no database server: it switches the sqlite line of DATABASE_URL on and the postgresql line off.
+sed -e 's|^# DATABASE_URL="sqlite:|DATABASE_URL="sqlite:|' -e 's|^DATABASE_URL="postgresql:|# DATABASE_URL="postgresql:|' .env > .env.local
+# For MySQL, MariaDB or PostgreSQL, run "cp .env .env.local" instead and set your own DATABASE_URL in it.
+# In both cases set your own APP_SECRET in .env.local, for example the output of: openssl rand -hex 32
 
 # 4. Install the demo database (creates var/data_dev.db automatically for SQLite)
 php bin/console exponential:install exponential-media --no-interaction
@@ -266,7 +268,7 @@ installation and operations guide, including all 7x fork details.
 - Platform v5 Admin UI (React, at `/adminui/`)
 - Exponential Platform Layouts Admin UI (at `/nglayouts/admin`)
 - Webpack Encore 5.x frontend build pipeline (Node.js 24, Yarn 1.x)
-- SQLite zero-config database (default for development)
+- SQLite database for development, without a database server
 - MySQL 8.0+ / MariaDB 10.3+ / PostgreSQL 14+ for production
 - Multi-siteaccess support
 - Solr search engine support (optional)
