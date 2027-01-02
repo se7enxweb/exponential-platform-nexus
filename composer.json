@@ -20,7 +20,7 @@
     ],
     "require": {
         "php": "^8.0",
-        "se7enxweb/synergy": "~5.4.60",
+        "se7enxweb/synergy": "~5.4.62",
         "ext-gd": "*",
         "ext-curl": "*",
         "ext-json": "*",
@@ -39,7 +39,7 @@
         "se7enxweb/psr-http-message-bridge": "^2.3.2",
         "twig/twig": "^3.0",
         "twig/intl-extra": "^3.0",
-        "se7enxweb/twig": "~3.19.4",
+        "se7enxweb/twig": "~3.19.6",
         "se7enxweb/media-site-data": "~2.2.5.2",
         "se7enxweb/site-bundle": "~2.1.5.5",
         "se7enxweb/site-legacy-bundle": "^2.1.4",
@@ -68,7 +68,7 @@
         "se7enxweb/tagsbundle": "~4.0.20",
         "se7enxweb/graphql-php": "^0.13.12",
         "se7enxweb/flysystem": "^1.1.11",
-        "se7enxweb/jwt": "~4.3.1",
+        "se7enxweb/jwt": "~4.3.3",
         "se7enxweb/htmlpurifier": "~4.19.2",
         "se7enxweb/exponential-platform-custom-tags-bundle": "^3.0@dev"
     },
@@ -258,9 +258,9 @@
         "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi src tests"
     },
     "conflict": {
-        "twig/intl-extra": "<3.19.4 || >3.19.4 <3.32.1",
-        "twig/twig": "<3.19.4 || >3.19.4 <3.32.1",
-        "lcobucci/jwt": "<4.3.1 || >4.3.1 <5.6.2",
+        "twig/intl-extra": "<3.19.4 || >=3.20 <3.32.1",
+        "twig/twig": "<3.19.4 || >=3.20 <3.32.1",
+        "lcobucci/jwt": "<4.3.3 || >=5.0 <5.6.3 || >=5.7 <5.7.1",
         "php-http/client-common": "<2.7.5 || 2.8.0"
     },
     "extra": {
