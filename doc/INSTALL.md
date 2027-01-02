@@ -28,6 +28,7 @@ Details: [chapter 1](book/01-introduction.md), [chapter 2](book/02-requirements.
   `pdo_pgsql`, or `pdo_sqlite` and `sqlite3`), `simplexml`, `tokenizer`, `xml`, `xmlreader`, `xmlwriter`, `xsl` and
   `zip`; `apcu` for the 2.5 generation's configuration as shipped; `date.timezone` set. The complete list per line,
   with the reason for each extension, is in [chapter 2](book/02-requirements.md).
+- **ImageMagick** is optional. To let the Exponential kernel use it, see `imagemagick` in `app/config/ezplatform.yml`.
 - **A database**: MySQL or MariaDB with `utf8mb4`, PostgreSQL, or SQLite ([chapter 7](book/07-databases.md)).
 - **Composer 2**, **Node.js** at the version above and **Yarn 1** (or npm).
 - **A web server**: Exponential Velocity (recommended), or Apache or nginx with PHP-FPM
