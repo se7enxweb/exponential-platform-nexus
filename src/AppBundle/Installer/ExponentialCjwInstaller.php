@@ -7,6 +7,11 @@ namespace AppBundle\Installer;
 use Doctrine\DBAL\Connection;
 use EzSystems\DoctrineSchema\API\Builder\SchemaBuilder;
 use EzSystems\PlatformInstallerBundle\Installer\CoreInstaller;
+use Symfony\Component\Console\ConsoleEvents;
+use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Process\PhpExecutableFinder;
+use Symfony\Component\Process\Process;
 
 /**
  * Provides the `exponential-cjw` install type.
@@ -41,10 +46,21 @@ class ExponentialCjwInstaller extends CoreInstaller
     /** @var string */
     private $projectDir;
 
-    public function __construct(Connection $db, SchemaBuilder $schemaBuilder, string $projectDir)
+    /** @var string */
+    private $environment;
+
+    /** @var EventDispatcherInterface */
+    private $dispatcher;
+
+    /** @var string[] */
+    private $missingNames = [];
+
+    public function __construct(Connection $db, SchemaBuilder $schemaBuilder, string $projectDir, string $environment, EventDispatcherInterface $dispatcher)
     {
         parent::__construct($db, $schemaBuilder);
         $this->projectDir = $projectDir;
+        $this->environment = $environment;
+        $this->dispatcher = $dispatcher;
     }
 
     /**
@@ -95,6 +111,98 @@ class ExponentialCjwInstaller extends CoreInstaller
         } else {
             parent::importData();
         }
+
+        $this->updateTablesToInstalledKernel();
+    }
+
+    /**
+     * Brings the tables of the demo to the version of the installed legacy kernel, with the kernel's own upgrade command.
+     *
+     * The command compares the database with the schema of the kernel, adds what is missing, looks again after every
+     * step and does nothing when nothing is missing. So it also fits a second run and a demo that has the tables already.
+     */
+    private function updateTablesToInstalledKernel(): void
+    {
+        $script = 'bin/php/upgradedatabase.php';
+        if (!is_file($this->projectDir . '/ezpublish_legacy/' . $script)) {
+            $this->output->writeln('<comment>The installed legacy kernel has no ' . $script . ', the tables stay as the demo has them</comment>');
+
+            return;
+        }
+
+        $this->output->writeln('<info>Updating the tables to the installed legacy kernel with <comment>' . $script . '</comment></info>');
+        // the database is new: there is nothing to save first, and the other stages of an upgrade do not concern it
+        $process = new Process([
+            (new PhpExecutableFinder())->find(false) ?: 'php', '-d', 'memory_limit=-1', $this->projectDir . '/bin/console', 'ezpublish:legacy:script',
+            '--env=' . $this->environment, $script, '--apply', '--force-order', '--no-caption', '--force-no-caption', '--format=json',
+        ], $this->projectDir, null, null, 3600.0);
+        $process->run();
+
+        $output = $process->getOutput();
+        $report = json_decode((string) substr($output, (int) strpos($output, '{')), true);
+        $summary = is_array($report) ? ($report['summary'] ?? []) : [];
+        $open = ($summary['pending'] ?? 1) + ($summary['failed'] ?? 1) + ($summary['unknown'] ?? 1);
+        if (!$process->isSuccessful() || $open > 0) {
+            $messages = is_array($report) ? array_merge($report['errors'] ?? [], $report['warnings'] ?? []) : [trim($output . "\n" . $process->getErrorOutput())];
+            throw new \RuntimeException(sprintf(
+                "The tables could not be updated to the installed legacy kernel (%s ended with %d):\n%s",
+                $script,
+                $process->getExitCode(),
+                implode("\n", $messages)
+            ));
+        }
+
+        $this->missingNames = $this->missingInTables();
+        $this->output->writeln(sprintf('<info>%d steps applied</info>', $summary['applied'] ?? 0));
+    }
+
+    public function importBinaries(): void
+    {
+        parent::importBinaries();
+
+        // After this the command still builds the search index. The warning comes at its very end, where it is seen.
+        if ($this->missingNames !== []) {
+            $this->dispatcher->addListener(ConsoleEvents::TERMINATE, function (): void {
+                $this->output->writeln(array_merge(
+                    ['', '<comment>WARNING: these names of the legacy kernel\'s schema are still missing in the database, so parts of the administration may not work:</comment>'],
+                    array_map(static function (string $name): string { return '  ' . $name; }, $this->missingNames),
+                    ['<comment>The installation itself is complete. Please report this to https://github.com/se7enxweb/exponential/issues</comment>']
+                ), OutputInterface::VERBOSITY_QUIET);
+            }, -1024);
+        }
+    }
+
+    /**
+     * The tables and columns of the kernel's schema (share/db_schema.dba) that the database does not have.
+     *
+     * @return string[]
+     */
+    private function missingInTables(): array
+    {
+        $schema = [];
+        include $this->projectDir . '/ezpublish_legacy/share/db_schema.dba';
+        unset($schema['_info']);
+
+        $missing = [];
+        $manager = $this->db->getSchemaManager();
+        $tables = array_map('strtolower', $manager->listTableNames());
+        foreach ($schema as $table => $definition) {
+            if (!in_array($table, $tables, true)) {
+                $missing[] = 'table ' . $table;
+                continue;
+            }
+
+            $columns = [];
+            foreach ($manager->listTableColumns($table) as $column) {
+                $columns[] = strtolower($column->getName());
+            }
+
+            foreach (array_diff(array_keys($definition['fields']), $columns) as $column) {
+                $missing[] = 'column ' . $table . '.' . $column;
+            }
+        }
+
+        return $missing;
     }
 
     /**

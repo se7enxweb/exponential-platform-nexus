@@ -135,26 +135,36 @@ The line's older guide (`doc/INSTALL.md` of `v1.1.0.7`) uses the constraint `~1.
 ### 2.5 (master)
 
 ```bash
-composer create-project --ignore-platform-reqs se7enxweb/exponential-platform-nexus:v2.5.0.7 nexus
+composer create-project se7enxweb/exponential-platform-nexus:v2.5.0.16 nexus
 ```
+
+New projects need `v2.5.0.16` or newer: with `v2.5.0.15` the
+command stops in the development environment, which is the default
+([chapter 13](13-troubleshooting.md#class-predisprofilefactory-not-found-while-a-project-is-created-100x-25)), and with
+earlier releases Composer finds no set of packages any more.
 
 `v2.5.0.6` and older predate the fixes of 2026-10-05 (chapter 1): their `web/app.php` still switches to `dev` for host
 names containing `dev.`, their `AppCache` can make private pages public, and their build scripts lack the OpenSSL
-option current Node.js needs. Install `v2.5.0.7` or newer; a site that runs an older release must apply those changes
+option current Node.js needs. A site that runs an older release must apply those changes
 itself ([chapter 6](06-serving-the-site.md#62-how-a-request-reaches-the-application-per-line)).
 
 ### 1.0.0.x
 
 ```bash
-composer create-project --ignore-platform-reqs se7enxweb/exponential-platform-nexus:1.0.0.11 nexus
+composer create-project se7enxweb/exponential-platform-nexus:1.0.0.20 nexus
 ```
 
-`1.0.0.11` is the newest tag cut from the `1.0.0.x` branch; `1.0.0.10`, between it and `1.0.0.9`, is `master` code.
+New projects need `1.0.0.20` or newer, for the same reasons: `1.0.0.19` stops in the
+development environment, and earlier releases find no set of packages any more.
+
+`1.0.0.10`, between `1.0.0.9` and `1.0.0.11`, is `master` code.
 
 Notes on the commands:
 
-- **`--ignore-platform-reqs` on the 2.5 generation** is what the line's guide requires ([chapter 2](02-requirements.md#versions)).
-  It disables every PHP and extension check; run `composer check-platform-reqs` afterwards and read what it reports.
+- **No platform option is needed** since `v2.5.0.12` and `1.0.0.14` ([chapter 2](02-requirements.md#versions)).
+  Older releases need `--ignore-platform-req=php+` (it ignores only the upper PHP limits that some Symfony 3.4
+  dependencies declared); releases up to `v2.5.0.7` and the 1.0.0.x line up to `1.0.0.13` were documented with
+  `--ignore-platform-reqs`, which disables every PHP and extension check.
 - **`--keep-vcs`** keeps the `.git` directory of the release. Use it when you want to follow the upstream branch with
   `git pull` later; the 2.5 guide uses it with `composer install`.
 - **The 2.5 generation asks questions.** Its post-install scripts run the Incenteev parameter handler, which creates

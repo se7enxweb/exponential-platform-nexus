@@ -146,7 +146,8 @@
             "@php -d memory_limit=2000M bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php",
             "@php -d memory_limit=2000M bin/console bazinga:js-translation:dump web/assets --merge-domains",
             "yarn install",
-            "EzSystems\\EzPlatformEncoreBundle\\Composer\\ScriptHandler::compileAssets",
+            "yarn build:prod",
+            "yarn ezplatform",
             "@php -d memory_limit=2000M bin/security-checker security:check"
         ],
         "post-install-cmd": [
