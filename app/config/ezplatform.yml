@@ -60,10 +60,11 @@ ezpublish:
     # ========================================================================
     # ImageMagick handles image manipulation, conversion, and processing for uploaded images
     imagemagick:
-        # Set to false to disable ImageMagick processing; images will not be processed/converted
-        enabled: true
-        # Path to ImageMagick installation (e.g., /usr/bin/convert on Linux)
-        path: '%imagemagick_path%'
+        # The Exponential kernel uses this program for its image sizes. Without it, it uses the PHP extension gd.
+        # To use it, install ImageMagick, set "enabled: true", and take the # off the line "path".
+        # A path to a file that does not exist stops every command, also with "enabled: false".
+        enabled: false
+        # path: '%imagemagick_path%'
 
     # ========================================================================
     # REPOSITORIES - Content Storage and Search Configuration

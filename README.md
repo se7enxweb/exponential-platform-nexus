@@ -74,6 +74,8 @@ access to the Internet.
    service / yaml configuration changes in the base app/config. For more information on installing
    this extension on your computer (for GNU/Linux OSs) please see: https://www.php.net/manual/en/apcu.installation.php 
 - Composer. Used to download Exponential Platform Nexus software packages for installation, also notebly installs the required Zeta Components php libraries.
+- Node.js and Yarn 1. Used to build the files of the administration.
+- PHP extension gd for image sizes. If you have the PHP extension imagick, you can use it instead; it is better for large pictures: set `liip_imagine_driver: imagick` in `app/config/parameters.yml`. ImageMagick is optional.
 - Computer to run the PHP website application.
 
 ## What version of PHP is required
