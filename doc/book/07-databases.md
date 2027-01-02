@@ -461,7 +461,9 @@ php bin/console ibexa:doctrine:migrations:migrate
 The first run lists up to 18 migrations, because the installer does not record the earlier ones. Most of them find
 nothing to do. A second run says that nothing is left.
 
-**Does a separate Exponential use the same database?** Then do not run them before you have read the
+**Does a separate Exponential use the same database?** This means an installation of its own outside this project. The
+Exponential that Composer installs with Nexus does not count, and needs no setting. If there is a separate one, do not
+run the migrations before you have read the
 [notes of core v5.1.6](https://github.com/se7enxweb/core/releases/tag/v5.1.6) and set
 `ibexa.shared_database.used_by_exponential: true`.
 
