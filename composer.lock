@@ -9051,16 +9051,16 @@
         },
         {
             "name": "se7enxweb/bcwebsitestatistics",
-            "version": "v1.0.19",
+            "version": "v1.0.20",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/bcwebsitestatistics.git",
-                "reference": "6d4f950fc0d8490c31c4b474c04c2ab1e240f475"
+                "reference": "f81f61ae6c382efecdd95e72ca91600b9846f694"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/bcwebsitestatistics/zipball/6d4f950fc0d8490c31c4b474c04c2ab1e240f475",
-                "reference": "6d4f950fc0d8490c31c4b474c04c2ab1e240f475",
+                "url": "https://api.github.com/repos/se7enxweb/bcwebsitestatistics/zipball/f81f61ae6c382efecdd95e72ca91600b9846f694",
+                "reference": "f81f61ae6c382efecdd95e72ca91600b9846f694",
                 "shasum": ""
             },
             "require": {
@@ -9108,7 +9108,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/bcwebsitestatistics/issues",
-                "source": "https://github.com/se7enxweb/bcwebsitestatistics/tree/v1.0.19"
+                "source": "https://github.com/se7enxweb/bcwebsitestatistics/tree/v1.0.20"
             },
             "funding": [
                 {
@@ -9136,8 +9136,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-03T18:49:49+00:00",
-            "published-time": "2026-12-03T18:49:55+00:00"
+            "time": "2026-12-30T01:32:42+00:00",
+            "published-time": "2026-12-30T01:51:16+00:00"
         },
         {
             "name": "se7enxweb/birthday",
