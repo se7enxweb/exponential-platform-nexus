@@ -13259,12 +13259,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential.git",
-                "reference": "3f10d8109c6e16b28fc5704ed87ede4d7496de74"
+                "reference": "7b239f1704d276e25e7503dfa03f63730081fcfa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential/zipball/3f10d8109c6e16b28fc5704ed87ede4d7496de74",
-                "reference": "3f10d8109c6e16b28fc5704ed87ede4d7496de74",
+                "url": "https://api.github.com/repos/se7enxweb/exponential/zipball/7b239f1704d276e25e7503dfa03f63730081fcfa",
+                "reference": "7b239f1704d276e25e7503dfa03f63730081fcfa",
                 "shasum": ""
             },
             "require": {
@@ -13453,8 +13453,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2027-01-01T22:23:50+00:00",
-            "published-time": "2027-01-01T22:23:56+00:00"
+            "time": "2027-01-02T09:19:41+00:00",
+            "published-time": "2027-01-02T09:19:45+00:00"
         },
         {
             "name": "se7enxweb/exponential-editor-assets",
@@ -16287,16 +16287,16 @@
         },
         {
             "name": "se7enxweb/fieldtype-richtext",
-            "version": "v5.0.11.2",
+            "version": "v5.0.11.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/fieldtype-richtext.git",
-                "reference": "1e3a3f5fa414d23df6549035a7906a913ca5a756"
+                "reference": "fc080710d23928a20c004464268556ef1bdcb538"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/fieldtype-richtext/zipball/1e3a3f5fa414d23df6549035a7906a913ca5a756",
-                "reference": "1e3a3f5fa414d23df6549035a7906a913ca5a756",
+                "url": "https://api.github.com/repos/se7enxweb/fieldtype-richtext/zipball/fc080710d23928a20c004464268556ef1bdcb538",
+                "reference": "fc080710d23928a20c004464268556ef1bdcb538",
                 "shasum": ""
             },
             "require": {
@@ -16360,10 +16360,10 @@
             ],
             "description": "Ibexa RichText Extension, including the RichText FieldType. Fork by se7enxweb with se7enxweb/admin-ui compatibility fixes.",
             "support": {
-                "source": "https://github.com/se7enxweb/fieldtype-richtext/tree/v5.0.11.2"
+                "source": "https://github.com/se7enxweb/fieldtype-richtext/tree/v5.0.11.3"
             },
-            "time": "2026-12-31T15:57:50+00:00",
-            "published-time": "2026-12-31T16:48:33+00:00"
+            "time": "2027-01-02T04:06:04+00:00",
+            "published-time": "2027-01-02T04:33:40+00:00"
         },
         {
             "name": "se7enxweb/git_manager",
