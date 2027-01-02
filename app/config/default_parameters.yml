@@ -148,7 +148,7 @@ parameters:
     env(HTTPCACHE_VARNISH_INVALIDATE_TOKEN): ~
 
     # LiipImagineBundle - imagine driver
-    liip_imagine_driver: 'imagick'
+    liip_imagine_driver: 'gd'
 
     # Settings used to control the profiler storage in development
 
