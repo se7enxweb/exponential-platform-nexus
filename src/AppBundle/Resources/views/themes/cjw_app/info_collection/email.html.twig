@@ -26,7 +26,8 @@
 
 {%- block recipient -%}
     {#% block sender %}{{ collected_fields.email }}{% endblock %#}
-    {% set recipient = 'default-recipient@test.lokal' %}
+    {# nobody named in the form: the setting COLLECTED_INFO_RECIPIENT applies #}
+    {% set recipient = '' %}
 
     {% if content.fields.recipient is defined %}
         {% set recipient = ez_field_value(content, 'recipient') %}
