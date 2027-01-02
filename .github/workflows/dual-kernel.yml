@@ -228,6 +228,19 @@ jobs:
           code=$(curl -s -L -o var/legacy_logout.html -w '%{http_code} %{url_effective}' http://127.0.0.1:8080/legacy_site/user/logout)
           echo "legacy redirect after logout: $code"; test "$code" = '200 http://127.0.0.1:8080/legacy_site/'
 
+      - name: The pages of a new project load no statistics of Google
+        run: |
+          # An ID in the settings of the template would send the numbers of every new website to one account
+          fail=0
+          for path in / /legacy_site/; do
+            code=$(curl -s -L -o var/statistics.html -w '%{http_code}' "http://127.0.0.1:8080$path")
+            [ "$code" = 200 ] || { echo "::error::$path answers $code"; fail=1; }
+            if grep -qE 'googletagmanager\.com|google-analytics\.com' var/statistics.html; then echo "::error::$path loads a script of Google"; fail=1; fi
+            if grep -qE '(^|[^A-Za-z0-9])(G|GTM|UA|AW)-[A-Z0-9]{6,}' var/statistics.html; then echo "::error::$path contains an ID of Google"; fail=1; fi
+            [ "$fail" = 1 ] || echo "PASS $path"
+          done
+          exit $fail
+
       - name: Exponential 6 (Legacy) admin
         run: |
           code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
