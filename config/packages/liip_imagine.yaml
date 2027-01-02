@@ -1,4 +1,4 @@
 # Documentation on how to configure the bundle can be found at: https://symfony.com/doc/current/bundles/LiipImagineBundle/basic-usage.html
 liip_imagine:
-    # valid drivers options include "gd" or "gmagick" or "imagick"
-    driver: "imagick"
+    # "gd" works with the PHP extensions of the requirements. "imagick" is better for large images, if you have that PHP extension.
+    driver: "gd"
