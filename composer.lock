@@ -18222,16 +18222,16 @@
         },
         {
             "name": "se7enxweb/site-bundle",
-            "version": "3.0.9",
+            "version": "3.0.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-bundle.git",
-                "reference": "da370607f5cb1ecfbf809fad6920810de82a6c03"
+                "reference": "a8e6bfb19058648343965b0c99981d578868441b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/da370607f5cb1ecfbf809fad6920810de82a6c03",
-                "reference": "da370607f5cb1ecfbf809fad6920810de82a6c03",
+                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/a8e6bfb19058648343965b0c99981d578868441b",
+                "reference": "a8e6bfb19058648343965b0c99981d578868441b",
                 "shasum": ""
             },
             "require": {
@@ -18318,7 +18318,7 @@
                 "site-bundle"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/site-bundle/tree/3.4.0.1"
+                "source": "https://github.com/se7enxweb/site-bundle/tree/3.0.10"
             },
             "funding": [
                 {
@@ -18346,8 +18346,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2027-01-01T00:39:25+00:00",
-            "published-time": "2027-01-01T08:39:21+00:00"
+            "time": "2027-01-01T17:57:06+00:00",
+            "published-time": "2027-01-01T20:51:09+00:00"
         },
         {
             "name": "se7enxweb/site-installer-bundle",
