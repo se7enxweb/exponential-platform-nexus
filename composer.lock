@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3ff84ad76b0737adfd03fc8572365290",
+    "content-hash": "6306f54a30f7a8b37b2b34e53bd328ff",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -6884,7 +6884,8 @@
             "support": {
                 "source": "https://github.com/php-fig/link/tree/1.1.1"
             },
-            "time": "2021-03-11T22:59:13+00:00"
+            "time": "2021-03-11T22:59:13+00:00",
+            "published-time": "2021-03-11T23:05:05+00:00"
         },
         {
             "name": "psr/log",
@@ -6986,7 +6987,8 @@
             "support": {
                 "source": "https://github.com/php-fig/simple-cache/tree/3.0.0"
             },
-            "time": "2021-10-29T13:26:27+00:00"
+            "time": "2021-10-29T13:26:27+00:00",
+            "published-time": "2021-10-29T13:27:19+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
@@ -16065,16 +16067,16 @@
         },
         {
             "name": "se7enxweb/jwt",
-            "version": "4.3.1",
+            "version": "4.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/jwt.git",
-                "reference": "9880266e3a94dd66c23b2d8b3e4d12ab21b77ae8"
+                "reference": "82c76c59916e14a84e5c92a9c6e69a561e8f88ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/jwt/zipball/9880266e3a94dd66c23b2d8b3e4d12ab21b77ae8",
-                "reference": "9880266e3a94dd66c23b2d8b3e4d12ab21b77ae8",
+                "url": "https://api.github.com/repos/se7enxweb/jwt/zipball/82c76c59916e14a84e5c92a9c6e69a561e8f88ab",
+                "reference": "82c76c59916e14a84e5c92a9c6e69a561e8f88ab",
                 "shasum": ""
             },
             "require": {
@@ -16086,7 +16088,10 @@
                 "lcobucci/clock": "^2.0 || ^3.0",
                 "php": "^7.4 || ^8.0"
             },
-            "replace": {
+            "conflict": {
+                "lcobucci/jwt": "*"
+            },
+            "provide": {
                 "lcobucci/jwt": "self.version"
             },
             "require-dev": {
@@ -16131,7 +16136,7 @@
                 "jwt"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/jwt/tree/4.3.1"
+                "source": "https://github.com/se7enxweb/jwt/tree/4.3.3"
             },
             "funding": [
                 {
@@ -16143,8 +16148,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-18T11:05:50+00:00",
-            "published-time": "2026-12-18T11:08:54+00:00"
+            "time": "2027-01-02T00:20:42+00:00",
+            "published-time": "2027-01-02T00:20:48+00:00"
         },
         {
             "name": "se7enxweb/layouts-core",
@@ -18940,16 +18945,16 @@
         },
         {
             "name": "se7enxweb/synergy",
-            "version": "v5.4.61",
+            "version": "v5.4.62",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/synergy.git",
-                "reference": "7cba0f9a2d87a1fb5c5ccccfe10947a150163e67"
+                "reference": "17266d544a351318d61c98c4279a6397e905997d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/synergy/zipball/7cba0f9a2d87a1fb5c5ccccfe10947a150163e67",
-                "reference": "7cba0f9a2d87a1fb5c5ccccfe10947a150163e67",
+                "url": "https://api.github.com/repos/se7enxweb/synergy/zipball/17266d544a351318d61c98c4279a6397e905997d",
+                "reference": "17266d544a351318d61c98c4279a6397e905997d",
                 "shasum": ""
             },
             "require": {
@@ -18963,6 +18968,8 @@
                 "psr/event-dispatcher": "^1.0",
                 "psr/link": "^1.0",
                 "psr/log": "^1|^2",
+                "se7enxweb/email-validator": "^3.2.7",
+                "se7enxweb/twig": "^2.16.9|~3.11.9|~3.19.6|~3.32.2",
                 "symfony/contracts": "^2.1",
                 "symfony/polyfill-ctype": "~1.8",
                 "symfony/polyfill-intl-grapheme": "~1.0",
@@ -18973,8 +18980,7 @@
                 "symfony/polyfill-php73": "^1.11",
                 "symfony/polyfill-php80": "^1.16",
                 "symfony/polyfill-php81": "^1.23",
-                "symfony/polyfill-uuid": "^1.15",
-                "twig/twig": "^2.13|^3.0.4"
+                "symfony/polyfill-uuid": "^1.15"
             },
             "conflict": {
                 "async-aws/core": "<1.5",
@@ -19084,7 +19090,6 @@
                 "doctrine/data-fixtures": "^1.1|^2",
                 "doctrine/dbal": "^2.13.1|^3.0",
                 "doctrine/orm": "^2.7.4",
-                "egulias/email-validator": "^2.1.10|^3.1|^4",
                 "guzzlehttp/promises": "^1.4|^2.0",
                 "masterminds/html5": "^2.6",
                 "monolog/monolog": "^1.25.1|^2",
@@ -19104,6 +19109,10 @@
                 "twig/cssinliner-extra": "^2.12|^3",
                 "twig/inky-extra": "^2.12|^3",
                 "twig/markdown-extra": "^2.12|^3"
+            },
+            "suggest": {
+                "ext-ldap": "To use the Ldap component",
+                "monolog/monolog": "To use the Monolog bridge"
             },
             "type": "library",
             "autoload": {
@@ -19153,9 +19162,10 @@
                 "synergy"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/synergy/tree/v5.4.61"
+                "source": "https://github.com/se7enxweb/synergy/tree/v5.4.62"
             },
-            "time": "2026-12-19T11:37:41+00:00"
+            "time": "2027-01-01T22:33:49+00:00",
+            "published-time": "2027-01-02T00:33:04+00:00"
         },
         {
             "name": "se7enxweb/system-info",
@@ -19631,6 +19641,116 @@
                 "source": "https://github.com/se7enxweb/tron"
             },
             "time": "2026-12-15T06:01:59+00:00"
+        },
+        {
+            "name": "se7enxweb/twig",
+            "version": "v3.32.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/Twig.git",
+                "reference": "1614cd834003a145dd7cb8d28237a9dc94c9cb31"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/Twig/zipball/1614cd834003a145dd7cb8d28237a9dc94c9cb31",
+                "reference": "1614cd834003a145dd7cb8d28237a9dc94c9cb31",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1.0",
+                "symfony/deprecation-contracts": "^2.5|^3",
+                "symfony/intl": "^5.4|^6.4|^7.0|^8.0",
+                "symfony/polyfill-ctype": "^1.8",
+                "symfony/polyfill-mbstring": "^1.3"
+            },
+            "conflict": {
+                "twig/intl-extra": "*",
+                "twig/twig": "*"
+            },
+            "provide": {
+                "twig/intl-extra": "self.version",
+                "twig/twig": "self.version"
+            },
+            "require-dev": {
+                "php-cs-fixer/shim": "^3.0@stable",
+                "phpstan/phpstan": "^2.0@stable",
+                "psr/container": "^1.0|^2.0",
+                "symfony/phpunit-bridge": "^5.4.9|^6.4|^7.0"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/Resources/core.php",
+                    "src/Resources/debug.php",
+                    "src/Resources/escaper.php",
+                    "src/Resources/string_loader.php"
+                ],
+                "psr-4": {
+                    "Twig\\": "src/",
+                    "Twig\\Extra\\Intl\\": "extra/intl-extra/"
+                },
+                "exclude-from-classmap": [
+                    "/extra/intl-extra/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com",
+                    "homepage": "http://fabien.potencier.org",
+                    "role": "Lead Developer"
+                },
+                {
+                    "name": "Twig Team",
+                    "role": "Contributors"
+                },
+                {
+                    "name": "Armin Ronacher",
+                    "email": "armin.ronacher@active-4.com",
+                    "role": "Project Founder"
+                }
+            ],
+            "description": "Twig, the flexible, fast, and secure template language for PHP",
+            "homepage": "https://twig.symfony.com",
+            "keywords": [
+                "templating"
+            ],
+            "support": {
+                "issues": "https://github.com/se7enxweb/Twig/issues",
+                "source": "https://github.com/se7enxweb/Twig/tree/v3.32.2"
+            },
+            "funding": [
+                {
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://se7enx.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2027-01-01T20:53:48+00:00",
+            "published-time": "2027-01-01T22:15:30+00:00"
         },
         {
             "name": "se7enxweb/twig-components",
@@ -21215,7 +21335,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:26+00:00"
+            "time": "2026-12-05T12:29:26+00:00",
+            "published-time": "2026-12-05T15:40:28+00:00"
         },
         {
             "name": "symfony/polyfill-intl-icu",
@@ -21303,7 +21424,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-19T17:49:06+00:00"
+            "time": "2026-11-19T17:49:06+00:00",
+            "published-time": "2026-12-05T15:40:24+00:00"
         },
         {
             "name": "symfony/polyfill-intl-idn",
@@ -21878,7 +22000,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-05-26T12:45:58+00:00"
+            "time": "2026-05-26T12:45:58+00:00",
+            "published-time": "2026-05-26T13:40:34+00:00"
         },
         {
             "name": "symfony/polyfill-php84",
@@ -22042,7 +22165,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T05:20:52+00:00"
+            "time": "2026-09-24T05:20:52+00:00",
+            "published-time": "2026-09-30T10:23:49+00:00"
         },
         {
             "name": "symfony/redis-messenger",
@@ -22560,71 +22684,6 @@
             "published-time": "2026-12-19T18:44:08+00:00"
         },
         {
-            "name": "twig/intl-extra",
-            "version": "v3.32.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/twigphp/intl-extra.git",
-                "reference": "a89c97f89676265df74a1a2ed83acac942a8af24"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/intl-extra/zipball/a89c97f89676265df74a1a2ed83acac942a8af24",
-                "reference": "a89c97f89676265df74a1a2ed83acac942a8af24",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.1.0",
-                "symfony/intl": "^5.4|^6.4|^7.0|^8.0",
-                "twig/twig": "^3.13|^4.0"
-            },
-            "require-dev": {
-                "symfony/phpunit-bridge": "^7.4|^8.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Twig\\Extra\\Intl\\": ""
-                },
-                "exclude-from-classmap": [
-                    "/Tests/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com",
-                    "homepage": "http://fabien.potencier.org",
-                    "role": "Lead Developer"
-                }
-            ],
-            "description": "A Twig extension for Intl",
-            "homepage": "https://twig.symfony.com",
-            "keywords": [
-                "intl",
-                "twig"
-            ],
-            "support": {
-                "source": "https://github.com/twigphp/intl-extra/tree/v3.32.0"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/twig/twig",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-12-19T18:42:50+00:00",
-            "published-time": "2026-12-19T18:44:06+00:00"
-        },
-        {
             "name": "twig/string-extra",
             "version": "v3.24.0",
             "source": {
@@ -22691,87 +22750,6 @@
             ],
             "time": "2025-12-02T14:45:16+00:00",
             "published-time": "2026-03-17T21:31:43+00:00"
-        },
-        {
-            "name": "twig/twig",
-            "version": "v3.32.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/twigphp/Twig.git",
-                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
-                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.1.0",
-                "symfony/deprecation-contracts": "^2.5|^3",
-                "symfony/polyfill-ctype": "^1.8",
-                "symfony/polyfill-mbstring": "^1.3"
-            },
-            "require-dev": {
-                "php-cs-fixer/shim": "^3.0@stable",
-                "phpstan/phpstan": "^2.0@stable",
-                "psr/container": "^1.0|^2.0",
-                "symfony/phpunit-bridge": "^5.4.9|^6.4|^7.0"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "src/Resources/core.php",
-                    "src/Resources/debug.php",
-                    "src/Resources/escaper.php",
-                    "src/Resources/string_loader.php"
-                ],
-                "psr-4": {
-                    "Twig\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com",
-                    "homepage": "http://fabien.potencier.org",
-                    "role": "Lead Developer"
-                },
-                {
-                    "name": "Twig Team",
-                    "role": "Contributors"
-                },
-                {
-                    "name": "Armin Ronacher",
-                    "email": "armin.ronacher@active-4.com",
-                    "role": "Project Founder"
-                }
-            ],
-            "description": "Twig, the flexible, fast, and secure template language for PHP",
-            "homepage": "https://twig.symfony.com",
-            "keywords": [
-                "templating"
-            ],
-            "support": {
-                "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/twig/twig",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-12-21T07:59:46+00:00",
-            "published-time": "2026-12-21T08:00:16+00:00"
         },
         {
             "name": "webmozart/assert",
