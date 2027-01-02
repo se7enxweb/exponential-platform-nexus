@@ -335,7 +335,7 @@ by the fork without modifying any other package's `composer.json`.
 - **Packagist**: https://packagist.org/packages/se7enxweb/layouts-core
 - **Active branches**: `master` (default), `main`, `2.0.x`
 - **Tag**: `2.0.0-se7enx.1`
-- **Installed via**: `se7enxweb/exponential-platform-dxp` metapackage
+- **Installed via**: the template itself requires it from 1.3.0.22 on. Older projects change over as in [3e](#3e-symfony-flex-recipe-hazard).
 
 #### Problem — PHP 8.4 `private(set)` + Twig 3.24 `CoreExtension::getAttribute` incompatibility
 
@@ -600,17 +600,22 @@ dependency graph together. It:
 
 - Requires all Ibexa DXP v5 OSS packages
 - Requires `se7enxweb/fieldtype-richtext` (the 7x fork)
-- Requires `se7enxweb/layouts-core` (the 7x fork)
+- Does **not** require `se7enxweb/layouts-core`: this template does, from 1.3.0.22 on
 - Requires all Symfony 7.4 LTS packages
 - Requires all supporting Doctrine, Twig, and Symfony ecosystem packages
 
-**You should not require the 7x forks directly in this project's `composer.json`.** The
-metapackage handles all of that. If a fork needs to be updated:
+**Which of our packages belong in your own `composer.json`?**
 
-1. Commit the fix to the fork repository
-2. Update the fork's Packagist webhook (or wait for the auto-update)
-3. Update the metapackage's `composer.json` if the version constraint needs changing
-4. Run `composer update se7enxweb/exponential-platform-dxp` in the project
+- **`se7enxweb/layouts-core`: yes.** The metapackage does not bring it. If your project still has
+  `netgen/layouts-core`, change over as described in [3e](#3e-symfony-flex-recipe-hazard).
+- **The packages the template already requires**, such as `se7enxweb/tagsbundle` or
+  `se7enxweb/ibexa-site-api`: leave them where they are.
+- **All others**, such as `se7enxweb/fieldtype-richtext`: no. The metapackage requires them. To get a
+  new version, name the package in the update:
+
+  ```bash
+  composer update se7enxweb/fieldtype-richtext --with-dependencies
+  ```
 
 ---
 
@@ -1365,6 +1370,7 @@ git checkout HEAD -- config/bundles.php config/routes/netgen_layouts.yaml
 
 # 4. Run Doctrine migrations
 php bin/console doctrine:migration:migrate --allow-no-migration --env=prod
+php bin/console ibexa:doctrine:migrations:migrate --allow-no-migration --env=prod   # the tables of the platform
 
 # 5. Publish bundle public assets
 php bin/console assets:install --symlink --relative public --env=prod
@@ -1404,8 +1410,9 @@ chmod -R a+rX var/cache/
 ```bash
 git pull --rebase
 COMPOSER_ALLOW_SUPERUSER=1 composer install
-php bin/console doctrine:migration:migrate --allow-no-migration
 php bin/console cache:clear
+php bin/console doctrine:migration:migrate --allow-no-migration
+php bin/console ibexa:doctrine:migrations:migrate --allow-no-migration   # the tables of the platform
 ```
 
 ### Update Composer packages
@@ -1420,14 +1427,18 @@ COMPOSER_ALLOW_SUPERUSER=1 composer update se7enxweb/layouts-core
 # After update, ALWAYS check for accidentally removed Layouts bundles:
 git diff config/bundles.php config/routes/
 # Then run:
-php bin/console doctrine:migration:migrate --allow-no-migration
 php bin/console cache:clear
+php bin/console doctrine:migration:migrate --allow-no-migration
+php bin/console ibexa:doctrine:migrations:migrate --allow-no-migration   # the tables of the platform
 ```
 
 > 💾 **Git Save Point — After composer update**
 > ```bash
 > git add composer.lock && git commit -m "chore(deps): composer update $(date +%Y-%m-%d)"
 > ```
+
+**The tables of the platform** have migrations of their own. Back up the database before you run them. If a separate
+Exponential uses the same database, read [chapter 7.5](../book/07-databases.md#75-migrations) first.
 
 ### Updating the 7x forks
 

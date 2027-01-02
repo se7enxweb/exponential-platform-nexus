@@ -383,7 +383,7 @@ The last step changes the Symfony major version twice (5.4 to 7.4), renames ever
 |---|---|
 | `se7enxweb/oss ~4.6.0` | `se7enxweb/exponential-platform-dxp` (`dev-master`; the lock file has `se7enxweb/exponential-platform-dxp-core v5.0.7`) |
 | PHP `>=8.2`, Symfony 5.4 | PHP `>=8.4`, Symfony `7.4.*`, `symfony/flex ^2` |
-| `netgen/layouts-* ~1.4.0` | `netgen/layouts-* ~2.0.0`, with the fork `se7enxweb/layouts-core` installed through the metapackage |
+| `netgen/layouts-* ~1.4.0` | `netgen/layouts-* ~2.0.0`, with `se7enxweb/layouts-core ~2.0.3` instead of `netgen/layouts-core` (from 1.3.0.22 on) |
 | `netgen/ibexa-site-api ^6.1.2`, `netgen/ibexa-search-extra ^3.2.1` | `netgen/ibexa-site-api ^7.0`, `netgen/ibexa-search-extra ^4.0` |
 | `netgen/tagsbundle` 5.x | `netgen/tagsbundle` 6.x |
 | `se7enxweb/site-bundle ~3.0.6` | `se7enxweb/site-bundle 5.0.x-dev` |
@@ -392,8 +392,9 @@ The last step changes the Symfony major version twice (5.4 to 7.4), renames ever
 | `netgen/ibexa-fieldtype-enhanced-link ^1.1.2`, `netgen/ibexa-admin-ui-extra ^1.3.0`, `netgen/toolbar ^1.0`, `netgen/ibexa-scheduled-visibility ^1.0` | `^2.0` each |
 | `se7enxweb/site-legacy-bundle v2.0.0`, `se7enxweb/admin-ui-bundle ^4.0` | removed |
 
-Do not require the forks (`se7enxweb/layouts-core`, `se7enxweb/fieldtype-richtext`) yourself on 1.3.0.x: the
-metapackage requires them. If a `composer update` ever installs the upstream `netgen/layouts-core` instead, the site
+On 1.3.0.x, require `se7enxweb/layouts-core` in your project; the template does so from 1.3.0.22 on. The
+[guide](../sevenx/INSTALL.md#3e-symfony-flex-recipe-hazard) shows the safe way for an older project. Do not require
+`se7enxweb/fieldtype-richtext` yourself: the metapackage brings it. If a `composer update` ever installs the upstream `netgen/layouts-core` instead, the site
 fails with `Call to undefined method ...Parameter::isEmpty()` ([chapter 13](13-troubleshooting.md)).
 
 ### Symfony 5.4 to 7.4
