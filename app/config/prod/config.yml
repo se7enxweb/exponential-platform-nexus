@@ -32,6 +32,13 @@ monolog:
             type: '%log_type%'
             path: '%log_path%'
             level: debug
+        # Errors that do not stop a page, for example a mail of a form that could not be sent. The channel "request" stays
+        # out: every unknown address (404) is an error there. Its critical errors are in the log above.
+        errors:
+            type: stream
+            path: '%kernel.logs_dir%/%kernel.environment%_errors.log'
+            level: error
+            channels: ['!request']
         console:
             type: console
             process_psr_3_messages: false
