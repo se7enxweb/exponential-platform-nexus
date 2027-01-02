@@ -29,6 +29,8 @@ snc_redis:
             type: '%profiler_storage_driver%'
             alias: symfony_profiler
             dsn: 'redis://%profiler_storage_dsn%'
+            # The bundle's logging client does not load with current versions of the PHP extension redis
+            logging: false
             options:
                 prefix: '%profiler_storage_namespace%'
 
