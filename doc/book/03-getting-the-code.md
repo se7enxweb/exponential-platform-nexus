@@ -135,13 +135,13 @@ The line's older guide (`doc/INSTALL.md` of `v1.1.0.7`) uses the constraint `~1.
 ### 2.5 (master)
 
 ```bash
-export DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider
-composer create-project se7enxweb/exponential-platform-nexus:v2.5.0.15 nexus
+composer create-project se7enxweb/exponential-platform-nexus:v2.5.0.16 nexus
 ```
 
-The first line is needed: Composer builds the assets itself and does not use the npm scripts, which set these variables
-([chapter 13](13-troubleshooting.md#133-front-end-build)). New projects need `v2.5.0.15` or newer: with earlier releases
-Composer finds no set of packages any more.
+New projects need `v2.5.0.16` or newer: with `v2.5.0.15` the
+command stops in the development environment, which is the default
+([chapter 13](13-troubleshooting.md#class-predisprofilefactory-not-found-while-a-project-is-created-100x-25)), and with
+earlier releases Composer finds no set of packages any more.
 
 `v2.5.0.6` and older predate the fixes of 2026-10-05 (chapter 1): their `web/app.php` still switches to `dev` for host
 names containing `dev.`, their `AppCache` can make private pages public, and their build scripts lack the OpenSSL
@@ -151,11 +151,11 @@ itself ([chapter 6](06-serving-the-site.md#62-how-a-request-reaches-the-applicat
 ### 1.0.0.x
 
 ```bash
-export DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider
-composer create-project se7enxweb/exponential-platform-nexus:1.0.0.19 nexus
+composer create-project se7enxweb/exponential-platform-nexus:1.0.0.20 nexus
 ```
 
-The first line is needed here as well. New projects need `1.0.0.19` or newer, for the same reason.
+New projects need `1.0.0.20` or newer, for the same reasons: `1.0.0.19` stops in the
+development environment, and earlier releases find no set of packages any more.
 
 `1.0.0.10`, between `1.0.0.9` and `1.0.0.11`, is `master` code.
 

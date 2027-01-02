@@ -1,14 +1,16 @@
 # Custom Tags: die Custom-Tag-Bibliothek von Exponential Platform
 
 Exponential Platform Nexus 2.5 verwendet die Custom-Tag-Bibliothek von Exponential Platform,
-[`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle) auf ihrem Branch **2.x** (Symfony 3.4,
+[`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle) Version 2 (Symfony 3.4,
 PHP 7.4 oder neuer). Sie bringt fertige Rich-Text-Custom-Tags mit typisierten Attributen,
-Verschachtelungsregeln, übersetzten Beschriftungen (Englisch und Deutsch) und barrierefreien Twig-Templates und
+Verschachtelungsregeln, übersetzten Beschriftungen (Englisch, Deutsch und 38 weitere Sprachen) und barrierefreien Twig-Templates und
 schreibt die Rich-Text- (`ezrichtext`) und Online-Editor-Konfiguration dafür. Redakteure finden die Tags im Hinzufügen-Menü von AlloyEditor.
 
 Dieses Projekt verlangt das Bundle und registriert es; die Einstellungen stehen in `config/packages/exponential_platform_custom_tags.yaml`.
 
 ## Die Tags
+
+Die Bibliothek hat mehr als 1.000 Tags. Der Editor bietet davon eine Auswahl von 94 an. Drei Beispiele:
 
 | Tag | Inline | Was er ist |
 | --- | --- | --- |

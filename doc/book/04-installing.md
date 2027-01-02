@@ -155,8 +155,9 @@ What can go wrong:
   it reads them. Install the package first if you want the Netgen demo instead:
   `composer require --ignore-platform-req=php+ netgen/media-site-data:~1.8.1`. The Netgen demo's root is location 2, so
   set `ngsite.default.locations.tree_root.id: 2` for it.
-- **SQLite.** The guide describes `pdo_sqlite` for development, but on `master` the SQLite file path is not wired into
-  `app/config/config.yml` (it is on `1.0.0.x`, [4.4](#44-the-100x-branch)), and the CJW data files are MySQL dumps.
+- **SQLite.** Set `env(DATABASE_DRIVER): pdo_sqlite` and `env(DATABASE_CHARSET): utf8` in `app/config/parameters.yml`;
+  the installer creates `var/data_<env>.db`. In `v2.5.0.12` to `v2.5.0.15` the driver is only read from the environment:
+  set the variable `DATABASE_DRIVER=pdo_sqlite` for the console and the web server instead.
 - **A second run.** The command drops every table it knows and asks first; see [4.11](#411-running-the-install-again).
 
 A successful run ends after the schema, the data and the search index; look for the CJW data file in its output and
@@ -311,6 +312,9 @@ Then:
 ```bash
 php bin/console ezplatform:install exponential-cjw
 ```
+
+In `1.0.0.14` to `1.0.0.19` the driver is only read from the environment: set the variable
+`DATABASE_DRIVER=pdo_sqlite` for the console and the web server instead.
 
 `AppBundle\Installer\ExponentialCjwInstaller` creates every table from `sqlite/schema.sql` (which keeps the composite
 primary keys of the versioned tables) and loads `sqlite/data.sql`. Expect lines like

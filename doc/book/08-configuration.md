@@ -769,7 +769,8 @@ liip_imagine:
 The `liip_imagine.filter_sets` entry of the same name sets the output quality; `i30`, the placeholder used for lazy
 loading (`ngsite.default.lazy_loading.initial_image_alias` on 1.0.0.x), is deliberately saved at quality 20.
 
-ImageMagick is configured by `imagemagick.path` (1.0.0.x, parameter `imagemagick_path`) or, for the legacy kernel's
+ImageMagick is configured by `imagemagick` in `app/config/ezplatform.yml` (1.0.0.x and 2.5; off in new projects since
+`1.0.0.20` and `v2.5.0.16`, which use the PHP extension gd) or, for the legacy kernel's
 image handling on 1.1.0.x and 1.2.0.x, by `config/app/app_legacy.yaml`, which reads `IMAGEMAGICK_PATH`
 (`/usr/bin` in `.env`):
 
