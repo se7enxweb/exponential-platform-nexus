@@ -531,8 +531,8 @@ agree. For development set `APP_ENV=dev` there and give the web server the same 
 `dev/ibexa_siteaccess.yaml`; `dev/app.yaml` sets the location IDs the designs need (Fit & Healthy root 385, Bold
 Agency root 386, site info 65 and 442) and the domains (`localhost`). Since `1.3.0.6` the line also ships
 `prod.yaml` with the same location IDs, the domain and the information collection addresses taken from
-`SITE_DOMAIN`, `COLLECTED_INFO_SENDER` and `COLLECTED_INFO_RECIPIENT`, and an empty Google Tag Manager code instead of
-the demo's; `1.3.0.5` and older ship only `dev.yaml`. `deploy/files/.env.local.prod` sets `SERVER_ENVIRONMENT=prod`,
+`SITE_DOMAIN`, `COLLECTED_INFO_SENDER` and `COLLECTED_INFO_RECIPIENT`, and an empty Google Tag Manager code;
+`1.3.0.5` and older ship only `dev.yaml`. `deploy/files/.env.local.prod` sets `SERVER_ENVIRONMENT=prod`,
 which therefore needs `1.3.0.6` or newer.
 
 ### Step 2: install

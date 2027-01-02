@@ -381,8 +381,9 @@ types for events, dates and categories; the default siteaccess `de` lists ger-DE
 You rarely keep the demo as it is. In order of effort:
 
 1. **Keep the structure, change the content.** Edit the pages and articles, keep the layouts and mappings. Change
-   `site_domain`, the Google Tag Manager code (`ngsite.default.site_settings.google_tag_manager_code` is Netgen's demo
-   code in `dev`) and the mail addresses in `config/app/server/dev/app.yaml`. With `SERVER_ENVIRONMENT=prod`, the
+   `site_domain`, the Google Tag Manager container ID (`ngsite.default.site_settings.google_tag_manager_code`: your own
+   ID, or empty for no tag; earlier versions shipped a preset value) and the mail addresses in
+   `config/app/server/dev/app.yaml`. With `SERVER_ENVIRONMENT=prod`, the
    `prod.yaml` of the 1.2.0.x and 1.3.0.x branches takes them from `SITE_DOMAIN`, `COLLECTED_INFO_SENDER`,
    `COLLECTED_INFO_RECIPIENT` and `GOOGLE_TAG_MANAGER_CODE` in `.env.local` (empty: no tracking snippet), and the
    1.1.0.x one from `APP_DOMAIN`, `MAIL_FROM`, `MAIL_TO` and `GTM_CODE`.
