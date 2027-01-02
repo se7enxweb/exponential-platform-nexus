@@ -120,7 +120,7 @@ repository and is composed using the `se7enxweb/exponential-platform-dxp` Compos
 | Search | Legacy search (default) · Solr 8.x (optional) |
 | HTTP Cache | Symfony HttpCache (default) · Varnish 6/7 (optional) |
 | App Cache | Filesystem (default) · Redis 6+ (optional) |
-| Database | SQLite 3.35+ (dev default) · MySQL 8.0+ · MariaDB 10.3+ · PostgreSQL 14+ |
+| Database | SQLite 3.35+ (dev/testing) · MySQL 8.0+ · MariaDB 10.3+ · PostgreSQL 14+ |
 | API | REST API v2 · GraphQL (schema auto-generated) |
 | Admin UI | eZ Platform v3 Admin UI (`/adminui/`) · ngAdmin (`/ngadminui/`) · Legacy Admin (`/legacy_admin/`) |
 | Dependency Mgmt | Composer 2.x · Yarn 1.x |
@@ -170,16 +170,18 @@ git checkout 1.1.0.x
 # 2. Install PHP dependencies
 COMPOSER_ALLOW_SUPERUSER=1 composer install
 
-# 3. Configure environment (SQLite zero-config default — no server needed)
-cp .env .env.local
-# Edit .env.local: set APP_SECRET, and set DATABASE_URL for SQLite or MySQL/PostgreSQL
+# 3. Configure the environment. The .env of the project points to PostgreSQL. This writes a .env.local for SQLite,
+#    which needs no database server: it switches the sqlite line of DATABASE_URL on and the postgresql line off.
+sed -e 's|^# DATABASE_URL="sqlite:|DATABASE_URL="sqlite:|' -e 's|^DATABASE_URL="postgresql:|# DATABASE_URL="postgresql:|' .env > .env.local
+# For MySQL, MariaDB or PostgreSQL, run "cp .env .env.local" instead and set your own DATABASE_URL in it.
+# In both cases set your own APP_SECRET in .env.local, for example the output of: openssl rand -hex 32
 
-# 4. Install the demo database (creates var/data_dev.db automatically for SQLite dev)
+# 4. Install the demo database (creates var/data.db automatically for SQLite)
 php bin/console exponential:install exponential-media --no-interaction
 
 # 5. Fix permissions for the SQLite file (web server must be able to write it)
-chmod 660 var/data_dev.db
-chown $USER:www-data var/data_dev.db   # replace www-data with your FPM user
+chmod 660 var/data.db
+chown $USER:www-data var/data.db   # replace www-data with your FPM user
 
 # 6. Activate Node.js 20
 source ~/.nvm/nvm.sh && nvm use 20
@@ -188,8 +190,9 @@ corepack enable
 # 7. Install Node dependencies
 yarn install
 
-# 8. Build site frontend assets (CSS/JS)
-yarn build:prod
+# 8. Build site frontend assets (CSS/JS):
+# development (APP_ENV=dev, the value in .env) reads public/assets/app/build_dev, production public/assets/app/build
+yarn build:dev        # with APP_ENV=prod: yarn build:prod
 
 # 9. Publish Symfony bundle assets
 php bin/console assets:install --symlink --relative public
@@ -242,7 +245,7 @@ installation and operations guide.
 - Legacy eZ Publish Admin UI (at `/legacy_admin/`)
 - Exponential Platform Layouts Admin UI (at `/adminui/nglayouts/admin`)
 - Webpack Encore frontend build pipeline (Node.js 20, Yarn 1.x)
-- SQLite zero-config database (default for development)
+- SQLite database for development, without a database server
 - MySQL 8.0+ / MariaDB 10.3+ / PostgreSQL 14+ for production
 - Multi-siteaccess support
 - Solr search engine support (optional)
