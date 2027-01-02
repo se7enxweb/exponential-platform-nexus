@@ -72,8 +72,8 @@ Moving a site from one line to the next is described in
 ## Requirements
 
 - **PHP 8.4 to 8.7** with `ctype`, `curl`, `gd`, `iconv`, `intl`, `json`, `mbstring`, `xml`, `xsl`, `zip`, `sockets` and the
-  PDO driver of your database (`pdo_mysql`, `pdo_pgsql`, or `pdo_sqlite` and `sqlite3`); `memory_limit` of 512M or
-  more for Composer.
+  PDO driver of your database (`pdo_mysql`, `pdo_pgsql`, or `pdo_sqlite` and `sqlite3`); `memory_limit = 2G` for the
+  command line ([why and where](doc/sevenx/INSTALL.md#memory-for-composer-and-the-console)).
 - **Composer 2**.
 - **Node.js 24** and **Yarn 1.22** (through corepack).
 - A database: **MariaDB 10.6+ / MySQL 8.0+**, **PostgreSQL 14+**, or **SQLite 3.35+**.

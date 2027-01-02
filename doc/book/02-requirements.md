@@ -247,7 +247,8 @@ Composer 2 is required on every line ([installation](https://getcomposer.org/dow
 - network access to Packagist and GitHub; GitHub rate limits are lifted by a token
   (`composer config --global github-oauth.github.com <token>`);
 - enough memory: dependency resolution for these projects can need more than 1.5 GB. If it stops with an out-of-memory
-  error, run it with `COMPOSER_MEMORY_LIMIT=-1`.
+  error, run it with `COMPOSER_MEMORY_LIMIT=-1`. On the 6.x line, set `memory_limit = 2G` in the `php.ini` of the command
+  line instead ([how](../sevenx/INSTALL.md#memory-for-composer-and-the-console)).
 
 The 7x guides run Composer as root with `COMPOSER_ALLOW_SUPERUSER=1`. Prefer running it as the user that owns the
 project files (the PHP-FPM user or a deploy user); [chapter 14](14-security-hardening.md) explains why.
