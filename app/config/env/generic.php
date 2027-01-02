@@ -95,7 +95,8 @@ $databaseDriver = getenv('DATABASE_DRIVER');
 if ($databaseDriver === false || $databaseDriver === '') {
     $configured = $container->getParameter('database_driver');
     if (is_string($configured) && strpos($configured, '%env(') === 0 && $container->hasParameter('env(DATABASE_DRIVER)')) {
-        $configured = $container->getParameter('env(DATABASE_DRIVER)');
+        // getParameter() would return a placeholder here, not the value from parameters.yml
+        $configured = $container->getParameterBag()->all()['env(DATABASE_DRIVER)'] ?? '';
     }
     $databaseDriver = is_string($configured) ? $configured : '';
 }
