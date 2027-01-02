@@ -243,6 +243,14 @@ jobs:
           php bin/console cache:pool:clear --all >/dev/null
           php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
 
+      - name: Content types of Exponential, stored, copied and removed there, work in the platform
+        run: |
+          leg() { php bin/console --siteaccess=legacy_admin ezpublish:legacy:script "../tests/DualKernel/$1" --run=main 2>&1 | tee var/legacy_types.txt; grep -q '^PASS' var/legacy_types.txt; }
+          leg legacy_editing.php
+          leg legacy_classes.php
+          php bin/console cache:pool:clear --all > /dev/null
+          php tests/DualKernel/edit_content.php existing main
+
       - name: The project starts in production
         env:
           APP_ENV: prod
