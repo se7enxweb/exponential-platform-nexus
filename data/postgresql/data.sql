@@ -39336,7 +39336,7 @@ INSERT INTO "ezurlalias_ml_incr" VALUES (1985);
 INSERT INTO "ezurlalias_ml_incr" VALUES (1986);
 INSERT INTO "ezurlalias_ml_incr" VALUES (1987);
 INSERT INTO "ezurlalias_ml_incr" VALUES (1988);
-INSERT INTO "ezuser" VALUES (10,'nospam@ez.no','anonymous','$2y$10$35gOSQs6JK4u4whyERaeUuVeQBi2TUBIZIfP7HEj7sfz.MxvTuOeC',7,1770191485);
+INSERT INTO "ezuser" VALUES (10,'anonymous@example.com','anonymous','$2y$10$35gOSQs6JK4u4whyERaeUuVeQBi2TUBIZIfP7HEj7sfz.MxvTuOeC',7,1770191485);
 INSERT INTO "ezuser" VALUES (14,'info@example.org','admin','$2y$10$FDn9NPwzhq85cLLxfD5Wu.L3SL3Z/LNCvhkltJUV0wcJj7ciJg2oy',7,1770191485);
 INSERT INTO "ezuser" VALUES (189,'project.editor@example.org','project.editor','$2y$10$FDn9NPwzhq85cLLxfD5Wu.L3SL3Z/LNCvhkltJUV0wcJj7ciJg2oy',7,1770191485);
 INSERT INTO "ezuser" VALUES (455,'project.admin@example.org','project.admin','$2y$10$FDn9NPwzhq85cLLxfD5Wu.L3SL3Z/LNCvhkltJUV0wcJj7ciJg2oy',7,1770191485);

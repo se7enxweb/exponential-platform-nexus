@@ -28,7 +28,7 @@ parameters:
 #    ngsite.default.site_settings.meta_data: []
 #    ngsite.default.site_settings.show_path_in_title: false
 
-    ngsite.default.mail.sender_email: 'info@jac-example.test'
+    ngsite.default.mail.sender_email: 'you@example.com'
     ngsite.default.mail.sender_name: 'JAC Example'
     ngsite.default.mail.admin_email: ~
     ngsite.default.mail.admin_name: ~

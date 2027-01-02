@@ -307,8 +307,7 @@
                     <td class="short-description" valign="top" colspan="2" style="border-top: 1.5em solid #ffffff; border-left: 1.5em solid #ffffff; border-right: 1.5em solid #ffffff; border-bottom: 1em solid #ffffff; background-color: #ffffff;">
                         <h2>Bitte beachten Sie</h2>
 
-                        <p>Das ist eine automatisch generierte E-Mail. Bitte Antworten Sie nicht hierauf.
-                        Besuchen Sie http://www.jac-example.de für mehr Informationen und Kontaktmöglichkeiten.</p>
+                        <p>Das ist eine automatisch generierte E-Mail. Bitte Antworten Sie nicht hierauf.</p>
                     </td>
                     <td width="120" class="border" style="background-color: #ffffff;">
                         &nbsp;
@@ -328,13 +327,10 @@
                     <td id="footer" colspan="2" valign="top" style="color: #ffffff; border-left: 2em solid #69af23; background-color: #69af23;">
                         <br />
                         <p id="impressum" style="color: #ffffff;">
-                            JAC-Systeme GmbH<br />
-                            Seestraße 4, 18439 Stralsund<br />
-                            <br />
-                            <br />
-                            Email: <a href="mailto:info@jac-systeme.de" style="color: #ffffff;">info@jac-systeme.de</a>
-                            <br />
-                            Web: <a href="http://www.jac-systeme.de" style="color: #ffffff;">www.jac-systeme.de</a><br>
+                            {{ ngsite.siteInfoContent.fields.site_name.value.text|trim }}<br />
+                            {% if default_variables.sender|default('') is not empty %}
+                                Email: <a href="mailto:{{ default_variables.sender }}" style="color: #ffffff;">{{ default_variables.sender }}</a><br />
+                            {% endif %}
                         </p>
                         <br />
                     </td>
