@@ -60,5 +60,6 @@ monolog:
         #    level: info
 
 swiftmailer:
-    delivery_addresses: ['ezp25-jac-example@projekte.jac-systeme.com']
-#    disable_delivery: true
+    # Mails of a development copy are not sent, the profiler shows them. To receive them yourself, replace the next line
+    # with: delivery_addresses: ['you@example.com']
+    disable_delivery: true
