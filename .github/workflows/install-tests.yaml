@@ -153,7 +153,8 @@ jobs:
               run: |
                   set -o pipefail
                   php -d memory_limit=-1 bin/console ezplatform:install cjw-exponential-media -vv | tee var/install.txt
-                  # every table and column of the installed legacy kernel has to be there
+                  # the upgrade step has to run, and every table and column of the installed legacy kernel has to be there
+                  grep -qE '[0-9]+ steps applied' var/install.txt || { echo '::error::The installation did not run the upgrade step of the legacy kernel'; exit 1; }
                   if grep -A99 'are still missing in the database' var/install.txt; then exit 1; fi
 
             - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
