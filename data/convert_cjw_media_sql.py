@@ -50,6 +50,15 @@ PRESET_ADDRESSES = {
     '858c22da0a9e42ba1916c2df0b9d9c473111b7e163afd574a9ad3b8c4598d91d': 'anonymous@example.com',
 }
 
+# SHA-256 of the addresses in the contact texts of the demo, one of them also as a mail link. They stand in the middle
+# of a text, so every address of the dump is looked at.
+CONTACT_ADDRESSES = {
+    '892d3198d2565bb59a1a2ba0fa95d4d6903bcb09b31bf0f9e39a43e018f17a95',
+    '9625c67eb0d4775ef3649872f6ee4a6a5118dbb8e4d21845bee0c82164dda21c',
+    'cbe128ed2d89111d2ed2cf3e80851f5c1c0c22633daf29063ecd05ac4f61e37a',
+}
+CONTACT_ADDRESS = 'you@example.com'
+
 MYSQL_ESCAPES = {
     '0': '\0', "'": "'", '"': '"', 'b': '\b', 'n': '\n', 'r': '\r', 't': '\t', 'Z': '\x1a', '\\': '\\',
     '%': '\\%', '_': '\\_',
@@ -409,7 +418,23 @@ def neutral_addresses(text):
     def value(m):
         new = PRESET_ADDRESSES.get(hashlib.sha256(m.group(1).encode('utf-8')).hexdigest())
         return m.group(0) if new is None else f"'{new}'"
-    return re.sub(r"'([^'\\\s]+@[^'\\\s]+)'", value, text)
+    return neutral_contact(re.sub(r"'([^'\\\s]+@[^'\\\s]+)'", value, text))
+
+
+def neutral_contact(text):
+    address = r'[A-Za-z0-9._+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}'
+
+    def known(value):
+        return hashlib.sha256(value.encode('utf-8')).hexdigest() in CONTACT_ADDRESSES
+
+    def md5(link):
+        return hashlib.md5(link.encode('utf-8')).hexdigest()
+
+    # the table of links keeps a checksum of each link
+    for link in set(re.findall(r"'(mailto:%s)'" % address, text)):
+        if known(link[7:]):
+            text = text.replace(md5(link), md5('mailto:' + CONTACT_ADDRESS))
+    return re.sub(address, lambda m: CONTACT_ADDRESS if known(m.group(0)) else m.group(0), text)
 
 
 def build():
