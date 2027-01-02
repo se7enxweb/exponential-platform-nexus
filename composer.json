@@ -44,6 +44,7 @@
         "mailerlite/mailerlite-api-v2-php-sdk": "^0.3.2",
         "se7enxweb/media-site-data": "^3.3.0.1",
         "se7enxweb/site-bundle": "~3.0.8",
+        "se7enxweb/fieldtype-richtext": "^4.6.33.5",
         "se7enxweb/tagsbundle": "~5.3.2",
         "se7enxweb/richtext-datatype-bundle": "^2.1",
         "se7enxweb/site-legacy-bundle": "v2.0.0-p3",
