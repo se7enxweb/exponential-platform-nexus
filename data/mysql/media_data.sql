@@ -3973,7 +3973,7 @@ INSERT INTO `ezcontentobject_attribute` VALUES (7994,24,0,1299,426,NULL,NULL,NUL
 INSERT INTO `ezcontentobject_attribute` VALUES (7995,7,0,1298,427,NULL,NULL,'{\n    \"id\": 409,\n    \"label\": \"Check open positions\",\n    \"type\": \"internal\",\n    \"target\": \"link\",\n    \"suffix\": \"#openpositions\"\n}','ngenhancedlink','eng-GB',2,0,'409');
 INSERT INTO `ezcontentobject_attribute` VALUES (7996,7,0,1299,427,NULL,NULL,NULL,'ngenhancedlink','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (7997,12,0,1298,428,NULL,NULL,'{\n    \"id\": 672,\n    \"label\": \"Send a message\",\n    \"type\": \"internal\",\n    \"target\": \"modal\",\n    \"suffix\": null\n}','ngenhancedlink','eng-GB',2,0,'672');
-INSERT INTO `ezcontentobject_attribute` VALUES (7998,12,0,1299,428,NULL,NULL,'{\n    \"id\": 362,\n    \"label\": \"Send an email\",\n    \"type\": \"external\",\n    \"target\": \"link\",\n    \"suffix\": null\n}','ngenhancedlink','eng-GB',2,0,'mailto:contact@netgen.io');
+INSERT INTO `ezcontentobject_attribute` VALUES (7998,12,0,1299,428,NULL,NULL,'{\n    \"id\": 362,\n    \"label\": \"Send an email\",\n    \"type\": \"external\",\n    \"target\": \"link\",\n    \"suffix\": null\n}','ngenhancedlink','eng-GB',2,0,'mailto:you@example.com');
 INSERT INTO `ezcontentobject_attribute` VALUES (8007,5,0,1300,437,NULL,NULL,NULL,'ngenhancedlink','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (8008,11,0,1301,430,NULL,NULL,'{\n    \"id\": 403,\n    \"label\": \"Find out more\",\n    \"type\": \"internal\",\n    \"target\": \"link\",\n    \"suffix\": null\n}','ngenhancedlink','eng-GB',2,0,'403');
 INSERT INTO `ezcontentobject_attribute` VALUES (8009,11,0,1302,430,NULL,NULL,NULL,'ngenhancedlink','eng-GB',2,0,'');
@@ -4222,7 +4222,7 @@ INSERT INTO `ezcontentobject_attribute` VALUES (17465,12,0,996,428,NULL,NULL,'<?
 INSERT INTO `ezcontentobject_attribute` VALUES (17466,12,0,999,428,NULL,NULL,NULL,'ezimage','ger-DE',4,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (17467,12,0,1000,428,NULL,NULL,NULL,'ezimage','ger-DE',4,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (17468,12,0,1298,428,NULL,NULL,'{\n    \"id\": 672,\n    \"label\": \"Senden Sie eine Nachricht\",\n    \"type\": \"internal\",\n    \"target\": \"modal\",\n    \"suffix\": null\n}','ngenhancedlink','ger-DE',4,0,'672');
-INSERT INTO `ezcontentobject_attribute` VALUES (17469,12,0,1299,428,NULL,NULL,'{\n    \"id\": 362,\n    \"label\": \"Senden Sie eine E-Mail\",\n    \"type\": \"external\",\n    \"target\": \"link\",\n    \"suffix\": null\n}','ngenhancedlink','ger-DE',4,0,'mailto:contact@netgen.io');
+INSERT INTO `ezcontentobject_attribute` VALUES (17469,12,0,1299,428,NULL,NULL,'{\n    \"id\": 362,\n    \"label\": \"Senden Sie eine E-Mail\",\n    \"type\": \"external\",\n    \"target\": \"link\",\n    \"suffix\": null\n}','ngenhancedlink','ger-DE',4,0,'mailto:you@example.com');
 INSERT INTO `ezcontentobject_attribute` VALUES (17470,12,0,997,428,NULL,NULL,NULL,'ezbinaryfile','ger-DE',4,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (17471,12,0,998,428,NULL,NULL,NULL,'ezbinaryfile','ger-DE',4,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (17483,14,0,1172,462,NULL,NULL,'About quotes','ezstring','ger-DE',4,0,'about quotes');
@@ -8241,14 +8241,14 @@ INSERT INTO `ezurl` VALUES (347,1535053416,1,0,1535053416,'de44661ae7318231af21b
 INSERT INTO `ezurl` VALUES (348,1535053729,1,0,1535053729,'5f75da2e1e937e6d817855e3bace4da8','https://unsplash.com/photos/inJF419mrPE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText');
 INSERT INTO `ezurl` VALUES (352,1669666536,1,0,1669666536,'93aa993eae84e88ebd5b994350fea3e9','https://www.netgen.io');
 INSERT INTO `ezurl` VALUES (353,1669666944,1,0,1669666944,'3225e6d48c4b97dad176bc3f76c7fbc3','#openpositions');
-INSERT INTO `ezurl` VALUES (354,1669667575,1,0,1669667575,'97f2cb53a0ea269a5f62643996ae47c6','mailto:contact@netgen.io');
+INSERT INTO `ezurl` VALUES (354,1669667575,1,0,1669667575,'97f2cb53a0ea269a5f62643996ae47c6','mailto:you@example.com');
 INSERT INTO `ezurl` VALUES (355,1669669174,1,0,1669669174,'d82a89069315e9cbebb04781d226b404','https://netgen.io');
 INSERT INTO `ezurl` VALUES (356,1669669642,1,0,1669669642,'a62a49d47810fb531ebee48becfa9ae8','https://linkedin.com');
 INSERT INTO `ezurl` VALUES (357,1671752893,1,0,1671752893,'a24a5be7a6076556c8c2f16e5065bd40','https://www.facebook.com');
 INSERT INTO `ezurl` VALUES (358,1671752893,1,0,1671752893,'196287304fd73ddd3ebae44cfad2d6fb','https://www.twitter.com');
 INSERT INTO `ezurl` VALUES (359,1671752893,1,0,1671752893,'81baa2bda524b19dddf2507580b95e0b','https://www.instagram.com');
 INSERT INTO `ezurl` VALUES (360,1671752893,1,0,1671752893,'06cda0335c4acf2cd6035a1c46478678','https://www.linkedin.com');
-INSERT INTO `ezurl` VALUES (362,1674751655,1,0,1674751655,'c720a7b67bd7c4ccfb30e82645d9e13e','mailto:contact@netgen.io');
+INSERT INTO `ezurl` VALUES (362,1674751655,1,0,1674751655,'9475cb4abd06a395612b33ad8278f61a','mailto:you@example.com');
 INSERT INTO `ezurl` VALUES (363,1675717530,1,0,1675717530,'10ca835ffb9fe69461439a9df3510350','https://www.glassdoor.com');
 INSERT INTO `ezurl` VALUES (364,1676030957,1,0,1676030957,'8ffdefbdec956b595d257f0aaeefd623','https://www.google.com');
 INSERT INTO `ezurl` VALUES (366,1676389613,1,0,1676389613,'19513f27c13e7e7cfa2b8062d40c33a0','https://www.youtube.com/watch?v=u31qwQUeGuM');
