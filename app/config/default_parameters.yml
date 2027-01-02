@@ -153,8 +153,9 @@ parameters:
 
     ## Available options: local (for filesystem storage), redis
     profiler_storage: local
-    ## Available options for redis: predis (uses predis/predis) and phpredis (uses redis PHP extension)
-    profiler_storage_driver: predis
+    ## With redis: phpredis, which needs the PHP extension redis. predis would need predis/predis 1, which
+    ## this project does not install.
+    profiler_storage_driver: phpredis
     profiler_storage_dsn: localhost
     profiler_storage_namespace: app
     profiler_storage_ttl: 120
