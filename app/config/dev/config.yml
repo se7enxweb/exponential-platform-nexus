@@ -59,6 +59,53 @@ monolog:
         #    type: chromephp
         #    level: info
 
+# The Redis bundle needs one client, also when profiler_storage is local. Nothing connects to it then.
+snc_redis:
+    clients:
+        symfony_profiler:
+            type: '%profiler_storage_driver%'
+            alias: symfony_profiler
+            dsn: 'redis://%profiler_storage_dsn%'
+            options:
+                prefix: '%profiler_storage_namespace%'
+
+web_profiler:
+    toolbar: true
+    intercept_redirects: false
+    # By default disable showing of Admin UI "notifications/count" in web debug toolbar AJAX calls list to make it more manageable.
+    excluded_ajax_paths: '(^/(app(_[\\w]+)?\\.php/)?_wdt)|/notifications/count'
+
+monolog:
+    handlers:
+        main:
+#            type: '%log_type%'
+            type: 'rotating_file'
+#            max_files: 2
+            max_files: 1
+            path: '%log_path%'
+            level: debug
+            channels: ['!event', '!doctrine']
+        console:
+            type: console
+            process_psr_3_messages: false
+            channels: ['!event', '!doctrine', '!console']
+        # To follow logs in real time, execute the following command:
+        # `bin/console server:log -vv`
+        # Disabled due to VarDumperFormatter class loading issue
+        #server_log:
+        #    type: server_log
+        #    process_psr_3_messages: false
+        #    host: 127.0.0.1:9911
+
+        # uncomment to get logging in your browser
+        # you may have to allow bigger header sizes in your Web server configuration
+        #firephp:
+        #    type: firephp
+        #    level: info
+        #chromephp:
+        #    type: chromephp
+        #    level: info
+
 swiftmailer:
     # Mails of a development copy are not sent, the profiler shows them. To receive them yourself, replace the next line
     # with: delivery_addresses: ['you@example.com']
