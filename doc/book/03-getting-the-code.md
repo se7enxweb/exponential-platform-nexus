@@ -135,21 +135,29 @@ The line's older guide (`doc/INSTALL.md` of `v1.1.0.7`) uses the constraint `~1.
 ### 2.5 (master)
 
 ```bash
-composer create-project se7enxweb/exponential-platform-nexus:v2.5.0.12 nexus
+export DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider
+composer create-project se7enxweb/exponential-platform-nexus:v2.5.0.15 nexus
 ```
+
+The first line is needed: Composer builds the assets itself and does not use the npm scripts, which set these variables
+([chapter 13](13-troubleshooting.md#133-front-end-build)). New projects need `v2.5.0.15` or newer: with earlier releases
+Composer finds no set of packages any more.
 
 `v2.5.0.6` and older predate the fixes of 2026-10-05 (chapter 1): their `web/app.php` still switches to `dev` for host
 names containing `dev.`, their `AppCache` can make private pages public, and their build scripts lack the OpenSSL
-option current Node.js needs. Install `v2.5.0.7` or newer; a site that runs an older release must apply those changes
+option current Node.js needs. A site that runs an older release must apply those changes
 itself ([chapter 6](06-serving-the-site.md#62-how-a-request-reaches-the-application-per-line)).
 
 ### 1.0.0.x
 
 ```bash
-composer create-project se7enxweb/exponential-platform-nexus:1.0.0.14 nexus
+export DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider
+composer create-project se7enxweb/exponential-platform-nexus:1.0.0.19 nexus
 ```
 
-`1.0.0.11` is the newest tag cut from the `1.0.0.x` branch; `1.0.0.10`, between it and `1.0.0.9`, is `master` code.
+The first line is needed here as well. New projects need `1.0.0.19` or newer, for the same reason.
+
+`1.0.0.10`, between `1.0.0.9` and `1.0.0.11`, is `master` code.
 
 Notes on the commands:
 
