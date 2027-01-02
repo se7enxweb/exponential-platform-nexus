@@ -719,7 +719,7 @@ changes are in the server environment file, because they hold location IDs of th
 | `ngsite.<group>.locations.showcase.id` | the showcase location |
 | `ngsite.default.locations.ng_component_*.id` | locations of the component blocks (hero, quote, about, features, logos, lead) |
 | `collected_info_sender`, `collected_info_recipient` | sender and recipient of form submissions |
-| `ngsite.default.site_settings.google_tag_manager_code` | Google Tag Manager container; the shipped value is a demonstration code to be replaced before going live |
+| `ngsite.default.site_settings.google_tag_manager_code` | Your Google Tag Manager container ID. Empty: the pages load no tag. Earlier versions shipped a preset value in `dev`: replace it, or empty it |
 
 `config/app/app.yaml` adds `ngsite.default.search.content_types` (the content types the site search covers) and
 `ngsite.default.lazy_loading.enabled`. `config/app/packages/templates.yaml` maps the site bundle's user pages and mails
