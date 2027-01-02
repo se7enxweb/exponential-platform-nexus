@@ -716,14 +716,25 @@ plus the comma-separated `HTTP_CACHE_UNCACHED_HOSTNAMES`. A public 2.5 site on a
 
 ### 6.7.3 Purging by hand
 
+The HTTP cache built into Exponential Platform ([6.7.1](#671-what-is-wired-per-line)) lies in the Symfony cache
+directory. `cache:clear` empties it:
+
+```bash
+php bin/console cache:clear --env=prod
+```
+
+Only behind Varnish, purge with the `fos:httpcache` commands:
+
 ```bash
 # Everything the platform has tagged (all content pages):
 php bin/console fos:httpcache:invalidate:tag ez-all --env=prod
-# One path:
-php bin/console fos:httpcache:invalidate:path /some/page --env=prod
-# The whole proxy, where the proxy client supports it:
-php bin/console fos:httpcache:clear --env=prod
+# One page, with its full address:
+php bin/console fos:httpcache:invalidate:path https://www.example.com/some/page --env=prod
 ```
+
+On 1.1.0.x and later these commands send their request to `HTTPCACHE_PURGE_SERVER` and do not reach the built-in cache:
+they stop with an error or report success, and the page stays old. On 1.0.0.x, `fos:httpcache:invalidate:tag ez-all`
+empties the built-in cache too.
 
 `ez-all` is the tag the bundle puts on every response it tags (`ContentTagInterface::ALL_TAG` in the v5 bundle).
 Operations routines for the cache are in [chapter 10](10-operations.md).

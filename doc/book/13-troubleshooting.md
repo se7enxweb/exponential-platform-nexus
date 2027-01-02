@@ -382,10 +382,16 @@ ls -dt var/cache/*/ | head -3                                # the environments 
   php bin/console cache:pool:clear cache.tagaware.filesystem
   ```
 
-- **HTTP cache:** purge the paths or tags that changed:
+- **HTTP cache:** `cache:clear` empties the one built into Exponential Platform:
 
   ```bash
-  php bin/console fos:httpcache:invalidate:path /some/page --env=prod
+  php bin/console cache:clear --env=prod
+  ```
+
+  Only behind Varnish, purge the pages or tags that changed:
+
+  ```bash
+  php bin/console fos:httpcache:invalidate:path https://www.example.com/some/page --env=prod
   php bin/console fos:httpcache:invalidate:tag <tag> --env=prod
   ```
 
@@ -393,8 +399,7 @@ ls -dt var/cache/*/ | head -3                                # the environments 
   `xkey` response header of the page you want to purge, as the application sends it (ask the application directly,
   not through Varnish, whose VCL may remove the header).
 
-  There is no `--all` option on `invalidate:path`. To empty the Symfony proxy completely, delete its store under
-  `var/cache/<env>/http_cache/`; with Varnish, ban or restart.
+  There is no `--all` option on `invalidate:path`. The tag `ez-all` purges all pages from Varnish.
 - **Legacy kernel caches** (1.0.0.x to 1.2.0.x):
   `php bin/console ezpublish:legacy:script bin/php/ezcache.php --clear-all`.
 - **Opcode cache:** after a deployment PHP-FPM may still run the old code; reload the pool.
