@@ -21,6 +21,37 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
+    new-project:
+        name: New project, as the book describes it
+        runs-on: ubuntu-22.04
+        timeout-minutes: 60
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: '8.3'
+                  coverage: none
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, fileinfo, sodium, pdo_mysql, mysqli, pdo_sqlite, sqlite3
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  tools: composer:v2
+
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version-file: .nvmrc
+
+            - run: corepack enable || npm install -g yarn@1
+
+            # An empty environment: no variable of this workflow reaches Composer or its scripts, so they run in the
+            # environment dev, without a database, like in a new project.
+            - name: Composer install with all scripts
+              run: |
+                  env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8 bash -e <<'EOF'
+                  export DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider
+                  composer install --no-interaction --no-progress
+                  EOF
+
     install:
         name: PHP ${{ matrix.php }}, ${{ matrix.database }}
         runs-on: ubuntu-22.04
