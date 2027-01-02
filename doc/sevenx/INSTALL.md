@@ -2157,9 +2157,10 @@ php bin/console ibexa:cron:run --quiet                             # suppress ou
 php bin/console ibexa:graphql:generate-schema                      # regenerate schema
 
 # HTTP cache
-php bin/console fos:httpcache:invalidate:tag ez-all                # purge every tagged response
-php bin/console fos:httpcache:invalidate:path /some/page           # purge one path
-php bin/console fos:httpcache:invalidate:tag <tag>                 # purge by tag
+php bin/console cache:clear                                        # empty the built-in HTTP cache (and the Symfony caches)
+php bin/console fos:httpcache:invalidate:tag ez-all                # only behind Varnish: purge all pages
+php bin/console fos:httpcache:invalidate:path https://www.example.com/some/page # only behind Varnish: purge one page
+php bin/console fos:httpcache:invalidate:tag <tag>                 # only behind Varnish: purge by tag
 
 # Admin UI translations
 php bin/console bazinga:js-translation:dump public/assets --merge-domains
