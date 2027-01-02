@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6306f54a30f7a8b37b2b34e53bd328ff",
+    "content-hash": "df2a0ffb2bd10c87889c020221733eb7",
     "packages": [
         {
             "name": "babdev/pagerfanta-bundle",
@@ -7609,16 +7609,16 @@
         },
         {
             "name": "se7enxweb/bcwebsitestatistics",
-            "version": "v1.0.19",
+            "version": "v1.0.20",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/bcwebsitestatistics.git",
-                "reference": "6d4f950fc0d8490c31c4b474c04c2ab1e240f475"
+                "reference": "f81f61ae6c382efecdd95e72ca91600b9846f694"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/bcwebsitestatistics/zipball/6d4f950fc0d8490c31c4b474c04c2ab1e240f475",
-                "reference": "6d4f950fc0d8490c31c4b474c04c2ab1e240f475",
+                "url": "https://api.github.com/repos/se7enxweb/bcwebsitestatistics/zipball/f81f61ae6c382efecdd95e72ca91600b9846f694",
+                "reference": "f81f61ae6c382efecdd95e72ca91600b9846f694",
                 "shasum": ""
             },
             "require": {
@@ -7666,7 +7666,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/bcwebsitestatistics/issues",
-                "source": "https://github.com/se7enxweb/bcwebsitestatistics/tree/v1.0.19"
+                "source": "https://github.com/se7enxweb/bcwebsitestatistics/tree/v1.0.20"
             },
             "funding": [
                 {
@@ -7694,7 +7694,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-03T18:49:49+00:00"
+            "time": "2026-12-30T01:32:42+00:00",
+            "published-time": "2026-12-30T01:51:16+00:00"
         },
         {
             "name": "se7enxweb/birthday",
@@ -12433,16 +12434,16 @@
         },
         {
             "name": "se7enxweb/exponential-velocity",
-            "version": "v0.0.5.2",
+            "version": "v0.0.5.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-velocity.git",
-                "reference": "30350909ca150ca184651e5445053eed499af5d0"
+                "reference": "5c0478703f5e13850cf0b26ebfb5dcc2c69ebc18"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-velocity/zipball/30350909ca150ca184651e5445053eed499af5d0",
-                "reference": "30350909ca150ca184651e5445053eed499af5d0",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-velocity/zipball/5c0478703f5e13850cf0b26ebfb5dcc2c69ebc18",
+                "reference": "5c0478703f5e13850cf0b26ebfb5dcc2c69ebc18",
                 "shasum": ""
             },
             "require": {
@@ -12489,7 +12490,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/exponential-velocity/issues",
-                "source": "https://github.com/se7enxweb/exponential-velocity/tree/v0.0.5.2"
+                "source": "https://github.com/se7enxweb/exponential-velocity/tree/v0.0.5.4"
             },
             "funding": [
                 {
@@ -12517,7 +12518,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-30T02:14:26+00:00"
+            "time": "2027-01-01T22:10:21+00:00",
+            "published-time": "2027-01-02T00:43:46+00:00"
         },
         {
             "name": "se7enxweb/expquery-translator",
@@ -14233,16 +14235,16 @@
         },
         {
             "name": "se7enxweb/eztags",
-            "version": "v2.4.38",
+            "version": "v2.4.40",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/eztags.git",
-                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3"
+                "reference": "5a5c028ebbc785e92f0a4e0b3a2ee2ff27745774"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/97b82a5e369fb8d873925d42b9d0db864f4398e3",
-                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3",
+                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/5a5c028ebbc785e92f0a4e0b3a2ee2ff27745774",
+                "reference": "5a5c028ebbc785e92f0a4e0b3a2ee2ff27745774",
                 "shasum": ""
             },
             "require": {
@@ -14331,7 +14333,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-23T21:38:30+00:00"
+            "time": "2026-12-31T20:52:07+00:00",
+            "published-time": "2026-12-31T20:53:08+00:00"
         },
         {
             "name": "se7enxweb/ezupdate",
@@ -14722,16 +14725,16 @@
         },
         {
             "name": "se7enxweb/fieldtype-richtext",
-            "version": "v4.6.33.4",
+            "version": "v4.6.33.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/fieldtype-richtext.git",
-                "reference": "b66e4fcc6ce4715fa0c1b5f5d5084b1399e2bc3f"
+                "reference": "52a8932c87a2eb757f5b80d6c0c08cdb355ba719"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/fieldtype-richtext/zipball/b66e4fcc6ce4715fa0c1b5f5d5084b1399e2bc3f",
-                "reference": "b66e4fcc6ce4715fa0c1b5f5d5084b1399e2bc3f",
+                "url": "https://api.github.com/repos/se7enxweb/fieldtype-richtext/zipball/52a8932c87a2eb757f5b80d6c0c08cdb355ba719",
+                "reference": "52a8932c87a2eb757f5b80d6c0c08cdb355ba719",
                 "shasum": ""
             },
             "require": {
@@ -14795,10 +14798,10 @@
             ],
             "description": "Ibexa RichText Extension, including the RichText FieldType.",
             "support": {
-                "source": "https://github.com/se7enxweb/fieldtype-richtext/tree/v4.6.33.4"
+                "source": "https://github.com/se7enxweb/fieldtype-richtext/tree/v4.6.33.5"
             },
-            "time": "2026-12-31T15:57:47+00:00",
-            "published-time": "2026-12-31T16:48:30+00:00"
+            "time": "2027-01-02T04:31:46+00:00",
+            "published-time": "2027-01-02T04:33:40+00:00"
         },
         {
             "name": "se7enxweb/flysystem",
@@ -18221,16 +18224,16 @@
         },
         {
             "name": "se7enxweb/site-bundle",
-            "version": "3.0.9",
+            "version": "3.0.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-bundle.git",
-                "reference": "da370607f5cb1ecfbf809fad6920810de82a6c03"
+                "reference": "a8e6bfb19058648343965b0c99981d578868441b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/da370607f5cb1ecfbf809fad6920810de82a6c03",
-                "reference": "da370607f5cb1ecfbf809fad6920810de82a6c03",
+                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/a8e6bfb19058648343965b0c99981d578868441b",
+                "reference": "a8e6bfb19058648343965b0c99981d578868441b",
                 "shasum": ""
             },
             "require": {
@@ -18317,7 +18320,7 @@
                 "site-bundle"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/site-bundle/tree/3.4.0.1"
+                "source": "https://github.com/se7enxweb/site-bundle/tree/3.0.10"
             },
             "funding": [
                 {
@@ -18345,8 +18348,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2027-01-01T00:39:25+00:00",
-            "published-time": "2027-01-01T08:39:21+00:00"
+            "time": "2027-01-01T17:57:06+00:00",
+            "published-time": "2027-01-01T20:51:09+00:00"
         },
         {
             "name": "se7enxweb/site-installer-bundle",
