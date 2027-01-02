@@ -217,7 +217,7 @@ The `require` section of each line, reduced to the packages that define it:
 | Symfony | `se7enxweb/symfony v3.4.55` | same | `se7enxweb/symfony 5.4.x-dev`, `symfony/framework-bundle 5.4.*` | `symfony/framework-bundle 5.4.*` | `symfony/framework-bundle 7.4.*` |
 | Legacy kernel | `se7enxweb/exponential ^6.0.12`, `se7enxweb/legacy-bridge ^2.1` | same | `se7enxweb/legacy-bridge ^3.0` | through `se7enxweb/site-legacy-bundle v2.0.0` | none |
 | Site bundle | `se7enxweb/site-bundle ^1.7.4`, `se7enxweb/site-legacy-bundle ^1.4.5` | same | `se7enxweb/site-bundle ~2.1.5.1`, `se7enxweb/site-legacy-bundle ^2.0` | `se7enxweb/site-bundle ~3.0.6` | `se7enxweb/site-bundle 5.0.x-dev` |
-| Demo data | `se7enxweb/cjw-exponential-media-site-data ^1.0` | `netgen/media-site-data ~1.8.1` | `se7enxweb/media-site-data ~2.2.5.2` | `netgen/media-site-data ^3.3` | `netgen/media-site-data ^4.0` |
+| Demo data | `se7enxweb/cjw-exponential-media-site-data ^1.0` | `netgen/media-site-data ~1.8.1` | `se7enxweb/media-site-data ~2.2.5.2` | `netgen/media-site-data ^3.3` | `se7enxweb/media-site-data ^4.0.0.2` |
 | Installer bundle | `netgen/site-installer-bundle ^1.3` | same | `netgen/site-installer-bundle ^2.0` | `^3.1` | `^4.0` |
 | Exponential Platform Layouts | `netgen/layouts-standard ~1.4.0`, `se7enxweb/layouts-ezplatform ^1.4.11` | same | `netgen/layouts-standard ~1.4.0`, `netgen/layouts-ezplatform ~1.4.0` | `netgen/layouts-standard ~1.4.0`, `netgen/layouts-ibexa ~1.4.0` | `netgen/layouts-standard ~2.0.0`, `netgen/layouts-ibexa ~2.0.0` |
 | Site API | `netgen/ezplatform-site-api ^3.7` | same | `se7enxweb/ezplatform-site-api ~4.3` | `netgen/ibexa-site-api ^6.1.2` | `netgen/ibexa-site-api ^7.0` |
