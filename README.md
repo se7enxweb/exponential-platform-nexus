@@ -325,7 +325,8 @@ php bin/console ibexa:graphql:generate-schema                            # regen
 php bin/console lexik:jwt:generate-keypair                               # generate JWT keys
 php bin/console bazinga:js-translation:dump public/assets --merge-domains  # dump JS translations
 php bin/console liip:imagine:cache:remove                                # clear image variation cache
-php bin/console fos:httpcache:invalidate:tag ez-all                      # purge HTTP cache (all content pages)
+php bin/console cache:clear                                              # clear the Symfony caches and the built-in HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all                      # only behind Varnish: purge all pages
 ```
 
 ### Doctrine / Migrations

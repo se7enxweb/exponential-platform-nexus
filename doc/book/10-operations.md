@@ -270,22 +270,31 @@ TRUSTED_PROXIES=127.0.0.1
 ### 10.4.4 Purging by hand
 
 The repository purges what it knows about. Purge by hand after a deploy that changed templates, after editing
-configuration that changes output, and after a restore:
+configuration that changes output, and after a restore.
+
+The HTTP cache built into Exponential Platform ([10.4.2](#1042-the-local-proxy-per-line)) lies in the Symfony cache
+directory. `cache:clear` empties it:
+
+```bash
+php bin/console cache:clear --env=prod
+```
+
+Only behind Varnish, purge with the `fos:httpcache` commands:
 
 ```bash
 # everything the platform tagged (the tag every content response carries)
 php bin/console fos:httpcache:invalidate:tag ez-all --env=prod
 
-# a single path
-php bin/console fos:httpcache:invalidate:path /some/page --env=prod
+# a single page, with its full address
+php bin/console fos:httpcache:invalidate:path https://www.example.com/some/page --env=prod
 ```
 
 `ez-all` is the tag the bundle adds to every response (`ContentTagInterface::ALL_TAG` in `ibexa/http-cache`; the
 local purge client invalidates the same tag), and it is the tag the Deployer task `httpcache:invalidate` purges after
 a deploy. The `fos:httpcache:*` commands go through FOSHttpCache's proxy client, which the HTTP cache bundle
-configures as a Varnish client sending `PURGE` requests to `HTTPCACHE_PURGE_SERVER`: they are the tool for Varnish.
-With the local proxy, the store lives in the Symfony cache directory (`%kernel.cache_dir%/http_cache`, that is
-`var/cache/<env>/http_cache/`), so `cache:clear` empties it as well.
+configures as a Varnish client sending its requests to `HTTPCACHE_PURGE_SERVER`. On 1.1.0.x and later they do not
+empty the built-in cache (`%kernel.cache_dir%/http_cache`, that is `var/cache/<env>/http_cache/`): they stop with an
+error or report success, and the page stays old. On 1.0.0.x, `fos:httpcache:invalidate:tag ez-all` empties it too.
 
 The command `fos:httpcache:invalidate:path / --all` quoted in the `README.md` and `doc/sevenx/INSTALL.md` of the
 1.1.0.x to 1.3.0.x lines up to `v1.1.0.7`, `v1.2.0.0` and `1.3.0.5` (corrected since) does not exist in that form: `invalidate:path` takes only paths, and has no `--all` option.
@@ -629,8 +638,9 @@ Chapter [7](07-databases.md) and the Exponential 6 book's
 `VACUUM INTO` and restores.
 
 **After a restore,** in this order: put the database and the storage back, run `cache:clear --env=prod`, clear the
-persistence pool (`cache:pool:clear`), run a full reindex ([10.7.2](#1072-reindexing)), purge the HTTP cache
-(`fos:httpcache:invalidate:tag ez-all`), and on the legacy lines clear the legacy caches. Then check the front page,
+persistence pool (`cache:pool:clear`), run a full reindex ([10.7.2](#1072-reindexing)), empty the
+HTTP cache (`cache:clear --env=prod` once more for the built-in one; only behind Varnish
+`fos:httpcache:invalidate:tag ez-all`), and on the legacy lines clear the legacy caches. Then check the front page,
 an image, a search and a login to the administration interface.
 
 Exponential Platform Layouts lives in the database and comes back with it. To move single layouts between installations, Layouts
@@ -695,7 +705,8 @@ substitute the names from [10.1](#101-the-operators-map-per-line) for the other 
 5. Generate the GraphQL schema if you use GraphQL: `ibexa:graphql:generate-schema` (`ezplatform:` on 1.0.0.x).
 6. Clear and warm the Symfony cache: `cache:clear --env=prod`, `cache:warmup --env=prod`, as the web user.
 7. Reload PHP: Exponential Velocity (10.12.2) or PHP-FPM, so no process keeps old code.
-8. Purge the HTTP cache if templates or output changed: `fos:httpcache:invalidate:tag ez-all`.
+8. Empty the HTTP cache if templates or output changed. Step 6 has already emptied the built-in one. Only behind
+   Varnish, purge it now: `fos:httpcache:invalidate:tag ez-all`.
 9. Restart Messenger workers if you run any: `messenger:stop-workers`.
 10. Check: the front page, a content page with images, search, and the administration login.
 
@@ -752,7 +763,8 @@ in release directories: tests, upload of `.env.local`, `deploy:vendors`, front-e
 Sentry release, `deploy:cache:clear`, `deploy:cache:warmup`, `deploy:writable`, `database:kaliop:migrate`, the
 `current` symlink, `server:symlink_public` and an OPcache reset through cachetool; after a successful deploy it runs
 `httpcache:invalidate` (by default `fos:httpcache:invalidate:tag ez-all`, or a Varnish ban when
-`http_cache_invalidate_method` is `varnish`).
+`http_cache_invalidate_method` is `varnish`). Keep that task only when Varnish is in front; the built-in HTTP cache
+lies in the release's own `var/cache/`, so every release starts with an empty one.
 
 Before using it, replace every example value in `deploy/hosts.php` and `deploy/parameters.php`: the host names, users,
 paths, the repository URL (`git@bitbucket.org:netgen/example.git`), the Sentry organisation and tokens, and the PHP
