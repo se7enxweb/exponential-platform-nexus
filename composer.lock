@@ -12434,16 +12434,16 @@
         },
         {
             "name": "se7enxweb/exponential-velocity",
-            "version": "v0.0.5.2",
+            "version": "v0.0.5.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-velocity.git",
-                "reference": "30350909ca150ca184651e5445053eed499af5d0"
+                "reference": "5c0478703f5e13850cf0b26ebfb5dcc2c69ebc18"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-velocity/zipball/30350909ca150ca184651e5445053eed499af5d0",
-                "reference": "30350909ca150ca184651e5445053eed499af5d0",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-velocity/zipball/5c0478703f5e13850cf0b26ebfb5dcc2c69ebc18",
+                "reference": "5c0478703f5e13850cf0b26ebfb5dcc2c69ebc18",
                 "shasum": ""
             },
             "require": {
@@ -12490,7 +12490,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/exponential-velocity/issues",
-                "source": "https://github.com/se7enxweb/exponential-velocity/tree/v0.0.5.2"
+                "source": "https://github.com/se7enxweb/exponential-velocity/tree/v0.0.5.4"
             },
             "funding": [
                 {
@@ -12518,7 +12518,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-30T02:14:26+00:00"
+            "time": "2027-01-01T22:10:21+00:00",
+            "published-time": "2027-01-02T00:43:46+00:00"
         },
         {
             "name": "se7enxweb/expquery-translator",
@@ -14234,16 +14235,16 @@
         },
         {
             "name": "se7enxweb/eztags",
-            "version": "v2.4.38",
+            "version": "v2.4.40",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/eztags.git",
-                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3"
+                "reference": "5a5c028ebbc785e92f0a4e0b3a2ee2ff27745774"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/97b82a5e369fb8d873925d42b9d0db864f4398e3",
-                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3",
+                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/5a5c028ebbc785e92f0a4e0b3a2ee2ff27745774",
+                "reference": "5a5c028ebbc785e92f0a4e0b3a2ee2ff27745774",
                 "shasum": ""
             },
             "require": {
@@ -14332,7 +14333,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-23T21:38:30+00:00"
+            "time": "2026-12-31T20:52:07+00:00",
+            "published-time": "2026-12-31T20:53:08+00:00"
         },
         {
             "name": "se7enxweb/ezupdate",
