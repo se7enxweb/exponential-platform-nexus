@@ -93,6 +93,25 @@ ls -dt var/cache/*/ | head -3                                # the environments 
   php bin/console cache:clear
   ```
 
+### `Class "Predis\Profile\Factory" not found` while a project is created (1.0.0.x, 2.5)
+
+- **Symptom:** `composer create-project` stops at the first `cache:clear`. All packages are installed, the assets are not
+  built.
+- **Cause:** the development configuration defined a Redis client of the type `predis`, which the Redis bundle can only
+  build with `predis/predis` 1. The project installs version 3. `1.0.0.19` and `v2.5.0.15` are affected, in the
+  development environment only.
+- **Fix:** create the project with `1.0.0.20` or `v2.5.0.16`, or newer. To finish a project that stopped, set
+  `profiler_storage_driver: phpredis` in `app/config/default_parameters.yml`. With the PHP extension `redis` installed,
+  also add `logging: false` to the client `symfony_profiler` below `snc_redis:` in `app/config/dev/config.yml`. Then run the
+  scripts again in the project root:
+
+  ```bash
+  export DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider
+  composer install
+  ```
+
+- **With `profiler_storage: redis`:** the profiler needs the PHP extension `redis` and the driver `phpredis`.
+
 ### Upstream package installed next to its fork (1.3.0.x)
 
 - **Symptom:** HTTP 500 with `Call to undefined method Netgen\Layouts\...\Parameter::isEmpty()`, or RichText fails
@@ -149,9 +168,8 @@ ls -dt var/cache/*/ | head -3                                # the environments 
 
 - **Cause:** webpack-cli 3 loads `v8-compile-cache`, which compiles every file as a CommonJS script. Current versions of
   small packages such as `async-function` offer Node.js an ES module as well, and that file then fails.
-- **Fix:** use the npm scripts, which set `DISABLE_V8_COMPILE_CACHE=1`. Composer's asset script, which
-  `composer create-project` and `composer install` run, and a direct call of `encore` do not go through them; set both
-  variables yourself:
+- **Fix:** use the npm scripts, which set `DISABLE_V8_COMPILE_CACHE=1`. Composer runs them too since `1.0.0.20` and
+  `v2.5.0.16`. In an older project, and for a direct call of `encore`, set both variables yourself:
 
   ```bash
   export DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider

@@ -8,6 +8,8 @@ services:
         calls:
             - [setInstallerDataPath, ["%kernel.project_dir%/vendor/se7enxweb/cjw-exponential-media-site-data/cjw-exponential-media"]]
             - [setProjectDir, ["%kernel.project_dir%"]]
+            - [setEnvironment, ["%kernel.environment%"]]
+            - [setDispatcher, ["@event_dispatcher"]]
             - [setStoragePath, [ezpublish_legacy/var/site/storage]]
         parent: ezplatform.installer.db_based_installer
         tags:
