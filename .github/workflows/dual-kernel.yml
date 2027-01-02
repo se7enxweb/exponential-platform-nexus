@@ -36,6 +36,39 @@ jobs:
           composer --version
           composer audit --locked --abandoned=ignore
 
+  new-project:
+    # The first command of the README in development, with Composer's scripts and without a variable of this workflow
+    name: New project in development, as the README says
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: template
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_sqlite, sqlite3
+          # The value of the installation guide
+          ini-values: memory_limit=2G, date.timezone=UTC
+          coverage: none
+          tools: composer
+
+      - name: composer create-project
+        run: |
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          mv template/.git "$RUNNER_TEMP/template.git"
+          env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8 composer create-project se7enxweb/exponential-platform-nexus:6.0.0.999 project --no-interaction \
+            --repository '{"type":"path","url":"template","options":{"symlink":false,"versions":{"se7enxweb/exponential-platform-nexus":"6.0.0.999"}}}'
+
+      - name: The console in development and in production
+        working-directory: project
+        run: |
+          echo "APP_SECRET=$(openssl rand -hex 16)" >> .env.local
+          for e in dev prod; do env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8 php bin/console cache:clear --env=$e; done
+
   install:
     runs-on: ubuntu-latest
     timeout-minutes: 60
