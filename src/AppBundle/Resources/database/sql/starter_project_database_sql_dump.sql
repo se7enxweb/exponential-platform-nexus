@@ -42898,7 +42898,7 @@ CREATE TABLE `ezuser` (
 
 LOCK TABLES `ezuser` WRITE;
 /*!40000 ALTER TABLE `ezuser` DISABLE KEYS */;
-INSERT INTO `ezuser` VALUES (10,'nospam@ez.no','anonymous','$2y$10$35gOSQs6JK4u4whyERaeUuVeQBi2TUBIZIfP7HEj7sfz.MxvTuOeC',7,1770191485);
+INSERT INTO `ezuser` VALUES (10,'anonymous@example.com','anonymous','$2y$10$35gOSQs6JK4u4whyERaeUuVeQBi2TUBIZIfP7HEj7sfz.MxvTuOeC',7,1770191485);
 INSERT INTO `ezuser` VALUES (14,'info@example.org','admin','$2y$10$FDn9NPwzhq85cLLxfD5Wu.L3SL3Z/LNCvhkltJUV0wcJj7ciJg2oy',7,1770191485);
 INSERT INTO `ezuser` VALUES (189,'project.editor@example.org','project.editor','$2y$10$FDn9NPwzhq85cLLxfD5Wu.L3SL3Z/LNCvhkltJUV0wcJj7ciJg2oy',7,1770191485);
 INSERT INTO `ezuser` VALUES (455,'project.admin@example.org','project.admin','$2y$10$FDn9NPwzhq85cLLxfD5Wu.L3SL3Z/LNCvhkltJUV0wcJj7ciJg2oy',7,1770191485);
