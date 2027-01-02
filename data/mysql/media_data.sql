@@ -1776,7 +1776,7 @@ INSERT INTO `ezcontentobject_attribute` VALUES (2955,11,0,640,235,NULL,NULL,'<?x
 INSERT INTO `ezcontentobject_attribute` VALUES (2956,11,0,641,235,NULL,NULL,NULL,'ezstring','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (2957,11,0,642,235,NULL,NULL,NULL,'ezemail','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (2959,11,0,644,235,NULL,NULL,NULL,'eztext','eng-GB',2,0,'');
-INSERT INTO `ezcontentobject_attribute` VALUES (2960,11,0,646,235,NULL,NULL,'test@netgen.io','ezemail','eng-GB',2,0,'test@netgen.io');
+INSERT INTO `ezcontentobject_attribute` VALUES (2960,11,0,646,235,NULL,NULL,'you@example.com','ezemail','eng-GB',2,0,'you@example.com');
 INSERT INTO `ezcontentobject_attribute` VALUES (2961,11,0,696,235,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ezxhtml=\"http://ibexa.co/xmlns/dxp/docbook/xhtml\" xmlns:ezcustom=\"http://ibexa.co/xmlns/dxp/docbook/custom\" version=\"5.0-variant ezpublish-1.0\"><title ezxhtml:level=\"2\">Thank you! </title><para>We appreciate your interest and will respond to your inquiry as soon as possible. If you have any further questions or concerns, please do not hesitate to reach out. Have a great day!</para></section>\n','ezrichtext','eng-GB',2,0,'Thank you! ');
 INSERT INTO `ezcontentobject_attribute` VALUES (2962,1,0,405,236,0,NULL,'Authors','ezstring','eng-GB',3,0,'authors');
 INSERT INTO `ezcontentobject_attribute` VALUES (2963,1,0,824,237,0,NULL,'John Doe','ezstring','eng-GB',3,0,'john doe');
@@ -2962,7 +2962,7 @@ INSERT INTO `ezcontentobject_attribute` VALUES (4474,3,0,640,379,NULL,NULL,'<?xm
 INSERT INTO `ezcontentobject_attribute` VALUES (4475,3,0,641,379,NULL,NULL,NULL,'ezstring','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (4476,3,0,642,379,NULL,NULL,NULL,'ezemail','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (4478,3,0,644,379,NULL,NULL,NULL,'eztext','eng-GB',2,0,'');
-INSERT INTO `ezcontentobject_attribute` VALUES (4479,3,0,646,379,NULL,NULL,'test@netgen.io','ezemail','eng-GB',2,0,'test@netgen.io');
+INSERT INTO `ezcontentobject_attribute` VALUES (4479,3,0,646,379,NULL,NULL,'you@example.com','ezemail','eng-GB',2,0,'you@example.com');
 INSERT INTO `ezcontentobject_attribute` VALUES (4480,3,0,696,379,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" version=\"5.0-variant ezpublish-1.0\"/>\n','ezrichtext','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (4483,11,0,647,381,0,NULL,'Gallery test','ezstring','eng-GB',2,0,'gallery test');
 INSERT INTO `ezcontentobject_attribute` VALUES (4484,11,0,838,381,0,NULL,'','ezstring','eng-GB',2,0,'');
@@ -4950,7 +4950,7 @@ INSERT INTO `ezcontentobject_attribute` VALUES (18259,12,0,1337,671,NULL,NULL,NU
 INSERT INTO `ezcontentobject_attribute` VALUES (18260,12,0,1343,671,NULL,NULL,NULL,'ezbinaryfile','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (18261,12,0,1344,671,NULL,NULL,NULL,'ezbinaryfile','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (18262,12,0,1345,671,NULL,0,NULL,'ezboolean','eng-GB',2,0,'');
-INSERT INTO `ezcontentobject_attribute` VALUES (18263,12,0,1339,671,NULL,NULL,'test@netgen.io','ezemail','eng-GB',2,0,'test@netgen.io');
+INSERT INTO `ezcontentobject_attribute` VALUES (18263,12,0,1339,671,NULL,NULL,'you@example.com','ezemail','eng-GB',2,0,'you@example.com');
 INSERT INTO `ezcontentobject_attribute` VALUES (18264,12,0,1340,671,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ezxhtml=\"http://ibexa.co/xmlns/dxp/docbook/xhtml\" xmlns:ezcustom=\"http://ibexa.co/xmlns/dxp/docbook/custom\" version=\"5.0-variant ezpublish-1.0\"><title ezxhtml:level=\"2\">Thank you!</title><para>We appreciate your interest in joining our team and will carefully review your qualifications. We will be in touch with you soon to discuss the next steps in the hiring process. </para><para>If you have any further questions or concerns, please do not hesitate to reach out.</para></section>\n','ezrichtext','eng-GB',2,0,'Thank you!');
 INSERT INTO `ezcontentobject_attribute` VALUES (18265,12,0,1341,671,NULL,NULL,NULL,'ezstring','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (18266,12,0,1342,671,NULL,NULL,'form-job-application','ezstring','eng-GB',2,0,'form-job-application');
@@ -4961,7 +4961,7 @@ INSERT INTO `ezcontentobject_attribute` VALUES (18270,13,0,1324,672,NULL,NULL,NU
 INSERT INTO `ezcontentobject_attribute` VALUES (18271,13,0,1332,672,NULL,NULL,NULL,'ezstring','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (18272,13,0,1325,672,NULL,NULL,NULL,'ezemail','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (18273,13,0,1327,672,NULL,NULL,NULL,'eztext','eng-GB',2,0,'');
-INSERT INTO `ezcontentobject_attribute` VALUES (18274,13,0,1328,672,NULL,NULL,'test@netgen.io','ezemail','eng-GB',2,0,'test@netgen.io');
+INSERT INTO `ezcontentobject_attribute` VALUES (18274,13,0,1328,672,NULL,NULL,'you@example.com','ezemail','eng-GB',2,0,'you@example.com');
 INSERT INTO `ezcontentobject_attribute` VALUES (18275,13,0,1329,672,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ezxhtml=\"http://ibexa.co/xmlns/dxp/docbook/xhtml\" xmlns:ezcustom=\"http://ibexa.co/xmlns/dxp/docbook/custom\" version=\"5.0-variant ezpublish-1.0\"><title ezxhtml:level=\"2\">Thank you for contacting us!</title><para>We appreciate your interest and will respond to your inquiry as soon as possible. If you have any further questions or concerns, please do not hesitate to reach out. </para><para>Have a great day!</para></section>\n','ezrichtext','eng-GB',2,0,'Thank you for contacting us!');
 INSERT INTO `ezcontentobject_attribute` VALUES (18276,13,0,1330,672,NULL,NULL,NULL,'ezstring','eng-GB',2,0,'');
 INSERT INTO `ezcontentobject_attribute` VALUES (18277,13,0,1331,672,NULL,NULL,'form-lead','ezstring','eng-GB',2,0,'form-lead');
@@ -5170,7 +5170,7 @@ INSERT INTO `ezcontentobject_attribute` VALUES (18804,13,0,1321,672,NULL,NULL,'<
 INSERT INTO `ezcontentobject_attribute` VALUES (18805,13,0,1383,672,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ezxhtml=\"http://ibexa.co/xmlns/dxp/docbook/xhtml\" xmlns:ezcustom=\"http://ibexa.co/xmlns/dxp/docbook/custom\" version=\"5.0-variant ezpublish-1.0\"><para>Ich habe die <link xlink:href=\"ezlocation://508\" xlink:show=\"none\" xlink:title=\"\">Datenschutzbestimmungen</link> gelesen und stimme ihnen zu.</para></section>\n','ezrichtext','ger-DE',4,0,'Ich habe die');
 INSERT INTO `ezcontentobject_attribute` VALUES (18806,13,0,1384,672,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ezxhtml=\"http://ibexa.co/xmlns/dxp/docbook/xhtml\" xmlns:ezcustom=\"http://ibexa.co/xmlns/dxp/docbook/custom\" version=\"5.0-variant ezpublish-1.0\"><para>Ich bin damit einverstanden, Marketing- und Werbematerial von Bold Agency zu erhalten. Ich kann mich jederzeit wieder abmelden.</para></section>\n','ezrichtext','ger-DE',4,0,'Ich bin damit einverstanden, Marketing- und Werbematerial von Bold Agency zu erhalten. Ich kann mich jederzeit wieder abmelden.');
 INSERT INTO `ezcontentobject_attribute` VALUES (18807,13,0,1385,672,NULL,NULL,NULL,'ezstring','ger-DE',4,0,'');
-INSERT INTO `ezcontentobject_attribute` VALUES (18808,13,0,1328,672,NULL,NULL,'test@netgen.io','ezemail','ger-DE',4,0,'test@netgen.io');
+INSERT INTO `ezcontentobject_attribute` VALUES (18808,13,0,1328,672,NULL,NULL,'you@example.com','ezemail','ger-DE',4,0,'you@example.com');
 INSERT INTO `ezcontentobject_attribute` VALUES (18809,13,0,1329,672,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ezxhtml=\"http://ibexa.co/xmlns/dxp/docbook/xhtml\" xmlns:ezcustom=\"http://ibexa.co/xmlns/dxp/docbook/custom\" version=\"5.0-variant ezpublish-1.0\"><title ezxhtml:level=\"2\">Vielen Dank für Ihre Kontaktaufnahme mit uns!</title><para>Wir freuen uns über Ihr Interesse und werden Ihre Anfrage so schnell wie möglich beantworten. Sollten Sie weitere Fragen oder Anliegen haben, zögern Sie bitte nicht, uns zu kontaktieren.</para><para>Wir wünschen Ihnen einen schönen Tag!</para></section>\n','ezrichtext','ger-DE',4,0,'Vielen Dank für Ihre Kontaktaufnahme mit uns!');
 INSERT INTO `ezcontentobject_attribute` VALUES (18810,13,0,1374,672,NULL,NULL,'Zweiter Vorname','ezstring','ger-DE',4,0,'zweiter vorname');
 INSERT INTO `ezcontentobject_attribute` VALUES (18811,13,0,1324,672,NULL,NULL,NULL,'ezstring','ger-DE',4,0,'');
@@ -5189,7 +5189,7 @@ INSERT INTO `ezcontentobject_attribute` VALUES (18823,12,0,1344,671,NULL,NULL,NU
 INSERT INTO `ezcontentobject_attribute` VALUES (18824,12,0,1380,671,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ezxhtml=\"http://ibexa.co/xmlns/dxp/docbook/xhtml\" xmlns:ezcustom=\"http://ibexa.co/xmlns/dxp/docbook/custom\" version=\"5.0-variant ezpublish-1.0\"><para>Ich habe die <link xlink:href=\"ezlocation://508\" xlink:show=\"none\" xlink:title=\"\">Datenschutzbestimmungen</link> gelesen und stimme ihnen zu.</para></section>\n','ezrichtext','ger-DE',4,0,'Ich habe die');
 INSERT INTO `ezcontentobject_attribute` VALUES (18825,12,0,1379,671,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ezxhtml=\"http://ibexa.co/xmlns/dxp/docbook/xhtml\" xmlns:ezcustom=\"http://ibexa.co/xmlns/dxp/docbook/custom\" version=\"5.0-variant ezpublish-1.0\"><para>Ich bin damit einverstanden, Marketing- und Werbematerial von Bold Agency zu erhalten. Ich kann mich jederzeit wieder abmelden.</para></section>\n','ezrichtext','ger-DE',4,0,'Ich bin damit einverstanden, Marketing- und Werbematerial von Bold Agency zu erhalten. Ich kann mich jederzeit wieder abmelden.');
 INSERT INTO `ezcontentobject_attribute` VALUES (18826,12,0,1378,671,NULL,NULL,NULL,'ezstring','ger-DE',4,0,'');
-INSERT INTO `ezcontentobject_attribute` VALUES (18827,12,0,1339,671,NULL,NULL,'test@netgen.io','ezemail','ger-DE',4,0,'test@netgen.io');
+INSERT INTO `ezcontentobject_attribute` VALUES (18827,12,0,1339,671,NULL,NULL,'you@example.com','ezemail','ger-DE',4,0,'you@example.com');
 INSERT INTO `ezcontentobject_attribute` VALUES (18828,12,0,1340,671,NULL,NULL,'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<section xmlns=\"http://docbook.org/ns/docbook\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:ezxhtml=\"http://ibexa.co/xmlns/dxp/docbook/xhtml\" xmlns:ezcustom=\"http://ibexa.co/xmlns/dxp/docbook/custom\" version=\"5.0-variant ezpublish-1.0\"><title ezxhtml:level=\"2\">Wir danken Ihnen!</title><para>Wir freuen uns über Ihr Interesse an einer Mitarbeit in unserem Team und werden Ihre Qualifikationen sorgfältig prüfen. Wir werden uns in Kürze mit Ihnen in Verbindung setzen, um die nächsten Schritte im Einstellungsprozess zu besprechen.</para><para>Sollten Sie weitere Fragen oder Anliegen haben, zögern Sie bitte nicht, uns zu kontaktieren.</para></section>\n','ezrichtext','ger-DE',4,0,'Wir danken Ihnen!');
 INSERT INTO `ezcontentobject_attribute` VALUES (18829,12,0,1372,671,NULL,NULL,'Zweiter Vorname','ezstring','ger-DE',4,0,'zweiter vorname');
 INSERT INTO `ezcontentobject_attribute` VALUES (18830,12,0,1335,671,NULL,NULL,NULL,'ezstring','ger-DE',4,0,'');
@@ -10564,8 +10564,8 @@ INSERT INTO `ezurlalias_ml_incr` VALUES (486);
 -- Dumping data for table `ezuser`
 --
 
-INSERT INTO `ezuser` VALUES (10,'nospam@ez.no','anonymous','$2y$10$35gOSQs6JK4u4whyERaeUuVeQBi2TUBIZIfP7HEj7sfz.MxvTuOeC',7,NULL);
-INSERT INTO `ezuser` VALUES (14,'info@netgen.io','admin','$2y$10$FDn9NPwzhq85cLLxfD5Wu.L3SL3Z/LNCvhkltJUV0wcJj7ciJg2oy',7,NULL);
+INSERT INTO `ezuser` VALUES (10,'anonymous@example.com','anonymous','$2y$10$35gOSQs6JK4u4whyERaeUuVeQBi2TUBIZIfP7HEj7sfz.MxvTuOeC',7,NULL);
+INSERT INTO `ezuser` VALUES (14,'admin@example.com','admin','$2y$10$FDn9NPwzhq85cLLxfD5Wu.L3SL3Z/LNCvhkltJUV0wcJj7ciJg2oy',7,NULL);
 
 --
 -- Dumping data for table `ezuser_accountkey`
