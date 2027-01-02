@@ -93,13 +93,38 @@
   `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`, `sockets`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP;
   verify with `php -m | grep -i sqlite`)
-- `memory_limit` ≥ 256M (512M recommended)
+- `memory_limit`: 2G (or `-1`) on the command line, see [Memory for Composer and the console](#memory-for-composer-and-the-console); at least 256M, better 512M, for the web server
 - `date.timezone` must be set in `php.ini`
 - `max_execution_time` ≥ 120 (300 recommended for CLI operations)
 
 > **PHP 8.4.1 minimum is non-negotiable** for this project. The `composer.json` declares
 > `"php": ">=8.4.1"`. The 7x forks in this project exist specifically because upstream
 > packages had regressions under PHP 8.4 that were not fixed in time.
+
+### Memory for Composer and the console
+
+Set this before you create the project. Otherwise Composer can stop while it builds the cache, and the project stays
+incomplete. PHP uses a `php.ini` of its own on the command line in many installations. This names the file:
+
+```bash
+php --ini
+```
+
+Look at "Loaded Configuration File". PHP 8.5 prints the path in quotation marks; leave them out when you open the file.
+Set there:
+
+```ini
+memory_limit = 2G
+```
+
+`-1`, for no limit, works too. The web server does not need this value.
+
+`COMPOSER_MEMORY_LIMIT=-1` is not enough on this line: it does not reach the console commands that Composer starts.
+
+**Did `composer create-project` already stop for lack of memory?** Set the value, go to the folder of the project and run
+`composer install`. It runs the missing steps.
+
+Deutsch: [doc/ger-de/memory-for-composer.md](../ger-de/memory-for-composer.md)
 
 ### Web Server
 
