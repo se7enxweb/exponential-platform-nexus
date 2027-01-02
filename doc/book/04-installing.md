@@ -531,8 +531,8 @@ agree. For development set `APP_ENV=dev` there and give the web server the same 
 `dev/ibexa_siteaccess.yaml`; `dev/app.yaml` sets the location IDs the designs need (Fit & Healthy root 385, Bold
 Agency root 386, site info 65 and 442) and the domains (`localhost`). Since `1.3.0.6` the line also ships
 `prod.yaml` with the same location IDs, the domain and the information collection addresses taken from
-`SITE_DOMAIN`, `COLLECTED_INFO_SENDER` and `COLLECTED_INFO_RECIPIENT`, and an empty Google Tag Manager code instead of
-the demo's; `1.3.0.5` and older ship only `dev.yaml`. `deploy/files/.env.local.prod` sets `SERVER_ENVIRONMENT=prod`,
+`SITE_DOMAIN`, `COLLECTED_INFO_SENDER` and `COLLECTED_INFO_RECIPIENT`, and an empty Google Tag Manager code;
+`1.3.0.5` and older ship only `dev.yaml`. `deploy/files/.env.local.prod` sets `SERVER_ENVIRONMENT=prod`,
 which therefore needs `1.3.0.6` or newer.
 
 ### Step 2: install
@@ -609,11 +609,11 @@ Differences from the older lines:
 - **The database error names the right file** with core `v5.0.9`: when the database cannot be created, the message
   points to `DATABASE_URL` in `.env.local`. Older cores tell you to check `app/config/parameters.yml`, a file this
   line does not have.
-- **The images** come from `vendor/netgen/media-site-data/netgen-media/storage` and are copied to
+- **The images** come from `vendor/se7enxweb/media-site-data/netgen-media/storage` and are copied to
   `public/var/site/storage`, unless that directory already has files (`... already exists and is not empty, skipping`).
 - Available types: `exponential-media` (the demo), `exponential-oss` (the clean platform content; registered by the
   core package and again by the project's `src/Installer/ExponentialOssInstaller.php`), `ibexa-oss` (the default when no
-  type is given) and `netgen-media` (MySQL data of `netgen/media-site-data`). `php bin/console exponential:install --help`
+  type is given) and `netgen-media` (MySQL data of `se7enxweb/media-site-data`). `php bin/console exponential:install --help`
   lists them for your checkout.
 - **The settings of this project belong to the demo of `exponential-media`.** With any other type, first change the
   languages of the siteaccesses in `config/app/packages/ibexa_siteaccess.yaml`: as long as they name a language that is

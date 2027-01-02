@@ -50,7 +50,7 @@ the branch named, on 5 October 2026. Old product names appear only where they na
 | Netgen Site API | `netgen/ezplatform-site-api ^3.7` | `se7enxweb/ezplatform-site-api ~4.3` | `netgen/ibexa-site-api ^6.1.2` (locked 6.3.1) | `netgen/ibexa-site-api ^7.0` (locked 7.0.0) |
 | Netgen Tags | `se7enxweb/tagsbundle ^3.4` | 4.x, through the site bundle (not required directly) | `netgen/tagsbundle` (locked 5.3.1) | `netgen/tagsbundle` (locked 6.0.2) |
 | Site bundle | `se7enxweb/site-bundle ^1.7.4` | `se7enxweb/site-bundle ~2.1.5.1` | `se7enxweb/site-bundle ~3.0.6` | `se7enxweb/site-bundle 5.0.x-dev` |
-| Demo data package | `master`: `se7enxweb/cjw-exponential-media-site-data ^1.0`; branch `1.0.0.x`: `netgen/media-site-data ~1.8.1` | `se7enxweb/media-site-data ~2.2.5.2` | `netgen/media-site-data ^3.3` | `netgen/media-site-data ^4.0` |
+| Demo data package | `master`: `se7enxweb/cjw-exponential-media-site-data ^1.0`; branch `1.0.0.x`: `netgen/media-site-data ~1.8.1` | `se7enxweb/media-site-data ~2.2.5.2` | `netgen/media-site-data ^3.3` | `se7enxweb/media-site-data ^4.0.0.2` |
 | Migration bundle | `se7enxweb/ezmigrationbundle ^5.9.4` | `se7enxweb/ezmigrationbundle ^6.0` | `tanoconsulting/ibexa-migration-bundle` (locked 1.0.5) | `mrk-te/ibexa-migration-bundle2` (locked 3.0.0) |
 | Information collection | `netgen/information-collection-bundle ^1.9` | `se7enxweb/information-collection-bundle ^2.0` | `netgen/information-collection-bundle ^3.0@alpha` | `netgen/information-collection-bundle ^4.0@alpha` |
 
