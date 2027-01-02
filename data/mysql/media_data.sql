@@ -8021,14 +8021,14 @@ INSERT INTO `ezurl` VALUES (347,1535053416,1,0,1535053416,'de44661ae7318231af21b
 INSERT INTO `ezurl` VALUES (348,1535053729,1,0,1535053729,'5f75da2e1e937e6d817855e3bace4da8','https://unsplash.com/photos/inJF419mrPE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText');
 INSERT INTO `ezurl` VALUES (352,1669666536,1,0,1669666536,'93aa993eae84e88ebd5b994350fea3e9','https://www.netgen.io');
 INSERT INTO `ezurl` VALUES (353,1669666944,1,0,1669666944,'3225e6d48c4b97dad176bc3f76c7fbc3','#openpositions');
-INSERT INTO `ezurl` VALUES (354,1669667575,1,0,1669667575,'97f2cb53a0ea269a5f62643996ae47c6','mailto:contact@netgen.io');
+INSERT INTO `ezurl` VALUES (354,1669667575,1,0,1669667575,'97f2cb53a0ea269a5f62643996ae47c6','mailto:you@example.com');
 INSERT INTO `ezurl` VALUES (355,1669669174,1,0,1669669174,'d82a89069315e9cbebb04781d226b404','https://netgen.io');
 INSERT INTO `ezurl` VALUES (356,1669669642,1,0,1669669642,'a62a49d47810fb531ebee48becfa9ae8','https://linkedin.com');
 INSERT INTO `ezurl` VALUES (357,1671752893,1,0,1671752893,'a24a5be7a6076556c8c2f16e5065bd40','https://www.facebook.com');
 INSERT INTO `ezurl` VALUES (358,1671752893,1,0,1671752893,'196287304fd73ddd3ebae44cfad2d6fb','https://www.twitter.com');
 INSERT INTO `ezurl` VALUES (359,1671752893,1,0,1671752893,'81baa2bda524b19dddf2507580b95e0b','https://www.instagram.com');
 INSERT INTO `ezurl` VALUES (360,1671752893,1,0,1671752893,'06cda0335c4acf2cd6035a1c46478678','https://www.linkedin.com');
-INSERT INTO `ezurl` VALUES (362,1674751655,1,0,1674751655,'c720a7b67bd7c4ccfb30e82645d9e13e','mailto:contact@netgen.io');
+INSERT INTO `ezurl` VALUES (362,1674751655,1,0,1674751655,'9475cb4abd06a395612b33ad8278f61a','mailto:you@example.com');
 INSERT INTO `ezurl` VALUES (363,1675717530,1,0,1675717530,'10ca835ffb9fe69461439a9df3510350','https://www.glassdoor.com');
 INSERT INTO `ezurl` VALUES (364,1676030957,1,0,1676030957,'8ffdefbdec956b595d257f0aaeefd623','https://www.google.com');
 INSERT INTO `ezurl` VALUES (366,1676389613,1,0,1676389613,'19513f27c13e7e7cfa2b8062d40c33a0','https://www.youtube.com/watch?v=u31qwQUeGuM');
