@@ -48,7 +48,6 @@ jobs:
             - name: Composer install with all scripts
               run: |
                   env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8 bash -e <<'EOF'
-                  export DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider
                   composer install --no-interaction --no-progress
                   EOF
 
@@ -150,7 +149,11 @@ jobs:
                   [ -e web/bundles/app ] || ln -s ../../src/AppBundle/Resources/public web/bundles/app
 
             - name: Install the demo content (doc/INSTALL.md, step 2)
-              run: php -d memory_limit=-1 bin/console ezplatform:install exponential-cjw -vv
+              run: |
+                  set -o pipefail
+                  php -d memory_limit=-1 bin/console ezplatform:install exponential-cjw -vv | tee var/install.txt
+                  # every table and column of the installed legacy kernel has to be there
+                  if grep -A99 'are still missing in the database' var/install.txt; then exit 1; fi
 
             - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
               with:
