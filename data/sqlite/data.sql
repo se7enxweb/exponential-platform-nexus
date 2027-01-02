@@ -1271,7 +1271,7 @@ INSERT INTO "ezcontentobject_attribute" VALUES (0,641,196,0,NULL,'','ezstring',2
 INSERT INTO "ezcontentobject_attribute" VALUES (0,642,196,0,NULL,'','ezemail',2422,'eng-GB',2,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,643,196,0,NULL,'','ezstring',2423,'eng-GB',2,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,644,196,0,NULL,'','eztext',2424,'eng-GB',2,0,'',1);
-INSERT INTO "ezcontentobject_attribute" VALUES (0,646,196,0,NULL,'info@netgen.hr','ezemail',2425,'eng-GB',2,0,'info@netgen.hr',1);
+INSERT INTO "ezcontentobject_attribute" VALUES (0,646,196,0,NULL,'you@example.com','ezemail',2425,'eng-GB',2,0,'you@example.com',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,696,196,0,1045487555,'<section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/"/>','ezxmltext',2426,'eng-GB',2,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,647,197,0,NULL,'Gallery test','ezstring',2427,'eng-GB',2,0,'gallery test',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,838,197,0,NULL,'','ezstring',2428,'eng-GB',2,0,'',1);
@@ -2447,8 +2447,8 @@ INSERT INTO "ezcontentobject_attribute" VALUES (0,1384,1390,0,1045487555,'<secti
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1384,1390,0,1045487555,'<?xml version="1.0" encoding="utf-8"?>' || char(10) || '<section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/"><paragraph>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. </paragraph></section>' || char(10),'ezxmltext',13984,'ger-DE',4,0,'',2);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1385,1390,0,1045487555,'<section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/"><paragraph> At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet</paragraph></section>','ezxmltext',13985,'ger-DE',4,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1385,1390,0,1045487555,'<?xml version="1.0" encoding="utf-8"?>' || char(10) || '<section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/"><paragraph> At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet</paragraph></section>' || char(10),'ezxmltext',13985,'ger-DE',4,0,'',2);
-INSERT INTO "ezcontentobject_attribute" VALUES (0,1386,1390,0,NULL,'tino.maass@jac-systeme.de','ezemail',13986,'ger-DE',4,0,'tino.maass@jac-systeme.de',1);
-INSERT INTO "ezcontentobject_attribute" VALUES (0,1386,1390,0,NULL,'info@jac-systeme.de','ezemail',13986,'ger-DE',4,0,'info@jac-systeme.de',2);
+INSERT INTO "ezcontentobject_attribute" VALUES (0,1386,1390,0,NULL,'you@example.com','ezemail',13986,'ger-DE',4,0,'you@example.com',1);
+INSERT INTO "ezcontentobject_attribute" VALUES (0,1386,1390,0,NULL,'you@example.com','ezemail',13986,'ger-DE',4,0,'you@example.com',2);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1387,1390,0,NULL,'','ezstring',13987,'ger-DE',4,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1387,1390,0,NULL,'Kontakt','ezstring',13987,'ger-DE',4,0,'kontakt',2);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1388,1390,0,NULL,'','ezstring',13988,'ger-DE',4,0,'',1);
@@ -2469,9 +2469,9 @@ INSERT INTO "ezcontentobject_attribute" VALUES (0,1395,1390,0,NULL,'Vielen Dank 
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1395,1390,0,NULL,'Vielen Dank für Ihre Anfrage.' || char(13) || char(10) || char(13) || char(10) || 'Sie erhalten hiermit eine Kopie Ihrer Anfrage','eztext',13995,'ger-DE',4,0,'',2);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1396,1390,0,NULL,'Wir werden sie schnellstmöglich bearbeiten und auf Sie zukommen.' || char(13) || char(10) || char(13) || char(10) || 'Viele Grüße!','eztext',13996,'ger-DE',4,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1396,1390,0,NULL,'Wir werden sie schnellstmöglich bearbeiten und auf Sie zukommen.' || char(13) || char(10) || char(13) || char(10) || 'Viele Grüße!','eztext',13996,'ger-DE',4,0,'',2);
-INSERT INTO "ezcontentobject_attribute" VALUES (0,1397,1390,0,NULL,'tino.cc@jac-systeme.de','ezstring',13997,'ger-DE',4,0,'tino.cc@jac-systeme.de',1);
+INSERT INTO "ezcontentobject_attribute" VALUES (0,1397,1390,0,NULL,'','ezstring',13997,'ger-DE',4,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1397,1390,0,NULL,'','ezstring',13997,'ger-DE',4,0,'',2);
-INSERT INTO "ezcontentobject_attribute" VALUES (0,1398,1390,0,NULL,'tino.bcc@jac-systeme.de','ezstring',13998,'ger-DE',4,0,'tino.bcc@jac-systeme.de',1);
+INSERT INTO "ezcontentobject_attribute" VALUES (0,1398,1390,0,NULL,'','ezstring',13998,'ger-DE',4,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1398,1390,0,NULL,'','ezstring',13998,'ger-DE',4,0,'',2);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1399,191,NULL,NULL,NULL,'ezdatetime',13999,'eng-GB',2,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,1399,740,0,NULL,'','ezdatetime',14004,'ger-DE',4,0,'',3);
