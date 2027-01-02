@@ -1269,7 +1269,7 @@ INSERT INTO "ezcontentobject_attribute" VALUES (0,659,196,0,1045487555,'<section
 INSERT INTO "ezcontentobject_attribute" VALUES (0,640,196,0,1045487555,'<section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/"/>','ezxmltext',2420,'eng-GB',2,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,641,196,0,NULL,'','ezstring',2421,'eng-GB',2,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,642,196,0,NULL,'','ezemail',2422,'eng-GB',2,0,'',1);
-INSERT INTO "ezcontentobject_attribute" VALUES (0,643,196,0,NULL,'Form test','ezstring',2423,'eng-GB',2,0,'form test',1);
+INSERT INTO "ezcontentobject_attribute" VALUES (0,643,196,0,NULL,'','ezstring',2423,'eng-GB',2,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,644,196,0,NULL,'','eztext',2424,'eng-GB',2,0,'',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,646,196,0,NULL,'you@example.com','ezemail',2425,'eng-GB',2,0,'you@example.com',1);
 INSERT INTO "ezcontentobject_attribute" VALUES (0,696,196,0,1045487555,'<section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/"/>','ezxmltext',2426,'eng-GB',2,0,'',1);
