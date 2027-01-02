@@ -83,8 +83,9 @@ parameters:
     env(MAILER_USER):       ~
     env(MAILER_PASSWORD):   ~
 
-    env(COLLECTED_INFO_SENDER):   info@musterfirma.de
-    env(COLLECTED_INFO_RECIPIENT):   info@musterfirma.de
+    # Sender and recipient of the mails of the forms. Set both variables to addresses of your own.
+    env(COLLECTED_INFO_SENDER): you@example.com
+    env(COLLECTED_INFO_RECIPIENT): you@example.com
 
     env(SEARCH_ENGINE): legacy
 
