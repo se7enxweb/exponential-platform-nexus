@@ -73,5 +73,7 @@ monolog:
 
 swiftmailer:
     # Mails of a development copy are not sent, the profiler shows them. To receive them yourself, replace the next line
-    # with: delivery_addresses: ['you@example.com']
+    # with these two:
+    #     disable_delivery: false
+    #     delivery_addresses: ['you@example.com']
     disable_delivery: true
