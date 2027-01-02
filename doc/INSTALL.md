@@ -359,8 +359,13 @@ does both:
 ```bash
 git checkout <number> -- .gitignore config src
 ```
-If the line with `IbexaDoctrineMigrationsBundle` is new, it has to go: its command `ibexa:doctrine:migrations:diff` could
-write migrations that drop or change tables. Do not run migration files that it generated.
+If the line with `IbexaDoctrineMigrationsBundle` is new, look at the version of the core with
+`composer show se7enxweb/exponential-platform-dxp-core`:
+- From 4.6.33.10 on, the line may stay. The template has it too, from v1.2.0.19 on.
+- With an older core it has to go: its command `ibexa:doctrine:migrations:diff` could write migrations that drop or
+  change tables.
+
+Do not run migration files that an older core generated.
 
 Then do steps 4 and 5. If you have already committed the update, step 4 does not list the new files. This does, with
 `$new` from step 4; move away those that are not your own:

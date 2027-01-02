@@ -19,7 +19,7 @@
     ],
     "require": {
         "php": ">=8.2",
-        "se7enxweb/synergy": "~5.4.60",
+        "se7enxweb/synergy": "~5.4.62",
         "symfony/doctrine-messenger": "5.4.*",
         "symfony/amqp-messenger": "5.4.*",
         "symfony/redis-messenger": "5.4.*",
@@ -68,7 +68,7 @@
         "se7enxweb/flysystem": "^2.5.1",
         "se7enxweb/psr-http-message-bridge": "^2.3.2",
         "se7enxweb/htmlpurifier": "~4.19.2",
-        "se7enxweb/jwt": "~4.3.1",
+        "se7enxweb/jwt": "~4.3.3",
         "se7enxweb/exponential-platform-custom-tags-bundle": "^4.0"
     },
     "require-dev": {
@@ -144,7 +144,8 @@
             "bin/console cache:clear": "php-script",
             "bin/console assets:install --symlink --relative %PUBLIC_DIR%": "php-script",
             "bin/console ezpublish:legacy:assets_install --symlink --relative %PUBLIC_DIR%": "php-script",
-            "bin/console ezpublish:legacybundles:install_extensions --relative": "php-script"
+            "bin/console ezpublish:legacybundles:install_extensions --relative": "php-script",
+            "bin/console bazinga:js-translation:dump public/assets --merge-domains": "php-script"
         },
         "project-scripts": [
             "@php bin/console ngsite:symlink:project",
@@ -166,7 +167,7 @@
         "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi src tests"
     },
     "conflict": {
-        "lcobucci/jwt": "<4.3.1 || >4.3.1 <5.6.2",
+        "lcobucci/jwt": "<4.3.3 || >=5.0 <5.6.3 || >=5.7 <5.7.1",
         "league/flysystem": "<2.5.1 || >=2.6 <3.36"
     },
     "extra": {
